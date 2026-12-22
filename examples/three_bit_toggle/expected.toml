@@ -1,0 +1,210 @@
+# Values this example compares with, from Wu and Pasini (2026).
+#
+# Printed numbers are compared within half a unit of their last printed digit, unless stated.
+# Values read from figures carry "from = ... (read)" and a tolerance that reflects the reading. Positions
+# marked "pixel" were measured on the page rendered at 300 dpi, with the axis taken from the tick marks;
+# colours were compared with the colour bar by eye.
+#
+# basis: the reason for the tolerance ("chosen here; no reason recorded" where none was recorded).
+# like_for_like = false: run.py reports the comparison as a difference, without PASS or FAIL; differs says
+# what is not the same.
+#
+# Geometry: the printed millimetre values (Figs. 4, A.1): l_A = 19.5, l_B = l_C = 22.5, s = 17.8 mm.
+# The text's l_A/l_C = 0.87 and l_C/s = 1.27 are roundings (22.5/17.8 = 1.264); Figs. 7(c) and C.1 mark
+# the design at 0.867 and 1.264.
+
+[source]
+paper = "L. Wu and D. Pasini, Toggling energy landscape to enable commutative and non-commutative responses in multistable structures, J. Mech. Phys. Solids 210, 106544 (2026)"
+doi = "10.1016/j.jmps.2026.106544"
+
+[expected.k_coupler]
+value = 0.4261
+tol = 0.001
+meaning = "k_coupler (N m) from Eq. (9) with phi_D = -14.25 deg, phi_E = 12.54 deg, phi_F = 0 and E_couple = 0.07 J"
+from = "Appendix A (printed); the energy 0.07 J is printed with one significant digit, so this is a consistency check"
+basis = "chosen here; no reason recorded (the printed 0.07 J has one significant digit)"
+
+[expected.sum_00_10_11]
+value = 3.4e-3
+tol = 0.05e-3
+meaning = "U*_00->10 + U*_10->11 with C closed (A first, then B)"
+from = "Fig. 10 caption (printed)"
+basis = "rounding of the printed value"
+like_for_like = false
+differs = "inputs printed rounded, no authors' code; cause not established; the rounding of l_A (+-0.05 mm) moves this sum by 1.5 %, the rounding of the other inputs was not tested"
+
+[expected.sum_00_01_11]
+value = 2.4e-3
+tol = 0.05e-3
+meaning = "U*_00->01 + U*_01->11 with C closed (B first, then A)"
+from = "Fig. 10 caption (printed)"
+basis = "rounding of the printed value"
+like_for_like = false
+differs = "inputs printed rounded, no authors' code; cause not established; the rounding of l_A (+-0.05 mm) moves this sum by 1.0 %, the rounding of the other inputs was not tested"
+
+[expected.barrier_ratio]
+value = 1.4167
+tol = 0.05
+meaning = "ratio of the two summed barriers, 3.4/2.4; the tolerance covers the rounding of both printed values ([3.35/2.45, 3.45/2.35])"
+from = "Fig. 10 caption (printed)"
+basis = "rounding of the two printed values (3.35/2.45 to 3.45/2.35)"
+
+[expected.H_AB_A]
+value = 0.40
+tol = 0.10
+meaning = "H_AB,A = F_min/F_max of bit A loaded first, C open, at l_A/l_C = 0.867, l_B/l_C = 1"
+from = "Fig. 7(a), colour of the cell at the design point (read)"
+basis = "chosen here; no reason recorded (colour of one cell compared by eye with the continuous colour bar of Fig. 7(a), ticks every 0.2)"
+
+[expected.H_BA_B]
+value = -1.25
+tol = 0.15
+meaning = "H_BA,B of bit B loaded first, C open, at l_B/l_C = 1"
+from = "Fig. 7(b), colour of the row l_B/l_C = 1 (read)"
+basis = "chosen here; no reason recorded (colour of one row compared by eye with the continuous colour bar of Fig. 7(b), ticks every 0.4)"
+
+[expected.H_BA_A]
+value = -0.50
+tol = 0.10
+meaning = "H_BA,A of bit A loaded after B, C open, at the design point"
+from = "Fig. 7(c), colour of the cell at the green spot (read)"
+basis = "chosen here; no reason recorded (colour of one cell compared by eye with the continuous colour bar of Fig. 7(c), ticks every 0.2)"
+
+[expected.fig8a_coupler_max]
+value = 4.94e-5
+tol = 0.5e-5
+meaning = "local maximum of U*_coupler along u*_A, A loaded first (C open)"
+from = "Fig. 8(a), centre of the yellow dot (read, pixel)"
+basis = "chosen here; no reason recorded (pixel position of the dot; an independent measurement gave the same 4.94e-5)"
+
+[expected.fig8a_coupler_max_at]
+value = 1.27
+tol = 0.10
+meaning = "u*_A at that maximum"
+from = "Fig. 8(a), centre of the yellow dot (read, pixel: 1.266)"
+basis = "chosen here; no reason recorded (pixel position of the dot: 1.266, and 1.27 in an independent measurement)"
+
+[expected.fig8b_coupler_max]
+value = 1.25e-4
+tol = 0.13e-4
+meaning = "local maximum of U*_coupler along u*_A, A loaded after B (C open)"
+from = "Fig. 8(b), centre of the yellow dot (read, pixel; a second measurement gave 1.28e-4)"
+basis = "chosen here; no reason recorded (pixel position of the dot; an independent measurement gave 1.28e-4, 2.4 % higher)"
+
+[expected.fig8b_coupler_max_at]
+value = 1.26
+tol = 0.10
+meaning = "u*_A at that maximum"
+from = "Fig. 8(b), centre of the yellow dot (read, pixel: 1.263)"
+basis = "chosen here; no reason recorded (pixel position of the dot: 1.263, and 1.25 in an independent measurement)"
+
+[expected.fig8b_start_u_star]
+value = -0.214
+tol = 0.02
+meaning = "u*_A where the curves of Fig. 8(b) start (state 01, B closed); tolerance: 2 px of reading plus the line width"
+from = "Fig. 8(b), first column of the curves (read, pixel; -0.2141, the same in a second measurement)"
+basis = "reading of the first column of the curves: 2 px plus the line width"
+
+[expected.fig8b_start_bit]
+value = 1.41e-4
+tol = 0.10e-4
+meaning = "U*_bit in state 01 (C open)"
+from = "Fig. 8(b), left end of the dark blue curve (read, pixel)"
+basis = "chosen here; no reason recorded (pixel position of the curve end, where 1e-5 is 11 px at 300 dpi; an independent measurement gave the same value)"
+
+[expected.fig8b_start_interact]
+value = 1.31e-4
+tol = 0.10e-4
+meaning = "U*_interact in state 01 (C open)"
+from = "Fig. 8(b), left end of the light blue curve (read, pixel)"
+basis = "chosen here; no reason recorded (pixel position of the curve end, where 1e-5 is 11 px at 300 dpi; an independent measurement gave the same value)"
+
+[expected.fig8b_start_coupler]
+value = 0.21e-4
+tol = 0.10e-4
+meaning = "U*_coupler in state 01 (C open)"
+from = "Fig. 8(b), left end of the orange curve (read, pixel)"
+basis = "chosen here; no reason recorded (the same absolute tolerance as the other two terms on the same axis, where 1e-5 is 11 px at 300 dpi; an independent measurement gave the same value)"
+
+[expected.figC1_Fmax_star]
+value = 0.96
+tol = 0.10
+meaning = "largest force on B, F_B/(k_coupler/s), C closed, at the design point (green bar of Fig. C.1 at l_c/s = 1.264; the text prints 1.27)"
+from = "Fig. C.1: the F_B^max marker runs from 0.75 (l_c/s = 1.15) to 1.07 (1.32); linear interpolation at the green bar (read)"
+basis = "chosen here; no reason recorded (ends of the F_B^max marker read from Fig. C.1 and interpolated linearly to the green bar at l_c/s = 1.264)"
+
+[expected.figC1_Fmin_star]
+value = -2.19
+tol = 0.35
+meaning = "smallest force on B, normalised as above, C closed, at the design point (green bar at l_c/s = 1.264)"
+from = "Fig. C.1: the F_B^min marker runs from -1.15 (1.15) to -2.7 (1.32); linear interpolation at the green bar; the colours along this steep marker are hard to separate, hence the tolerance (read)"
+basis = "the colours along the steep F_B^min marker of Fig. C.1 are hard to separate; its ends are read and interpolated linearly to the green bar at l_c/s = 1.264"
+
+[expected.figC1_start_u_star]
+value = -0.15
+tol = 0.05
+meaning = "u*_B where the curves start (C closed, B open)"
+from = "Fig. C.1: the curves start between -0.05 (1.15) and -0.2 (1.32) (read)"
+basis = "chosen here; no reason recorded (start of the curves read between -0.05 at l_c/s = 1.15 and -0.2 at 1.32, interpolated to the green bar)"
+
+# Used by scans.py (run.py --scans).
+
+[scans.bistable_C_onset_lC]
+low = 20.0
+high = 21.0
+meaning = "l_C (mm) at which bit C becomes bistable in the C3-symmetric structure: within one grid step (0.5 mm) of the paper's 20.5 mm; its curves are on a 0.5 mm grid and the one marked at the onset is l_C/s = 1.15"
+from = "Section 2.5, step 1 (printed: approximately 20.5 mm) and Fig. 6"
+basis = "one grid step of the curves of Fig. 6 (0.5 mm) on either side of the printed approximately 20.5 mm"
+
+[scans.fig6_max_U_star_130]
+value = 4.8e-4
+tol = 0.3e-4
+meaning = "largest U* along u*_C for l_C/s = 1.30 (C3-symmetric)"
+from = "Fig. 6, top curve (read)"
+basis = "chosen here; no reason recorded (read from the top curve of Fig. 6)"
+
+[scans.H_AB_A_boundary]
+low = 0.889
+high = 0.911
+meaning = "l_A/l_C where H_AB,A changes sign (A monostable below): between the grid columns 20/22.5 and 20.5/22.5"
+from = "Section 2.5 (printed: l_A/l_C < 0.9) and Fig. 7(a)"
+basis = "the grid of Fig. 7(a): the sign changes between the columns 20/22.5 and 20.5/22.5"
+
+[scans.H_BA_B_boundary]
+low = 0.889
+high = 0.911
+meaning = "l_B/l_C where H_BA,B changes sign (B bistable above)"
+from = "Section 2.5 (printed: l_B/l_C > 0.9) and Fig. 7(b)"
+basis = "the grid of Fig. 7(b): the sign changes between the rows 20/22.5 and 20.5/22.5"
+
+[scans.H_BA_A_boundary]
+low = 0.800
+high = 0.822
+meaning = "l_A/l_C along l_B/l_C = 1 where H_BA,A changes sign (A bistable after B above): the first bistable grid column is 18.5/22.5 = 0.822"
+from = "Section 2.5 (printed: l_A/l_C > 0.82) and Fig. 7(c)"
+basis = "the grid of Fig. 7(c): the first bistable column at l_B/l_C = 1 is 18.5/22.5, the one before 18/22.5"
+
+[scans.lambda_low]
+value = 0.53
+tol = 0.005
+meaning = "smallest k_bit factor with A still monostable when loaded first (C open); tolerance: half a unit of the last printed digit (the step of the paper's lambda scan is not stated)"
+from = "Section 2.6 and Fig. 9(a) (printed)"
+basis = "rounding of the printed value"
+
+[scans.lambda_high]
+value = 1.92
+tol = 0.005
+meaning = "largest k_bit factor with A bistable when loaded after B (C open); tolerance as above"
+from = "Section 2.6 and Fig. 9(b) (printed)"
+basis = "rounding of the printed value"
+
+[scans.figC1_ends]
+Fmax_115 = 0.75
+Fmax_132 = 1.07
+Fmin_115 = -1.15
+Fmin_132 = -2.70
+tol_max = 0.08
+tol_min = 0.20
+meaning = "F*_B,max and F*_B,min at the two ends of the l_c/s range of Fig. C.1 (C closed)"
+from = "Fig. C.1, ends of the black markers (read)"
+basis = "chosen here; no reason recorded (ends of the black markers of Fig. C.1 read against the axis)"

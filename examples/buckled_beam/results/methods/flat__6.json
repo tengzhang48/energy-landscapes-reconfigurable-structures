@@ -1,0 +1,67 @@
+{
+ "method": "NEB, descent start (paper's pipeline)",
+ "params": {},
+ "rows": [
+  {
+   "bitss": {
+    "rounds": 59,
+    "inner_failures": 177,
+    "final_target": 7.5336351201713585,
+    "final_distance": 7.8509540003326945,
+    "E1": 0.020400366417648842,
+    "E2": 0.02040036212360727
+   },
+   "iterations": 200000,
+   "converged": false,
+   "message": "stopped at max_iter before convergence",
+   "max_force": 4.028649576113253e-06,
+   "climb_started": 93616,
+   "highest": 0.020396080502911352,
+   "raw_energy": 0.020396080502911352,
+   "raw_distance_to_T": 4.207780796085761,
+   "newton": "failed",
+   "reached": "Newton failed",
+   "detail": "damped Newton did not reach gtol = 1e-11 in 80 steps (|g|max 1.48e-06)",
+   "seed": 0,
+   "gradient_evaluations": 3165113,
+   "wall_seconds": 944.2173640727997
+  },
+  {
+   "bitss": {
+    "rounds": 59,
+    "inner_failures": 177,
+    "final_target": 7.523166474108788,
+    "final_distance": 7.629348717056917,
+    "E1": 0.020401930827701996,
+    "E2": 0.020401917561673734
+   },
+   "iterations": 200000,
+   "converged": false,
+   "message": "stopped at max_iter before convergence",
+   "max_force": 1.6997217239910202e-06,
+   "climb_started": 41300,
+   "highest": 0.020416497850151198,
+   "raw_energy": 0.020416497850151198,
+   "raw_distance_to_T": 2.589009742137286,
+   "newton": "failed",
+   "reached": "Newton failed",
+   "detail": "damped Newton did not reach gtol = 1e-11 in 80 steps (|g|max 4.82e-07)",
+   "seed": 1,
+   "gradient_evaluations": 3182483,
+   "wall_seconds": 939.6352188587189
+  }
+ ],
+ "summary": {
+  "success": "0/2",
+  "reached_otherwise": [
+   "Newton failed"
+  ],
+  "evaluations_median": 3173798.0,
+  "evaluations_range": [
+   3165113,
+   3182483
+  ],
+  "wall_seconds_median": 941.9262914657593
+ },
+ "device": "cpu"
+}

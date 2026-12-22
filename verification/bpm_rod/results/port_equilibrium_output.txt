@@ -1,0 +1,3 @@
+energy-model equilibrium: tip y = 30.1752129658; port residual there 2.34e-04 (relative to P and P L)
+port equilibrium (damped dynamics): tip y = 30.1752130384; residual 9.58e-07; max |dx| between the two equilibria = 1.45e-07
+LAMMPS run 0 at the port equilibrium: residual |F + load|/P = 9.57e-07, |T|/(P L) = 1.48e-10; LAMMPS vs port forces and torques at this state: 1.4e-10 of the largest

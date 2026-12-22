@@ -1,0 +1,85 @@
+# Reference values for the example. Entries with `like_for_like = false` are
+# reported by run.py as differences without a verdict; all others are compared
+# with the tolerance and its basis given here.
+
+[expected.p2p4b_e1]
+value = 0.0
+tol = 5e-7
+basis = "regression: residual of the printed coordinates of SI Table 1 (four decimals)"
+source = "SI Table 1; Eq. 1-2"
+
+[expected.p2p4b_e2]
+value = 0.0
+tol = 5e-7
+basis = "regression: residual of the printed coordinates of SI Table 1 (four decimals)"
+source = "SI Table 1; Eq. 1-2"
+
+[expected.p2p4b_e3]
+value = 0.0
+tol = 5e-7
+basis = "regression: residual of the printed coordinates of SI Table 1 (four decimals)"
+source = "SI Table 1; Eq. 1-2"
+
+[expected.p3p6b_e1]
+value = 0.0
+tol = 1e-9
+basis = "regression: the geometry is exact by construction (source-data figure)"
+source = "SI Figs. 11d, 12d; Eq. 1-2"
+
+[expected.p3p6b_e2]
+value = 0.0
+tol = 1e-9
+basis = "regression: the geometry is exact by construction (source-data figure)"
+source = "SI Figs. 11d, 12d; Eq. 1-2"
+
+[expected.p3p6b_e3]
+value = 0.0
+tol = 1e-9
+basis = "regression: the geometry is exact by construction (source-data figure)"
+source = "SI Figs. 11d, 12d; Eq. 1-2"
+
+[expected.pose_x]
+value = 2.0
+tol = 0.01
+basis = "regression: pose search tolerance"
+source = "SI Eq. 54/61: P2 = (2, 3)"
+
+[expected.barrier_3p6b_12]
+value = 0.013197
+tol = 0.1
+relative = true
+basis = "band method, discretisation and relaxation differ from the authors' NEB"
+source = "source data sheet 'Fig. 4', peak Ee above the first sample, 3P6B path 1-2"
+
+[expected.barrier_3p6b_23]
+value = 0.031584
+tol = 0.1
+relative = true
+basis = "band method, discretisation and relaxation differ from the authors' NEB"
+source = "source data sheet 'Fig. 4', peak Ee above the first sample, 3P6B path 2-3"
+
+[expected.barrier_2p4b_12]
+value = 0.003401815
+tol = 0.20
+relative = true
+basis = "20% numerical agreement criterion for the reduced four-joint plate; full profiles compared separately"
+source = "SI Fig. 6 sheet, 1111, peak above path start; consistent with drawn Fig. 4a"
+
+[expected.barrier_2p4b_23]
+value = 0.033620550
+tol = 0.20
+relative = true
+basis = "20% numerical agreement criterion for the reduced four-joint plate; full profiles compared separately"
+source = "SI Fig. 6 sheet, 1111, peak above path start; consistent with drawn Fig. 4a"
+
+[expected.minima_3p6b]
+value = 45.0
+tol = 6.0
+basis = "regression: 300 random starts of this code, deduplicated at 0.08 m; the count depends on the sampling density"
+source = "computed here; compare SI Sec. 10.2 on the distribution of stable-state numbers"
+
+[expected.minima_2p4b]
+value = 11.0
+tol = 3.0
+basis = "regression: 200 random starts of this code, deduplicated at 0.08 m; the count depends on the sampling density"
+source = "computed here"

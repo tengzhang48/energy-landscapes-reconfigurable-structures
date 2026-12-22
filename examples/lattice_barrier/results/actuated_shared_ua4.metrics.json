@@ -1,0 +1,64 @@
+{
+  "tag": "shared",
+  "ua": 4.0,
+  "amplitude": -2.0,
+  "mesh": 2.5,
+  "top_mode": "shared",
+  "continuation": {
+    "kind": "actuated",
+    "output": "actuated_shared_ua4.npz",
+    "message": "stop condition met",
+    "continuation_converged": true,
+    "points": 104,
+    "n_residual": 357,
+    "n_jacobian": 357,
+    "max_grad": 8.741840834547432e-09,
+    "energy_range": [
+      22.504509552847868,
+      26.59993862517943
+    ],
+    "reaction_range": [
+      -6.678304229068566e-10,
+      1.2385335145700251
+    ],
+    "shear_range": [
+      -4.966960283281761e-11,
+      2.240806085899233e-11
+    ],
+    "seconds": 224.7276599407196
+  },
+  "curve": {
+    "points": 104,
+    "un_range": [
+      0.0,
+      6.027583985237671
+    ],
+    "force_range": [
+      -6.678304229068566e-10,
+      1.2385335145700251
+    ],
+    "energy_range": [
+      22.504509552847868,
+      26.59993862517943
+    ],
+    "shear_range": [
+      -4.966960283281761e-11,
+      2.240806085899233e-11
+    ],
+    "max_grad": 8.741840834547432e-09,
+    "force_limit": {
+      "index": 103,
+      "un": 6.027583985237671,
+      "force": 1.2385335145700251,
+      "parabolic_refined": null
+    },
+    "initial_stiffness_10pct_N_per_mm": 0.3701022152703777,
+    "area_to_force_limit_Nmm": 4.0954099083733855,
+    "area_whole_stored_curve_Nmm": 4.0954099083733855,
+    "displacement_limit": null,
+    "area_to_displacement_limit_Nmm": null,
+    "descending_zero": null,
+    "area_to_descending_zero_Nmm": null,
+    "ascending_zero_after_descending": null
+  }
+}

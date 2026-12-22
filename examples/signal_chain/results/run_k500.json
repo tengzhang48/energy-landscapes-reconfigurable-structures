@@ -1,0 +1,35 @@
+{
+ "overrides": {
+  "k": 500.0
+ },
+ "notes": [],
+ "front": {
+  "propagates": true,
+  "speed": 325.9492137919,
+  "speed_fit_rms_ms": 0.0003802813,
+  "speed_max_velocity": 325.9053835933,
+  "width": 8.2398190045,
+  "width_min": 8,
+  "width_max": 9,
+  "E_over_v": 0.5306175619,
+  "dV_over_2gamma": 0.5306030661,
+  "K": 0.072467884,
+  "dV": 0.0848964906
+ },
+ "potential": {
+  "x_s1": 0.0,
+  "x_b": 3.4183765373,
+  "x_s0": 6.0953471919,
+  "V_b": 0.1722980995,
+  "V_s0": 0.0848964906,
+  "barrier_from_s0": 0.0874016089,
+  "dV": 0.0848964906,
+  "k_s1": 0.3487047934,
+  "k_s0": 0.1361508768
+ },
+ "source": "Fig. 3A, d = 17.5 mm",
+ "k": 0.5,
+ "pinned": false,
+ "diode": null,
+ "seconds": 2.929489851
+}

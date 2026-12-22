@@ -1,0 +1,67 @@
+{
+  "tag": "local0p5ua5",
+  "local_size_mm": 0.5,
+  "coarse_size_mm": 2.0,
+  "seed_amplitude_mm": -2.0,
+  "nodes": 4126,
+  "triangles": 7148,
+  "n_free": 7841,
+  "initial_min_area_mm2": 0.0007692269288971082,
+  "initial_min_quadrature_J": null,
+  "element": "T3",
+  "seed_interpolation": "nodal",
+  "extend_tag": "local0p5",
+  "extend_ua": 4.0,
+  "max_reflection_error_mm": 6.255804213506075e-14,
+  "states": [
+    {
+      "ua": 5.0,
+      "F_a_N": 3.8781584276330614,
+      "shear_mm": -3.465458708472395e-14,
+      "energy_Nmm": 15.4284747352135,
+      "min_deformed_area_mm2": 0.0007617002880042466,
+      "min_deformed_quadrature_J": null,
+      "grad_max_N": 2.3951410299538622e-11,
+      "newton_converged": true,
+      "newton_iterations": 2,
+      "seconds": 13.70860743522644
+    }
+  ],
+  "continuation": {
+    "kind": "compression",
+    "output": "compression_local0p5ua5.npz",
+    "message": "stop condition met",
+    "continuation_converged": true,
+    "points": 12,
+    "n_residual": 44,
+    "n_jacobian": 44,
+    "newton_iterations": [
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "max_grad": 8.421154342429238e-10,
+    "energy_range": [
+      11.535623555532858,
+      15.483815524926513
+    ],
+    "reaction_range": [
+      3.8777928060031543,
+      3.9079409148718476
+    ],
+    "shear_range": [
+      -6.312637258511663e-14,
+      -7.965124736639865e-15
+    ],
+    "seconds": 12.098221063613892
+  },
+  "seconds": 13.71141505241394
+}

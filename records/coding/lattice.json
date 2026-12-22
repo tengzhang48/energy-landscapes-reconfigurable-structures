@@ -1,0 +1,364 @@
+{
+ "study": "Q. Zhang et al. (2024)",
+ "key": "lattice",
+ "in_table1": true,
+ "case_folder": "lattice_lead_2026-11-27",
+ "manuscript_section": "5",
+ "start": {
+  "equations": {
+   "code": "partly",
+   "note": "The paper states its 3D finite element model (Abaqus, C3D8R elements, general static pre-compression, Riks arc-length for the actuation, a pair of concentrated loads at the central hole) but does not name the hyperelastic law. Our two-dimensional model used a compressible neo-Hookean law with the paper's shear modulus and Poisson's ratio.",
+   "evidence": [
+    "evidence/PAPER.md:54 — the hyperelastic law is not named in this paper; Sec. 4 names \"uncertainties regarding the elastomer's material model\"",
+    "evidence/PAPER.md:60 — \"three-dimensional nonlinear finite element (FE) model within the commercial FE package Abaqus CAE\"; \"C3D8R\"",
+    "lead_content.py:171 — We used a compressible neo-Hookean law with the paper’s shear modulus of 49 kPa and Poisson’s ratio of 0.48."
+   ]
+  },
+  "parameters": {
+   "code": "partly",
+   "note": "Table 1 gives the shear modulus, Poisson's ratio and the geometry (L, H, a, r and the depth D). The amplitude of the polarizing seed is not printed; the paper says only that it must be large enough for the polarized mode to buckle first.",
+   "evidence": [
+    "evidence/PAPER.md:52 — μ = 49 kPa, ν = 0.48, L = H = 50.2 mm, a = 12.55 mm, r = 5.46 mm, D = 40 mm",
+    "evidence/PAPER.md:55 — \"The magnitude of the polarised seed needs to be large enough ... mode.\" No amplitude is printed"
+   ]
+  },
+  "authors_code_or_data": {
+   "code": "data used",
+   "note": "The paper's finite element and experimental curves were taken from the MATLAB .fig files of its public data repository and integrated; the first builder's ordered trapezoids reproduced the four barriers of Table 2 to the printed digits, and on 22 Nov the second builder integrated the paper's own finite element curve to its zeros of force. No code of the authors was used (none is published).",
+   "evidence": [
+    "evidence/PAPER.md:163 — experimental curves from the MATLAB .fig files (not from pixels)",
+    "evidence/PAPER.md:164 — K's ordered trapz of the dataset reproduced Table 2 (0.41688, 0.47641, 0.92658, 1.00184 N mm",
+    "lead_content.py:197 — No code of the authors was used"
+   ]
+  },
+  "inputs_we_chose": {
+   "code": "some",
+   "list": [
+    "Plane strain for the 40 mm deep block, a simplification of the paper's 3D model that the lead's brief named, with the seed amplitude and the load points, among the inputs guessed or simplified (the lead).",
+    "Hyperelastic law: compressible neo-Hookean, from the copied plane-strain element, with the paper's μ and ν (the lead's brief and the builder).",
+    "Shape and amplitude of the polarizing seed: the reversed left-right symmetric deformation of the compressed lattice, −0.3 mm, the smallest tested amplitude that keeps the polarized path (the first builder).",
+    "Top edge as one rigid plate with one shared horizontal displacement (the lead's reading of the paper's Fig. 1a, 1e and the rig).",
+    "Load points: the mesh nodes nearest the top and bottom of the central hole (the first builder).",
+    "Convention of the compared quantities: u_n as the travel of each loading point (half the change of their separation) and F_n as the force on one bar (proposed by the lead, adopted by the builder from the paper's description of the rig; not stated in the paper)."
+   ],
+   "evidence": [
+    "lead_content.py:171 — The model is two-dimensional ... the seed is our choice since the paper does not print its amplitude, and the hyperelastic law is not named",
+    "evidence/PAPER.md:184 — Top edge as one rigid plate: all top nodes share one free horizontal displacement u_s (the lead's reading of Fig. 1a, 1e",
+    "lead_content.py:89 — The builder adopted the first point as the reading that the paper’s description ... supports; the paper does not state it."
+   ]
+  }
+ },
+ "task": {
+  "question_set_by": {
+   "code": "lead agent",
+   "question": "Reproduce the paper's actuation curves and its two barriers with a two-dimensional model, then compute what the paper does not contain: the transition state between the polarized and the sheared state of the pre-compressed lattice, its barrier, and what the work to the force limit reads on that landscape.",
+   "evidence": [
+    "evidence/DECISIONS.md:24 — Decided by the lead: \"I took the next paper from the first batch I proposed this morning.\"",
+    "evidence/DECISIONS.md:29 — Decided by the lead (no word of the researcher on scope or budget that day): two halves, reproduce then landscape",
+    "lead_content.py:24 — The task had two halves: to reproduce the paper's curves and its two barriers with a two-dimensional model"
+   ]
+  }
+ },
+ "agent_work": {
+  "continuation": {
+   "code": "yes",
+   "note": "Pseudo-arclength continuation of the actuation path in the separation of the load points through the snap-back, with a Hessian bracket and a branch switch at the pitchfork onto the sheared branch (first builder, after the lead's correction 2 and 4); the second builder ran the same corrector on from S to the next zero of the force.",
+   "evidence": [
+    "lead_content.py:60 — it pointed out that the path has a snap-back and has to be followed by arc-length continuation",
+    "evidence/DECISIONS.md:63 — Changed: Kimi controlled the separation s by pseudo-arclength; on the symmetric mesh the path stayed symmetric, so it added"
+   ]
+  },
+  "saddle_search": {
+   "code": "yes",
+   "note": "The zero-force state on the actuation path was released and classified by Sturm counts of the Hessian (index one at 4 and 5 mm on the coarser mesh, at 4 mm on the finer); damped Newton descents with the exact Hessian from it (second builder); a 17-image simplified string from the straight line A–B whose highest images refined by Newton onto S.",
+   "evidence": [
+    "lead_content.py:102 — Within four minutes the builder released the loading points and found one unstable direction at the zero-force",
+    "lead_content.py:139 — A string started from the straight line between A and B relaxed onto a path through S, so no"
+   ]
+  },
+  "dynamics": {
+   "code": "not recorded",
+   "note": "No record mentions a dynamic simulation; every recorded calculation is static (continuation, Hessian census, Newton descents, string). Coded 'not recorded' under the codebook rule rather than 'no'.",
+   "evidence": [
+    "examples/lattice_barrier/LANDSCAPE.md:187 — Run: trust-region damped-Newton descents (exact sparse Hessian, 5 mm cap, B side also 1 mm) from K's saddle S, both signs, 0.8 and 0.5 mm"
+   ]
+  },
+  "release_check": {
+   "code": "yes",
+   "note": "At 4 mm, descents from the transition state S on both sides reached the polarized state A (104 steps) and a stable sheared state B (26 steps), both checked as released minima on both meshes; the first builder's continuation run on from S reached the same B. No landscape was computed at 5 mm.",
+   "evidence": [
+    "lead_content.py:131 — transition state S one descent reached the polarized state A in 104 steps, and the other reached a stable sheared",
+    "evidence/NUMBERS.md:125 — B is a released minimum (0.8 / 0.5 mm) | same | 1.11e-12 / 6.7e-11 N; 0.9461 / 0.9435; [0,0,0] | met"
+   ]
+  },
+  "failed_attempt": {
+   "code": "yes",
+   "note": "The first builder's unforced descents from the saddle (L-BFGS, 400 + 400 iterations per side) did not converge; on 22 Nov the second builder traced this to a step cap of 0.02 mm against states 485 mm apart. Earlier, the coarse linear-triangle model was about twice as stiff as the paper (locking and too few elements across the ligaments).",
+   "evidence": [
+    "lead_content.py:104 — after 800 iterations on each side the descents had not converged",
+    "lead_content.py:126 — Five minutes in, it had the cause. The descent routine limited the length of each step of the whole",
+    "lead_content.py:68 — So the factor-2 gap was discretisation error, mostly locking and too few elements across the ligaments, and not physics."
+   ]
+  }
+ },
+ "verification": {
+  "example_review": {
+   "code": "no",
+   "note": "The page and the evidence state that no independent review of the lattice example is on record; the reviews of 20–24 Nov concerned manuscript text (GPT's v59 review checked numbers against the second builder's JSON files). The second builder (Claude Opus 5.5) read the first builder's code and found the step cap and an undefined name while finishing the work; the records do not count this as a review.",
+   "own_code": "no",
+   "evidence": [
+    "lead_content.py:178 — No independent review of this example is on record, unlike the capsule and the probed shell.",
+    "evidence/OPEN.md:30 — 6. **Independent review of the example.** I found none",
+    "evidence/OPEN.md:32 — The reviews of 20-24 Nov looked at manuscript text; GPT's v59"
+   ]
+  },
+  "rerun": {
+   "code": "yes",
+   "note": "The lead viewed the second builder's figure and reran its four tests (4 passed) before committing on 22 Nov; the second builder's probe of the first builder's released census agreed with its index, and it ran the first builder's continuation corrector on from S.",
+   "evidence": [
+    "lead_content.py:143 — viewed the figure, reran four tests and committed the work",
+    "evidence/TIMELINE.md:535 — viewed landscape_t6full0p8a0p3_ua4_d1.png and re-ran N's tests (4 passed)",
+    "evidence/OPEN.md:115 — NREC L85-86 (N's probe: \"negative count 1 (agrees with K)\"), L110 (same SHA)"
+   ]
+  },
+  "source_check": {
+   "code": "yes",
+   "note": "The lead read the paper's Figs. 1a and 1e (geometry, supports, load points) and Sec. 3.1 (wedges, sensor) for the image-blind builder; the primary check of 27 Nov re-read from the paper the definition of the barrier under force control and the four barriers of Table 2.",
+   "evidence": [
+    "evidence/TIMELINE.md:186 — \"Fig. 1a settles it in favour of Kimi's choice. The side cutouts are half-holes of the same",
+    "evidence/PRIMARY_CHECK_2026-11-27.md:10 — **Force-control definition; 0.476, 1.002, 0.417, 0.927 N mm: OK.**"
+   ]
+  },
+  "independent_calculation": {
+   "code": "yes",
+   "note": "Added quantity (the barrier from A to B and the states S and B): S was found again by a simplified string from the straight line A–B with Newton refinement of its top images (a separate method), B was reached both by the damped Newton descent and by continuing the actuation branch, and E(S) − E(A) equals the pair work to the first zero within 0.003 %. All within the same plane-strain model and energy code; no separate implementation of the model computed the barrier.",
+   "evidence": [
+    "lead_content.py:133 — Same state B, reached by an independent route.",
+    "lead_content.py:134 — The barrier from A to B equals the work along the actuation path to its first zero of the force, within",
+    "evidence/NUMBERS.md:129 — String top images refine to S | identification | 8.9e-11 to 2.5e-10 mm, Sturm [1,1,1] | same state"
+   ]
+  },
+  "convergence_or_sensitivity": {
+   "code": "partly",
+   "note": "Compression force on three meshes with quadratic triangles (changes of 3.3 % and 1.4 %, within the builder's 5 % rule); the landscape on two meshes only (barrier A to B +3.4 %, reverse barrier −14.6 %, so the reverse barrier is not quoted); the sensitivity of the barriers to the chosen seed was not computed although the first task asked for it.",
+   "evidence": [
+    "lead_content.py:69 — Nine minutes later the builder recorded that the force changes by 3.3 % and then 1.4 % between three meshes of the new element.",
+    "lead_content.py:174 — The landscape rests on two meshes. Between them the barrier from A to B changes by 3.4 % and the reverse barrier",
+    "lead_content.py:173 — sensitivity of the barriers to the seed was not computed, although the first task asked for it."
+   ]
+  },
+  "scripted_comparisons": {
+   "code": "partly",
+   "note": "The second builder's landscape_checks.py and the table 'Checks (fixed before the runs)' in LANDSCAPE.md test six internal checks against stated tolerances (A and B released minima on both meshes, energy identity A to S within 0.01 %, identification of A, unchanged inputs), all met. The comparisons with the paper are reported as differences without a tolerance (SETUP.md: PASS/FAIL only like for like). The first builder's script of checks (run.py, expected.toml), asked for by its task, was never written.",
+   "evidence": [
+    "examples/lattice_barrier/LANDSCAPE.md:85 — | energy identity A -> S on the branch | 0.01 % | +0.0031 % (0.5 mm: +0.0025 %) | within |",
+    "examples/lattice_barrier/SETUP.md:32 — Compare only like-for-like numerical quantities with PASS/FAIL; all paper FE and experimental comparisons here otherwise use `difference`.",
+    "lead_content.py:178 — The first builder stopped without the summary, the setup figure and the script of checks that its task asked for."
+   ]
+  },
+  "text_reviews": {
+   "code": "A, P, C, S, N",
+   "note": "Library index: GPT 6.2 Astra; primary check by Claude Opus 5.5; Gemini 4 Carbon; GPT 6.1 Sol; Gemini 4 Neon."
+  }
+ },
+ "decisions": [
+  {
+   "when": "18 Nov 18:12",
+   "decision": "Kimi K3.1 Pro, through opencode, builds another case",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "by 18:27",
+   "decision": "This paper; a first stage of about four hours; a plane-strain model",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "18:49",
+   "decision": "No helper agents; a timeout of 15 minutes for each request",
+   "whose_raw": "The lead; the researcher confirmed the first",
+   "actors": [
+    "lead agent",
+    "researcher"
+   ]
+  },
+  {
+   "when": "18:55 to 22:17",
+   "decision": "The load points at the central hole (scene 2); the polarizing seed and its amplitude (scene 3)",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "18:59",
+   "decision": "The top edge is one rigid sliding plate; arc-length continuation through the snap-back",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "19:39",
+   "decision": "A finer mesh in the ligaments and an element that does not lock",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "20:42",
+   "decision": "Classify the difference in force and fit nothing; find the bifurcation",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "23:14 to 23:42",
+   "decision": "The paper’s displacement is the travel of each loading point, its force that on one bar",
+   "whose_raw": "The lead (proposal); the builder (adopted from the paper’s description of the rig)",
+   "actors": [
+    "lead agent",
+    "builder"
+   ]
+  },
+  {
+   "when": "19 Nov 02:03",
+   "decision": "GPT leads; the first lead stops monitoring the builder",
+   "whose_raw": "The researcher; the lead",
+   "actors": [
+    "researcher",
+    "lead agent"
+   ]
+  },
+  {
+   "when": "19 to 22 Nov",
+   "decision": "The first builder is not resumed",
+   "whose_raw": "Not decided",
+   "actors": []
+  },
+  {
+   "when": "21 to 22 Nov",
+   "decision": "The landscape of the lattice is finished before the deadline",
+   "whose_raw": "The lead’s proposal, under the researcher’s general approval",
+   "actors": [
+    "lead agent",
+    "researcher"
+   ]
+  },
+  {
+   "when": "22 Nov 13:40",
+   "decision": "A Claude Opus agent with a budget of eight hours and written run rules",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "22 Nov 13:46",
+   "decision": "A damped Newton descent with the exact Hessian; the unrun routine is not reused",
+   "whose_raw": "The second builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "22 Nov 13:55 to 14:45",
+   "decision": "Independent checks, among them the integration of the paper’s own curve",
+   "whose_raw": "The second builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "22 Nov",
+   "decision": "The first builder’s files are committed unchanged, the second builder’s after a check",
+   "whose_raw": "The researcher (the commit); the lead",
+   "actors": [
+    "researcher",
+    "lead agent"
+   ]
+  },
+  {
+   "when": "22 to 24 Nov",
+   "decision": "The review quotes the barrier from A to B and not the reverse barrier",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  }
+ ],
+ "consequential_interventions": [
+  {
+   "who": "lead agent",
+   "changed": "calculation",
+   "what": "The lead's correction 3 (18 Nov 19:39) classified the twofold force excess as discretization error and asked for a finer mesh in the ligaments and a locking-free element; the converged model then proved softer than the paper.",
+   "evidence": [
+    "lead_content.py:64 — the present differences are not yet a model difference",
+    "lead_content.py:65 — The ligaments between the holes were covered by too few elements. The builder refined the mesh, found that the"
+   ]
+  },
+  {
+   "who": "builder",
+   "changed": "comparison",
+   "what": "The second builder (Claude Opus 5.5), unasked, integrated the paper's own finite element curve to its first zero of the force and found the same 11 % excess over the work to the force limit, the comparison that the manuscript uses.",
+   "evidence": [
+    "lead_content.py:136 — The second builder then did what nobody had asked for: it integrated the paper's own finite element curve to its first zero of the force.",
+    "evidence/DECISIONS.md:147 — Changed: the comparison the manuscript uses: the paper's own FE gives ratio 1.110 against the model's 1.109 (T44)."
+   ]
+  },
+  {
+   "who": "reviewer",
+   "changed": "interpretation",
+   "what": "The reviews of 27 Nov (GPT 6.2 Astra and the Opus primary check) corrected the headline from a barrier 11 % above the measured work to 11 to 13 % above the computed work to the force limit, since the measured 0.476 N mm lies above our barrier.",
+   "evidence": [
+    "REVIEW_RESPONSE_2026-11-27.md:13 — \"a barrier 11 % above the measured work\" | the measured work at 4 mm is 0.476 N mm and lies above our barrier",
+    "REVIEW_RESPONSE_2026-11-27.md:3 — (GPT 6.2 Astra, xhigh; 23 findings, 6 marked A)"
+   ]
+  }
+ ],
+ "outcome": {
+  "agreement_selected": {
+   "code": "partly",
+   "what": "At 4 mm the force limit lies within 0.1 % of the paper's simulation and the work to it 1.9 % (0.8 mm mesh) and 3.1 % (0.5 mm mesh) above (0.4247 against 0.4169 N mm), the displacement at the limit 5.6 % above, inside the 10 % allowance of the brief for guessed inputs. At 5 mm the force limit is 15 % and the area 16 % below the paper's simulation, and the compression force is 0.74 of the paper's.",
+   "evidence": [
+    "lead_content.py:97 — the force within 0.1 % of the paper's simulation, the area 1.9 % above it, 0.4247 against 0.4169 N mm",
+    "lead_content.py:195 — Our two-dimensional model gives the work to the force limit at 4 mm 1.9 % and 3.1 % above the paper's simulation",
+    "lead_content.py:96 — At a compression of 5 mm the force limit of the model lay 15 % below the paper's finite element value, and the"
+   ]
+  },
+  "unresolved_difference": {
+   "code": "yes",
+   "what": "The model is softer than the paper's: small-strain stiffness 0.80 of the paper's (first seed) and compression force 0.74 (final seed, finest mesh); at 5 mm the force limit is 15 % and the area 16 % below the paper's simulation. The cause was not found.",
+   "evidence": [
+    "lead_content.py:171 — With the first seed its small-strain stiffness was 0.80 of the paper’s ... and the cause was not found.",
+    "lead_content.py:196 — it is softer than the paper's model overall and 15 to 16 % low at 5 mm, for reasons that we did not establish"
+   ]
+  },
+  "added_quantity": {
+   "code": "yes",
+   "what": "For our model at 4 mm: the zero-force state on the actuation path is a transition state of the unloaded lattice joining the polarized state A and a stable sheared state B; the barrier from A to B is 0.471 N mm in the paper's convention, 11 % (coarser mesh) to 13 % (finer mesh) above the work to the force limit. The reverse barrier was computed but is mesh-sensitive and not quoted.",
+   "evidence": [
+    "lead_content.py:135 — At 4 mm and in the paper's convention it is 0.471 N mm, which is 11 % above the work to the force limit",
+    "lead_content.py:196 — We add, for our model, that the zero-force state on the actuation path is a transition state of the unloaded lattice",
+    "evidence/PAPER.md:116 — **Not computed or printed by the paper:** a transition state of the unloaded lattice, the stability index of any"
+   ]
+  },
+  "central_result_rebuilt": {
+   "code": "partly",
+   "what": "The paper's central result is a rig that measures the barrier under force control (the work to the force limit), with measurement and 3D simulation close (0.476 and 0.417 N mm at 4 mm, 1.002 and 0.927 N mm at 5 mm). Its four barriers were recovered from the public data to the printed digits; our 2D model reproduces the simulated work to the force limit at 4 mm (1.9 to 3.1 %) but is 16 % low at 5 mm. The measurement itself was not, and could not be, rebuilt.",
+   "evidence": [
+    "evidence/PAPER.md:31 — Main claim (abstract, P L49-50): \"Excellent agreement with finite element simulations is observed, demonstrating the",
+    "lead_content.py:194 — Its four barriers are recovered from its public data to the printed",
+    "lead_content.py:195 — Our two-dimensional model gives the work to the force limit at 4 mm 1.9 % and 3.1 % above the paper's simulation"
+   ]
+  }
+ },
+ "coder_notes": "Actors: the first builder is Kimi K3.1 Pro (opencode), the second builder a Claude Opus 5.5 subagent of the lead; both coded 'builder'. GPT 6.2 Astra was lead from 19 Nov 02:05 (decision row 9). Times without a date in the DECISIONS rows are of 18 November. Row 10 ('Not decided') has an empty actors list because the page records no decider. question_set_by: 'lead agent' rather than 'shared': the researcher asked for 'another case' and chose the builder model, but the paper, the two-part question and the scope were the lead's (plan row B4 of 11 Nov and the brief of 18 Nov). inputs_we_chose lists plane strain although the paper specifies a 3D model, because the lead's brief itself names it among the inputs guessed or simplified. dynamics: 'not recorded' rather than 'no' (the rule), although all recorded runs are static. example_review: 'no' because the page and OPEN.md state that no independent review exists; the second builder's reading of the first builder's code was a continuation of the work, not a review; own_code is 'no' because there was no reviewer. independent_calculation: chose 'yes' over 'partly' because a separate method (string with Newton refinement) and a separate route (continuation) recomputed S and B and the energy identity recomputed the barrier, all within one model code. convergence_or_sensitivity 'partly': three meshes for the compression force, two for the landscape, no seed sensitivity. scripted_comparisons 'partly': internal checks with tolerances exist, comparisons with the paper are differences only. Consequential interventions: the lead's correction 6 (u_n as the travel of each point, F_n per bar) was a close alternative to the third choice. agreement_selected 'partly' because 4 mm agrees and 5 mm and the overall stiffness do not."
+}

@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the review below."
+title: "Energy landscapes of reconfigurable structures"
+type: software
+version: 1.0.0
+license:
+  - GPL-2.0-only
+  - CC-BY-4.0
+repository-code: "https://github.com/tengzhang48/energy-landscapes-reconfigurable-structures"
+authors:
+  - {family-names: Zhang, given-names: Teng, affiliation: "Syracuse University"}
+  - {family-names: Panter, given-names: Jack, affiliation: "University of East Anglia"}
+  - {family-names: Kusumaatmaja, given-names: Halim, affiliation: "University of Edinburgh"}
+  - {family-names: Wang, given-names: Xueju, affiliation: "University of Connecticut"}
+preferred-citation:
+  type: article
+  title: "Mapping and Navigating Energy Landscapes of Reconfigurable Structures with AI Agents"
+  authors:
+    - {family-names: Zhang, given-names: Teng, affiliation: "Syracuse University"}
+    - {family-names: Panter, given-names: Jack, affiliation: "University of East Anglia"}
+    - {family-names: Kusumaatmaja, given-names: Halim, affiliation: "University of Edinburgh"}
+    - {family-names: Wang, given-names: Xueju, affiliation: "University of Connecticut"}
+  year: 2026
+  status: in-preparation

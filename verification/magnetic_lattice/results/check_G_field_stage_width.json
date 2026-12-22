@@ -1,0 +1,64 @@
+{
+ "unknowns": 88480,
+ "states": {
+  "C": {
+   "E_reduced": 10622043.590617662,
+   "E_copied": 10622043.59061768,
+   "E_relaxed": 10622003.347903872,
+   "released": 40.24271380901337,
+   "converged": true,
+   "grad_max": 1.6640910871501546e-10,
+   "message": "stalled on a kink of the energy",
+   "index": 0,
+   "lowest_full_width": [
+    0.0010843371274417146,
+    0.03499011375176772,
+    0.07588251212462227,
+    0.08236296996951004
+   ],
+   "lowest_reduced_over_28": [
+    0.0010843404137737941,
+    0.034990461479857134,
+    0.07588744857394596,
+    0.08236670864518862
+   ],
+   "max_move_mm": 0.001584762546571361
+  },
+  "L": {
+   "E_reduced": 10623456.825117603,
+   "E_copied": 10623456.825117618,
+   "E_relaxed": 10623421.04538481,
+   "released": 35.779732808470726,
+   "converged": true,
+   "grad_max": 1.5559464827674674e-10,
+   "message": "stalled on a kink of the energy",
+   "index": 0,
+   "lowest_full_width": [
+    0.02081040935481701,
+    0.032404731815661,
+    0.10100459975924103,
+    0.2617791566994523
+   ],
+   "lowest_reduced_over_28": [
+    0.02081483866478246,
+    0.03255396438897492,
+    0.10112327997239766,
+    0.26194513884727844
+   ],
+   "max_move_mm": 0.0014731980557437575
+  }
+ },
+ "dE_LC_reduced": 1413.2344999406487,
+ "dE_LC_full_width": 1417.697480937466,
+ "checks": [
+  {
+   "name": "copied states have the reduced energies (reduction exact for width-uniform x, z)",
+   "passed": true
+  },
+  {
+   "name": "C and L stay minima with x and z free at every node (no negative eigenvalue)",
+   "passed": true
+  }
+ ],
+ "seconds": 131.1391475200653
+}

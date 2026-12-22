@@ -1,0 +1,84 @@
+{
+  "tag": "t6full0p8a0p3",
+  "output_tag": "t6full0p8a0p3",
+  "resume_tag": null,
+  "full_output": null,
+  "ua": 4.0,
+  "amplitude": -0.3,
+  "mesh": 2.0,
+  "local_size": 0.8,
+  "element": "T6",
+  "seed_interpolation": "linear",
+  "minimum_preload_jacobian_2xarea_for_T3": 0.9334918175543984,
+  "top_mode": "shared",
+  "continuation": {
+    "kind": "actuated",
+    "output": "actuated_t6full0p8a0p3_ua4.npz",
+    "points": 104,
+    "max_grad": 2.1544099945876305e-11,
+    "energy_range": [
+      12.92378254904617,
+      18.6270889921454
+    ],
+    "reaction_range": [
+      4.029063587140539e-14,
+      1.40732137426351
+    ],
+    "shear_range": [
+      -3.41689323258532e-12,
+      2.2435050097741245e-11
+    ],
+    "requested_stop_control": 6.0,
+    "control_stop_reached": true,
+    "original_jacobian_counts_and_time": "Unavailable: the pre-report archive failed after saving the NPZ",
+    "recovery": {
+      "source_npz": "actuated_t6full0p8a0p3_ua4.npz",
+      "continuation_rerun": false
+    }
+  },
+  "curve": {
+    "points": 104,
+    "un_range": [
+      0.0,
+      6.049449913105399
+    ],
+    "force_range": [
+      4.029063587140539e-14,
+      1.40732137426351
+    ],
+    "energy_range": [
+      12.92378254904617,
+      18.6270889921454
+    ],
+    "shear_range": [
+      -3.41689323258532e-12,
+      2.2435050097741245e-11
+    ],
+    "max_grad": 2.1544099945876305e-11,
+    "force_limit": {
+      "index": 87,
+      "un": 5.107139148659309,
+      "force": 1.40732137426351,
+      "kind": "interior_local_maximum",
+      "parabolic_refined": {
+        "ua": 5.128576062345997,
+        "force": 1.4073779800354964
+      }
+    },
+    "interior_peaks": [
+      {
+        "index": 87,
+        "un": 5.107139148659309,
+        "force": 1.40732137426351
+      }
+    ],
+    "initial_stiffness_10pct_N_per_mm": 0.4236031908034291,
+    "area_to_force_limit_Nmm": 4.422973880269823,
+    "area_whole_stored_curve_Nmm": 5.703037593085368,
+    "displacement_limit": null,
+    "area_to_displacement_limit_Nmm": null,
+    "descending_zero": null,
+    "area_to_descending_zero_Nmm": null,
+    "ascending_zero_after_descending": null
+  }
+}

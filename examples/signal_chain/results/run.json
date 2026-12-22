@@ -1,0 +1,548 @@
+{
+ "overrides": {},
+ "notes": [],
+ "verify_beam": [
+  [
+   "clamped column, first buckling load, 40 and 80 elements extrapolated, against 4 pi^2 EI/L^2",
+   true,
+   "0.0000279826 vs 2.798032848e-05 N (closed form); difference +2.29e-09 (+0.00818 %); tolerance 1.4e-08 (0.05 %): axial strain at buckling (2 x 8e-5 for L/t = 200) and the remainder of the extrapolation, below 5e-4"
+  ],
+  [
+   "clamped column, first buckling load: order of convergence from 20 to 40 elements",
+   true,
+   "1.96 (second order expected; limit 1.8); error with 40 elements +0.214 %, with 80 elements +0.060 %"
+  ],
+  [
+   "clamped column, second buckling load, 40 and 80 elements extrapolated, against 80.763 EI/L^2",
+   true,
+   "0.0000572503 vs 5.724071546e-05 N (closed form); difference +9.55e-09 (+0.0167 %); tolerance 2.86e-08 (0.05 %): axial strain at buckling (2 x 8e-5 for L/t = 200) and the remainder of the extrapolation, below 5e-4"
+  ],
+  [
+   "clamped column, second buckling load: order of convergence from 20 to 40 elements",
+   true,
+   "1.96 (second order expected; limit 1.8); error with 40 elements +0.438 %, with 80 elements +0.122 %"
+  ],
+  [
+   "straight column is an equilibrium at the buckling loads",
+   true,
+   "largest |grad| 6.9e-15 N (limit 1e-10)"
+  ],
+  [
+   "cantilever P L^2/EI = 1: tip deflection y/L against the elastica",
+   true,
+   "0.3017260 vs 0.3017207738 (elastica, shooting and solve_bvp); difference +5.22e-06 (+0.00173 %); tolerance 0.000603 (0.2 %): discretisation (40 elements); reference to 1e-8"
+  ],
+  [
+   "cantilever P L^2/EI = 1: tip position x/L against the elastica",
+   true,
+   "0.9435732 vs 0.9435667637 (elastica, shooting and solve_bvp); difference +6.41e-06 (+0.000679 %); tolerance 0.00189 (0.2 %): discretisation (40 elements); reference to 1e-8"
+  ],
+  [
+   "cantilever P L^2/EI = 2: tip deflection y/L against the elastica",
+   true,
+   "0.493478 vs 0.4934574804 (elastica, shooting and solve_bvp); difference +2.08e-05 (+0.00422 %); tolerance 0.000987 (0.2 %): discretisation (40 elements); reference to 1e-8"
+  ],
+  [
+   "cantilever P L^2/EI = 2: tip position x/L against the elastica",
+   true,
+   "0.839370 vs 0.8393582792 (elastica, shooting and solve_bvp); difference +1.21e-05 (+0.00145 %); tolerance 0.00168 (0.2 %): discretisation (40 elements); reference to 1e-8"
+  ],
+  [
+   "cantilever P L^2/EI = 5: tip deflection y/L against the elastica",
+   true,
+   "0.713848 vs 0.7137915236 (elastica, shooting and solve_bvp); difference +5.69e-05 (+0.00797 %); tolerance 0.00143 (0.2 %): discretisation (40 elements); reference to 1e-8"
+  ],
+  [
+   "cantilever P L^2/EI = 5: tip position x/L against the elastica",
+   true,
+   "0.612382 vs 0.6123716393 (elastica, shooting and solve_bvp); difference +1.02e-05 (+0.00167 %); tolerance 0.00122 (0.2 %): discretisation (40 elements); reference to 1e-8"
+  ],
+  [
+   "beam force from automatic differentiation against dV/dx (d = 17.5 mm, 7 points of the path)",
+   true,
+   "largest difference 4.55e-08 N against central differences with step 1e-3 mm; limit 1e-5 of the largest force 0.0175 N (step error of the differences)"
+  ]
+ ],
+ "beam": {
+  "16.7": {
+   "x_b": 4.0046856406,
+   "x_s0": 7.2281133077,
+   "V_b": 0.0997477858,
+   "V_s0": 0.0405226511,
+   "F_max": 0.0437042881,
+   "x_F_max": 0.26,
+   "F_min": -0.0334614177,
+   "x_F_min": 6.5,
+   "lowest_eig": 4.255e-07
+  },
+  "17.0": {
+   "x_b": 3.818358112,
+   "x_s0": 6.8539601251,
+   "V_b": 0.0888749416,
+   "V_s0": 0.0379758751,
+   "F_max": 0.0412969161,
+   "x_F_max": 0.26,
+   "F_min": -0.030824276,
+   "x_F_min": 6.16,
+   "lowest_eig": 7.4437e-06
+  },
+  "17.5": {
+   "x_b": 3.4676923683,
+   "x_s0": 6.1472573052,
+   "V_b": 0.0708505113,
+   "V_s0": 0.0334224635,
+   "F_max": 0.0371922014,
+   "x_F_max": 0.22,
+   "F_min": -0.0259242769,
+   "x_F_min": 5.5,
+   "lowest_eig": 1.3984e-06
+  },
+  "18.0": {
+   "x_b": 3.0502446789,
+   "x_s0": 5.300132215,
+   "V_b": 0.0528554297,
+   "V_s0": 0.0283065488,
+   "F_max": 0.0323088383,
+   "x_F_max": 0.2,
+   "F_min": -0.0202374329,
+   "x_F_min": 4.7,
+   "lowest_eig": 8.1685e-06
+  },
+  "18.5": {
+   "x_b": 2.5297857323,
+   "x_s0": 4.2272907163,
+   "V_b": 0.0346933603,
+   "V_s0": 0.0222394975,
+   "F_max": 0.0262041748,
+   "x_F_max": 0.2,
+   "F_min": -0.0135765843,
+   "x_F_min": 3.66,
+   "lowest_eig": 1.1227e-06
+  },
+  "18.6": {
+   "x_b": 2.407183918,
+   "x_s0": 3.9697659982,
+   "V_b": 0.0310076448,
+   "V_s0": 0.0208379971,
+   "F_max": 0.0245966137,
+   "x_F_max": 0.22,
+   "F_min": -0.0118807108,
+   "x_F_min": 3.42,
+   "lowest_eig": 1.15859e-05
+  },
+  "19.0": {
+   "x_b": 1.8117333102,
+   "x_s0": 2.6414008613,
+   "V_b": 0.0158363999,
+   "V_s0": 0.0139628411,
+   "F_max": 0.016748021,
+   "x_F_max": 0.32,
+   "F_min": -0.0035449197,
+   "x_F_min": 2.18,
+   "lowest_eig": 6.6632e-06
+  }
+ },
+ "beam_variants": {
+  "linear stretching": {
+   "x_b": 3.4676717069,
+   "x_s0": 6.1470917573,
+   "V_b": 0.0708347868,
+   "V_s0": 0.0334216922,
+   "F_max": 0.037193994,
+   "x_F_max": 0.22,
+   "F_min": -0.0258923744,
+   "x_F_min": 5.5,
+   "lowest_eig": 2.4176e-06
+  },
+  "80 elements": {
+   "x_b": 3.4674961775,
+   "x_s0": 6.1458373937,
+   "V_b": 0.0707374605,
+   "V_s0": 0.033401174,
+   "F_max": 0.0371331222,
+   "x_F_max": 0.22,
+   "F_min": -0.0258383918,
+   "x_F_min": 5.5,
+   "lowest_eig": 1.4331e-06
+  },
+  "theta0 14 deg": {
+   "x_b": 3.4066979012,
+   "x_s0": 6.0782242705,
+   "V_b": 0.0679720866,
+   "V_s0": 0.0307576149,
+   "F_max": 0.0363521582,
+   "x_F_max": 0.24,
+   "F_min": -0.0258065314,
+   "x_F_min": 5.44,
+   "lowest_eig": 1.01082e-05
+  },
+  "theta0 16 deg": {
+   "x_b": 3.5303419769,
+   "x_s0": 6.2196929696,
+   "V_b": 0.0738821631,
+   "V_s0": 0.0361720985,
+   "F_max": 0.037897936,
+   "x_F_max": 0.22,
+   "F_min": -0.0259100086,
+   "x_F_min": 5.54,
+   "lowest_eig": 9.3936e-06
+  },
+  "depth 10.8 mm": {
+   "x_b": 3.4676923667,
+   "x_s0": 6.1472573036,
+   "V_b": 0.1417010226,
+   "V_s0": 0.0668449271,
+   "F_max": 0.0743844027,
+   "x_F_max": 0.22,
+   "F_min": -0.0518485537,
+   "x_F_min": 5.5,
+   "lowest_eig": 2.7967e-06
+  }
+ },
+ "beam_plane_strain": {
+  "17.0": {
+   "x_b": 3.8183686748,
+   "x_s0": 6.8540280818,
+   "V_b": 0.1185097916,
+   "V_s0": 0.0506348886,
+   "F_max": 0.0550612715,
+   "x_F_max": 0.26,
+   "F_min": -0.0410980858,
+   "x_F_min": 6.16,
+   "lowest_eig": 7.6362e-06
+  },
+  "17.5": {
+   "x_b": 3.4677026843,
+   "x_s0": 6.1473395592,
+   "V_b": 0.0944776749,
+   "V_s0": 0.0445637951,
+   "F_max": 0.0495884335,
+   "x_F_max": 0.22,
+   "F_min": -0.0345865669,
+   "x_F_min": 5.5,
+   "lowest_eig": 1.1981e-06
+  },
+  "18.0": {
+   "x_b": 3.0502538645,
+   "x_s0": 5.3002387452,
+   "V_b": 0.0704847546,
+   "V_s0": 0.0377427553,
+   "F_max": 0.0430774283,
+   "x_F_max": 0.2,
+   "F_min": -0.0270059742,
+   "x_F_min": 4.7,
+   "lowest_eig": 1.00351e-05
+  },
+  "18.5": {
+   "x_b": 2.5297917469,
+   "x_s0": 4.2274579853,
+   "V_b": 0.0462692432,
+   "V_s0": 0.0296535477,
+   "F_max": 0.0349380488,
+   "x_F_max": 0.2,
+   "F_min": -0.0181266555,
+   "x_F_min": 3.66,
+   "lowest_eig": 2.965e-07
+  }
+ },
+ "fig3a": {
+  "17.0": {
+   "x_s1": -0.0,
+   "x_b": 3.733191185,
+   "x_s0": 6.6178692104,
+   "V_b": 0.2156226795,
+   "V_s0": 0.0948382077,
+   "barrier_from_s0": 0.1207844718,
+   "dV": 0.0948382077,
+   "k_s1": 0.3904870212,
+   "k_s0": 0.3220790896
+  },
+  "17.5": {
+   "x_s1": 0.0,
+   "x_b": 3.4183765373,
+   "x_s0": 6.0953471919,
+   "V_b": 0.1722980995,
+   "V_s0": 0.0848964906,
+   "barrier_from_s0": 0.0874016089,
+   "dV": 0.0848964906,
+   "k_s1": 0.3487047934,
+   "k_s0": 0.1361508768
+  },
+  "18.0": {
+   "x_s1": -0.0,
+   "x_b": 3.1058434819,
+   "x_s0": 5.2314577752,
+   "V_b": 0.1264305514,
+   "V_s0": 0.069250158,
+   "barrier_from_s0": 0.0571803934,
+   "dV": 0.069250158,
+   "k_s1": 0.3026828308,
+   "k_s0": 0.1200977789
+  },
+  "18.5": {
+   "x_s1": 0.0,
+   "x_b": 2.5434486202,
+   "x_s0": 4.1791831128,
+   "V_b": 0.0813084685,
+   "V_s0": 0.0555667524,
+   "barrier_from_s0": 0.0257417161,
+   "dV": 0.0555667524,
+   "k_s1": 0.2619255887,
+   "k_s0": 0.085932729
+  }
+ },
+ "beam_poly": {
+  "17.5": {
+   "x_s1": 0.0,
+   "x_b": 3.4947162551,
+   "x_s0": 6.1778367995,
+   "V_b": 0.0708136681,
+   "V_s0": 0.0324496783,
+   "barrier_from_s0": 0.0383639897,
+   "dV": 0.0324496783,
+   "k_s1": 0.1768562038,
+   "k_s0": 0.0872055427
+  },
+  "18.6": {
+   "x_s1": 0.0,
+   "x_b": 2.4699556022,
+   "x_s0": 3.9977736589,
+   "V_b": 0.0307182343,
+   "V_s0": 0.0204451964,
+   "barrier_from_s0": 0.010273038,
+   "dV": 0.0204451964,
+   "k_s1": 0.1193536162,
+   "k_s0": 0.0399353703
+  }
+ },
+ "fronts": {
+  "fig3a, 17.5, k80": {
+   "propagates": true,
+   "speed": 124.9889211183,
+   "speed_fit_rms_ms": 3.467e-06,
+   "speed_max_velocity": 125.0089792255,
+   "width": 3.1934516371,
+   "width_min": 3,
+   "width_max": 4,
+   "E_over_v": 0.5306021147,
+   "dV_over_2gamma": 0.5306030661,
+   "K": 0.0277878227,
+   "dV": 0.0848964906
+  },
+  "fig3a, 17.5, k2100": {
+   "propagates": true,
+   "speed": 671.0942234872,
+   "speed_fit_rms_ms": 3.63e-07,
+   "speed_max_velocity": 671.0947252377,
+   "width": 16.9691378732,
+   "width_min": 16,
+   "width_max": 17,
+   "E_over_v": 0.5306030641,
+   "dV_over_2gamma": 0.5306030661,
+   "K": 0.1491994689,
+   "dV": 0.0848964906
+  },
+  "fig3a, 18.5, k80": {
+   "propagates": true,
+   "speed": 181.6930746767,
+   "speed_fit_rms_ms": 8.812e-06,
+   "speed_max_velocity": 181.6960423121,
+   "width": 3.3052325581,
+   "width_min": 3,
+   "width_max": 4,
+   "E_over_v": 0.347291975,
+   "dV_over_2gamma": 0.3472922027,
+   "K": 0.0264391291,
+   "dV": 0.0555667524
+  },
+  "fig3a, 18.5, k2100": {
+   "propagates": true,
+   "speed": 968.6602092509,
+   "speed_fit_rms_ms": 1.106e-06,
+   "speed_max_velocity": 968.6602658182,
+   "width": 17.598062954,
+   "width_min": 17,
+   "width_max": 18,
+   "E_over_v": 0.3472922051,
+   "dV_over_2gamma": 0.3472922027,
+   "K": 0.1409550107,
+   "dV": 0.0555667524
+  },
+  "beam, 17.5, k80": {
+   "propagates": true,
+   "speed": 75.6023873695,
+   "speed_fit_rms_ms": 1.3032e-06,
+   "speed_max_velocity": 75.6070463773,
+   "width": 5.0973839407,
+   "width_min": 5,
+   "width_max": 6,
+   "E_over_v": 0.2028105232,
+   "dV_over_2gamma": 0.2028104897,
+   "K": 0.0064245101,
+   "dV": 0.0324496783
+  },
+  "beam, 17.5, k2100": {
+   "propagates": true,
+   "speed": 393.1366644153,
+   "speed_fit_rms_ms": 3.371e-07,
+   "speed_max_velocity": 393.1368340754,
+   "width": 26.5659524278,
+   "width_min": 26,
+   "width_max": 27,
+   "E_over_v": 0.2028104972,
+   "dV_over_2gamma": 0.2028104897,
+   "K": 0.0334078095,
+   "dV": 0.0324496783
+  },
+  "beam, 18.6, k80": {
+   "propagates": true,
+   "speed": 122.176236445,
+   "speed_fit_rms_ms": 2.2596e-05,
+   "speed_max_velocity": 122.1706156783,
+   "width": 5.4967016858,
+   "width_min": 5,
+   "width_max": 6,
+   "E_over_v": 0.1277827983,
+   "dV_over_2gamma": 0.1277824774,
+   "K": 0.006541437,
+   "dV": 0.0204451964
+  },
+  "beam, 18.6, k2100": {
+   "propagates": true,
+   "speed": 634.0915199972,
+   "speed_fit_rms_ms": 7.1175e-06,
+   "speed_max_velocity": 634.0915154534,
+   "width": 28.5535827521,
+   "width_min": 28,
+   "width_max": 29,
+   "E_over_v": 0.1277826457,
+   "dV_over_2gamma": 0.1277824774,
+   "K": 0.0339498488,
+   "dV": 0.0204451964
+  }
+ },
+ "beam_18p5_k80": {
+  "propagates": true,
+  "speed": 113.8690494599,
+  "speed_fit_rms_ms": 2.23312e-05,
+  "speed_max_velocity": 113.8665560927,
+  "width": 5.4566158051,
+  "width_min": 5,
+  "width_max": 6,
+  "E_over_v": 0.1362902426,
+  "dV_over_2gamma": 0.1362900647,
+  "K": 0.0065025617,
+  "dV": 0.0218064104
+ },
+ "speed_parts": {
+  "gamma 0.075": 132.3579410244,
+  "gamma 0.085": 118.3584312997,
+  "V x 1.03": 126.3701894957,
+  "x x 1.03": 122.2147990207
+ },
+ "diode": {
+  "fig3a, soft": {
+   "soft end": {
+    "switched": 24,
+    "kinetic_end": 0.0,
+    "frozen_units": [
+     24,
+     25
+    ]
+   },
+   "stiff end": {
+    "switched": 50,
+    "kinetic_end": 0.0,
+    "frozen_units": []
+   }
+  },
+  "fig3a, stiff": {
+   "soft end": {
+    "switched": 23,
+    "kinetic_end": 0.0,
+    "frozen_units": [
+     23,
+     24
+    ]
+   },
+   "stiff end": {
+    "switched": 50,
+    "kinetic_end": 0.0,
+    "frozen_units": []
+   }
+  },
+  "beam, soft": {
+   "soft end": {
+    "switched": 23,
+    "kinetic_end": 0.0,
+    "frozen_units": [
+     22,
+     23,
+     24,
+     25
+    ]
+   },
+   "stiff end": {
+    "switched": 50,
+    "kinetic_end": 0.0,
+    "frozen_units": []
+   }
+  },
+  "beam, stiff": {
+   "soft end": {
+    "switched": 22,
+    "kinetic_end": 0.0,
+    "frozen_units": [
+     21,
+     22,
+     23,
+     24
+    ]
+   },
+   "stiff end": {
+    "switched": 50,
+    "kinetic_end": 0.0,
+    "frozen_units": []
+   }
+  }
+ },
+ "E_tot": {
+  "fig3a": {
+   "3": 0.1689623138,
+   "4": 0.204343591,
+   "5": 0.2384638297,
+   "16": 0.6026386501,
+   "17": 0.635608455,
+   "20": 0.7345049985,
+   "25": 0.8993109605
+  },
+  "beam": {
+   "3": 0.0783955471,
+   "4": 0.0963462159,
+   "5": 0.1135125334,
+   "16": 0.2950845946,
+   "17": 0.3114999187,
+   "20": 0.3607371832,
+   "25": 0.4427846552
+  }
+ },
+ "E_tot_by_d": {
+  "17.0": {
+   "3": 0.2519297145,
+   "17": 1.015609585
+  },
+  "17.5": {
+   "3": 0.1689623138,
+   "17": 0.635608455
+  },
+  "18.0": {
+   "3": 0.106518272,
+   "17": 0.3716123084
+  },
+  "18.5": {
+   "3": 0.0353351804,
+   "17": 0.0684944338
+  }
+ },
+ "seconds": 174.3105859756
+}

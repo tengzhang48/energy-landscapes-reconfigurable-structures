@@ -1,0 +1,53 @@
+# Values this example compares with: Panter et al., Suppl. Note 9 and Suppl. Fig. 13,
+# for the spherical cap at nu = -0.3 (the paper's FE model; its triangular lattice
+# and Abaqus shell elements agree in the figure).
+#
+# The paper gives these only as curves and colour bars, so the values are read off
+# the figure (precision about +-15 N mm, +-15 N and +-0.05 mm). The model also differs:
+# the Gingold discrete shell here, Abaqus shell elements and a hemispherical indenter
+# there (a point probe here). The tolerances, 5% for energies and force and 0.1 mm
+# for positions, cover both. On the default mesh (2207 nodes, regular rings) the
+# energies are about 3.5% above the read-off values and the positions within 0.05 mm;
+# on a jittered mesh the energies are 5-6% higher (the shell's bending bias on
+# irregular meshes; see verification/gingold_shell).
+
+[source]
+paper = "J. R. Panter, J. Chen, T. Zhang, H. Kusumaatmaja, Commun. Phys. 2, 151 (2019), Supplementary Note 9"
+doi = "10.1038/s42005-019-0251-4"
+case = "R = 151 mm, t = 0.7984 mm, alpha = 0.2 rad, E = 71000 MPa, nu = -0.3; rim free to rotate with u_z = 0, apex fixed in x-y"
+
+[expected.F_max]
+value = 350.0
+rtol = 0.05
+meaning = "maximum probe force before the snap (N)"
+from = "Suppl. Fig. 13b, top of the probe curves"
+
+[expected.z_F_max]
+value = 1.2
+tol = 0.2
+meaning = "apex position at the force maximum (mm, from the rim plane)"
+from = "Suppl. Fig. 13b; the maximum is flat, so the position is read to about +-0.2 mm"
+
+[expected.E_B]
+value = 870.0
+rtol = 0.05
+meaning = "energy of the transition state B (N mm)"
+from = "Suppl. Fig. 13c, star B"
+
+[expected.z_B]
+value = -0.89
+tol = 0.1
+meaning = "apex position of B (mm)"
+from = "Suppl. Fig. 13d, colour bar of the B inset (-0.89)"
+
+[expected.E_C]
+value = 800.0
+rtol = 0.05
+meaning = "energy of the inverted state C (N mm)"
+from = "Suppl. Fig. 13c, star C"
+
+[expected.z_C]
+value = -2.28
+tol = 0.1
+meaning = "apex position of C (mm)"
+from = "Suppl. Fig. 13d, colour bar of the C inset (-2.28)"

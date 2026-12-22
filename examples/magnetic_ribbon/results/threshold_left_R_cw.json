@@ -1,0 +1,27 @@
+{
+ "bracket": null,
+ "note": "the bracket does not straddle the threshold",
+ "trials": [
+  {
+   "b": 0.0005,
+   "survives": false
+  },
+  {
+   "b": 0.01,
+   "survives": false,
+   "info": {
+    "phi_exists": -71.20806696213933,
+    "phi_gone": -71.30632041868884,
+    "falls_to": "C",
+    "direction": "cw"
+   }
+  }
+ ],
+ "pattern": "left",
+ "state": "R",
+ "step": 10.0,
+ "fixed_angle": false,
+ "phi0": 0.0,
+ "direction": "cw",
+ "seconds": 139.92736172676086
+}

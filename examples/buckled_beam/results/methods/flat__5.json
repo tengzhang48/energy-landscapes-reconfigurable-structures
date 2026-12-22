@@ -1,0 +1,40 @@
+{
+ "method": "NEB, straight start",
+ "params": {
+  "tangent": "bisector"
+ },
+ "rows": [
+  {
+   "iterations": 200000,
+   "converged": false,
+   "message": "stopped at max_iter before convergence",
+   "max_force": 1.508948191652465e-05,
+   "climb_started": -1,
+   "highest": 0.0323639866008513,
+   "raw_energy": 0.0323639866008513,
+   "raw_distance_to_T": 34.57051715803816,
+   "newton_steps": 13,
+   "energy": 0.03237110865519342,
+   "index": 3,
+   "y_c": -0.0015282433781783177,
+   "reached": "other (index 3)",
+   "distance_to_reached": 20.5157198810673,
+   "seed": 0,
+   "gradient_evaluations": 3000017,
+   "wall_seconds": 774.3862736225128
+  }
+ ],
+ "summary": {
+  "success": "0/1",
+  "reached_otherwise": [
+   "other (index 3)"
+  ],
+  "evaluations_median": 3000017.0,
+  "evaluations_range": [
+   3000017,
+   3000017
+  ],
+  "wall_seconds_median": 774.3862736225128
+ },
+ "device": "cpu"
+}

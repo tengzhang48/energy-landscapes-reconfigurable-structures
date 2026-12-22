@@ -1,0 +1,179 @@
+{
+  "commands": [
+    "examples/lattice_barrier/scan_actuated.py",
+    "--ua",
+    "4",
+    "--tag",
+    "t6full0p5a0p3_s30",
+    "--preload-tag",
+    "t6full0p5a0p3",
+    "--ordinary-path",
+    "actuated_t6full0p5a0p3_s30_ua4_full.npz",
+    "--top-mode",
+    "shared",
+    "--amplitude",
+    "-0.3",
+    "--mesh",
+    "2.0",
+    "--local-size",
+    "0.5",
+    "--element",
+    "T6",
+    "--every",
+    "5",
+    "--stop-first-negative"
+  ],
+  "units": "mm, N, MPa, N mm",
+  "inputs": {
+    "element": "T6",
+    "mesh_size": 2.0,
+    "local_size_mm": 0.5,
+    "ordinary_path": "actuated_t6full0p5a0p3_s30_ua4_full.npz",
+    "preload_path": "preloaded_t6full0p5a0p3_ua4.npz",
+    "seed_amplitude_mm": -0.3,
+    "ua_mm": 4.0,
+    "mu_MPa": 0.049,
+    "lambda_MPa": 1.1759999999999988,
+    "depth_mm": 40.0,
+    "top_mode": "shared"
+  },
+  "eigen_method": "eigsh(H, k=2, sigma=0, which='LM', tol=1e-10). Returns smallest-magnitude eigenvalues; stop at first negative so a missing second negative is not mistaken for stability.",
+  "parity_definition": "(-vx,+vy) at the reflected node gives +1; (+vx,-vy) gives -1. Includes the shared top-X and actuated bottom-Y aliases through coordinates().",
+  "states": [
+    {
+      "index": 0,
+      "un": 0.0,
+      "force": -1.957683376260175e-11,
+      "shear": 3.8087270745811224e-14,
+      "eigenvalues": [
+        6.749566379554785e-06,
+        0.00012296518143436062
+      ],
+      "parities": [
+        -1.0,
+        -0.9999999999999998
+      ],
+      "grad_max": 8.785001823219396e-10
+    },
+    {
+      "index": 5,
+      "un": 0.21411868611780419,
+      "force": 0.0898474190596103,
+      "shear": 1.3218281174705318e-14,
+      "eigenvalues": [
+        6.178841587159721e-06,
+        0.00011515629405619158
+      ],
+      "parities": [
+        -1.0,
+        -1.0
+      ],
+      "grad_max": 1.4032698614219186e-12
+    },
+    {
+      "index": 10,
+      "un": 0.5128795634045481,
+      "force": 0.21201106486372986,
+      "shear": 5.96024734789551e-15,
+      "eigenvalues": [
+        5.341561196757029e-06,
+        0.00010399937592372922
+      ],
+      "parities": [
+        -1.0,
+        -1.0
+      ],
+      "grad_max": 1.3204541626787858e-12
+    },
+    {
+      "index": 15,
+      "un": 0.8116294907963022,
+      "force": 0.33024724089801233,
+      "shear": -1.7760051899612952e-14,
+      "eigenvalues": [
+        4.454988748449395e-06,
+        9.254793547426578e-05
+      ],
+      "parities": [
+        -1.0,
+        -1.0
+      ],
+      "grad_max": 1.5875564751688387e-12
+    },
+    {
+      "index": 20,
+      "un": 1.1103678257372533,
+      "force": 0.44435299286242325,
+      "shear": 3.524870571683011e-14,
+      "eigenvalues": [
+        3.5165472158784286e-06,
+        8.08111485990356e-05
+      ],
+      "parities": [
+        -1.0,
+        -1.0000000000000002
+      ],
+      "grad_max": 1.3701470513716174e-12
+    },
+    {
+      "index": 25,
+      "un": 1.4090931744469717,
+      "force": 0.554131178272763,
+      "shear": 7.205385717879149e-14,
+      "eigenvalues": [
+        2.5222613163416675e-06,
+        6.8795968295435e-05
+      ],
+      "parities": [
+        -1.0,
+        -1.0
+      ],
+      "grad_max": 1.4738245346368473e-12
+    },
+    {
+      "index": 30,
+      "un": 1.6231704652602312,
+      "force": 0.6300332840752936,
+      "shear": 1.9780587059540337e-13,
+      "eigenvalues": [
+        1.77188781069449e-06,
+        6.0016195360030374e-05
+      ],
+      "parities": [
+        -1.0000000000000002,
+        -1.0
+      ],
+      "grad_max": 1.467406057775733e-12
+    },
+    {
+      "index": 35,
+      "un": 1.9218677016154215,
+      "force": 0.731915157736104,
+      "shear": 6.083572073215726e-13,
+      "eigenvalues": [
+        6.640380523821003e-07,
+        4.75314027384193e-05
+      ],
+      "parities": [
+        -0.9999999999999998,
+        -0.9999999999999998
+      ],
+      "grad_max": 1.523579873374814e-12
+    },
+    {
+      "index": 40,
+      "un": 2.220543333740811,
+      "force": 0.8289035960128341,
+      "shear": -4.832550456697424e-13,
+      "eigenvalues": [
+        -5.326910693809477e-07,
+        3.4778249899479593e-05
+      ],
+      "parities": [
+        -1.0,
+        -1.0
+      ],
+      "grad_max": 1.4791258495794324e-12
+    }
+  ]
+}

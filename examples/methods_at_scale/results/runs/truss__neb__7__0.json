@@ -1,0 +1,78 @@
+{
+ "structure": "truss",
+ "n": 2,
+ "method": "neb",
+ "setting": "7",
+ "start": "0",
+ "cap": 200000,
+ "probe": false,
+ "scales": {
+  "D": 6.32314932930764,
+  "F": 0.004036799720411418,
+  "eps": 4.036799720411418e-06,
+  "lam_max": 0.21334128314833212,
+  "E_A": 0.14780333519802105,
+  "E_B": 4.1908235589866257e-32,
+  "E_T": 0.17332862264268978,
+  "T": "T",
+  "G0": 0.08212983126074255,
+  "E_max": 2.7003320796648937
+ },
+ "device": "cpu",
+ "method_seconds": 0.46519947052001953,
+ "converged": true,
+ "message": "converged: largest force component below ftol with the image climbing",
+ "counts": {
+  "grad": 515,
+  "energy": 2,
+  "hvp": 0
+ },
+ "iterations": 102,
+ "max_force": 4.012895555695725e-06,
+ "climb_started": 46,
+ "climbing": 2,
+ "energies": [
+  0.14780333519802105,
+  0.16194054687079884,
+  0.17332862257250542,
+  0.15690535260231048,
+  0.10772940943194753,
+  0.04062826491993793,
+  4.1908235589866257e-32
+ ],
+ "judge": {
+  "raw_energy": 0.17332862257250542,
+  "newton": {
+   "converged": true,
+   "gmax": 2.2259214289584862e-17,
+   "steps": 2,
+   "hessians": 2,
+   "message": "",
+   "seconds": 0.0009410381317138672
+  },
+  "index": 1,
+  "reached": "T",
+  "ends": [
+   "S2",
+   "S1"
+  ],
+  "success": true,
+  "raw_gmax": 3.0332238128094056e-06,
+  "raw_nearest": "T",
+  "raw_distance": {
+   "S1": 4.257950417523798,
+   "S2": 2.0891587094870223,
+   "T": 8.777157368258989e-05
+  },
+  "lowest_eigenvalue": -0.026176562586420177,
+  "energy": 0.17332862264268978,
+  "reached_distance": 3.510833468576701e-16,
+  "end_energies": [
+   0.14780333519802108,
+   7.297043491980046e-28
+  ],
+  "descent_seconds": 0.48136353492736816
+ },
+ "success": true,
+ "total_seconds": 1.7601373195648193
+}

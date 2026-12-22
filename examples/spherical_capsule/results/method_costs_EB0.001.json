@@ -1,0 +1,160 @@
+{
+ "EB": 0.001,
+ "N": 200,
+ "v": 0.9435258486274531,
+ "E_ts": 0.009597216559280048,
+ "continuation": {
+  "counts": {
+   "energy": 45,
+   "grad_energy": 39,
+   "volume": 22,
+   "grad_volume": 90,
+   "hessian": 36
+  },
+  "E": 0.009597216559275751,
+  "dE_from_ts": -4.296910049994551e-15,
+  "path_points": 9,
+  "seconds": 0.11876344680786133,
+  "success": true
+ },
+ "eigenvector_following": [
+  {
+   "seed": 0,
+   "sign": 1.0,
+   "success": true,
+   "converged": true,
+   "E": 0.009597216559277413,
+   "counts": {
+    "energy": 24,
+    "grad_energy": 24,
+    "volume": 61,
+    "grad_volume": 61,
+    "hessian": 24
+   },
+   "seconds": 0.8191897869110107
+  },
+  {
+   "seed": 0,
+   "sign": -1.0,
+   "success": true,
+   "converged": true,
+   "E": 0.009597216559289235,
+   "counts": {
+    "energy": 22,
+    "grad_energy": 22,
+    "volume": 56,
+    "grad_volume": 56,
+    "hessian": 22
+   },
+   "seconds": 0.7455921173095703
+  },
+  {
+   "seed": 1,
+   "sign": 1.0,
+   "success": false,
+   "converged": false,
+   "E": 0.09457165832560702,
+   "counts": {
+    "energy": 88,
+    "grad_energy": 87,
+    "volume": 264,
+    "grad_volume": 263,
+    "hessian": 87
+   },
+   "seconds": 3.0003364086151123
+  },
+  {
+   "seed": 1,
+   "sign": -1.0,
+   "success": true,
+   "converged": true,
+   "E": 0.009597216559297937,
+   "counts": {
+    "energy": 25,
+    "grad_energy": 25,
+    "volume": 63,
+    "grad_volume": 63,
+    "hessian": 25
+   },
+   "seconds": 0.850149393081665
+  },
+  {
+   "seed": 2,
+   "sign": 1.0,
+   "success": false,
+   "converged": false,
+   "E": 0.09334668455418439,
+   "counts": {
+    "energy": 88,
+    "grad_energy": 87,
+    "volume": 264,
+    "grad_volume": 263,
+    "hessian": 87
+   },
+   "seconds": 2.9902377128601074
+  },
+  {
+   "seed": 2,
+   "sign": -1.0,
+   "success": true,
+   "converged": true,
+   "E": 0.009597216559297858,
+   "counts": {
+    "energy": 23,
+    "grad_energy": 23,
+    "volume": 59,
+    "grad_volume": 59,
+    "hessian": 23
+   },
+   "seconds": 0.7934587001800537
+  },
+  {
+   "seed": 3,
+   "sign": 1.0,
+   "success": false,
+   "converged": false,
+   "E": 0.09345088847068861,
+   "counts": {
+    "energy": 89,
+    "grad_energy": 88,
+    "volume": 267,
+    "grad_volume": 266,
+    "hessian": 88
+   },
+   "seconds": 3.0509605407714844
+  },
+  {
+   "seed": 3,
+   "sign": -1.0,
+   "success": true,
+   "converged": true,
+   "E": 0.009597216559296117,
+   "counts": {
+    "energy": 23,
+    "grad_energy": 23,
+    "volume": 57,
+    "grad_volume": 57,
+    "hessian": 23
+   },
+   "seconds": 0.8012032508850098
+  }
+ ],
+ "string": {
+  "v": 0.943526,
+  "string": {
+   "energy": 450,
+   "grad_energy": 17526,
+   "volume": 69798,
+   "grad_volume": 52247,
+   "hessian": 0
+  },
+  "climbing": {
+   "energy": 85,
+   "grad_energy": 38801,
+   "volume": 151757,
+   "grad_volume": 114643,
+   "hessian": 0
+  },
+  "dE_from_ts": -2.0881733842070815e-13
+ }
+}

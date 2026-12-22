@@ -1,0 +1,645 @@
+{
+  "scope": "Independent diagnostics of saved capped minimizers; no minimum, MEP or endpoint-inertia certificate.",
+  "optimization_energy_gradient_evaluations_added": 0,
+  "diagnostic_gradient_evaluations": 5,
+  "source_sha256": "ee753e9e5d7c39dde08c8889d7b370dd0ffe974266352fced5210d62679e413f",
+  "continuity": {
+    "negative_mode": {
+      "exact_previous_endpoint_restart": true,
+      "restart_q_sha256": "c2a90a63bf50317eb92d2443a0c403c8ff4a5f33c0a3de22762016492a5c9046",
+      "iteration_sum_preserved": true,
+      "evaluation_sum_preserved": true,
+      "displacement_norm_in_new_segment_mm": 0.21142269443539308
+    },
+    "positive_mode": {
+      "exact_previous_endpoint_restart": true,
+      "restart_q_sha256": "9131ad97989f5d16dc09896dc3f46e90f74e4a25f6bf96efaedb0e815abfcada",
+      "iteration_sum_preserved": true,
+      "evaluation_sum_preserved": true,
+      "displacement_norm_in_new_segment_mm": 0.1977140952839688
+    }
+  },
+  "cases": {
+    "verified_saddle": {
+      "energy_Nmm": 13.865376267591397,
+      "separation_control_mm": 2.191514592126489,
+      "shear_mm": 8.740521918590183,
+      "gradient_max_norm_N": 1.551861937565402e-12,
+      "gradient_l2_norm_N": 2.6889472380158593e-11,
+      "reaction_N": -9.885148255506238e-14,
+      "largest_gradient_components": [
+        {
+          "index": 6443,
+          "node": 3351,
+          "axis": "x",
+          "coordinates_mm": [
+            33.59723464252705,
+            20.524853552460055
+          ],
+          "value": -1.551861937565402e-12
+        },
+        {
+          "index": 11528,
+          "node": 5958,
+          "axis": "x",
+          "coordinates_mm": [
+            32.53080884948841,
+            17.095060648553048
+          ],
+          "value": 1.3794347608619972e-12
+        },
+        {
+          "index": 9178,
+          "node": 4782,
+          "axis": "y",
+          "coordinates_mm": [
+            -4.797159086958525,
+            -22.80387962807537
+          ],
+          "value": 1.251471148933092e-12
+        },
+        {
+          "index": 12929,
+          "node": 6658,
+          "axis": "y",
+          "coordinates_mm": [
+            -5.14862632949094,
+            -23.256524522031384
+          ],
+          "value": -1.1913248165740242e-12
+        },
+        {
+          "index": 6345,
+          "node": 3302,
+          "axis": "x",
+          "coordinates_mm": [
+            21.724921107976506,
+            -20.302590287211714
+          ],
+          "value": 1.1643602748634407e-12
+        },
+        {
+          "index": 9261,
+          "node": 4824,
+          "axis": "x",
+          "coordinates_mm": [
+            -19.72853146396872,
+            -23.613972315460888
+          ],
+          "value": -1.1203434013840052e-12
+        },
+        {
+          "index": 5619,
+          "node": 2939,
+          "axis": "x",
+          "coordinates_mm": [
+            19.791462538968677,
+            -24.655349514419942
+          ],
+          "value": 1.1109030362277394e-12
+        },
+        {
+          "index": 7385,
+          "node": 3822,
+          "axis": "x",
+          "coordinates_mm": [
+            -19.30929695149473,
+            -23.67508844695471
+          ],
+          "value": 1.0895867541549364e-12
+        }
+      ],
+      "minimum_quadrature_J": 0.9396282926098976,
+      "negative_gradient_line_search": [
+        {
+          "length_mm": 1e-05,
+          "energy_Nmm": 13.865376280090846,
+          "energy_change_Nmm": 1.2499448587277584e-08,
+          "predicted_first_order_change_Nmm": -2.6889472380158594e-16
+        },
+        {
+          "length_mm": 0.001,
+          "energy_Nmm": 13.865501262199736,
+          "energy_change_Nmm": 0.00012499460833836906,
+          "predicted_first_order_change_Nmm": -2.6889472380158592e-14
+        },
+        {
+          "length_mm": 0.01,
+          "energy_Nmm": 13.877875799667818,
+          "energy_change_Nmm": 0.012499532076420294,
+          "predicted_first_order_change_Nmm": -2.688947238015859e-13
+        },
+        {
+          "length_mm": 0.02,
+          "energy_Nmm": 13.915374857080078,
+          "energy_change_Nmm": 0.04999858948868052,
+          "predicted_first_order_change_Nmm": -5.377894476031718e-13
+        }
+      ],
+      "wall_seconds_before_hessian": 3.2983048809692264,
+      "wall_seconds": 3.298310350975953
+    },
+    "negative_mode_after_400": {
+      "energy_Nmm": 13.865205942526861,
+      "separation_control_mm": 2.283054752745592,
+      "shear_mm": 8.841605689216747,
+      "gradient_max_norm_N": 0.00418531595365268,
+      "gradient_l2_norm_N": 0.04219394760752722,
+      "reaction_N": -0.0004018915097682152,
+      "largest_gradient_components": [
+        {
+          "index": 3876,
+          "node": 2067,
+          "axis": "y",
+          "coordinates_mm": [
+            -11.040336306596656,
+            10.134212684624455
+          ],
+          "value": -0.00418531595365268
+        },
+        {
+          "index": 13405,
+          "node": 6896,
+          "axis": "y",
+          "coordinates_mm": [
+            -11.307166842941237,
+            10.277821749749416
+          ],
+          "value": 0.003847660989469759
+        },
+        {
+          "index": 7560,
+          "node": 3909,
+          "axis": "y",
+          "coordinates_mm": [
+            -13.295515948476382,
+            -1.7631342980152105
+          ],
+          "value": -0.003798307448110383
+        },
+        {
+          "index": 12637,
+          "node": 6512,
+          "axis": "y",
+          "coordinates_mm": [
+            -10.889924557400981,
+            10.349007350007655
+          ],
+          "value": 0.0037514498168946253
+        },
+        {
+          "index": 8569,
+          "node": 4468,
+          "axis": "x",
+          "coordinates_mm": [
+            -14.670163781106293,
+            6.289792746965609
+          ],
+          "value": -0.0034756945004030455
+        },
+        {
+          "index": 8657,
+          "node": 4512,
+          "axis": "x",
+          "coordinates_mm": [
+            -14.755823145218628,
+            1.4980978655850734
+          ],
+          "value": -0.003318133744667076
+        },
+        {
+          "index": 9758,
+          "node": 5072,
+          "axis": "y",
+          "coordinates_mm": [
+            -11.159961156195724,
+            10.476434474360252
+          ],
+          "value": -0.0032748512227993576
+        },
+        {
+          "index": 2435,
+          "node": 1316,
+          "axis": "x",
+          "coordinates_mm": [
+            -15.031554460381358,
+            1.7611096196061709
+          ],
+          "value": -0.0030675789760044444
+        }
+      ],
+      "minimum_quadrature_J": 0.9393141308307829,
+      "negative_gradient_line_search": [
+        {
+          "length_mm": 1e-05,
+          "energy_Nmm": 13.865205522861686,
+          "energy_change_Nmm": -4.196651754995173e-07,
+          "predicted_first_order_change_Nmm": -4.219394760752722e-07
+        },
+        {
+          "length_mm": 0.001,
+          "energy_Nmm": 13.865186490148435,
+          "energy_change_Nmm": -1.9452378426265682e-05,
+          "predicted_first_order_change_Nmm": -4.219394760752722e-05
+        },
+        {
+          "length_mm": 0.01,
+          "energy_Nmm": 13.867056796256172,
+          "energy_change_Nmm": 0.0018508537293104865,
+          "predicted_first_order_change_Nmm": -0.00042193947607527217
+        },
+        {
+          "length_mm": 0.02,
+          "energy_Nmm": 13.87344840637689,
+          "energy_change_Nmm": 0.008242463850027804,
+          "predicted_first_order_change_Nmm": -0.0008438789521505443
+        }
+      ],
+      "wall_seconds_before_hessian": 0.045175210980232805,
+      "wall_seconds": 0.04517846700036898
+    },
+    "negative_mode_after_800": {
+      "energy_Nmm": 13.864349848906794,
+      "separation_control_mm": 2.2873862234354077,
+      "shear_mm": 8.84405569016612,
+      "gradient_max_norm_N": 0.008080048146890784,
+      "gradient_l2_norm_N": 0.017436913706863053,
+      "reaction_N": 9.395089217192898e-05,
+      "largest_gradient_components": [
+        {
+          "index": 7558,
+          "node": 3908,
+          "axis": "y",
+          "coordinates_mm": [
+            -11.42318500952438,
+            9.737766201619115
+          ],
+          "value": 0.008080048146890784
+        },
+        {
+          "index": 12207,
+          "node": 6297,
+          "axis": "y",
+          "coordinates_mm": [
+            -11.326475665544997,
+            9.48501893500659
+          ],
+          "value": -0.005866549503548368
+        },
+        {
+          "index": 12391,
+          "node": 6389,
+          "axis": "y",
+          "coordinates_mm": [
+            -11.496652392431931,
+            9.998856808954777
+          ],
+          "value": -0.005113984324931264
+        },
+        {
+          "index": 11825,
+          "node": 6106,
+          "axis": "y",
+          "coordinates_mm": [
+            -10.95278205479141,
+            9.890612304499546
+          ],
+          "value": -0.0033052932803014842
+        },
+        {
+          "index": 4744,
+          "node": 2501,
+          "axis": "y",
+          "coordinates_mm": [
+            19.300534037660803,
+            5.543067044889278
+          ],
+          "value": 0.00275380374597764
+        },
+        {
+          "index": 7560,
+          "node": 3909,
+          "axis": "y",
+          "coordinates_mm": [
+            -13.295274001334334,
+            -1.7637000139014911
+          ],
+          "value": 0.0027107897317507623
+        },
+        {
+          "index": 3072,
+          "node": 1665,
+          "axis": "y",
+          "coordinates_mm": [
+            -10.872599121838192,
+            9.648978222256416
+          ],
+          "value": 0.0021260120071453503
+        },
+        {
+          "index": 4824,
+          "node": 2541,
+          "axis": "y",
+          "coordinates_mm": [
+            19.764641353671173,
+            5.627393020459598
+          ],
+          "value": 0.0019804631803389122
+        }
+      ],
+      "minimum_quadrature_J": 0.9392004443947775,
+      "negative_gradient_line_search": [
+        {
+          "length_mm": 1e-05,
+          "energy_Nmm": 13.864349694391464,
+          "energy_change_Nmm": -1.5451533030841347e-07,
+          "predicted_first_order_change_Nmm": -1.7436913706863054e-07
+        },
+        {
+          "length_mm": 0.001,
+          "energy_Nmm": 13.864530960916388,
+          "energy_change_Nmm": 0.00018111200959403106,
+          "predicted_first_order_change_Nmm": -1.7436913706863053e-05
+        },
+        {
+          "length_mm": 0.01,
+          "energy_Nmm": 13.884052956361563,
+          "energy_change_Nmm": 0.019703107454768443,
+          "predicted_first_order_change_Nmm": -0.00017436913706863052
+        },
+        {
+          "length_mm": 0.02,
+          "energy_Nmm": 13.943721314892121,
+          "energy_change_Nmm": 0.07937146598532685,
+          "predicted_first_order_change_Nmm": -0.00034873827413726104
+        }
+      ],
+      "wall_seconds_before_hessian": 0.04406522901263088,
+      "local_hessian_conditioning_probe": {
+        "interpretation": "Four lowest numerical eigenvalues at a NONSTATIONARY point; not a minimum or Sturm inertia certificate.",
+        "smallest_four_eigenvalues_N_per_mm": [
+          -5.677399324359585e-05,
+          1.8562792024423212e-05,
+          0.00032016529114802195,
+          0.0006592938709564049
+        ],
+        "eigenvector_residual_inf_N_per_mm": 1.1362128384071268e-12,
+        "Hessian_nnz": 316261,
+        "actual_Hessian_matvecs": 202562,
+        "wall_seconds": 119.24477093701717
+      },
+      "wall_seconds": 119.28884426201694
+    },
+    "positive_mode_after_400": {
+      "energy_Nmm": 13.865198942719829,
+      "separation_control_mm": 2.0997452241941774,
+      "shear_mm": 8.639095820151674,
+      "gradient_max_norm_N": 0.006844844072271927,
+      "gradient_l2_norm_N": 0.039512476201326835,
+      "reaction_N": -0.0005318567396272872,
+      "largest_gradient_components": [
+        {
+          "index": 12637,
+          "node": 6512,
+          "axis": "y",
+          "coordinates_mm": [
+            -11.147793928465925,
+            10.344514545688765
+          ],
+          "value": -0.006844844072271927
+        },
+        {
+          "index": 13405,
+          "node": 6896,
+          "axis": "y",
+          "coordinates_mm": [
+            -11.566838582831204,
+            10.272769483280385
+          ],
+          "value": -0.0057247649411718005
+        },
+        {
+          "index": 3876,
+          "node": 2067,
+          "axis": "y",
+          "coordinates_mm": [
+            -11.301044953773143,
+            10.130225763201983
+          ],
+          "value": 0.005665271545375161
+        },
+        {
+          "index": 11825,
+          "node": 6106,
+          "axis": "y",
+          "coordinates_mm": [
+            -11.219956857717065,
+            9.88482762439757
+          ],
+          "value": -0.004583843274990923
+        },
+        {
+          "index": 9758,
+          "node": 5072,
+          "axis": "y",
+          "coordinates_mm": [
+            -11.416054269434593,
+            10.471969971416781
+          ],
+          "value": 0.00375020998484199
+        },
+        {
+          "index": 12391,
+          "node": 6389,
+          "axis": "y",
+          "coordinates_mm": [
+            -11.763918569509537,
+            9.98787226395958
+          ],
+          "value": 0.003325466592462134
+        },
+        {
+          "index": 8569,
+          "node": 4468,
+          "axis": "x",
+          "coordinates_mm": [
+            -14.80374463704585,
+            6.13290588353003
+          ],
+          "value": -0.0033236877677966566
+        },
+        {
+          "index": 8657,
+          "node": 4512,
+          "axis": "x",
+          "coordinates_mm": [
+            -14.682913968194027,
+            1.3381775080042073
+          ],
+          "value": -0.003289262087914392
+        }
+      ],
+      "minimum_quadrature_J": 0.9398644736885249,
+      "negative_gradient_line_search": [
+        {
+          "length_mm": 1e-05,
+          "energy_Nmm": 13.865198552236599,
+          "energy_change_Nmm": -3.90483229750771e-07,
+          "predicted_first_order_change_Nmm": -3.9512476201326837e-07
+        },
+        {
+          "length_mm": 0.001,
+          "energy_Nmm": 13.865205852613304,
+          "energy_change_Nmm": 6.909893475182116e-06,
+          "predicted_first_order_change_Nmm": -3.9512476201326836e-05
+        },
+        {
+          "length_mm": 0.01,
+          "energy_Nmm": 13.869453259589523,
+          "energy_change_Nmm": 0.004254316869694463,
+          "predicted_first_order_change_Nmm": -0.00039512476201326836
+        },
+        {
+          "length_mm": 0.02,
+          "energy_Nmm": 13.883045862464334,
+          "energy_change_Nmm": 0.01784691974450503,
+          "predicted_first_order_change_Nmm": -0.0007902495240265367
+        }
+      ],
+      "wall_seconds_before_hessian": 0.04507929598912597,
+      "wall_seconds": 0.04508255299879238
+    },
+    "positive_mode_after_800": {
+      "energy_Nmm": 13.864433543368245,
+      "separation_control_mm": 2.098882959651679,
+      "shear_mm": 8.635932126913628,
+      "gradient_max_norm_N": 0.002949542406249117,
+      "gradient_l2_norm_N": 0.009973238731321618,
+      "reaction_N": -3.2863256886492276e-05,
+      "largest_gradient_components": [
+        {
+          "index": 7558,
+          "node": 3908,
+          "axis": "y",
+          "coordinates_mm": [
+            -11.692911617104157,
+            9.729313941693281
+          ],
+          "value": -0.002949542406249117
+        },
+        {
+          "index": 12391,
+          "node": 6389,
+          "axis": "y",
+          "coordinates_mm": [
+            -11.765789207579832,
+            9.99037976037015
+          ],
+          "value": 0.0024963096266611418
+        },
+        {
+          "index": 12207,
+          "node": 6297,
+          "axis": "y",
+          "coordinates_mm": [
+            -11.5955547131135,
+            9.477389563046323
+          ],
+          "value": 0.00246354815198091
+        },
+        {
+          "index": 13405,
+          "node": 6896,
+          "axis": "y",
+          "coordinates_mm": [
+            -11.567943178377314,
+            10.275463052697242
+          ],
+          "value": -0.0021937474241253696
+        },
+        {
+          "index": 3876,
+          "node": 2067,
+          "axis": "y",
+          "coordinates_mm": [
+            -11.302606343177644,
+            10.132837879557115
+          ],
+          "value": 0.001674881810105805
+        },
+        {
+          "index": 12637,
+          "node": 6512,
+          "axis": "y",
+          "coordinates_mm": [
+            -11.148875205078344,
+            10.34723083128971
+          ],
+          "value": -0.0013540000077469916
+        },
+        {
+          "index": 11877,
+          "node": 6132,
+          "axis": "y",
+          "coordinates_mm": [
+            -11.77549706203587,
+            9.173304562771667
+          ],
+          "value": -0.0013374847744215268
+        },
+        {
+          "index": 9758,
+          "node": 5072,
+          "axis": "y",
+          "coordinates_mm": [
+            -11.416690446030893,
+            10.474742979676055
+          ],
+          "value": 0.0013138247354657073
+        }
+      ],
+      "minimum_quadrature_J": 0.9398204963224047,
+      "negative_gradient_line_search": [
+        {
+          "length_mm": 1e-05,
+          "energy_Nmm": 13.864433459363749,
+          "energy_change_Nmm": -8.400449580392433e-08,
+          "predicted_first_order_change_Nmm": -9.97323873132162e-08
+        },
+        {
+          "length_mm": 0.001,
+          "energy_Nmm": 13.86458086391701,
+          "energy_change_Nmm": 0.00014732054876454015,
+          "predicted_first_order_change_Nmm": -9.973238731321618e-06
+        },
+        {
+          "length_mm": 0.01,
+          "energy_Nmm": 13.880081645029803,
+          "energy_change_Nmm": 0.015648101661557945,
+          "predicted_first_order_change_Nmm": -9.973238731321618e-05
+        },
+        {
+          "length_mm": 0.02,
+          "energy_Nmm": 13.927348798497448,
+          "energy_change_Nmm": 0.06291525512920337,
+          "predicted_first_order_change_Nmm": -0.00019946477462643236
+        }
+      ],
+      "wall_seconds_before_hessian": 0.04455593094462529,
+      "local_hessian_conditioning_probe": {
+        "interpretation": "Four lowest numerical eigenvalues at a NONSTATIONARY point; not a minimum or Sturm inertia certificate.",
+        "smallest_four_eigenvalues_N_per_mm": [
+          -4.467151324999607e-05,
+          3.722904253288167e-05,
+          0.00036569668407467103,
+          0.0006724549283630996
+        ],
+        "eigenvector_residual_inf_N_per_mm": 1.672465668992428e-12,
+        "Hessian_nnz": 316261,
+        "actual_Hessian_matvecs": 206594,
+        "wall_seconds": 120.29876132699428
+      },
+      "wall_seconds": 120.34332365897717
+    }
+  }
+}

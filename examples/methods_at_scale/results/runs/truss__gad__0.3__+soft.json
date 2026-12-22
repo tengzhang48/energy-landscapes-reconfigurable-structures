@@ -1,0 +1,68 @@
+{
+ "structure": "truss",
+ "n": 2,
+ "method": "gad",
+ "setting": "0.3",
+ "start": "+soft",
+ "cap": 200000,
+ "probe": false,
+ "scales": {
+  "D": 6.32314932930764,
+  "F": 0.004036799720411418,
+  "eps": 4.036799720411418e-06,
+  "lam_max": 0.21334128314833212,
+  "E_A": 0.14780333519802105,
+  "E_B": 4.1908235589866257e-32,
+  "E_T": 0.17332862264268978,
+  "T": "T",
+  "G0": 0.08212983126074255,
+  "E_max": 2.7003320796648937
+ },
+ "device": "cpu",
+ "method_seconds": 0.39461445808410645,
+ "converged": false,
+ "message": "left the model's valid range (infinite energy)",
+ "counts": {
+  "grad": 70,
+  "energy": 0,
+  "hvp": 70
+ },
+ "steps": 69,
+ "history": [
+  {
+   "steps": 69,
+   "E": Infinity,
+   "grad_max": 0.0,
+   "curvature": -0.0
+  }
+ ],
+ "energy": Infinity,
+ "grad_max": 0.0,
+ "judge": {
+  "raw_energy": Infinity,
+  "newton": {
+   "converged": true,
+   "gmax": 0.0,
+   "steps": 0,
+   "hessians": 0,
+   "message": "",
+   "seconds": 0.0002970695495605469
+  },
+  "index": 0,
+  "reached": null,
+  "ends": null,
+  "success": false,
+  "raw_gmax": 0.0,
+  "raw_nearest": null,
+  "raw_distance": {
+   "S1": 9.49535757201996,
+   "S2": 4.869070107873731,
+   "T": 6.247050220189198
+  },
+  "lowest_eigenvalue": 0.0,
+  "energy": Infinity,
+  "reached_distance": 4.869070107873731
+ },
+ "success": false,
+ "total_seconds": 1.1735506057739258
+}

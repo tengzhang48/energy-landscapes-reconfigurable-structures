@@ -1,0 +1,22 @@
+{
+ "0.05": "ssssssssssssssssssssss....ss",
+ "0.10": "^.ssssssssssssssssssss....ss",
+ "0.15": "^^^.ssssssssssssssssss....ss",
+ "0.20": "^^^^..ssssssssssssssss....ss",
+ "0.25": "^^^^^^^^ssssssssssssss....ss",
+ "0.30": "^^^^^^^^^^.sssssssssssssssss",
+ "0.35": "^^^^^^^^^^^^.ooooooooooooooo",
+ "0.40": "^^^^^^^^^^^^oooooooooooooooo",
+ "0.45": "^^^^^^^^^^^^^ooooooooooooooo",
+ "0.50": "^^^^^^^^^^^^^ooooooooooooooo",
+ "0.55": "^^^^^^^^^^^^^ooooooooooooooo",
+ "0.60": "^....^^^^^^^^ooooooooo.....o",
+ "0.65": "^....^^^^^^^^ooooooooo.....o",
+ "0.70": "^....^^^^^^^^ooooooooo.....o",
+ "0.75": "^....^^^^^^^^ooooooooo.....o",
+ "0.80": "^....^^^^^^^^ooooooooo.....o",
+ "0.85": "^....^^^^^^^^ooooooooo.....o",
+ "0.90": "^....^^^^^^^^ooooooooo.....o",
+ "0.95": "^....^^^^^^^^^oooooooo.....o",
+ "1.00": "^^^^^^^^^^^^^^oooooooooooooo"
+}

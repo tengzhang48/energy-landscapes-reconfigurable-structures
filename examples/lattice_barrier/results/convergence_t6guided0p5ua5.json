@@ -1,0 +1,37 @@
+{
+  "tag": "t6guided0p5ua5",
+  "local_size_mm": 0.5,
+  "coarse_size_mm": 2.0,
+  "seed_amplitude_mm": -2.0,
+  "nodes": 15408,
+  "triangles": 7148,
+  "n_free": 29997,
+  "initial_min_area_mm2": 0.0007692269288971082,
+  "initial_min_quadrature_J": 0.9999999999927311,
+  "element": "T6",
+  "seed_interpolation": "linear",
+  "extend_tag": null,
+  "extend_ua": null,
+  "max_reflection_error_mm": 6.255804213506075e-14,
+  "states": [
+    {
+      "ua": 5.0,
+      "F_a_N": 2.675850655913415,
+      "shear_mm": -8.506947628176614e-14,
+      "energy_Nmm": 11.377053622138217,
+      "min_deformed_area_mm2": 0.0007676499189029086,
+      "min_deformed_quadrature_J": 0.9257278227570961,
+      "grad_max_N": 6.076050079739659e-11,
+      "newton_converged": true,
+      "newton_iterations": 18,
+      "seconds": 159.40808010101318
+    }
+  ],
+  "continuation": {
+    "method": "T3-P1-guided exact-T6-Newton endpoint",
+    "guide_tag": "local0p5ua5",
+    "reference_geometry_max_error_mm": 0.0,
+    "points": 1
+  },
+  "seconds": 159.4174506664276
+}

@@ -1,0 +1,306 @@
+{
+ "saddle": {
+  "mode_weight_stiff_part": 0.9956139661460929,
+  "units_for_90_percent_of_mode": 18,
+  "units_moving_more_than_1mm": 21,
+  "largest_move_mm": 4.387306115511521,
+  "p_frozen": 24.084442325923405,
+  "p_saddle": 34.9493604253872
+ },
+ "runs": [
+  {
+   "gamma": 0.08,
+   "H_monotone": true,
+   "largest_rise_of_H": 1.723066134218243e-13,
+   "arrival": {
+    "20.0": {
+     "t": 137.25,
+     "H_minus_frozen": 0.33122051555519993,
+     "static_minus_frozen": 0.30270471913556385,
+     "K": 0.02851579641963611
+    },
+    "22.0": {
+     "t": 153.25,
+     "H_minus_frozen": 0.16176120775002767,
+     "static_minus_frozen": 0.1335019524959815,
+     "K": 0.028259255254046087
+    },
+    "24.0": {
+     "t": 171.20000000000002,
+     "H_minus_frozen": 0.009708229175990457,
+     "static_minus_frozen": 0.0006789389018515557,
+     "K": 0.009029290274138948
+    }
+   },
+   "largest_p": 24.24235582787752,
+   "t_largest_p": 178.4,
+   "at_largest_p": {
+    "H_minus_frozen": 0.0021501377825203782,
+    "static_minus_frozen": 0.002071904920391443,
+    "regions": {
+     "soft part behind the front (units 1-20)": {
+      "static": -2.5949599420086494e-06,
+      "kinetic": 7.437833996948677e-07
+     },
+     "junction (units 21-30)": {
+      "static": 0.0011520728285383877,
+      "kinetic": 7.722814739888783e-05
+     },
+     "stiff part (units 31-50)": {
+      "static": 0.0009224270517952243,
+      "kinetic": 2.6093133048811634e-07
+     }
+    }
+   },
+   "final_p": 24.08444232592347,
+   "crossed": false,
+   "H_end_minus_frozen": -1.199040866595169e-14,
+   "barrier": 1.4369047525123433
+  },
+  {
+   "gamma": 0.02,
+   "H_monotone": true,
+   "largest_rise_of_H": 2.091660178393795e-13,
+   "arrival": {
+    "20.0": {
+     "t": 62.900000000000006,
+     "H_minus_frozen": 0.6755579289871037,
+     "static_minus_frozen": 0.3745960366861518,
+     "K": 0.300961892300952
+    },
+    "22.0": {
+     "t": 69.65,
+     "H_minus_frozen": 0.4977033977977561,
+     "static_minus_frozen": 0.24006195929211316,
+     "K": 0.2576414385056427
+    },
+    "24.0": {
+     "t": 76.5,
+     "H_minus_frozen": 0.3226767442007974,
+     "static_minus_frozen": 0.0630754617292788,
+     "K": 0.2596012824715188
+    }
+   },
+   "largest_p": 25.291196196788004,
+   "t_largest_p": 83.25,
+   "at_largest_p": {
+    "H_minus_frozen": 0.23755989089684704,
+    "static_minus_frozen": 0.16033490427815522,
+    "regions": {
+     "soft part behind the front (units 1-20)": {
+      "static": 0.02587980291947662,
+      "kinetic": 0.024555101644911228
+     },
+     "junction (units 21-30)": {
+      "static": 0.10513164908394365,
+      "kinetic": 0.050311523885959726
+     },
+     "stiff part (units 31-50)": {
+      "static": 0.029323452274735276,
+      "kinetic": 0.0023583610878208333
+     }
+    }
+   },
+   "final_p": 24.084442325923423,
+   "crossed": false,
+   "H_end_minus_frozen": 1.9984014443252818e-14,
+   "barrier": 1.4369047525123433
+  },
+  {
+   "gamma": 0.005,
+   "H_monotone": true,
+   "largest_rise_of_H": -2.0106138975961585e-11,
+   "arrival": {
+    "20.0": {
+     "t": 58.35,
+     "H_minus_frozen": 1.7826220947779552,
+     "static_minus_frozen": 1.0852845664153987,
+     "K": 0.6973375283625564
+    },
+    "22.0": {
+     "t": 64.75,
+     "H_minus_frozen": 1.6542311971519092,
+     "static_minus_frozen": 0.770516888756799,
+     "K": 0.8837143083951101
+    },
+    "24.0": {
+     "t": 71.2,
+     "H_minus_frozen": 1.5139278960579166,
+     "static_minus_frozen": 0.6090373331693968,
+     "K": 0.9048905628885202
+    }
+   },
+   "largest_p": 25.483316888627513,
+   "t_largest_p": 123.7,
+   "at_largest_p": {
+    "H_minus_frozen": 0.8362756062731269,
+    "static_minus_frozen": 0.4012247344764486,
+    "regions": {
+     "soft part behind the front (units 1-20)": {
+      "static": 0.2246241338879193,
+      "kinetic": 0.3463144648559145
+     },
+     "junction (units 21-30)": {
+      "static": 0.10595426391525922,
+      "kinetic": 0.08120724044010194
+     },
+     "stiff part (units 31-50)": {
+      "static": 0.07064633667327015,
+      "kinetic": 0.007529166500661886
+     }
+    }
+   },
+   "final_p": 24.084101849712535,
+   "crossed": false,
+   "H_end_minus_frozen": 6.49301683530723e-08,
+   "barrier": 1.4369047525123433
+  },
+  {
+   "gamma": 0.00125,
+   "H_monotone": true,
+   "largest_rise_of_H": -7.106592558869806e-08,
+   "arrival": {
+    "20.0": {
+     "t": 58.75,
+     "H_minus_frozen": 2.473696708562211,
+     "static_minus_frozen": 1.1534812566088508,
+     "K": 1.32021545195336
+    },
+    "22.0": {
+     "t": 64.25,
+     "H_minus_frozen": 2.4327065293272465,
+     "static_minus_frozen": 1.1417009999350984,
+     "K": 1.2910055293921485
+    },
+    "24.0": {
+     "t": 70.45,
+     "H_minus_frozen": 2.3862695988559945,
+     "static_minus_frozen": 1.6251930120638995,
+     "K": 0.7610765867920948
+    }
+   },
+   "largest_p": 25.489602382138912,
+   "t_largest_p": 133.0,
+   "at_largest_p": {
+    "H_minus_frozen": 2.009084257685311,
+    "static_minus_frozen": 1.145564636363246,
+    "regions": {
+     "soft part behind the front (units 1-20)": {
+      "static": 0.8113170990980743,
+      "kinetic": 0.7235679016651587
+     },
+     "junction (units 21-30)": {
+      "static": 0.2501968824468342,
+      "kinetic": 0.10153347999051146
+     },
+     "stiff part (units 31-50)": {
+      "static": 0.08405065481833657,
+      "kinetic": 0.03841823966639466
+     }
+    }
+   },
+   "final_p": 24.15171483587861,
+   "crossed": false,
+   "H_end_minus_frozen": 0.03612037786318245,
+   "barrier": 1.4369047525123433
+  },
+  {
+   "gamma": 0.0003125,
+   "H_monotone": true,
+   "largest_rise_of_H": -1.8143309077345293e-08,
+   "arrival": {
+    "20.0": {
+     "t": 58.6,
+     "H_minus_frozen": 2.7028420295318094,
+     "static_minus_frozen": 1.1582605639257455,
+     "K": 1.5445814656060637
+    },
+    "22.0": {
+     "t": 64.25,
+     "H_minus_frozen": 2.6913905596254493,
+     "static_minus_frozen": 0.9743269622116055,
+     "K": 1.717063597413844
+    },
+    "24.0": {
+     "t": 70.95,
+     "H_minus_frozen": 2.677541618693219,
+     "static_minus_frozen": 1.7424440194312254,
+     "K": 0.935097599261994
+    }
+   },
+   "largest_p": 25.18936811341796,
+   "t_largest_p": 303.40000000000003,
+   "at_largest_p": {
+    "H_minus_frozen": 2.283764247896012,
+    "static_minus_frozen": 1.112907023921081,
+    "regions": {
+     "soft part behind the front (units 1-20)": {
+      "static": 0.91530738671417,
+      "kinetic": 0.9697729367454617
+     },
+     "junction (units 21-30)": {
+      "static": 0.1317933423641111,
+      "kinetic": 0.19496844314149753
+     },
+     "stiff part (units 31-50)": {
+      "static": 0.06580629484280028,
+      "kinetic": 0.006115844087971755
+     }
+    }
+   },
+   "final_p": 24.220443144454713,
+   "crossed": false,
+   "H_end_minus_frozen": 0.9751625759713818,
+   "barrier": 1.4369047525123433
+  },
+  {
+   "gamma": 7.8125e-05,
+   "H_monotone": true,
+   "largest_rise_of_H": -4.911266948681714e-09,
+   "arrival": {
+    "20.0": {
+     "t": 58.5,
+     "H_minus_frozen": 2.763810135853391,
+     "static_minus_frozen": 1.2111692056770318,
+     "K": 1.5526409301763593
+    },
+    "22.0": {
+     "t": 64.3,
+     "H_minus_frozen": 2.7608038852415824,
+     "static_minus_frozen": 0.9666413131422069,
+     "K": 1.794162572099375
+    },
+    "24.0": {
+     "t": 71.05,
+     "H_minus_frozen": 2.757215510682424,
+     "static_minus_frozen": 1.7671244439059333,
+     "K": 0.9900910667764908
+    }
+   },
+   "largest_p": 26.01370685141058,
+   "t_largest_p": 1135.5,
+   "at_largest_p": {
+    "H_minus_frozen": 2.296588634365148,
+    "static_minus_frozen": 1.2834447885676683,
+    "regions": {
+     "soft part behind the front (units 1-20)": {
+      "static": 0.7333802088579188,
+      "kinetic": 0.702104506481681
+     },
+     "junction (units 21-30)": {
+      "static": 0.3014226241069727,
+      "kinetic": 0.25399885560273844
+     },
+     "stiff part (units 31-50)": {
+      "static": 0.2486419556027764,
+      "kinetic": 0.057040483713060516
+     }
+    }
+   },
+   "final_p": 22.19530932003486,
+   "crossed": false,
+   "H_end_minus_frozen": 2.1546912471633917,
+   "barrier": 1.4369047525123433
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+elastica mu =  0.3: y/L = 0.098991  1 - x/L = 0.005899  tip angle = 0.14878  (linear EB y/L = 0.100000)
+elastica mu =  1.0: y/L = 0.301721  1 - x/L = 0.056433  tip angle = 0.46135  (linear EB y/L = 0.333333)
+elastica mu =  2.0: y/L = 0.493457  1 - x/L = 0.160642  tip angle = 0.78175  (linear EB y/L = 0.666667)
+elastica mu =  5.0: y/L = 0.713792  1 - x/L = 0.387628  tip angle = 1.21537  (linear EB y/L = 1.666667)
+elastica mu = 10.0: y/L = 0.810609  1 - x/L = 0.554996  tip angle = 1.43029  (linear EB y/L = 3.333333)
+
+== small deflection: mu = 0.3 (linear EB tip 0.1 L) ==
+N =   4: tip y = 9.90092248 (elastica 9.89907513, rel 1.9e-04; vs linear EB 9.91e-03)  energy rel err vs elastica 2.8e-04, vs linear EB 1.48e-02  |g| 5e-16
+N =   8: tip y = 9.89953315 (elastica 9.89907513, rel 4.6e-05; vs linear EB 1.00e-02)  energy rel err vs elastica 6.9e-05, vs linear EB 1.50e-02  |g| 4e-16
+N =  16: tip y = 9.89919245 (elastica 9.89907513, rel 1.2e-05; vs linear EB 1.01e-02)  energy rel err vs elastica 1.8e-05, vs linear EB 1.51e-02  |g| 7e-15
+N =  32: tip y = 9.89910770 (elastica 9.89907513, rel 3.3e-06; vs linear EB 1.01e-02)  energy rel err vs elastica 4.9e-06, vs linear EB 1.51e-02  |g| 8e-15
+N =  64: tip y = 9.89908654 (elastica 9.89907513, rel 1.2e-06; vs linear EB 1.01e-02)  energy rel err vs elastica 1.7e-06, vs linear EB 1.51e-02  |g| 7e-15
+N = 128: tip y = 9.89908125 (elastica 9.89907513, rel 6.2e-07; vs linear EB 1.01e-02)  energy rel err vs elastica 9.3e-07, vs linear EB 1.51e-02  |g| 2e-14
+
+== large deflection: continuation in mu (steps of 0.25) ==
+N =   4 mu =  1.0: tip y = 30.221619 (elastica 30.172077, rel 1.6e-03), tip x rel 6.2e-04, curve 7.6e-04 L, energy rel 2.5e-03  |g| 5e-16
+N =   4 mu =  2.0: tip y = 49.543541 (elastica 49.345748, rel 4.0e-03), tip x rel 1.3e-03, curve 2.2e-03 L, energy rel 6.2e-03  |g| 3e-16
+N =   4 mu =  5.0: tip y = 71.916387 (elastica 71.379152, rel 7.5e-03), tip x rel 8.6e-04, curve 5.4e-03 L, energy rel 1.2e-02  |g| 3e-16
+N =   4 mu = 10.0: tip y = 81.881642 (elastica 81.060902, rel 1.0e-02), tip x rel 1.6e-03, curve 8.2e-03 L, energy rel 1.9e-02  |g| 4e-16
+N =   8 mu =  1.0: tip y = 30.184312 (elastica 30.172077, rel 4.1e-04), tip x rel 1.6e-04, curve 1.9e-04 L, energy rel 6.1e-04  |g| 4e-16
+N =   8 mu =  2.0: tip y = 49.394204 (elastica 49.345748, rel 9.8e-04), tip x rel 3.3e-04, curve 5.6e-04 L, energy rel 1.5e-03  |g| 3e-16
+N =   8 mu =  5.0: tip y = 71.507682 (elastica 71.379152, rel 1.8e-03), tip x rel 3.2e-04, curve 1.3e-03 L, energy rel 2.9e-03  |g| 6e-16
+N =   8 mu = 10.0: tip y = 81.250792 (elastica 81.060902, rel 2.3e-03), tip x rel 4.5e-05, curve 2.0e-03 L, energy rel 4.3e-03  |g| 1e-15
+N =  16 mu =  1.0: tip y = 30.175213 (elastica 30.172077, rel 1.0e-04), tip x rel 4.1e-05, curve 5.0e-05 L, energy rel 1.6e-04  |g| 9e-15
+N =  16 mu =  2.0: tip y = 49.358190 (elastica 49.345748, rel 2.5e-04), tip x rel 8.6e-05, curve 1.4e-04 L, energy rel 3.9e-04  |g| 1e-15
+N =  16 mu =  5.0: tip y = 71.412460 (elastica 71.379152, rel 4.7e-04), tip x rel 9.3e-05, curve 3.4e-04 L, energy rel 7.6e-04  |g| 2e-15
+N =  16 mu = 10.0: tip y = 81.110766 (elastica 81.060902, rel 6.2e-04), tip x rel 5.0e-05, curve 5.0e-04 L, energy rel 1.1e-03  |g| 6e-15
+N =  32 mu =  1.0: tip y = 30.172953 (elastica 30.172077, rel 2.9e-05), tip x rel 1.1e-05, curve 1.4e-05 L, energy rel 4.4e-05  |g| 4e-15
+N =  32 mu =  2.0: tip y = 49.349271 (elastica 49.345748, rel 7.1e-05), tip x rel 2.5e-05, curve 4.1e-05 L, energy rel 1.1e-04  |g| 2e-15
+N =  32 mu =  5.0: tip y = 71.389109 (elastica 71.379152, rel 1.4e-04), tip x rel 3.1e-05, curve 1.0e-04 L, energy rel 2.3e-04  |g| 2e-15
+N =  32 mu = 10.0: tip y = 81.077028 (elastica 81.060902, rel 2.0e-04), tip x rel 2.6e-05, curve 1.6e-04 L, energy rel 4.0e-04  |g| 4e-15
+N =  64 mu =  1.0: tip y = 30.172388 (elastica 30.172077, rel 1.0e-05), tip x rel 4.1e-06, curve 4.9e-06 L, energy rel 1.6e-05  |g| 6e-15
+N =  64 mu =  2.0: tip y = 49.347046 (elastica 49.345748, rel 2.6e-05), tip x rel 9.2e-06, curve 1.5e-05 L, energy rel 4.1e-05  |g| 6e-15
+N =  64 mu =  5.0: tip y = 71.383299 (elastica 71.379152, rel 5.8e-05), tip x rel 1.5e-05, curve 4.2e-05 L, energy rel 1.0e-04  |g| 5e-15
+N =  64 mu = 10.0: tip y = 81.068675 (elastica 81.060902, rel 9.6e-05), tip x rel 1.9e-05, curve 7.8e-05 L, energy rel 2.1e-04  |g| 8e-15
+N = 128 mu =  1.0: tip y = 30.172247 (elastica 30.172077, rel 5.6e-06), tip x rel 2.2e-06, curve 2.7e-06 L, energy rel 8.6e-06  |g| 2e-14
+N = 128 mu =  2.0: tip y = 49.346492 (elastica 49.345748, rel 1.5e-05), tip x rel 5.4e-06, curve 8.7e-06 L, energy rel 2.4e-05  |g| 8e-13
+N = 128 mu =  5.0: tip y = 71.381849 (elastica 71.379152, rel 3.8e-05), tip x rel 1.1e-05, curve 2.8e-05 L, energy rel 7.0e-05  |g| 2e-13
+N = 128 mu = 10.0: tip y = 81.066592 (elastica 81.060902, rel 7.0e-05), tip x rel 1.7e-05, curve 5.7e-05 L, energy rel 1.7e-04  |g| 4e-13
+mu =  1.0: tip-deflection error order in 1/N (fit N >= 8) = 1.57
+mu =  2.0: tip-deflection error order in 1/N (fit N >= 8) = 1.53
+mu =  5.0: tip-deflection error order in 1/N (fit N >= 8) = 1.42
+mu = 10.0: tip-deflection error order in 1/N (fit N >= 8) = 1.28
+
+== the ported force law and LAMMPS at mu = 1, N = 16 ==
+port equilibrium: tip y = 30.1752130409 vs energy model 30.1752129658; max |dx| = 1.48e-07; port residual 1.4e-12
+LAMMPS run 0 at the port equilibrium: max free |F + load|/P = 2.9e-07, max |T|/(P L) = 8.4e-11

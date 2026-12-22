@@ -1,0 +1,42 @@
+{
+  "kind": "compression",
+  "output": "<repo>/examples/lattice_barrier/results/compression_smoke_shared.npz",
+  "controls": [
+    0.0,
+    0.036603615832054875,
+    0.09150805278556565,
+    0.16471207003264998,
+    0.23791383116633275,
+    0.31111323882999314,
+    0.3843101885961842,
+    0.4575045681345022
+  ],
+  "message": "stop condition met",
+  "continuation_converged": true,
+  "points": 8,
+  "n_residual": 22,
+  "n_jacobian": 22,
+  "newton_iterations": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "max_grad": 7.726527750939738e-13,
+  "energy_range": [
+    7.373580214493421e-15,
+    0.3107944655471655
+  ],
+  "reaction_range": [
+    3.392662031484519e-13,
+    1.3663841891734683
+  ],
+  "shear_range": [
+    0.0,
+    0.016666783339424285
+  ],
+  "seconds": 2.8910388946533203
+}

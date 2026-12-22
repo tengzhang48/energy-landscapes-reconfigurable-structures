@@ -1,0 +1,18 @@
+===== hand case: one bar, k = 2, l0 = 5, stretched to l = 6
+E = 1.000000 (closed form 1.0)
+grad = [1.2 1.6] (closed form [1.2, 1.6])
+Hessian eigenvalues = [0.333333 2.      ] (closed form [1/3, 2]: radial k, transverse k (l - l0)/l)
+===== p2p4b (bar k = 1.0, plate k = 10.0 N/m)
+nodes 8, free DOF 8, bars 9 (4 elastic, 5 plate)
+max |grad - fd grad|  over 9 states: 2.59e-10
+max |hess - fd hess| over 9 states: 1.51e-09
+nodes_cfg1: E = 0.000e+00 J, |grad| = 0.000e+00 N, min Hessian eigenvalue = 0.0019 N/m (all > 0: True)
+nodes_cfg2: E = 3.326e-07 J, |grad| = 4.779e-03 N, min Hessian eigenvalue = 0.0019 N/m (all > 0: True)
+nodes_cfg3: E = 3.562e-08 J, |grad| = 1.032e-03 N, min Hessian eigenvalue = 0.0008 N/m (all > 0: True)
+===== p3p6b (bar k = 0.1, plate k = 40.0 N/m)
+nodes 12, free DOF 16, bars 16 (6 elastic, 10 plate)
+max |grad - fd grad|  over 9 states: 3.27e-09
+max |hess - fd hess| over 9 states: 2.76e-08
+nodes_cfg1: E = 0.000e+00 J, |grad| = 0.000e+00 N, min Hessian eigenvalue = 0.0027 N/m (all > 0: True)
+nodes_cfg2: E = 2.559e-27 J, |grad| = 1.455e-13 N, min Hessian eigenvalue = 0.0004 N/m (all > 0: True)
+nodes_cfg3: E = 2.144e-26 J, |grad| = 1.391e-13 N, min Hessian eigenvalue = 0.0019 N/m (all > 0: True)

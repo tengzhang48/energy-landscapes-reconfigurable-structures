@@ -1,0 +1,143 @@
+# Published values this example compares with: G. Wan, S. J. Avis, Z. Wang, X. Wang,
+# H. Kusumaatmaja, T. Zhang, J. Mech. Phys. Solids 183, 105503 (2024), Section 3.
+#
+# The comparison is like for like: the authors' mesh (99 x 4, rebuilt and checked
+# against their Abaqus file), their energy and boundary conditions (SETUP.md).
+# Energies are in mJ (per 1 mm of depth). S1 is the lower-energy state (for equal
+# energies, the upward one), as in the paper.
+#
+# Tolerances: half a unit in the last printed digit (0.00005 mJ) for energies; barriers
+# are differences of two printed energies, so they carry two roundings: 0.0001 mJ.
+# The authors' own stored states (their repository, 1 % case) give
+# S1 = S2 = 0.011286689375 mJ and the highest NEB image 0.020428941025 mJ, which round to
+# the printed values.
+#
+# basis: the reason for each tolerance. like_for_like = false marks a comparison whose inputs
+# are not given in full; run.py reports it as a difference without a tolerance (differences()),
+# and its tol and basis are kept but not used.
+
+[source]
+paper = "G. Wan, S. J. Avis, Z. Wang, X. Wang, H. Kusumaatmaja, T. Zhang, J. Mech. Phys. Solids 183, 105503 (2024)"
+doi = "10.1016/j.jmps.2023.105503"
+code = "github.com/tengzhang48/Transition-State-and-Minimum-Energy-Path-of-Bistable-Elastic-Continua (commit 7ffa9d4)"
+
+# 1 % compression, unrotated ends: the asymmetric (sinusoidal) transition path, Fig. 3.
+[flat.E_S1]
+quantity = "E_S1"
+value = 0.0113
+tol = 0.00005
+basis = "rounding of the printed value"
+source = "Section 3.1.1, p. 9: E_S1 = E_S2 = 0.0113 mJ"
+
+[flat.E_S2]
+quantity = "E_S2"
+value = 0.0113
+tol = 0.00005
+basis = "rounding of the printed value"
+source = "Section 3.1.1, p. 9"
+
+[flat.E_T]
+quantity = "E_T"
+value = 0.0204
+tol = 0.00005
+basis = "rounding of the printed value"
+source = "Section 3.1.1, p. 9: E_T = 0.0204 mJ"
+
+[flat.barrier]
+quantity = "barrier_S1"
+value = 0.0091
+tol = 0.0001
+basis = "rounding of the printed value, twice: the printed barrier equals the difference of two printed energies"
+source = "Section 3.1.1, p. 9: energy barrier of 0.0091 mJ"
+
+# 1 % compression, unrotated ends, the middle section held: the symmetric path, Fig. 4.
+# The paper holds "the middle section of the beam (x = 0)" against x displacement; the
+# authors' mesh has no node row at x = 0, so run.py reports several readings (SETUP.md).
+[symmetric.barrier]
+value = 0.0193
+tol = 0.0001
+basis = "chosen here as for the other barriers (two roundings); the paper prints this barrier alone, without the energy of the symmetric saddle, so its rounding is 0.00005 mJ"
+source = "Section 3.1.2, p. 10: the energy barrier of this symmetric transition path is 0.0193 mJ"
+
+# 1 % compression, right end rotated clockwise by 5 degrees, Fig. 5.
+[rot5.E_S1]
+quantity = "E_S1"
+value = 0.0084
+tol = 0.00005
+basis = "rounding of the printed value"
+source = "Section 3.2, p. 10: E_S1 = 0.0084 mJ"
+
+[rot5.E_S2]
+quantity = "E_S2"
+value = 0.0144
+tol = 0.00005
+basis = "rounding of the printed value"
+source = "Section 3.2, p. 10: E_S2 = 0.0144 mJ"
+
+[rot5.E_T]
+quantity = "E_T"
+value = 0.0171
+tol = 0.00005
+basis = "rounding of the printed value"
+source = "Section 3.2, p. 10: E_T = 0.0171 mJ"
+
+[rot5.barrier_S1]
+quantity = "barrier_S1"
+value = 0.0087
+tol = 0.0001
+basis = "rounding of the printed value, twice: the printed barrier equals the difference of two printed energies"
+source = "Section 3.2, p. 10: energy barrier of 0.0087 mJ for S1"
+
+[rot5.barrier_S2]
+quantity = "barrier_S2"
+value = 0.0027
+tol = 0.0001
+basis = "rounding of the printed value, twice: the printed barrier equals the difference of two printed energies"
+source = "Section 3.2, p. 10: 0.0027 mJ for S2"
+
+# 5 % compression, left end rotated by 17 degrees, Fig. 6 (the case where BITSS needed alpha = 20).
+# Not like for like (like_for_like = false): reported by differences() in run.py, without a tolerance.
+[rot17.E_S1]
+quantity = "E_S1"
+value = 0.0391
+tol = 0.00005
+basis = "rounding of the printed value"
+like_for_like = false
+differs = "the 17-degree run is not in the authors' repository and the paper does not give its inputs in full (about which point the end turns; the text and Fig. 6 differ on the sense of the turn); the cause of the difference is not established"
+source = "Section 3.2, p. 11: E_S1 = 0.0391 mJ"
+
+[rot17.E_S2]
+quantity = "E_S2"
+value = 0.0878
+tol = 0.00005
+basis = "rounding of the printed value"
+like_for_like = false
+differs = "the 17-degree run is not in the authors' repository and the paper does not give its inputs in full (about which point the end turns; the text and Fig. 6 differ on the sense of the turn); the cause of the difference is not established"
+source = "Section 3.2, p. 11: E_S2 = 0.0878 mJ"
+
+[rot17.E_T]
+quantity = "E_T"
+value = 0.0957
+tol = 0.00005
+basis = "rounding of the printed value"
+like_for_like = false
+differs = "the 17-degree run is not in the authors' repository and the paper does not give its inputs in full (about which point the end turns; the text and Fig. 6 differ on the sense of the turn); the cause of the difference is not established"
+source = "Section 3.2, p. 11: E_T = 0.0957 mJ"
+
+[rot17.barrier_S1]
+quantity = "barrier_S1"
+value = 0.0566
+tol = 0.0001
+basis = "rounding of the printed value, twice: the printed barrier equals the difference of two printed energies"
+like_for_like = false
+differs = "the 17-degree run is not in the authors' repository and the paper does not give its inputs in full (about which point the end turns; the text and Fig. 6 differ on the sense of the turn); the cause of the difference is not established"
+source = "Section 3.2, p. 11: energy barriers 0.0566 mJ (S1)"
+
+[rot17.barrier_S2]
+quantity = "barrier_S2"
+value = 0.0079
+tol = 0.0001
+basis = "rounding of the printed value, twice: the printed barrier equals the difference of two printed energies"
+like_for_like = false
+differs = "the 17-degree run is not in the authors' repository and the paper does not give its inputs in full (about which point the end turns; the text and Fig. 6 differ on the sense of the turn); the cause of the difference is not established"
+source = "Section 3.2, p. 11: and 0.0079 mJ (S2)"

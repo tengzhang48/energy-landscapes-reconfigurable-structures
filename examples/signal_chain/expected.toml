@@ -1,0 +1,393 @@
+# Values this example compares with, from Raney et al. (2016).
+#
+# Printed numbers carry their page; values read from figures carry "(read)" in source. Figures were read on
+# 400 dpi renders with the axes from the pixel positions of tick marks or tick labels: curves column by column,
+# front slopes of the space-time maps from the time at which each unit's colour turns from blue to red,
+# colour maps against their colour bar (nearest colour). SETUP.md, section 5, lists the readings.
+#
+# basis: the reason for the tolerance. like_for_like = false: run.py reports the comparison as a difference,
+# without PASS or FAIL; differs says what is not the same.
+#
+# Like for like here means: Eq. 3 with the paper's m, gamma, k and the paper's own V (read from Fig. 3A). Every
+# comparison of our beam model's V is a difference, because the beam depth is not stated (5.4 mm used) and the tilt
+# and v0(d) are read from Fig. S3A or deduced (SETUP.md).
+
+[source]
+paper = "J. R. Raney, N. Nadkarni, C. Daraio, D. M. Kochmann, J. A. Lewis, K. Bertoldi, Stable propagation of mechanical signals in soft media using stored elastic energy, Proc. Natl. Acad. Sci. USA 113, 9722-9727 (2016)"
+doi = "10.1073/pnas.1604838113"
+
+# ---- like for like: the paper's V (Fig. 3A), m, gamma, k ----------------------------------------------------
+
+[expected.speed_sim_17p5_k80]
+value = 142.4
+tol = 0.097
+unit = "units/s"
+meaning = "steady front speed of the authors' simulation at k = 80 N/m, d = 17.5 mm (the point where gamma was fitted)"
+source = "Fig. S4B (read): slope of the front between units 10 and 47, rms residual 0.08 ms (an independent reading: 141.9)"
+basis = "sum of the parts computed by run.py: gamma printed with one digit, 0.075-0.085 N s/m (132.4 and 118.4 units/s: 5.9 %), V x 1.03 (1.1 %), x x 1.03 (2.2 %), slope read (0.5 %)"
+
+[expected.width_sim_17p5_k80]
+value = 3.38
+tol = 1.3
+unit = "units"
+meaning = "pulse width (units between 10 % and 90 % of the transition) at k = 80 N/m, d = 17.5 mm"
+source = "Fig. 3C (read): colour at k = 80 N/m; k = 80 N/m lies on the boundary of two cells, which read 2.10 and 4.12"
+basis = "reading of the colour map: the tolerance covers the two cells at the boundary (2.10 to 4.12)"
+
+[expected.width_sim_17p5_k2100]
+value = 16.39
+tol = 0.3
+unit = "units"
+meaning = "pulse width at k = 2100 N/m, d = 17.5 mm"
+source = "Fig. 3C (read): the cell and its neighbours (d +- 0.1 mm, k +- 100 N/m) all read 16.39"
+basis = "reading of the colour scale: one step of a 64-colour scale over 2-18 is 0.25 units, plus the match; an independent reading of the same cell gives 16.79, so two readings differ by 0.40"
+like_for_like = false
+differs = "the chain length behind Fig. 3C is not stated (300 units here, because in 50 units the front at 2100 N/m is not steady: E/v misses DeltaV/(2 gamma) by 142 %, width 17.5 with counts 15-20, chain_length.py); two readings of the cell differ by 0.40"
+
+[expected.width_sim_17p5_k2100_second_reading]
+value = 16.79
+unit = "units"
+source = "Fig. 3C (read independently: a second reading of the same cell, with its own colour-bar calibration)"
+like_for_like = false
+differs = "the chain length behind Fig. 3C is not stated (300 units here); the first reading of the cell gives 16.39"
+
+[expected.etot_soft_N3]
+value = 0.25
+unit = "mJ"
+source = "p. 9726: 'E_tot = 0.2-0.3 mJ' with 'a small width (~4 units)'"
+like_for_like = false
+differs = "N = 3, our simulated width (3.19; the count is 3 or 4 at any time), where Eq. 4 asks for the simulated width and the text pairs the value with about 4"
+
+[expected.etot_soft]
+value = 0.25
+tol = 0.05
+unit = "mJ"
+meaning = "E_tot (Eq. 4) of the soft part of the diode, width about 4 units, d = 17.5 mm"
+source = "p. 9726: 'E_tot = 0.2-0.3 mJ' with 'a small width (~4 units)'"
+basis = "the printed range 0.2-0.3 mJ"
+
+[expected.etot_stiff]
+value = 1.0
+tol = 0.5
+unit = "mJ"
+meaning = "E_tot (Eq. 4) of the stiff part of the diode, width about 20 units, d = 17.5 mm"
+source = "p. 9726: 'a wide pulse (~20 units) and high-energy barrier are encountered (E_tot = 1 mJ)'"
+basis = "rounding of the printed value (one significant digit)"
+
+# ---- differences: the beam model's V (depth not stated) ------------------------------------------------------
+
+[expected.fig3a_V_b_17p0]
+value = 0.2176
+source = "Fig. 3A (read): maximum of V between the wells, d = 17.0 mm"
+like_for_like = false
+differs = "our beam V: depth not stated (5.4 mm used), tilt read from Fig. S3A, v0 = (19 - d)/2 deduced"
+
+[expected.fig3a_V_s0_17p0]
+value = 0.0981
+source = "Fig. 3A (read): V at the higher stable state, d = 17.0 mm"
+like_for_like = false
+differs = "our beam V: depth not stated (5.4 mm used), tilt read from Fig. S3A, v0 = (19 - d)/2 deduced"
+
+[expected.fig3a_x_b_17p0]
+value = 3.54
+source = "Fig. 3A (read): position of the maximum, d = 17.0 mm (a flat maximum, read to about 0.1 mm)"
+like_for_like = false
+differs = "our beam model: tilt read from Fig. S3A, v0 = (19 - d)/2 deduced; positions do not depend on the depth"
+
+[expected.fig3a_x_s0_17p0]
+value = 6.52
+source = "Fig. 3A (read): position of the higher stable state, d = 17.0 mm"
+like_for_like = false
+differs = "our beam model: tilt read from Fig. S3A, v0 = (19 - d)/2 deduced; positions do not depend on the depth"
+
+[expected.fig3a_V_b_17p5]
+value = 0.1722
+source = "Fig. 3A (read): maximum of V between the wells, d = 17.5 mm"
+like_for_like = false
+differs = "our beam V: depth not stated (5.4 mm used), tilt read from Fig. S3A, v0 = (19 - d)/2 deduced"
+
+[expected.fig3a_V_s0_17p5]
+value = 0.082
+source = "Fig. 3A (read): V at the higher stable state, d = 17.5 mm (dotted line, read to about 0.004 mJ)"
+like_for_like = false
+differs = "our beam V: depth not stated (5.4 mm used), tilt read from Fig. S3A, v0 = (19 - d)/2 deduced"
+
+[expected.fig3a_x_b_17p5]
+value = 3.46
+source = "Fig. 3A (read): position of the maximum, d = 17.5 mm"
+like_for_like = false
+differs = "our beam model: tilt read from Fig. S3A, v0 = (19 - d)/2 deduced; positions do not depend on the depth"
+
+[expected.fig3a_x_s0_17p5]
+value = 5.95
+source = "Fig. 3A (read): position of the higher stable state, d = 17.5 mm (dotted line, read to about 0.1 mm)"
+like_for_like = false
+differs = "our beam model: tilt read from Fig. S3A, v0 = (19 - d)/2 deduced; positions do not depend on the depth"
+
+[expected.fig3a_V_b_18p0]
+value = 0.1268
+source = "Fig. 3A (read): maximum of V between the wells, d = 18.0 mm"
+like_for_like = false
+differs = "our beam V: depth not stated (5.4 mm used), tilt read from Fig. S3A, v0 = (19 - d)/2 deduced"
+
+[expected.fig3a_V_s0_18p0]
+value = 0.0701
+source = "Fig. 3A (read): V at the higher stable state, d = 18.0 mm"
+like_for_like = false
+differs = "our beam V: depth not stated (5.4 mm used), tilt read from Fig. S3A, v0 = (19 - d)/2 deduced"
+
+[expected.fig3a_x_b_18p0]
+value = 2.94
+source = "Fig. 3A (read): position of the maximum, d = 18.0 mm"
+like_for_like = false
+differs = "our beam model: tilt read from Fig. S3A, v0 = (19 - d)/2 deduced; positions do not depend on the depth"
+
+[expected.fig3a_x_s0_18p0]
+value = 5.1
+source = "Fig. 3A (read): position of the higher stable state, d = 18.0 mm (flat bottom, 5.05-5.18 mm)"
+like_for_like = false
+differs = "our beam model: tilt read from Fig. S3A, v0 = (19 - d)/2 deduced; positions do not depend on the depth"
+
+[expected.fig3a_V_b_18p5]
+value = 0.0808
+source = "Fig. 3A (read): maximum of V between the wells, d = 18.5 mm"
+like_for_like = false
+differs = "our beam V: depth not stated (5.4 mm used), tilt read from Fig. S3A, v0 = (19 - d)/2 deduced"
+
+[expected.fig3a_V_s0_18p5]
+value = 0.0554
+source = "Fig. 3A (read): V at the higher stable state, d = 18.5 mm"
+like_for_like = false
+differs = "our beam V: depth not stated (5.4 mm used), tilt read from Fig. S3A, v0 = (19 - d)/2 deduced"
+
+[expected.fig3a_x_b_18p5]
+value = 2.38
+source = "Fig. 3A (read): position of the maximum, d = 18.5 mm"
+like_for_like = false
+differs = "our beam model: tilt read from Fig. S3A, v0 = (19 - d)/2 deduced; positions do not depend on the depth"
+
+[expected.fig3a_x_s0_18p5]
+value = 3.97
+source = "Fig. 3A (read): position of the higher stable state, d = 18.5 mm"
+like_for_like = false
+differs = "our beam model: tilt read from Fig. S3A, v0 = (19 - d)/2 deduced; positions do not depend on the depth"
+
+[expected.s3b_F_max]
+value = 0.0904
+source = "Fig. S3B (read): largest force of the numerical curve, d = 17.5 mm (a corner of the curve)"
+like_for_like = false
+differs = "our beam force: depth not stated (5.4 mm used); tilt and v0 as above"
+
+[expected.s3b_x_F_max]
+value = 0.32
+source = "Fig. S3B (read): position of that corner"
+like_for_like = false
+differs = "our beam model: tilt read from Fig. S3A, v0 deduced"
+
+[expected.s3b_F_min]
+value = -0.0618
+source = "Fig. S3B (read): smallest force of the numerical curve, d = 17.5 mm (a corner)"
+like_for_like = false
+differs = "our beam force: depth not stated (5.4 mm used); tilt and v0 as above"
+
+[expected.s3b_x_F_min]
+value = 5.36
+source = "Fig. S3B (read): position of that corner"
+like_for_like = false
+differs = "our beam model: tilt read from Fig. S3A, v0 deduced"
+
+[expected.s3b_x_b]
+value = 3.43
+source = "Fig. S3B (read): zero of the numerical force between the wells (the unstable state)"
+like_for_like = false
+differs = "our beam model: tilt read from Fig. S3A, v0 deduced"
+
+[expected.s3b_x_s0]
+value = 6.06
+source = "Fig. S3B (read): second zero of the 7th-order fit (the numerical curve ends at 6.0 mm, before its zero)"
+like_for_like = false
+differs = "our beam model's own zero against the paper's polynomial fit; tilt read from Fig. S3A, v0 deduced"
+
+# ---- differences: measured values, other d, or values that need the unit spacing ------------------------------
+
+[expected.speed_exp_17p5_k80]
+value = 1.9
+unit = "m/s"
+source = "SI p. 1 and Fig. S6A: 'about 1.9' m/s, d = 17.5 mm, k = 80 N/m (experiment)"
+like_for_like = false
+differs = "experiment against the model; unit spacing not stated (12.4 mm read from Fig. 1A)"
+
+[expected.speed_exp_18p6_k80]
+value = 3.4
+unit = "m/s"
+source = "p. 9724: 3.4 +- 0.1 m/s, d = 18.6 mm, k = 80 N/m (experiment, Fig. 2A)"
+like_for_like = false
+differs = "experiment against the model; V of Fig. 3A at d = 18.5 mm (no 18.6 mm curve); unit spacing read from Fig. 1A"
+
+[expected.speed_exp_18p6_k2100]
+value = 18.0
+unit = "m/s"
+source = "SI p. 1: '~18' m/s, d = 18.6 mm, k = 2100 N/m (experiment, Fig. S8A)"
+like_for_like = false
+differs = "experiment against the model; V at d = 18.5 mm; unit spacing read from Fig. 1A; the slope of Fig. S8A itself gives 618 units/s (7.7 m/s with 12.4 mm)"
+
+[expected.speed_sim_18p6_k80]
+value = 364.6
+unit = "units/s"
+source = "Fig. 2E (read): slope of the simulated compression front, d = 18.6 mm, k = 80 N/m (Fig. 2F: 364.5)"
+like_for_like = false
+differs = "V of Fig. 3A at d = 18.5 mm against the authors' 18.6 mm"
+
+[expected.speed_map_17p5_k2100]
+value = 16.55
+unit = "m/s"
+source = "Fig. 3B (read): colour at d = 17.5 mm, k = 2100 N/m, printed d axis (neighbouring cells 15.6-17.4)"
+like_for_like = false
+differs = "read at the printed d axis; Fig. 3B is in m/s and the unit spacing is not stated (12.4 mm read from Fig. 1A); the chain length behind Fig. 3B is not stated (300 units here)"
+
+[expected.speed_exp_map_18p6_k2100]
+value = 617.7
+unit = "units/s"
+source = "Fig. S8A (read): slope of the measured front, d = 18.6 mm, k = 2100 N/m"
+like_for_like = false
+differs = "experiment against the model; V of Fig. 3A at d = 18.5 mm"
+
+[expected.width_exp_k80]
+value = 4.0
+unit = "units"
+source = "p. 9724: 'approximately four elements', d = 18.6 mm, k = 80 N/m (experiment)"
+like_for_like = false
+differs = "experiment against the model; V at d = 18.5 mm"
+
+[expected.width_exp_k2100]
+value = 25.0
+unit = "units"
+source = "SI p. 2: '~25' elements, d = 18.6 mm, k = 2100 N/m (experiment, Fig. S8C)"
+like_for_like = false
+differs = "experiment against the model; V at d = 18.5 mm"
+
+[expected.width_text_k2100]
+value = 20.0
+unit = "units"
+source = "p. 9726: 'a wide pulse (~20 units)', diode, d = 17.5 mm, k = 2100 N/m"
+like_for_like = false
+differs = "an approximate number in the text; Fig. 3C reads 16.39 at this point (compared above)"
+
+[expected.etot_map_printed_17p0_k80]
+value = 0.03
+unit = "mJ"
+source = "Fig. 3D (read): colour at k = 80 N/m in the row printed as d = 17.0 mm"
+like_for_like = false
+differs = "read at the printed d axis; N = 3 is our width"
+
+[expected.etot_map_printed_17p0_k2100]
+value = 0.05
+unit = "mJ"
+source = "Fig. 3D (read): colour at k = 2100 N/m in the row printed as d = 17.0 mm"
+like_for_like = false
+differs = "read at the printed d axis; N = 17 is our width"
+
+[expected.etot_map_printed_17p5_k80]
+value = 0.11
+unit = "mJ"
+source = "Fig. 3D (read): colour at k = 80 N/m in the row printed as d = 17.5 mm"
+like_for_like = false
+differs = "read at the printed d axis; N = 3 is our width"
+
+[expected.etot_map_printed_17p5_k2100]
+value = 0.36
+unit = "mJ"
+source = "Fig. 3D (read): colour at k = 2100 N/m in the row printed as d = 17.5 mm"
+like_for_like = false
+differs = "read at the printed d axis; N = 17 is our width"
+
+[expected.etot_map_printed_18p0_k80]
+value = 0.2
+unit = "mJ"
+source = "Fig. 3D (read): colour at k = 80 N/m in the row printed as d = 18.0 mm"
+like_for_like = false
+differs = "read at the printed d axis; N = 3 is our width"
+
+[expected.etot_map_printed_18p0_k2100]
+value = 0.66
+unit = "mJ"
+source = "Fig. 3D (read): colour at k = 2100 N/m in the row printed as d = 18.0 mm"
+like_for_like = false
+differs = "read at the printed d axis; N = 17 is our width"
+
+[expected.etot_map_printed_18p5_k80]
+value = 0.26
+unit = "mJ"
+source = "Fig. 3D (read): colour at k = 80 N/m in the row printed as d = 18.5 mm"
+like_for_like = false
+differs = "read at the printed d axis; N = 3 is our width"
+
+[expected.etot_map_printed_18p5_k2100]
+value = 1.05
+unit = "mJ"
+source = "Fig. 3D (read): colour at k = 2100 N/m in the row printed as d = 18.5 mm"
+like_for_like = false
+differs = "read at the printed d axis; N = 17 is our width"
+
+[expected.etot_map_mirrored_17p0_k80]
+value = 0.26
+unit = "mJ"
+source = "Fig. 3D (read): colour at k = 80 N/m in the row printed as d = 18.5 mm"
+like_for_like = false
+differs = "read at the mirrored d axis (row 35.5 mm - d); a reversed d axis is a possibility the paper alone cannot decide; N = 3 is our width"
+
+[expected.etot_map_mirrored_17p0_k2100]
+value = 1.05
+unit = "mJ"
+source = "Fig. 3D (read): colour at k = 2100 N/m in the row printed as d = 18.5 mm"
+like_for_like = false
+differs = "read at the mirrored d axis (row 35.5 mm - d); a reversed d axis is a possibility the paper alone cannot decide; N = 17 is our width"
+
+[expected.etot_map_mirrored_17p5_k80]
+value = 0.2
+unit = "mJ"
+source = "Fig. 3D (read): colour at k = 80 N/m in the row printed as d = 18.0 mm"
+like_for_like = false
+differs = "read at the mirrored d axis (row 35.5 mm - d); a reversed d axis is a possibility the paper alone cannot decide; N = 3 is our width"
+
+[expected.etot_map_mirrored_17p5_k2100]
+value = 0.66
+unit = "mJ"
+source = "Fig. 3D (read): colour at k = 2100 N/m in the row printed as d = 18.0 mm"
+like_for_like = false
+differs = "read at the mirrored d axis (row 35.5 mm - d); a reversed d axis is a possibility the paper alone cannot decide; N = 17 is our width"
+
+[expected.etot_map_mirrored_18p0_k80]
+value = 0.11
+unit = "mJ"
+source = "Fig. 3D (read): colour at k = 80 N/m in the row printed as d = 17.5 mm"
+like_for_like = false
+differs = "read at the mirrored d axis (row 35.5 mm - d); a reversed d axis is a possibility the paper alone cannot decide; N = 3 is our width"
+
+[expected.etot_map_mirrored_18p0_k2100]
+value = 0.36
+unit = "mJ"
+source = "Fig. 3D (read): colour at k = 2100 N/m in the row printed as d = 17.5 mm"
+like_for_like = false
+differs = "read at the mirrored d axis (row 35.5 mm - d); a reversed d axis is a possibility the paper alone cannot decide; N = 17 is our width"
+
+[expected.etot_map_mirrored_18p5_k80]
+value = 0.03
+unit = "mJ"
+source = "Fig. 3D (read): colour at k = 80 N/m in the row printed as d = 17.0 mm"
+like_for_like = false
+differs = "read at the mirrored d axis (row 35.5 mm - d); a reversed d axis is a possibility the paper alone cannot decide; N = 3 is our width"
+
+[expected.etot_map_mirrored_18p5_k2100]
+value = 0.05
+unit = "mJ"
+source = "Fig. 3D (read): colour at k = 2100 N/m in the row printed as d = 17.0 mm"
+like_for_like = false
+differs = "read at the mirrored d axis (row 35.5 mm - d); a reversed d axis is a possibility the paper alone cannot decide; N = 17 is our width"
+
+[expected.speed_map_mirrored_17p5_k2100]
+value = 15.59
+unit = "m/s"
+source = "Fig. 3B (read): colour at k = 2100 N/m in the row printed as d = 18.0 mm (the mirrored row of 17.5 mm)"
+like_for_like = false
+differs = "read at the mirrored d axis (a possibility the paper alone cannot decide); Fig. 3B is in m/s and the unit spacing is not stated (12.4 mm read from Fig. 1A); the chain length behind Fig. 3B is not stated (300 units here)"

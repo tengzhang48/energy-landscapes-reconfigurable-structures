@@ -1,0 +1,508 @@
+{
+ "cases": {
+  "00-01 (C open, push B)": {
+   "records": [
+    {
+     "method": "elastic band, climbing image",
+     "settings": "11 images, k = 1.0, start straight, FIRE dt 0.05, dt_max 0.5 (defaults)",
+     "seed": 0,
+     "seconds": 26.4713058472,
+     "counts": {
+      "energy": 220011,
+      "gradient": 180000,
+      "hessian": 0
+     },
+     "converged": false,
+     "iterations": 20000,
+     "max_force": 9164.585804211,
+     "message": "not converged after 20000 iterations",
+     "climbing_switched_on": false,
+     "refined": false,
+     "kind": "index-1 saddle",
+     "index": 1,
+     "distance_to_reference": 310.7235980096,
+     "success": false,
+     "newton_counts": {
+      "energy": 117,
+      "gradient": 119,
+      "hessian": 19
+     },
+     "newton_seconds": 0.0216982365,
+     "success_after_newton": false
+    },
+    {
+     "method": "elastic band, climbing image",
+     "settings": "11 images, k = 1.0, start straight, FIRE dt 8.01e-04, dt_max 1.44e-03 (stability limit)",
+     "seed": 0,
+     "seconds": 25.862156868,
+     "counts": {
+      "energy": 220011,
+      "gradient": 180000,
+      "hessian": 0
+     },
+     "converged": false,
+     "iterations": 20000,
+     "max_force": 32.2168679386,
+     "message": "not converged after 20000 iterations",
+     "climbing_switched_on": false,
+     "refined": false,
+     "kind": "index-1 saddle",
+     "index": 1,
+     "distance_to_reference": 0.6264674652,
+     "success": false,
+     "newton_counts": {
+      "energy": 533,
+      "gradient": 535,
+      "hessian": 51
+     },
+     "newton_seconds": 0.0900592804,
+     "success_after_newton": false
+    },
+    {
+     "method": "elastic band, climbing image",
+     "settings": "11 images, k = 1.0, start straight, FIRE dt 8.01e-04, dt_max 1.44e-03 (stability limit)",
+     "seed": 1,
+     "seconds": 25.7398211956,
+     "counts": {
+      "energy": 220011,
+      "gradient": 180000,
+      "hessian": 0
+     },
+     "converged": false,
+     "iterations": 20000,
+     "max_force": 32.8677312742,
+     "message": "not converged after 20000 iterations",
+     "climbing_switched_on": false,
+     "refined": false,
+     "kind": "index-1 saddle",
+     "index": 1,
+     "distance_to_reference": 0.6347943805,
+     "success": false,
+     "newton_counts": {
+      "energy": 535,
+      "gradient": 537,
+      "hessian": 51
+     },
+     "newton_seconds": 0.0774798393,
+     "success_after_newton": false
+    },
+    {
+     "method": "elastic band, climbing image",
+     "settings": "11 images, k = 1.0, start through the saddle, FIRE dt 8.01e-04, dt_max 1.44e-03 (stability limit)",
+     "seed": 0,
+     "seconds": 25.7671940327,
+     "counts": {
+      "energy": 220011,
+      "gradient": 180000,
+      "hessian": 0
+     },
+     "converged": false,
+     "iterations": 20000,
+     "max_force": 13.3525110185,
+     "message": "not converged after 20000 iterations",
+     "climbing_switched_on": false,
+     "refined": true,
+     "kind": "index-1 saddle",
+     "index": 1,
+     "distance_to_reference": 0.0,
+     "success": false,
+     "newton_counts": {
+      "energy": 189,
+      "gradient": 191,
+      "hessian": 39
+     },
+     "newton_seconds": 0.0366783142,
+     "success_after_newton": true
+    },
+    {
+     "method": "elastic band, climbing image, scaled coordinates",
+     "settings": "11 images, k = 1.0, straight start, z = C (x - x_a) with H(x_a) = C^T C, FIRE dt 0.029, tolerances 1e-3 and 0.05 of the largest starting force (2.77e+03)",
+     "seed": 0,
+     "seconds": 7.4330000877,
+     "counts": {
+      "energy": 56617,
+      "gradient": 46332,
+      "hessian": 0
+     },
+     "converged": true,
+     "iterations": 5147,
+     "max_force": 2.7667604484,
+     "message": "",
+     "climbing_switched_on": true,
+     "largest_scaled_eigenvalue": 1200.3792516654,
+     "refined": true,
+     "kind": "index-1 saddle",
+     "index": 1,
+     "distance_to_reference": 0.0,
+     "success": true,
+     "newton_counts": {
+      "energy": 10,
+      "gradient": 12,
+      "hessian": 10
+     },
+     "newton_seconds": 0.0048086643,
+     "success_after_newton": true
+    }
+   ]
+  },
+  "01-11 (C open, push A)": {
+   "records": [
+    {
+     "method": "elastic band, climbing image",
+     "settings": "11 images, k = 1.0, start straight, FIRE dt 0.05, dt_max 0.5 (defaults)",
+     "seed": 0,
+     "seconds": 26.2748634815,
+     "counts": {
+      "energy": 220011,
+      "gradient": 180000,
+      "hessian": 0
+     },
+     "converged": false,
+     "iterations": 20000,
+     "max_force": 8922.64801014,
+     "message": "not converged after 20000 iterations",
+     "climbing_switched_on": false,
+     "refined": false,
+     "kind": "minimum",
+     "index": 0,
+     "distance_to_reference": 423.5901434819,
+     "success": false,
+     "newton_counts": {
+      "energy": 82,
+      "gradient": 84,
+      "hessian": 9
+     },
+     "newton_seconds": 0.0125727654,
+     "success_after_newton": false
+    },
+    {
+     "method": "elastic band, climbing image",
+     "settings": "11 images, k = 1.0, start straight, FIRE dt 7.72e-04, dt_max 1.39e-03 (stability limit)",
+     "seed": 0,
+     "seconds": 25.799980402,
+     "counts": {
+      "energy": 220011,
+      "gradient": 180000,
+      "hessian": 0
+     },
+     "converged": false,
+     "iterations": 20000,
+     "max_force": 35.9570891957,
+     "message": "not converged after 20000 iterations",
+     "climbing_switched_on": false,
+     "refined": true,
+     "kind": "index-1 saddle",
+     "index": 1,
+     "distance_to_reference": 0.0,
+     "success": false,
+     "newton_counts": {
+      "energy": 35,
+      "gradient": 37,
+      "hessian": 13
+     },
+     "newton_seconds": 0.0080087185,
+     "success_after_newton": true
+    },
+    {
+     "method": "elastic band, climbing image",
+     "settings": "11 images, k = 1.0, start straight, FIRE dt 7.72e-04, dt_max 1.39e-03 (stability limit)",
+     "seed": 1,
+     "seconds": 25.7709002495,
+     "counts": {
+      "energy": 220011,
+      "gradient": 180000,
+      "hessian": 0
+     },
+     "converged": false,
+     "iterations": 20000,
+     "max_force": 33.5588823125,
+     "message": "not converged after 20000 iterations",
+     "climbing_switched_on": false,
+     "refined": true,
+     "kind": "index-1 saddle",
+     "index": 1,
+     "distance_to_reference": 0.0,
+     "success": false,
+     "newton_counts": {
+      "energy": 212,
+      "gradient": 214,
+      "hessian": 43
+     },
+     "newton_seconds": 0.0369796753,
+     "success_after_newton": true
+    },
+    {
+     "method": "elastic band, climbing image",
+     "settings": "11 images, k = 1.0, start through the saddle, FIRE dt 7.72e-04, dt_max 1.39e-03 (stability limit)",
+     "seed": 0,
+     "seconds": 26.1036019325,
+     "counts": {
+      "energy": 220011,
+      "gradient": 180000,
+      "hessian": 0
+     },
+     "converged": false,
+     "iterations": 20000,
+     "max_force": 2.9846142921,
+     "message": "not converged after 20000 iterations",
+     "climbing_switched_on": false,
+     "refined": false,
+     "kind": "index-1 saddle",
+     "index": 1,
+     "distance_to_reference": 0.0451592581,
+     "success": false,
+     "newton_counts": {
+      "energy": 358,
+      "gradient": 360,
+      "hessian": 51
+     },
+     "newton_seconds": 0.0720639229,
+     "success_after_newton": false
+    },
+    {
+     "method": "elastic band, climbing image, scaled coordinates",
+     "settings": "11 images, k = 1.0, straight start, z = C (x - x_a) with H(x_a) = C^T C, FIRE dt 0.037, tolerances 1e-3 and 0.05 of the largest starting force (1.45e+03)",
+     "seed": 0,
+     "seconds": 3.1048977375,
+     "counts": {
+      "energy": 23397,
+      "gradient": 19152,
+      "hessian": 0
+     },
+     "converged": true,
+     "iterations": 2127,
+     "max_force": 1.4429122101,
+     "message": "",
+     "climbing_switched_on": true,
+     "largest_scaled_eigenvalue": 748.114582655,
+     "refined": true,
+     "kind": "index-1 saddle",
+     "index": 1,
+     "distance_to_reference": 0.0,
+     "success": true,
+     "newton_counts": {
+      "energy": 6,
+      "gradient": 8,
+      "hessian": 7
+     },
+     "newton_seconds": 0.0029466152,
+     "success_after_newton": true
+    }
+   ]
+  },
+  "10-11 (C closed, push B)": {
+   "records": [
+    {
+     "method": "elastic band, climbing image",
+     "settings": "11 images, k = 1.0, start straight, FIRE dt 0.05, dt_max 0.5 (defaults)",
+     "seed": 0,
+     "seconds": 26.610622406,
+     "counts": {
+      "energy": 220011,
+      "gradient": 180000,
+      "hessian": 0
+     },
+     "converged": false,
+     "iterations": 20000,
+     "max_force": 7365.2771706558,
+     "message": "not converged after 20000 iterations",
+     "climbing_switched_on": false,
+     "refined": false,
+     "kind": "index-1 saddle",
+     "index": 1,
+     "distance_to_reference": 375.5723210396,
+     "success": false,
+     "newton_counts": {
+      "energy": 128,
+      "gradient": 130,
+      "hessian": 10
+     },
+     "newton_seconds": 0.0189666748,
+     "success_after_newton": false
+    },
+    {
+     "method": "elastic band, climbing image",
+     "settings": "11 images, k = 1.0, start straight, FIRE dt 7.66e-04, dt_max 1.38e-03 (stability limit)",
+     "seed": 0,
+     "seconds": 25.840587616,
+     "counts": {
+      "energy": 220011,
+      "gradient": 180000,
+      "hessian": 0
+     },
+     "converged": false,
+     "iterations": 20000,
+     "max_force": 0.3789293911,
+     "message": "not converged after 20000 iterations",
+     "climbing_switched_on": false,
+     "refined": true,
+     "kind": "index-1 saddle",
+     "index": 1,
+     "distance_to_reference": 0.0,
+     "success": false,
+     "newton_counts": {
+      "energy": 43,
+      "gradient": 45,
+      "hessian": 15
+     },
+     "newton_seconds": 0.0088531971,
+     "success_after_newton": true
+    },
+    {
+     "method": "elastic band, climbing image",
+     "settings": "11 images, k = 1.0, start straight, FIRE dt 7.66e-04, dt_max 1.38e-03 (stability limit)",
+     "seed": 1,
+     "seconds": 25.951417923,
+     "counts": {
+      "energy": 220011,
+      "gradient": 180000,
+      "hessian": 0
+     },
+     "converged": false,
+     "iterations": 20000,
+     "max_force": 0.8084273245,
+     "message": "not converged after 20000 iterations",
+     "climbing_switched_on": false,
+     "refined": true,
+     "kind": "index-1 saddle",
+     "index": 1,
+     "distance_to_reference": 0.0,
+     "success": false,
+     "newton_counts": {
+      "energy": 39,
+      "gradient": 41,
+      "hessian": 14
+     },
+     "newton_seconds": 0.0079779625,
+     "success_after_newton": true
+    },
+    {
+     "method": "elastic band, climbing image",
+     "settings": "11 images, k = 1.0, start through the saddle, FIRE dt 7.66e-04, dt_max 1.38e-03 (stability limit)",
+     "seed": 0,
+     "seconds": 26.0860140324,
+     "counts": {
+      "energy": 220011,
+      "gradient": 180000,
+      "hessian": 0
+     },
+     "converged": false,
+     "iterations": 20000,
+     "max_force": 0.1491169449,
+     "message": "not converged after 20000 iterations",
+     "climbing_switched_on": false,
+     "refined": true,
+     "kind": "index-1 saddle",
+     "index": 1,
+     "distance_to_reference": 0.0,
+     "success": false,
+     "newton_counts": {
+      "energy": 35,
+      "gradient": 37,
+      "hessian": 13
+     },
+     "newton_seconds": 0.0100493431,
+     "success_after_newton": true
+    },
+    {
+     "method": "elastic band, climbing image, scaled coordinates",
+     "settings": "11 images, k = 1.0, straight start, z = C (x - x_a) with H(x_a) = C^T C, FIRE dt 0.025, tolerances 1e-3 and 0.05 of the largest starting force (4.31e+03)",
+     "seed": 0,
+     "seconds": 7.95723176,
+     "counts": {
+      "energy": 59829,
+      "gradient": 48960,
+      "hessian": 0
+     },
+     "converged": true,
+     "iterations": 5439,
+     "max_force": 4.2985994874,
+     "message": "",
+     "climbing_switched_on": true,
+     "largest_scaled_eigenvalue": 1596.9991379175,
+     "refined": true,
+     "kind": "index-1 saddle",
+     "index": 1,
+     "distance_to_reference": 0.0,
+     "success": true,
+     "newton_counts": {
+      "energy": 5,
+      "gradient": 7,
+      "hessian": 6
+     },
+     "newton_seconds": 0.0024864674,
+     "success_after_newton": true
+    }
+   ]
+  }
+ },
+ "minima_newton": [
+  {
+   "method": "trust-region Newton (trust-exact) from random starts, Newton polish",
+   "seed": 0,
+   "starts": 40,
+   "reached_minimum": 40,
+   "shapes_found": {
+    "000": 10,
+    "001": 4,
+    "010": 8,
+    "011": 5,
+    "101": 4,
+    "110": 7,
+    "111": 2
+   },
+   "all_7_found": true,
+   "seconds": 2.7433822155,
+   "counts": {
+    "energy": 939,
+    "gradient": 888,
+    "hessian": 979
+   }
+  },
+  {
+   "method": "trust-region Newton (trust-exact) from random starts, Newton polish",
+   "seed": 1,
+   "starts": 40,
+   "reached_minimum": 40,
+   "shapes_found": {
+    "000": 16,
+    "001": 5,
+    "010": 3,
+    "011": 3,
+    "101": 8,
+    "110": 3,
+    "111": 2
+   },
+   "all_7_found": true,
+   "seconds": 0.9048986435,
+   "counts": {
+    "energy": 1036,
+    "gradient": 977,
+    "hessian": 1076
+   }
+  },
+  {
+   "method": "trust-region Newton (trust-exact) from random starts, Newton polish",
+   "seed": 2,
+   "starts": 40,
+   "reached_minimum": 40,
+   "shapes_found": {
+    "000": 14,
+    "001": 6,
+    "010": 7,
+    "011": 5,
+    "101": 5,
+    "110": 2,
+    "111": 1
+   },
+   "all_7_found": true,
+   "seconds": 0.7289502621,
+   "counts": {
+    "energy": 879,
+    "gradient": 860,
+    "hessian": 919
+   }
+  }
+ ],
+ "seconds": 372.4090554714
+}

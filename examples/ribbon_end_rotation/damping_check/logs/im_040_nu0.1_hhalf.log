@@ -1,0 +1,13 @@
+t 0.500  E-Emin 2.8526  xi -0.1613  wall 59 s
+t 1.000  E-Emin 2.7861  xi -0.0631  wall 124 s
+t 1.500  E-Emin 2.6778  xi -0.0887  wall 209 s
+t 2.000  E-Emin 2.5578  xi -0.0424  wall 333 s
+t 2.500  E-Emin 2.3706  xi +0.2323  wall 468 s
+t 3.000  E-Emin 2.1754  xi +0.1516  wall 631 s
+t 3.500  E-Emin 1.9781  xi +0.1646  wall 805 s
+t 4.000  E-Emin 1.8004  xi +0.2225  wall 987 s
+t 4.500  E-Emin 1.6214  xi +0.2334  wall 1163 s
+t 5.000  E-Emin 1.4592  xi +0.1695  wall 1271 s
+t 5.500  E-Emin 1.2955  xi +0.1825  wall 1347 s
+t 6.000  E-Emin 1.1407  xi +0.1731  wall 1464 s
+done {"tag": "im_040_nu0.1_hhalf", "dL": 0.4, "nu": 0.1, "scheme": "im", "h": 5e-05, "t_end": 6.0, "inertia": 1.0, "alpha": 0.165881005994682, "dW": 0.4, "E_min": 36.864249822148494, "E_s2": 38.5567177083281, "E_min_c1": 36.8665945769918, "E_s2_c1": 38.56742997226799, "E_fold": 39.70396102949797, "saddle_eig": [-228.46220512501247, 1384.600569960579], "n_halvings": 0, "wall": 1464.3964512348175}

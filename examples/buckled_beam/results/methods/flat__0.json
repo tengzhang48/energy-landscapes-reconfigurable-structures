@@ -1,0 +1,115 @@
+{
+ "method": "BITSS",
+ "params": {
+  "f": 0.05,
+  "alpha": 10.0,
+  "eb": "max"
+ },
+ "rows": [
+  {
+   "rounds": 59,
+   "inner_failures": 177,
+   "final_target": 7.533635120272393,
+   "final_distance": 7.720355082677682,
+   "E1": 0.02040127973524299,
+   "E2": 0.020401282001351613,
+   "raw_energy": 0.020430411584851045,
+   "raw_distance_to_T": 0.07199885998033187,
+   "newton_steps": 3,
+   "energy": 0.020428940992708,
+   "index": 1,
+   "y_c": 0.0979520665197394,
+   "reached": "T",
+   "distance_to_reached": 1.5956675160177095e-12,
+   "seed": 0,
+   "gradient_evaluations": 113006,
+   "wall_seconds": 37.149577379226685,
+   "repeat_distance": 0.0
+  },
+  {
+   "rounds": 59,
+   "inner_failures": 177,
+   "final_target": 7.574278004407026,
+   "final_distance": 7.655323840616318,
+   "E1": 0.020401747830169886,
+   "E2": 0.020401731921716414,
+   "raw_energy": 0.02043040051010992,
+   "raw_distance_to_T": 0.07794622694708403,
+   "newton_steps": 3,
+   "energy": 0.020428940992708082,
+   "index": 1,
+   "y_c": 0.09795206651971115,
+   "reached": "T",
+   "distance_to_reached": 1.1719213611619605e-12,
+   "seed": 1,
+   "gradient_evaluations": 113024
+  },
+  {
+   "rounds": 59,
+   "inner_failures": 177,
+   "final_target": 7.517613684552271,
+   "final_distance": 7.893935812114403,
+   "E1": 0.020400044473239752,
+   "E2": 0.020400063614387107,
+   "raw_energy": 0.020430512017401356,
+   "raw_distance_to_T": 0.06601018947223151,
+   "newton_steps": 3,
+   "energy": 0.02042894099270721,
+   "index": 1,
+   "y_c": 0.09795206651961157,
+   "reached": "T",
+   "distance_to_reached": 6.666054161860868e-13,
+   "seed": 2,
+   "gradient_evaluations": 112962
+  },
+  {
+   "rounds": 59,
+   "inner_failures": 177,
+   "final_target": 7.473104915381825,
+   "final_distance": 7.905691089949114,
+   "E1": 0.020531505544010946,
+   "E2": 0.02053150637299596,
+   "raw_energy": 0.020562396599620253,
+   "raw_distance_to_T": 70.35090981900808,
+   "newton_steps": 3,
+   "energy": 0.02056079508181492,
+   "index": 1,
+   "y_c": -0.09830069094571899,
+   "reached": "T_mirror",
+   "distance_to_reached": 1.5556889360688897e-12,
+   "seed": 3,
+   "gradient_evaluations": 113036
+  },
+  {
+   "rounds": 59,
+   "inner_failures": 177,
+   "final_target": 7.574356644228593,
+   "final_distance": 7.84853981815156,
+   "E1": 0.020400373282713654,
+   "E2": 0.020400370286128053,
+   "raw_energy": 0.02043049868177457,
+   "raw_distance_to_T": 0.07152348899915399,
+   "newton_steps": 3,
+   "energy": 0.020428940992708578,
+   "index": 1,
+   "y_c": 0.0979520665196027,
+   "reached": "T",
+   "distance_to_reached": 5.216226019763353e-13,
+   "seed": 4,
+   "gradient_evaluations": 113004
+  }
+ ],
+ "summary": {
+  "success": "4/5",
+  "reached_otherwise": [
+   "T_mirror"
+  ],
+  "evaluations_median": 113006.0,
+  "evaluations_range": [
+   112962,
+   113036
+  ],
+  "wall_seconds_seed0": 37.149577379226685
+ },
+ "device": "cpu"
+}

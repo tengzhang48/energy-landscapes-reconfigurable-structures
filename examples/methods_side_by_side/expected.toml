@@ -1,0 +1,13 @@
+# Values this comparison checks, with their sources.
+#
+# The truss at h = 3.0 is the exercise of examples/von_mises_truss/README.md (computed in this repository).
+# Wan et al. (2024) use the truss only at h = 3.5; their example of very unequal barriers is a buckled beam
+# (their Fig. 6: barriers 0.0566 and 0.0079 mJ; BITSS fails with alpha = 10 and works with alpha = 20).
+
+[truss_h3]
+source = "examples/von_mises_truss/README.md, exercise at h = 3.0"
+barrier_S2 = 0.00177
+tol_barrier = 0.000005          # half a unit in the last printed digit
+ratio = 56.0                    # "about 56 times smaller than the barrier out of S1"
+tol_ratio = 0.5
+basis = "rounding of the value printed in the truss example; computed in this repository, no published value"

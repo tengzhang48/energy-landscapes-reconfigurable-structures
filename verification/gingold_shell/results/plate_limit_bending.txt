@@ -1,0 +1,18 @@
+# bending patch test, regular 24x24 lattice, |kappa| = 1e-03
+case                  nu     w lattice       w plate    rel err
+cylinder            0.30  5.723304e-12  5.723443e-12   2.43e-05
+cylinder 17 deg     0.30  5.723295e-12  5.723443e-12   2.58e-05
+sphere              0.30  1.488036e-11  1.488095e-11   3.99e-05
+saddle              0.30  8.012500e-12  8.012821e-12   4.00e-05
+twist               0.30  8.012500e-12  8.012821e-12   4.00e-05
+random              0.30  3.834627e-12  3.834707e-12   2.09e-05
+cylinder            0.45  6.530663e-12  6.530825e-12   2.48e-05
+cylinder 17 deg     0.45  6.530656e-12  6.530825e-12   2.60e-05
+sphere              0.45  1.893864e-11  1.893939e-11   3.99e-05
+saddle              0.45  7.183621e-12  7.183908e-12   4.00e-05
+twist               0.45  7.183621e-12  7.183908e-12   4.00e-05
+random              0.45  3.787798e-12  3.787879e-12   2.15e-05
+
+# bending constants fitted back out of the lattice (nu in -> D/D_of, nu fitted)
+nu in 0.3: D_fit/D = 0.999976, nu fitted = +0.299980
+nu in 0.45: D_fit/D = 0.999975, nu fitted = +0.449978

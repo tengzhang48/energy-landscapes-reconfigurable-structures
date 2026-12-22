@@ -1,0 +1,777 @@
+{
+ "case": {
+  "design": "III-C",
+  "kappa": 1e-06,
+  "rho": 1000.0,
+  "n_unknowns": 66,
+  "E_ts": 7.361868587191136e-05,
+  "E_line": 75.39964129151682,
+  "E_rigid_facet_path_max": 0.00458774498250131,
+  "neb_dt": 0.0059405576872396055
+ },
+ "records": [
+  {
+   "method": "Newton from the volume path at p = 0 (route of run.py)",
+   "success": true,
+   "seconds": 0.009157657623291016,
+   "counts": {
+    "energy": 7,
+    "gradient": 8,
+    "hessian": 6,
+    "jax_energy": 0,
+    "jax_derivative": 0,
+    "energy_only": 7,
+    "equivalent": 404
+   },
+   "start_from": "volume path",
+   "start_counts": {
+    "equivalent": 130589,
+    "energy_only": 116
+   },
+   "total_equivalent": 130993,
+   "E": 7.361868587191136e-05,
+   "grad": 4.153189986176909e-12,
+   "index": 1,
+   "cause": "",
+   "start": "volume path, p = 0"
+  },
+  {
+   "method": "Newton from the top of the straight segment",
+   "success": false,
+   "seconds": 0.40593457221984863,
+   "counts": {
+    "energy": 660,
+    "gradient": 661,
+    "hessian": 100,
+    "jax_energy": 0,
+    "jax_derivative": 0,
+    "energy_only": 660,
+    "equivalent": 7261
+   },
+   "start_from": "both minima and 201 energies on the straight segment",
+   "start_counts": {
+    "equivalent": 9007,
+    "energy_only": 9138
+   },
+   "total_equivalent": 16268,
+   "E": 0.00019524285757262396,
+   "grad": 0.07478657476227818,
+   "index": 0,
+   "cause": "not stationary (|grad| = 7.48e-02)",
+   "start": "straight segment"
+  },
+  {
+   "method": "Newton from the top of the rigid-facet path",
+   "success": false,
+   "seconds": 0.6530029773712158,
+   "counts": {
+    "energy": 1002,
+    "gradient": 1003,
+    "hessian": 100,
+    "jax_energy": 0,
+    "jax_derivative": 0,
+    "energy_only": 1002,
+    "equivalent": 7603
+   },
+   "start_from": "both minima and 201 energies on the rigid-facet path",
+   "start_counts": {
+    "equivalent": 9007,
+    "energy_only": 9138
+   },
+   "total_equivalent": 16610,
+   "E": 0.0031938899955042794,
+   "grad": 0.06486540410788558,
+   "index": 0,
+   "cause": "not stationary (|grad| = 6.49e-02)",
+   "start": "rigid-facet path"
+  },
+  {
+   "method": "BITSS from the two minima, alpha = 10",
+   "success": false,
+   "seconds": 33.49124312400818,
+   "counts": {
+    "energy": 64199,
+    "gradient": 61110,
+    "hessian": 7,
+    "jax_energy": 0,
+    "jax_derivative": 0,
+    "energy_only": 64199,
+    "equivalent": 61572
+   },
+   "start_from": "both minima",
+   "start_counts": {
+    "equivalent": 9007,
+    "energy_only": 8937
+   },
+   "total_equivalent": 70579,
+   "E": 1.2536946121749135e-23,
+   "grad": 3.135661869472461e-10,
+   "index": 0,
+   "cause": "index 0, E = 1.2537e-23",
+   "start": "minima",
+   "refined": true,
+   "rounds": 20,
+   "alpha": 10.0,
+   "energy_scale": 75.39963680392127
+  },
+  {
+   "method": "BITSS from the two minima, alpha = 25",
+   "success": false,
+   "seconds": 39.48971891403198,
+   "counts": {
+    "energy": 73029,
+    "gradient": 69519,
+    "hessian": 3,
+    "jax_energy": 0,
+    "jax_derivative": 0,
+    "energy_only": 73029,
+    "equivalent": 69717
+   },
+   "start_from": "both minima",
+   "start_counts": {
+    "equivalent": 9007,
+    "energy_only": 8937
+   },
+   "total_equivalent": 78724,
+   "E": 3.4764421523260037e-22,
+   "grad": 1.914567046232642e-09,
+   "index": 0,
+   "cause": "not stationary (|grad| = 1.91e-09)",
+   "start": "minima",
+   "refined": true,
+   "rounds": 20,
+   "alpha": 25.0,
+   "energy_scale": 75.39963680392127
+  },
+  {
+   "method": "BITSS from perturbed minima, seed 1",
+   "success": false,
+   "seconds": 43.43295073509216,
+   "counts": {
+    "energy": 80102,
+    "gradient": 76682,
+    "hessian": 5,
+    "jax_energy": 0,
+    "jax_derivative": 0,
+    "energy_only": 80102,
+    "equivalent": 77012
+   },
+   "start_from": "both minima",
+   "start_counts": {
+    "equivalent": 9007,
+    "energy_only": 8937
+   },
+   "total_equivalent": 86019,
+   "E": 1.6469513747877492e-21,
+   "grad": 3.3335633838207683e-09,
+   "index": 0,
+   "cause": "not stationary (|grad| = 3.33e-09)",
+   "start": "perturbed minima 1",
+   "refined": true,
+   "rounds": 20,
+   "alpha": 10.0,
+   "energy_scale": 65.72133090170256
+  },
+  {
+   "method": "BITSS from perturbed minima, seed 2",
+   "success": false,
+   "seconds": 35.3228075504303,
+   "counts": {
+    "energy": 61579,
+    "gradient": 58044,
+    "hessian": 4,
+    "jax_energy": 0,
+    "jax_derivative": 0,
+    "energy_only": 61579,
+    "equivalent": 58308
+   },
+   "start_from": "both minima",
+   "start_counts": {
+    "equivalent": 9007,
+    "energy_only": 8937
+   },
+   "total_equivalent": 67315,
+   "E": 2.649537614508219e-25,
+   "grad": 3.27341609012644e-11,
+   "index": 0,
+   "cause": "index 0, E = 2.6495e-25",
+   "start": "perturbed minima 2",
+   "refined": true,
+   "rounds": 20,
+   "alpha": 10.0,
+   "energy_scale": 75.78485788301435
+  },
+  {
+   "method": "BITSS from perturbed minima, seed 3",
+   "success": false,
+   "seconds": 42.24372577667236,
+   "counts": {
+    "energy": 84832,
+    "gradient": 81506,
+    "hessian": 50,
+    "jax_energy": 0,
+    "jax_derivative": 0,
+    "energy_only": 84832,
+    "equivalent": 84806
+   },
+   "start_from": "both minima",
+   "start_counts": {
+    "equivalent": 9007,
+    "energy_only": 8937
+   },
+   "total_equivalent": 93813,
+   "E": 1.326373481980818e-10,
+   "grad": 0.0005629995659368426,
+   "index": 1,
+   "cause": "not stationary (|grad| = 5.63e-04)",
+   "start": "perturbed minima 3",
+   "refined": false,
+   "rounds": 20,
+   "alpha": 10.0,
+   "energy_scale": 66.12291951176293
+  },
+  {
+   "method": "BITSS from volume-path states at V/Vc = 0.70 and 0.90",
+   "success": false,
+   "seconds": 53.444580078125,
+   "counts": {
+    "energy": 99312,
+    "gradient": 95626,
+    "hessian": 2,
+    "jax_energy": 0,
+    "jax_derivative": 0,
+    "energy_only": 99312,
+    "equivalent": 95758
+   },
+   "start_from": "volume path",
+   "start_counts": {
+    "equivalent": 130589,
+    "energy_only": 116
+   },
+   "total_equivalent": 226347,
+   "E": 8.975191063016133e-06,
+   "grad": 9.275460546141396e-13,
+   "index": 0,
+   "cause": "index 0, E = 8.9752e-06",
+   "start": "volume path 0.70/0.90",
+   "refined": true,
+   "rounds": 20,
+   "alpha": 10.0,
+   "energy_scale": 0.2646221056671367
+  },
+  {
+   "method": "NEB-CI from the straight segment",
+   "success": false,
+   "seconds": 129.71397590637207,
+   "counts": {
+    "energy": 260588,
+    "gradient": 220576,
+    "hessian": 50,
+    "jax_energy": 0,
+    "jax_derivative": 0,
+    "energy_only": 260588,
+    "equivalent": 223876
+   },
+   "start_from": "both minima",
+   "start_counts": {
+    "equivalent": 9007,
+    "energy_only": 8937
+   },
+   "total_equivalent": 232883,
+   "E": 0.00030658426843012854,
+   "grad": 0.005171446276928279,
+   "index": 1,
+   "cause": "not stationary (|grad| = 5.17e-03)",
+   "start": "straight",
+   "converged": false,
+   "iterations": 20000,
+   "max_force": 0.0043822587159605825,
+   "newton_after": false,
+   "message": "not converged after 20000 iterations"
+  },
+  {
+   "method": "NEB-CI from the rigid-facet path",
+   "success": false,
+   "seconds": 129.13806056976318,
+   "counts": {
+    "energy": 260550,
+    "gradient": 220538,
+    "hessian": 50,
+    "jax_energy": 0,
+    "jax_derivative": 0,
+    "energy_only": 260550,
+    "equivalent": 223838
+   },
+   "start_from": "both minima",
+   "start_counts": {
+    "equivalent": 9007,
+    "energy_only": 8937
+   },
+   "total_equivalent": 232845,
+   "E": 0.000281112839829886,
+   "grad": 0.007976141984446553,
+   "index": 1,
+   "cause": "not stationary (|grad| = 7.98e-03)",
+   "start": "rigid-facet path",
+   "converged": false,
+   "iterations": 20000,
+   "max_force": 0.010057856386322563,
+   "newton_after": false,
+   "message": "not converged after 20000 iterations"
+  },
+  {
+   "method": "NEB-CI from the perturbed rigid-facet path, seed 1",
+   "success": false,
+   "seconds": 137.21149134635925,
+   "counts": {
+    "energy": 260549,
+    "gradient": 220537,
+    "hessian": 50,
+    "jax_energy": 0,
+    "jax_derivative": 0,
+    "energy_only": 260549,
+    "equivalent": 223837
+   },
+   "start_from": "both minima",
+   "start_counts": {
+    "equivalent": 9007,
+    "energy_only": 8937
+   },
+   "total_equivalent": 232844,
+   "E": 0.0002954519524875438,
+   "grad": 0.004591931630316522,
+   "index": 1,
+   "cause": "not stationary (|grad| = 4.59e-03)",
+   "start": "perturbed 1",
+   "converged": false,
+   "iterations": 20000,
+   "max_force": 0.004606937220656363,
+   "newton_after": false,
+   "message": "not converged after 20000 iterations"
+  },
+  {
+   "method": "NEB-CI from the perturbed rigid-facet path, seed 2",
+   "success": false,
+   "seconds": 132.46032238006592,
+   "counts": {
+    "energy": 260552,
+    "gradient": 220540,
+    "hessian": 50,
+    "jax_energy": 0,
+    "jax_derivative": 0,
+    "energy_only": 260552,
+    "equivalent": 223840
+   },
+   "start_from": "both minima",
+   "start_counts": {
+    "equivalent": 9007,
+    "energy_only": 8937
+   },
+   "total_equivalent": 232847,
+   "E": 0.0002794333330825889,
+   "grad": 0.004671050833215609,
+   "index": 1,
+   "cause": "not stationary (|grad| = 4.67e-03)",
+   "start": "perturbed 2",
+   "converged": false,
+   "iterations": 20000,
+   "max_force": 0.005390031318480102,
+   "newton_after": false,
+   "message": "not converged after 20000 iterations"
+  },
+  {
+   "method": "string (30 x 100 steps) + climb + Newton, straight start",
+   "success": true,
+   "seconds": 76.92157626152039,
+   "counts": {
+    "energy": 7,
+    "gradient": 8,
+    "hessian": 4,
+    "jax_energy": 398,
+    "jax_derivative": 230411,
+    "energy_only": 405,
+    "equivalent": 230683
+   },
+   "start_from": "both minima",
+   "start_counts": {
+    "equivalent": 9007,
+    "energy_only": 8937
+   },
+   "total_equivalent": 239690,
+   "E": 7.361868587191137e-05,
+   "grad": 7.579231763790798e-13,
+   "index": 1,
+   "cause": "",
+   "start": "straight",
+   "highest_image": 11,
+   "string_E_max": 0.00016684102544052936,
+   "climb_iterations": 7726,
+   "climb_status": "converged: largest gradient component below gtol",
+   "newton_after": true,
+   "lam_after_climb": -0.0008470493258294185
+  },
+  {
+   "method": "string (30 x 100 steps) + climb + Newton, rigid-facet start",
+   "success": true,
+   "seconds": 69.43313455581665,
+   "counts": {
+    "energy": 16,
+    "gradient": 17,
+    "hessian": 7,
+    "jax_energy": 391,
+    "jax_derivative": 257540,
+    "energy_only": 407,
+    "equivalent": 258019
+   },
+   "start_from": "both minima",
+   "start_counts": {
+    "equivalent": 9007,
+    "energy_only": 8937
+   },
+   "total_equivalent": 267026,
+   "E": 7.361868587191166e-05,
+   "grad": 7.350109561078055e-13,
+   "index": 1,
+   "cause": "",
+   "start": "rigid-facet path",
+   "highest_image": 7,
+   "string_E_max": 9.442170926976966e-05,
+   "climb_iterations": 7950,
+   "climb_status": "converged: largest gradient component below gtol",
+   "newton_after": true,
+   "lam_after_climb": -0.0008469626367886497
+  },
+  {
+   "method": "string + climb + Newton, perturbed rigid-facet start, seed 1",
+   "success": true,
+   "seconds": 79.31301736831665,
+   "counts": {
+    "energy": 4,
+    "gradient": 5,
+    "hessian": 3,
+    "jax_energy": 402,
+    "jax_derivative": 288186,
+    "energy_only": 406,
+    "equivalent": 288389
+   },
+   "start_from": "both minima",
+   "start_counts": {
+    "equivalent": 9007,
+    "energy_only": 8937
+   },
+   "total_equivalent": 297396,
+   "E": 7.361868587191104e-05,
+   "grad": 5.717225089450428e-13,
+   "index": 1,
+   "cause": "",
+   "start": "perturbed 1",
+   "highest_image": 5,
+   "string_E_max": 0.0002162877010726268,
+   "climb_iterations": 9424,
+   "climb_status": "converged: largest gradient component below gtol",
+   "newton_after": true,
+   "lam_after_climb": -0.0008470975595116006
+  },
+  {
+   "method": "string + climb + Newton, perturbed rigid-facet start, seed 2",
+   "success": true,
+   "seconds": 80.4255621433258,
+   "counts": {
+    "energy": 4,
+    "gradient": 5,
+    "hessian": 3,
+    "jax_energy": 389,
+    "jax_derivative": 294304,
+    "energy_only": 393,
+    "equivalent": 294507
+   },
+   "start_from": "both minima",
+   "start_counts": {
+    "equivalent": 9007,
+    "energy_only": 8937
+   },
+   "total_equivalent": 303514,
+   "E": 7.361868587191135e-05,
+   "grad": 6.250436269629558e-13,
+   "index": 1,
+   "cause": "",
+   "start": "perturbed 2",
+   "highest_image": 11,
+   "string_E_max": 0.0002770637027036741,
+   "climb_iterations": 9412,
+   "climb_status": "converged: largest gradient component below gtol",
+   "newton_after": true,
+   "lam_after_climb": -0.0008470161557707968
+  },
+  {
+   "method": "climb along the softest mode from the expanded minimum, seed 1",
+   "success": true,
+   "seconds": 54.18055820465088,
+   "counts": {
+    "energy": 2,
+    "gradient": 3,
+    "hessian": 2,
+    "jax_energy": 0,
+    "jax_derivative": 194971,
+    "energy_only": 2,
+    "equivalent": 195106
+   },
+   "start_from": "expanded minimum",
+   "start_counts": {
+    "equivalent": 9003,
+    "energy_only": 8934
+   },
+   "total_equivalent": 204109,
+   "E": 7.36186858719114e-05,
+   "grad": 5.803366668325396e-13,
+   "index": 1,
+   "cause": "",
+   "start": "expanded 1",
+   "climb_gtol": 1e-07,
+   "climb_iterations": 9544,
+   "climb_status": "converged: largest gradient component below gtol",
+   "newton_after": true,
+   "lam_after_climb": -0.0008470865181346579
+  },
+  {
+   "method": "climb along the softest mode from the flat minimum, seed 1",
+   "success": false,
+   "seconds": 5.6554179191589355,
+   "counts": {
+    "energy": 688,
+    "gradient": 689,
+    "hessian": 50,
+    "jax_energy": 0,
+    "jax_derivative": 19124,
+    "energy_only": 688,
+    "equivalent": 23113
+   },
+   "start_from": "flat minimum",
+   "start_counts": {
+    "equivalent": 4,
+    "energy_only": 3
+   },
+   "total_equivalent": 23117,
+   "E": 2.829436782672215e-11,
+   "grad": 2.7610437306288407e-07,
+   "index": 0,
+   "cause": "not stationary (|grad| = 2.76e-07)",
+   "start": "flat 1",
+   "climb_gtol": 1e-07,
+   "climb_iterations": 821,
+   "climb_status": "converged: largest gradient component below gtol",
+   "newton_after": false,
+   "lam_after_climb": 3.2492418287926092e-06
+  },
+  {
+   "method": "climb along the softest mode from the flat minimum, gtol 1e-10, seed 1",
+   "success": false,
+   "seconds": 124.32367587089539,
+   "counts": {
+    "energy": 791,
+    "gradient": 792,
+    "hessian": 50,
+    "jax_energy": 0,
+    "jax_derivative": 441811,
+    "energy_only": 791,
+    "equivalent": 445903
+   },
+   "start_from": "flat minimum",
+   "start_counts": {
+    "equivalent": 4,
+    "energy_only": 3
+   },
+   "total_equivalent": 445907,
+   "E": 7.060026308371729e-09,
+   "grad": 3.6268122423007554e-06,
+   "index": 0,
+   "cause": "not stationary (|grad| = 3.63e-06)",
+   "start": "flat 1",
+   "climb_gtol": 1e-10,
+   "climb_iterations": 20000,
+   "climb_status": "stopped at max_iter before convergence",
+   "newton_after": false,
+   "lam_after_climb": 5.384814419612465e-06
+  },
+  {
+   "method": "climb along the softest mode from the expanded minimum, seed 2",
+   "success": false,
+   "seconds": 78.44963932037354,
+   "counts": {
+    "energy": 2,
+    "gradient": 3,
+    "hessian": 2,
+    "jax_energy": 0,
+    "jax_derivative": 284411,
+    "energy_only": 2,
+    "equivalent": 284546
+   },
+   "start_from": "expanded minimum",
+   "start_counts": {
+    "equivalent": 9003,
+    "energy_only": 8934
+   },
+   "total_equivalent": 293549,
+   "E": 0.001916081196760695,
+   "grad": 1.1539892328139168e-12,
+   "index": 1,
+   "cause": "another saddle, E = 1.9161e-03",
+   "start": "expanded 2",
+   "climb_gtol": 1e-07,
+   "climb_iterations": 13447,
+   "climb_status": "converged: largest gradient component below gtol",
+   "newton_after": true,
+   "lam_after_climb": -0.0042047800130968005
+  },
+  {
+   "method": "climb along the softest mode from the flat minimum, seed 2",
+   "success": false,
+   "seconds": 5.201432228088379,
+   "counts": {
+    "energy": 697,
+    "gradient": 698,
+    "hessian": 50,
+    "jax_energy": 0,
+    "jax_derivative": 18226,
+    "energy_only": 697,
+    "equivalent": 22224
+   },
+   "start_from": "flat minimum",
+   "start_counts": {
+    "equivalent": 4,
+    "energy_only": 3
+   },
+   "total_equivalent": 22228,
+   "E": 7.054189370589966e-11,
+   "grad": 2.645843912366683e-07,
+   "index": 0,
+   "cause": "not stationary (|grad| = 2.65e-07)",
+   "start": "flat 2",
+   "climb_gtol": 1e-07,
+   "climb_iterations": 770,
+   "climb_status": "converged: largest gradient component below gtol",
+   "newton_after": false,
+   "lam_after_climb": 6.286658976788308e-06
+  },
+  {
+   "method": "climb along the softest mode from the flat minimum, gtol 1e-10, seed 2",
+   "success": false,
+   "seconds": 101.71674299240112,
+   "counts": {
+    "energy": 800,
+    "gradient": 801,
+    "hessian": 50,
+    "jax_energy": 0,
+    "jax_derivative": 371365,
+    "energy_only": 800,
+    "equivalent": 375466
+   },
+   "start_from": "flat minimum",
+   "start_counts": {
+    "equivalent": 4,
+    "energy_only": 3
+   },
+   "total_equivalent": 375470,
+   "E": 2.4854740124222113e-08,
+   "grad": 2.5348497388779495e-05,
+   "index": 0,
+   "cause": "not stationary (|grad| = 2.53e-05)",
+   "start": "flat 2",
+   "climb_gtol": 1e-10,
+   "climb_iterations": 20000,
+   "climb_status": "stopped at max_iter before convergence",
+   "newton_after": false,
+   "lam_after_climb": 6.757562743387379e-06
+  },
+  {
+   "method": "climb along the softest mode from the expanded minimum, seed 3",
+   "success": true,
+   "seconds": 113.20311999320984,
+   "counts": {
+    "energy": 153,
+    "gradient": 154,
+    "hessian": 32,
+    "jax_energy": 0,
+    "jax_derivative": 407654,
+    "energy_only": 153,
+    "equivalent": 409920
+   },
+   "start_from": "expanded minimum",
+   "start_counts": {
+    "equivalent": 9003,
+    "energy_only": 8934
+   },
+   "total_equivalent": 418923,
+   "E": 7.361868587191121e-05,
+   "grad": 5.051259030373625e-13,
+   "index": 1,
+   "cause": "",
+   "start": "expanded 3",
+   "climb_gtol": 1e-07,
+   "climb_iterations": 18790,
+   "climb_status": "converged: largest gradient component below gtol",
+   "newton_after": true,
+   "lam_after_climb": -0.0008473159327929608
+  },
+  {
+   "method": "climb along the softest mode from the flat minimum, seed 3",
+   "success": false,
+   "seconds": 5.857463836669922,
+   "counts": {
+    "energy": 653,
+    "gradient": 654,
+    "hessian": 50,
+    "jax_energy": 0,
+    "jax_derivative": 20098,
+    "energy_only": 653,
+    "equivalent": 24052
+   },
+   "start_from": "flat minimum",
+   "start_counts": {
+    "equivalent": 4,
+    "energy_only": 3
+   },
+   "total_equivalent": 24056,
+   "E": 1.674291989299737e-11,
+   "grad": 2.074346668214204e-07,
+   "index": 0,
+   "cause": "not stationary (|grad| = 2.07e-07)",
+   "start": "flat 3",
+   "climb_gtol": 1e-07,
+   "climb_iterations": 854,
+   "climb_status": "converged: largest gradient component below gtol",
+   "newton_after": false,
+   "lam_after_climb": 9.547586310764918e-06
+  },
+  {
+   "method": "climb along the softest mode from the flat minimum, gtol 1e-10, seed 3",
+   "success": false,
+   "seconds": 95.63005495071411,
+   "counts": {
+    "energy": 850,
+    "gradient": 851,
+    "hessian": 50,
+    "jax_energy": 0,
+    "jax_derivative": 346457,
+    "energy_only": 850,
+    "equivalent": 350608
+   },
+   "start_from": "flat minimum",
+   "start_counts": {
+    "equivalent": 4,
+    "energy_only": 3
+   },
+   "total_equivalent": 350612,
+   "E": 3.8209655806506595e-09,
+   "grad": 1.559671714407136e-05,
+   "index": 0,
+   "cause": "not stationary (|grad| = 1.56e-05)",
+   "start": "flat 3",
+   "climb_gtol": 1e-10,
+   "climb_iterations": 20000,
+   "climb_status": "stopped at max_iter before convergence",
+   "newton_after": false,
+   "lam_after_climb": 1.867987775317393e-06
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "geometry": "a",
+ "overrides": {
+  "zeta": 1000000.0,
+  "eta": 10000.0
+ },
+ "error": "C closed AB: continuation of the load on B failed: no convergence with step 5.1e-08 < ds_min at point 1575; C closed BA: continuation of the load on A failed: no convergence with step 8.6e-08 < ds_min at point 1348",
+ "final_states": {
+  "C_open_AB": "010",
+  "C_open_BA": "110",
+  "C_closed_AB": "undetermined",
+  "C_closed_BA": "undetermined"
+ }
+}

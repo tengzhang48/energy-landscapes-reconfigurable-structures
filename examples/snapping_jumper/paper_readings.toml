@@ -1,0 +1,86 @@
+# Readings of the paper's figures used in the actuator note (README, Part 1) and in SETUP.md. Pages rendered at
+# 600 dpi; axes from the tick marks; a curve is read at the centre of its line. "reader": this example, or the
+# independent review of 12 November (marked "review") where it was not re-read here. printed_* are numbers printed in
+# the text, not readings. studies/tables.py (paper_readings_table) prints the differences of this example's stored
+# results from these values.
+
+[source]
+paper = "B. Gorissen, D. Melancon, N. Vasios, M. Torbati, K. Bertoldi, Sci. Robot. 5, eabb1967 (2020)"
+
+[printed]                       # p. 2 (designs A, B, C) and p. 5 (design D)
+dE_mJ = { A = 0.875, B = 5.67, C = 31.4 }
+dy_mm = { A = 7.68, B = 7.55, C = 20.89 }
+
+[S10A_limit]
+figure = "Fig. S10, design A, axisymmetric curve (solid blue), PDF p. 20"
+V_mL = 3.59
+p_kPa = 1.031
+accuracy = "+-0.05 mL, +-0.01 kPa (+-2 px; 34.73 px/mL, 357 px/kPa)"
+reader = "this example"
+
+[S10B_limit]
+figure = "Fig. S10, design B, axisymmetric curve, fold of the upper branch, PDF p. 20"
+V_mL = 13.9
+p_kPa = 5.25
+accuracy = "+-0.05 mL, +-0.02 kPa (+-2 px; 40.3 px/mL, 127.4 px/kPa)"
+reader = "this example"
+
+[S10C_limit]
+figure = "Fig. S10, design C, axisymmetric curve, PDF p. 20"
+V_mL = 33.45
+p_kPa = 4.91
+accuracy = "+-0.1 mL, +-0.03 kPa"
+reader = "review"
+
+[F2A_C_limit]
+figure = "Fig. 2A, design C, numerical curve, limit-point marker, p. 3"
+V_mL = 32.0
+p_kPa = 5.00
+accuracy = "+-0.1 mL, +-0.03 kPa"
+reader = "review (this example's coarser reading: 31.9 mL, 4.97 kPa)"
+
+[F2A_C_p]
+figure = "Fig. 2A, design C, numerical curve, p. 3"
+V_mL = [10.8, 20.7, 30.8]
+p_kPa = [2.6, 4.0, 4.9]
+accuracy = "+-0.1 kPa"
+reader = "this example (first reading; the first review agreed)"
+
+[S13C_limit]
+figure = "Fig. S13C, design C, axisymmetric, point (2), PDF p. 22"
+V_mL = 37.1
+p_kPa = 4.16
+accuracy = "+-0.1 mL, +-0.02 kPa (13.29 px/mL, 140 px/kPa)"
+reader = "this example"
+
+[S13C_p]
+figure = "Fig. S13C, design C, axisymmetric, upper branch, PDF p. 22"
+V_mL = [10.8, 20.7, 30.8]
+p_kPa = [2.26, 3.39, 4.01]
+accuracy = "+-0.02 kPa"
+reader = "this example"
+
+[S13E_fold]
+figure = "Fig. S13E, design C, pole displacement at the volume limit, PDF p. 22"
+V_mL = 34.0
+u_mm = -8.65
+accuracy = "+-0.2 mm (26.2 px/mm)"
+reader = "this example (the review: 34.1 mL, -8.7 mm)"
+
+[S22]
+figure = "Fig. S22, Delta E / (mu_i R_i^3) against mu_i/mu_o for (8.5, 60 deg, 16.5, 90 deg), PDF p. 28"
+ratio_B = 1.0
+value_B = 1.33e-3               # the curve's first point (green marker)
+ratio_C = 5.8
+value_C_curve = 3.124e-3        # the black curve at the ratio of design C
+value_C_marker = 3.048e-3       # the magenta marker, drawn at ratio 5.67
+mu_R3_mJ = 9450.0               # mu_i R_i^3 = 0.35 MPa x 27000 mm^3
+accuracy = "+-0.005e-3 (+-2 px)"
+reader = "this example (the review: 1.327e-3, 3.124e-3, 3.047e-3)"
+
+[B_other_sources]
+figure = "Delta E of design B elsewhere in the paper"
+F2A_label_mJ = 5.67             # the label on the lobe of design B in Fig. 2A, p. 3
+F4A_square_mJ = 5.6             # Fig. 4A, square #B, 5.9e-4 mu_i R_i^3 (+-0.35 mJ), p. 5
+S10B_lobe_mJ = 6.9              # area of the lobe of the S10B axisymmetric curve (+-1 mJ)
+reader = "label: this example; square and lobe: review"

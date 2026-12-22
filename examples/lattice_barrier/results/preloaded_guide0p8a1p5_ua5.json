@@ -1,0 +1,24 @@
+{
+  "solve": {
+    "converged": true,
+    "iterations": 2,
+    "grad_max": 1.7367830264236606e-12,
+    "history": [
+      0.0011926497762328458,
+      4.7326659813329286e-08,
+      1.7367830264236606e-12
+    ]
+  },
+  "state": {
+    "ua": 5.0,
+    "F_a_N": 5.154174766057003,
+    "shear_mm": -2.1042026215230262e-14,
+    "energy_Nmm": 20.094589548978274,
+    "min_deformed_area_mm2": 0.05787861525013473,
+    "min_deformed_quadrature_J": null,
+    "grad_max_N": 1.7367830264236606e-12,
+    "newton_converged": true,
+    "newton_iterations": 2,
+    "seconds": 20.333275318145752
+  }
+}

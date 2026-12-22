@@ -1,0 +1,78 @@
+{
+ "mesh": {
+  "nodes": 67536,
+  "elements": 54774,
+  "bonds": 761894
+ },
+ "coordinates_max_abs_diff": 7.105427357601002e-15,
+ "mass": {
+  "max_abs_diff": 1.0723160673520304e-05,
+  "tolerance": 5.632872177428815e-05,
+  "n_types": 39,
+  "total_ours": 29861.27658710409,
+  "total_data": 29861.071817079996
+ },
+ "springs": {
+  "same_pairs": true,
+  "n_data": 761894,
+  "n_ours": 761894,
+  "max_abs_diff_K": 1.8766152720672835e-07,
+  "tolerance": 1.888397003399488e-07,
+  "max_K": 188.33970033994876,
+  "n_negative": 75784,
+  "rest_length_max": 0.0,
+  "n_types": 10275
+ },
+ "elements": {
+  "same_connectivity": true,
+  "max_abs_diff_v0": 4.997941054074584e-10,
+  "mu": [
+   7200.0
+  ],
+  "lam": [
+   72000.0
+  ]
+ },
+ "reference_energy": {
+  "spring_energy": 16125089.357036218,
+  "per_atom": 238.76287249816718,
+  "log_per_atom": 238.76287,
+  "three_halves_G_V": 16125089.357036212
+ },
+ "magnetic": {
+  "flat": {
+   "max_abs_diff": 4.8771653382573277e-11,
+   "max_force": 656.0002040267,
+   "n_nonzero": 1972,
+   "transcription_max_abs_diff": 4.843059286940843e-11
+  },
+  "left": {
+   "max_abs_diff": 6.161826604511589e-11,
+   "max_force": 656.0002040267,
+   "n_nonzero": 10876,
+   "transcription_max_abs_diff": 5.0249582272954285e-11
+  },
+  "center": {
+   "max_abs_diff": 6.900791049702093e-11,
+   "max_force": 656.0002040267,
+   "n_nonzero": 10036,
+   "transcription_max_abs_diff": 5.002220859751105e-11
+  },
+  "right": {
+   "max_abs_diff": 6.787104211980477e-11,
+   "max_force": 656.0002040267,
+   "n_nonzero": 10876,
+   "transcription_max_abs_diff": 5.013589543523267e-11
+  },
+  "Lmag-cw_copy_identical": true,
+  "Rmag-cw_copy_identical": true,
+  "Cmag-ccw_copy_identical": true
+ },
+ "transcription_sample": {
+  "n_elements": 400,
+  "ks": 1.7690754537261004e-13,
+  "ms": 6.959531483387078e-14,
+  "v0": 9.521244649142192e-14,
+  "kme": 9.018113369916905e-14
+ }
+}

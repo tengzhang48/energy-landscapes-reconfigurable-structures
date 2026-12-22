@@ -1,0 +1,96 @@
+{
+ "exact_curved_area_mm2": 1396.1691573789108,
+ "plane_strain_modulus_MPa": 0.18846153846153843,
+ "area_scaled_modulus_MPa": 0.10441270271590103,
+ "area_scaled_axial_stiffness_N_per_mm": 4.176508108636041,
+ "plane_stress_to_strain_stiffness_bound": 1.2993762993762992,
+ "meshes": [
+  {
+   "mesh_size_mm": 2.5,
+   "n_nodes": 457,
+   "n_triangles": 701,
+   "polygonal_area_mm2": 1432.4336519872995,
+   "area_excess_mm2": 36.26449460838876,
+   "area_excess_over_removed_area": 0.03226749305446235,
+   "ua_mm": 0.05,
+   "energy_Nmm": 0.0034924853688363053,
+   "grad_max_N": 7.626503595314915e-13,
+   "solver_message": "no downhill step found along the steepest descent direction; Newton 1 steps",
+   "lbfgs_iterations": 1162,
+   "axial_reaction_N": 0.13978136911215944,
+   "axial_stiffness_N_per_mm": 2.7956273822431887,
+   "effective_modulus_MPa": 0.06989068455607973,
+   "reaction_fd_N": 0.139781401956149,
+   "reaction_fd_relative_error": 2.3496680599994497e-07,
+   "tangent_over_area_estimate": 0.6693695569421944,
+   "support_error_mm": 7.077671781985373e-16,
+   "shear_mm": 0.001572661066825712,
+   "load_top_xy_mm": [
+    1.5720675227069142e-15,
+    6.274999999999992
+   ],
+   "load_bottom_xy_mm": [
+    1.8290746401209126e-15,
+    -6.275000000000009
+   ]
+  },
+  {
+   "mesh_size_mm": 1.8,
+   "n_nodes": 761,
+   "n_triangles": 1222,
+   "polygonal_area_mm2": 1414.5650764590182,
+   "area_excess_mm2": 18.395919080107433,
+   "area_excess_over_removed_area": 0.016368356916533666,
+   "ua_mm": 0.05,
+   "energy_Nmm": 0.0030943371763423023,
+   "grad_max_N": 1.9523436686763596e-12,
+   "solver_message": "no downhill step found along the steepest descent direction; Newton 1 steps",
+   "lbfgs_iterations": 1137,
+   "axial_reaction_N": 0.12385141716223566,
+   "axial_stiffness_N_per_mm": 2.477028343244713,
+   "effective_modulus_MPa": 0.06192570858111782,
+   "reaction_fd_N": 0.12385144840458528,
+   "reaction_fd_relative_error": 2.5225663507769e-07,
+   "tangent_over_area_estimate": 0.5930859653122182,
+   "support_error_mm": 7.077671781985373e-16,
+   "shear_mm": 6.48787741578432e-05,
+   "load_top_xy_mm": [
+    1.6095054633745948e-14,
+    5.46
+   ],
+   "load_bottom_xy_mm": [
+    -1.5551348243189735e-14,
+    -5.46
+   ]
+  },
+  {
+   "mesh_size_mm": 1.2,
+   "n_nodes": 1514,
+   "n_triangles": 2574,
+   "polygonal_area_mm2": 1404.6740677147623,
+   "area_excess_mm2": 8.504910335851491,
+   "area_excess_over_removed_area": 0.007567515779674783,
+   "ua_mm": 0.05,
+   "energy_Nmm": 0.0029853211362873416,
+   "grad_max_N": 7.730669403238632e-13,
+   "solver_message": "no downhill step found along the steepest descent direction; Newton 1 steps",
+   "lbfgs_iterations": 2983,
+   "axial_reaction_N": 0.11948462698186436,
+   "axial_stiffness_N_per_mm": 2.389692539637287,
+   "effective_modulus_MPa": 0.059742313490932175,
+   "reaction_fd_N": 0.11948465575658705,
+   "reaction_fd_relative_error": 2.40823581117715e-07,
+   "tangent_over_area_estimate": 0.5721747635772483,
+   "support_error_mm": 7.077671781985373e-16,
+   "shear_mm": 0.00016143331463223652,
+   "load_top_xy_mm": [
+    0.29559844087636195,
+    5.451992439627137
+   ],
+   "load_bottom_xy_mm": [
+    0.2955984408763897,
+    -5.451992439627136
+   ]
+  }
+ ]
+}

@@ -1,0 +1,201 @@
+# Values this example compares with, from Gorissen et al. (2020) and from this code.
+#
+# Single caps are in the paper's units: Delta E / (mu R^3), Delta y_pole / R, p / mu, Delta V / R^3.
+# basis: the reason for the tolerance. like_for_like = false: run.py reports the comparison as a difference,
+# without PASS or FAIL; differs says what is not the same. The paper's numbers are compared with this code's values
+# on its finest meshes (studies/convergence.py), one line per mesh.
+#
+# Values read from figures: the page rendered at 600 dpi; axes from the tick marks (Fig. 1B: 8544 px per unit of
+# Delta V / R^3, 238.5 px per 1e-3 of p / mu; Fig. 1C: 1313.5 px per unit, 180.3 px per 1e-2; Fig. 3A: 24.1 px per
+# degree, 109.1 px per unit of eta); markers located by their centre (+-3 px), curves by the centre of the line.
+#
+# Choices of this model that the paper does not state (SETUP.md): the single caps carry the ring of the prototypes
+# (R/30 by R/10); "clamped" fixes the ring's bottom face; the roller support holds u_z = 0 at the outer base corner,
+# where the sketches draw it (Fig. 1C legend, Figs. S15A and S15E); the pressure acts on the convex face only;
+# Delta y_pole is that of the outer face of the pole.
+
+[source]
+paper = "B. Gorissen, D. Melancon, N. Vasios, M. Torbati, K. Bertoldi, Inflatable soft jumper inspired by shell snapping, Sci. Robot. 5, eabb1967 (2020)"
+doi = "10.1126/scirobotics.abb1967"
+
+# ---------------------------------------------------------------- printed single-cap values (p. 1-2)
+[expected.paper_thin_clamped_dE]
+value = 1.50e-5
+tol = 0.005e-5
+meaning = "Delta E / (mu R^3), eta = 30, theta = 60 deg, clamped"
+source = "p. 1"
+basis = "rounding of the printed value"
+like_for_like = false
+differs = "the paper's mesh and the meaning of its clamp are not given (here the ring's bottom face is fixed; the cap base fixed without ring gives 1.5 % less); our converged value is about 10 % higher and the cause is not established (the definition of Delta E and of the isochoric point were checked, README)"
+
+[expected.paper_thin_clamped_dy]
+value = 1.31e-1
+tol = 0.005e-1
+meaning = "Delta y_pole / R, eta = 30, theta = 60 deg, clamped (outer face of the pole here)"
+source = "p. 1"
+basis = "rounding of the printed value"
+like_for_like = false
+differs = "mesh and clamp not given; the paper does not say which point of the pole it follows"
+
+[expected.paper_thick_clamped_dE]
+value = 4.78e-6
+tol = 0.005e-6
+meaning = "Delta E / (mu R^3), eta = 8.5, theta = 60 deg, clamped"
+source = "p. 2"
+basis = "rounding of the printed value"
+like_for_like = false
+differs = "mesh and clamp not given; this cap is close to the end of the snapping range and its Delta E still changes with the element length along the arc (3.7e-6 to 4.2e-6 over the finest meshes run)"
+
+[expected.paper_thick_clamped_dy]
+value = 6.30e-2
+tol = 0.005e-2
+meaning = "Delta y_pole / R, eta = 8.5, theta = 60 deg, clamped"
+source = "p. 2"
+basis = "rounding of the printed value"
+like_for_like = false
+differs = "mesh and clamp not given; pole point not stated"
+
+[expected.paper_thick_roller_dE]
+value = 8.00e-4
+tol = 0.005e-4
+meaning = "Delta E / (mu R^3), eta = 8.5, theta = 60 deg, roller"
+source = "p. 2"
+basis = "rounding of the printed value"
+like_for_like = false
+differs = "the paper's mesh is not given; the support position (outer base corner) is read from the sketches; the ring of the prototypes is assumed"
+
+[expected.paper_thick_roller_dy]
+value = 2.67e-1
+tol = 0.005e-1
+meaning = "Delta y_pole / R, eta = 8.5, theta = 60 deg, roller"
+source = "p. 2"
+basis = "rounding of the printed value"
+like_for_like = false
+differs = "mesh not given; support position read from the sketches; ring assumed; the pole point is not stated (outer face here; the inner face is 4 % lower); the difference is not explained"
+
+# ---------------------------------------------------------------- read from Fig. 1
+[expected.fig1_thin_VL]
+value = 0.0303
+tol = 0.00035
+meaning = "Delta V / R^3 at the limit point, thin clamped cap"
+source = "Fig. 1B, black marker"
+basis = "reading of the figure: marker centre +-3 px = +-0.00035"
+like_for_like = false
+differs = "mesh and clamp not given"
+
+[expected.fig1_thin_pL]
+value = 3.85e-3
+tol = 0.013e-3
+meaning = "p / mu at the limit point, thin clamped cap"
+source = "Fig. 1B, black marker"
+basis = "reading of the figure: marker centre +-3 px = +-0.013e-3"
+like_for_like = false
+differs = "mesh and clamp not given"
+
+[expected.fig1_thin_pI]
+value = 1.247e-3
+tol = 0.013e-3
+meaning = "p / mu at the isochoric point, thin clamped cap"
+source = "Fig. 1B, white marker"
+basis = "reading of the figure: marker centre +-3 px = +-0.013e-3"
+like_for_like = false
+differs = "mesh and clamp not given"
+
+[expected.fig1_roller_VL]
+value = 0.766
+tol = 0.0023
+meaning = "Delta V / R^3 at the limit point, thick roller cap"
+source = "Fig. 1C, black marker"
+basis = "reading of the figure: marker centre +-3 px = +-0.0023"
+like_for_like = false
+differs = "mesh not given; support position read from the sketches; ring assumed"
+
+[expected.fig1_roller_pL]
+value = 7.15e-3
+tol = 0.17e-3
+meaning = "p / mu at the limit point, thick roller cap"
+source = "Fig. 1C, black marker"
+basis = "reading of the figure: marker centre +-3 px = +-0.17e-3"
+like_for_like = false
+differs = "mesh not given; support position read from the sketches; ring assumed"
+
+[expected.fig1_roller_pI]
+value = 1.51e-3
+tol = 0.17e-3
+meaning = "p / mu at the isochoric point, thick roller cap"
+source = "Fig. 1C, white marker"
+basis = "reading of the figure: marker centre +-3 px = +-0.17e-3"
+like_for_like = false
+differs = "mesh not given; support position read from the sketches; ring assumed"
+
+[expected.fig1_roller_pmax]
+value = 1.11e-2
+tol = 0.03e-2
+meaning = "largest pressure p / mu on the path, thick roller cap"
+source = "Fig. 1C, dashed line near dV/R^3 = 0.41"
+basis = "reading of the figure: line centre +-5 px = +-0.03e-2"
+like_for_like = false
+differs = "mesh not given; support position read from the sketches; ring assumed"
+
+[expected.fig1_thick_clamped_pmax]
+value = 4.73e-2
+tol = 0.03e-2
+meaning = "largest pressure p / mu on the path, thick clamped cap"
+source = "Fig. 1C, dotted line near dV/R^3 = 0.093"
+basis = "reading of the figure: top edge of the line at 4.762e-2, minus half the line width; +-0.03e-2"
+like_for_like = false
+differs = "mesh and clamp not given"
+
+# ---------------------------------------------------------------- read from Fig. 3A
+[expected.fig3_eta_c_theta60]
+value = 6.3
+tol = 0.8
+meaning = "eta below which the inner cap does not snap, at theta_i = 60 deg (support: u_y = 0 at the cap-ring connection)"
+source = "Fig. 3A, colour boundary in the column of the 60 deg tick"
+basis = "reading of the figure: the boundary lies on the cell grid (0.5 in eta) and the neighbouring column (59 deg) gives 7.1"
+like_for_like = false
+differs = "mesh not given; a scan with cells of 0.5 in eta"
+
+# ---------------------------------------------------------------- regression values of this code
+# 4 elements through the thickness, aspect 1, ring R/30 by R/10, kappa/mu = 1e4, pressure on the face only
+[expected.regression_thin_clamped_dE]
+value = 1.61195e-5
+tol = 1e-3
+meaning = "Delta E / (mu R^3) as the drop E(L) - E(I)"
+source = "this code, nt = 4"
+basis = "regression value of this code (relative tolerance; changes beyond 0.1 % mean the model, mesh or path changed)"
+
+[expected.regression_thin_clamped_dy]
+value = 0.12921
+tol = 1e-3
+meaning = "Delta y_pole / R, outer face"
+source = "this code, nt = 4"
+basis = "regression value of this code (relative tolerance)"
+
+[expected.regression_thick_clamped_dE]
+value = 2.92559e-6
+tol = 1e-3
+meaning = "Delta E / (mu R^3)"
+source = "this code, nt = 4"
+basis = "regression value of this code (relative tolerance)"
+
+[expected.regression_thick_clamped_dy]
+value = 0.06042
+tol = 1e-3
+meaning = "Delta y_pole / R, outer face"
+source = "this code, nt = 4"
+basis = "regression value of this code (relative tolerance)"
+
+[expected.regression_thick_roller_dE]
+value = 8.4760e-4
+tol = 1e-3
+meaning = "Delta E / (mu R^3)"
+source = "this code, nt = 4"
+basis = "regression value of this code (relative tolerance)"
+
+[expected.regression_thick_roller_dy]
+value = 0.29021
+tol = 1e-3
+meaning = "Delta y_pole / R, outer face"
+source = "this code, nt = 4"
+basis = "regression value of this code (relative tolerance)"

@@ -1,0 +1,170 @@
+{
+ "rows": [
+  {
+   "nu": 1000.0,
+   "rate": 0.025,
+   "h": 0.02,
+   "start": "rest",
+   "twist": "polar",
+   "criterion": "arrive",
+   "alpha_c2": 0.5623708102005551,
+   "delay_zero": 0.3078917219664926,
+   "steps": 2362,
+   "wall": 15.601479530334473,
+   "halvings": 0,
+   "balance_max": 0.008794951282148133,
+   "arrive": {
+    "0.0005": {
+     "delay": 0.568198516442866,
+     "t_after_zero": 10.412271779054947
+    },
+    "0.001": {
+     "delay": 0.556259110425964,
+     "t_after_zero": 9.934695538378854
+    },
+    "0.002": {
+     "delay": 0.5404036905921243,
+     "t_after_zero": 9.300478745025273
+    }
+   },
+   "delay": 0.556259110425964,
+   "run_after_event": 2.017226934264933,
+   "event_inside": true
+  },
+  {
+   "nu": 1000.0,
+   "rate": 0.01,
+   "h": 0.02,
+   "start": "rest",
+   "twist": "polar",
+   "criterion": "arrive",
+   "alpha_c2": 0.5623708102005551,
+   "delay_zero": 0.1806545372549686,
+   "steps": 4395,
+   "wall": 21.2005832195282,
+   "halvings": 0,
+   "balance_max": 0.007727017882054099,
+   "arrive": {
+    "0.0005": {
+     "delay": 0.2964673118422755,
+     "t_after_zero": 11.581277458730682
+    },
+    "0.001": {
+     "delay": 0.28930411810454515,
+     "t_after_zero": 10.86495808495765
+    },
+    "0.002": {
+     "delay": 0.2812816195372202,
+     "t_after_zero": 10.062708228225148
+    }
+   },
+   "delay": 0.28930411810454515,
+   "run_after_event": 2.01618779571659,
+   "event_inside": true
+  },
+  {
+   "nu": 1000.0,
+   "rate": 0.025,
+   "h": 0.02,
+   "start": "rest",
+   "twist": "polar",
+   "criterion": "arrive",
+   "alpha_c2": 0.5623708102005551,
+   "delay_zero": 0.3078917219664926,
+   "steps": 2462,
+   "wall": 16.721558094024658,
+   "halvings": 0,
+   "balance_max": 0.008794951282148133,
+   "arrive": {
+    "0.0005": {
+     "delay": 0.568198516442866,
+     "t_after_zero": 10.412271779054947
+    },
+    "0.001": {
+     "delay": 0.556259110425964,
+     "t_after_zero": 9.934695538378854
+    },
+    "0.002": {
+     "delay": 0.5404036905921243,
+     "t_after_zero": 9.300478745025273
+    }
+   },
+   "delay": 0.556259110425964,
+   "run_after_event": 4.017226934265246,
+   "event_inside": true
+  },
+  {
+   "nu": 1000.0,
+   "rate": 0.01,
+   "h": 0.02,
+   "start": "rest",
+   "twist": "thin",
+   "criterion": "arrive",
+   "alpha_c2": 0.5623708102005551,
+   "delay_zero": 0.18041024401736516,
+   "steps": 4388,
+   "wall": 22.057183980941772,
+   "halvings": 0,
+   "balance_max": 0.007755140766818158,
+   "arrive": {
+    "0.0005": {
+     "delay": 0.2951298126323515,
+     "t_after_zero": 11.47195686149864
+    },
+    "0.001": {
+     "delay": 0.28814034717259573,
+     "t_after_zero": 10.773010315523067
+    },
+    "0.002": {
+     "delay": 0.28027613667358886,
+     "t_after_zero": 9.98658926562237
+    }
+   },
+   "delay": 0.28814034717259573,
+   "run_after_event": 2.009937716709018,
+   "event_inside": true
+  },
+  {
+   "nu": 1000.0,
+   "rate": 0.01,
+   "h": 0.01,
+   "start": "rest",
+   "twist": "polar",
+   "criterion": "arrive",
+   "alpha_c2": 0.5623708102005551,
+   "delay_zero": 0.18071806381276412,
+   "steps": 8788,
+   "wall": 33.77202391624451,
+   "halvings": 0,
+   "balance_max": 0.003858051002076479,
+   "arrive": {
+    "0.0005": {
+     "delay": 0.2963638902339337,
+     "t_after_zero": 11.564582642116946
+    },
+    "0.001": {
+     "delay": 0.28922664686369415,
+     "t_after_zero": 10.850858305092999
+    },
+    "0.002": {
+     "delay": 0.2812339322521653,
+     "t_after_zero": 10.051586843940115
+    }
+   },
+   "delay": 0.28922664686369415,
+   "run_after_event": 2.006529956559177,
+   "event_inside": true
+  }
+ ],
+ "notes": [
+  "rate 0.01, thin-direction angular mass: delay (z = 0, tol 0.0005, 0.001, 0.002) changes by -0.14 %, -0.45 %, -0.40 %, -0.36 %",
+  "rate 0.01, time step 0.01 s: delay (z = 0, tol 0.0005, 0.001, 0.002) changes by +0.04 %, -0.03 %, -0.03 %, -0.02 %"
+ ],
+ "checks": [
+  [
+   "rate 0.025: twice the run time after the arrival leaves every delay unchanged",
+   1.0,
+   "largest change 0.0e+00 rad; run after the arrival 2.02 s and 4.02 s"
+  ]
+ ]
+}

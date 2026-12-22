@@ -1,0 +1,64 @@
+# Values printed about this example, checked by run.py.
+#
+# "paper" is Q. Zhang et al. (2024). Its values are compared without PASS or FAIL: it used a
+# three-dimensional mesh of bricks and a mould whose imperfection amplitude it does not give,
+# and this model is two-dimensional plane strain.
+# "review" is the companion review: its Table 1, its Supplementary Table S1 and the note on the
+# perforated lattice. Those numbers were computed from this folder, so they are checked to the
+# rounding of the printed value.
+
+[source]
+paper = "Q. Zhang, J. Shen, M. Garrad, F. Scarpa, A. Pirrera, R. M. J. Groh, Thin-Walled Structures 203, 112222 (2024)"
+doi = "10.1016/j.tws.2024.112222"
+
+# work to the force limit (one bar), N mm
+[expected.paper_fe_work_ua4]
+value = 0.417
+source = "paper, Table 2"
+
+[expected.paper_experiment_work_ua4]
+value = 0.476
+source = "paper, Table 2"
+
+[expected.paper_fe_work_ua5]
+value = 0.927
+source = "paper, Table 2"
+
+[expected.paper_experiment_work_ua5]
+value = 1.002
+source = "paper, Table 2"
+
+[expected.work_above_fe_0p8_percent]
+value = 1.87
+tol = 0.005
+source = "review, Supplementary Table S1"
+
+[expected.work_above_fe_0p5_percent]
+value = 3.11
+tol = 0.005
+source = "review, Supplementary Table S1"
+
+[expected.force_below_fe_ua5_percent]
+value = 15
+tol = 0.5
+source = "review, Supplementary Table S1"
+
+[expected.work_below_fe_ua5_percent]
+value = 16
+tol = 0.5
+source = "review, Supplementary Table S1"
+
+[expected.barrier_over_work_0p8_percent]
+value = 11
+tol = 0.5
+source = "review, note on the perforated lattice"
+
+[expected.barrier_over_work_0p5_percent]
+value = 13
+tol = 0.5
+source = "review, note on the perforated lattice"
+
+[expected.reverse_barrier_mesh_change_percent]
+value = -14.6
+tol = 0.05
+source = "README"

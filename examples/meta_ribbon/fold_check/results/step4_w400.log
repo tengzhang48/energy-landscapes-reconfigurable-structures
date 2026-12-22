@@ -1,0 +1,12 @@
+[     3 s] w = l/400: M = 87, 10482 unknowns, start from 109.3 deg
+[    82 s] relaxed (membrane restored in stages): converged False (60 steps, |g| 7.9e+02), E 39.6233
+Traceback (most recent call last):
+  File "fold_check/step4_w400.py", line 36, in <module>
+    b = branch(new.R, np.asarray(r.x), phi0, 0.0, control="phi", direction=1.0, lam_max=np.deg2rad(125.0), ds=0.01,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "examples/meta_ribbon/paths.py", line 203, in branch
+    b = continuation(f, jnp.asarray(x0), float(lam0), R.plan, args=(jnp.float64(other),), ds=ds, ds_max=ds_max,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/reconfig/jax/continuation.py", line 162, in continuation
+    raise RuntimeError("the start point did not converge to a stationary point at lam0")
+RuntimeError: the start point did not converge to a stationary point at lam0

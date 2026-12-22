@@ -1,0 +1,225 @@
+{
+  "created_utc": "2026-11-18T22:14:33.427123+00:00",
+  "commands": [
+    "verification/holey_lattice/seed_screen.py",
+    "--amplitudes",
+    "-0.25",
+    "--element",
+    "T6",
+    "--tag-format",
+    "t6full0p8a{amplitude}",
+    "--tag",
+    "t6screen0p8",
+    "--output",
+    "verification/holey_lattice/results/seed_screen_T6_0p8_a0p25.json"
+  ],
+  "argument_values": {
+    "local_size": 0.8,
+    "coarse_size": 2.0,
+    "element": "T6",
+    "amplitudes": [
+      -0.25
+    ],
+    "tag": "t6screen0p8",
+    "tag_format": "t6full0p8a{amplitude}",
+    "scan_step": 5,
+    "output": "verification/holey_lattice/results/seed_screen_T6_0p8_a0p25.json"
+  },
+  "units": "mm, N, MPa, N mm",
+  "eigen_method": "eigsh(H, k=2, sigma=0, which='LM', tol=1e-10)",
+  "scan_range_note": "Only 0 < ua <= 5 mm is used to accept the natural seed path.",
+  "first_negative_NOTE": "A sampled negative eigenvalue is a bracket upper point, not a refined critical control.",
+  "seed_criterion": "Choose by a stable natural left-right-symmetric path and reflection-parity check, not closeness to paper forces.",
+  "cases": [
+    {
+      "tag": "t6full0p8a0p25",
+      "amplitude_mm": -0.25,
+      "element": "T6",
+      "local_size_mm": 0.8,
+      "first_negative_state": {
+        "ua": 2.032407879957377,
+        "eigenvalues_N_per_mm": [
+          -7.114333310143237e-08,
+          5.0237673971300054e-05
+        ],
+        "parities": [
+          -0.9999999999999998,
+          -1.0
+        ],
+        "path_index": 20,
+        "grad_max_N": 1.2568973639659475e-12,
+        "force_N": 4.607956352365583
+      },
+      "minimum_eigenvalue_state": {
+        "ua": 2.032407879957377,
+        "eigenvalues_N_per_mm": [
+          -7.114333310143237e-08,
+          5.0237673971300054e-05
+        ],
+        "parities": [
+          -0.9999999999999998,
+          -1.0
+        ],
+        "path_index": 20,
+        "grad_max_N": 1.2568973639659475e-12,
+        "force_N": 4.607956352365583
+      },
+      "states": [
+        {
+          "ua": 4.0,
+          "eigenvalues_N_per_mm": [
+            1.3535867368656501e-05,
+            0.00025333756915263644
+          ],
+          "parities": [
+            -1.0,
+            -1.0
+          ],
+          "force_N": 3.9337015381312117,
+          "grad_max_N": 1.020277612395759e-12
+        },
+        {
+          "ua": 5.0,
+          "eigenvalues_N_per_mm": [
+            1.8703596873652676e-05,
+            0.0003060430516200069
+          ],
+          "parities": [
+            -1.0,
+            -1.0
+          ],
+          "force_N": 3.7346456185746755,
+          "grad_max_N": 3.1652458432063213e-12
+        }
+      ],
+      "natural_path_scan": [
+        {
+          "ua": 0.3935690885825142,
+          "eigenvalues_N_per_mm": [
+            3.921451173978528e-05,
+            0.00043027298965335616
+          ],
+          "parities": [
+            -1.0,
+            -1.0
+          ],
+          "path_index": 5,
+          "grad_max_N": 1.1873310494514566e-12,
+          "force_N": 0.8584211717645873
+        },
+        {
+          "ua": 0.9426950612415939,
+          "eigenvalues_N_per_mm": [
+            2.7326880221669426e-05,
+            0.0003217641116707103
+          ],
+          "parities": [
+            -1.0,
+            -1.0
+          ],
+          "path_index": 10,
+          "grad_max_N": 1.2968411067237895e-12,
+          "force_N": 2.096943098586986
+        },
+        {
+          "ua": 1.4916831603771472,
+          "eigenvalues_N_per_mm": [
+            1.3927781341286095e-05,
+            0.00019629499378094533
+          ],
+          "parities": [
+            -1.0,
+            -1.0000000000000002
+          ],
+          "path_index": 15,
+          "grad_max_N": 1.4458920172266687e-12,
+          "force_N": 3.3814556581945663
+        },
+        {
+          "ua": 2.032407879957377,
+          "eigenvalues_N_per_mm": [
+            -7.114333310143237e-08,
+            5.0237673971300054e-05
+          ],
+          "parities": [
+            -0.9999999999999998,
+            -1.0
+          ],
+          "path_index": 20,
+          "grad_max_N": 1.2568973639659475e-12,
+          "force_N": 4.607956352365583
+        },
+        {
+          "ua": 2.4734178523691224,
+          "eigenvalues_N_per_mm": [
+            2.660124242197726e-06,
+            9.580218661196061e-05
+          ],
+          "parities": [
+            -1.0,
+            -1.0000000000000002
+          ],
+          "path_index": 25,
+          "grad_max_N": 1.2835565943447591e-12,
+          "force_N": 4.506100111118279
+        },
+        {
+          "ua": 2.9646138397328134,
+          "eigenvalues_N_per_mm": [
+            6.996958120878949e-06,
+            0.00016644813473724998
+          ],
+          "parities": [
+            -1.0,
+            -1.0
+          ],
+          "path_index": 30,
+          "grad_max_N": 1.0930709462564359e-12,
+          "force_N": 4.256796040303581
+        },
+        {
+          "ua": 3.4754537595098,
+          "eigenvalues_N_per_mm": [
+            1.0488771224023226e-05,
+            0.00021584325024421667
+          ],
+          "parities": [
+            -0.9999999999999998,
+            -1.0
+          ],
+          "path_index": 35,
+          "grad_max_N": 1.2515197211904194e-12,
+          "force_N": 4.0743729067980965
+        },
+        {
+          "ua": 3.994978924271796,
+          "eigenvalues_N_per_mm": [
+            1.3508397014164962e-05,
+            0.00025302270922898554
+          ],
+          "parities": [
+            -1.0000000000000002,
+            -1.0
+          ],
+          "path_index": 40,
+          "grad_max_N": 1.321789899755288e-12,
+          "force_N": 3.9348887052662547
+        },
+        {
+          "ua": 4.519613138041038,
+          "eigenvalues_N_per_mm": [
+            1.6264768210465722e-05,
+            0.00028259633969866896
+          ],
+          "parities": [
+            -1.0,
+            -1.0
+          ],
+          "path_index": 45,
+          "grad_max_N": 1.4934650738318567e-12,
+          "force_N": 3.8227556705874775
+        }
+      ]
+    }
+  ]
+}

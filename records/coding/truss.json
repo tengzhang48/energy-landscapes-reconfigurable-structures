@@ -1,0 +1,373 @@
+{
+ "study": "Ai et al. (2024)",
+ "key": "truss",
+ "in_table1": true,
+ "case_folder": "multicompatible_truss_lead_2026-11-27",
+ "manuscript_section": "5",
+ "start": {
+  "equations": {
+   "code": "stated",
+   "note": "The truss model of the paper's path calculation (two-node linear members, force law t = kx, energy k/2 (l − l0)²), the compatibility constraints and the nudged elastic band are stated. Not stated: what the 'elastic bands' are where their stiffness is given, and the band's stopping tolerance.",
+   "evidence": [
+    "evidence/PAPER.md:59 — Truss model for the paths, p. 5: \"We applied the truss model, i.e. each bar is a simple two-node linear member that",
+    "evidence/PAPER.md:61 — Force law, SI Eq. 32: t = k x (\"k is the stiffness of the element, x is the axial displacement of the node\")",
+    "evidence/PAPER.md:68 — What the \"elastic bands\" are is not defined where the values are given."
+   ]
+  },
+  "parameters": {
+   "code": "partly",
+   "note": "The stiffnesses of the path model (10 and 1 N/m for the two-plate truss, 40 and 0.1 N/m for the three-plate truss) and the prescribed poses are stated; the joint coordinates of the two-plate truss are printed (one value inconsistent with its pose); the three-plate joints are not tabulated (rebuilt from the figure files); the cable mounts are drawn without numbers; no stiffness of the printed parts is given; which diagonal stiffens a plate is not stated.",
+   "evidence": [
+    "evidence/PAPER.md:64 — 2P4B stiffnesses, p. 5: \"the stiffness of the plate element (i.e., truss after triangulation) is set to 10 (N/m), the",
+    "evidence/PAPER.md:173 — The 3P6B joint coordinates are not tabulated; they are in the .fig files.",
+    "evidence/PAPER.md:174 — Cable mounts R, S: drawn in Fig. 4e, f (\"Actuator mounting locations are supported by the light blue dyads\"); no"
+   ]
+  },
+  "authors_code_or_data": {
+   "code": "code and data used",
+   "note": "The public source-data workbook (path energies and measured cable forces) for the comparisons; the MATLAB figure files, dumped with MATLAB on copies, to rebuild the three-plate design to 1e-13; the published design code (SC1, SC2) read, not run, which settled the sign of the rotations. The authors' path code is not published and was not requested.",
+   "evidence": [
+    "lead_content.py:182 — public source data, figure files and design code, and no figure of the paper is reproduced.",
+    "evidence/PAPER.md:206 — authors' code | not run; SC1/SC2 read only. MATLAB used only to dump the .fig files",
+    "evidence/PAPER.md:198 — 3P6B joints, rest lengths, topology | decoded from the .fig files of SI Figs. 11d and 12d"
+   ]
+  },
+  "inputs_we_chose": {
+   "code": "some",
+   "list": [
+    "Moving plate of the two-plate truss with four joints and one diagonal; which diagonal is not stated, and Gemini read a fifth node in the paper's configuration matrix (builder; kept by GPT as a stated deviation).",
+    "The 'elastic bands' read as the springs of the band method, not as a structural element (builder).",
+    "Cable mounts R and S computed with the paper's Eq. 3 on our own paths, with mounting bounds near the structure (builder).",
+    "The printed coordinate 2.5526 of Supplementary Table 1 replaced by the value of the prescribed pose (builder).",
+    "Displacements of the measured force traces: 5 mm per sample, inferred from the figure axes (GPT and Gemini)."
+   ],
+   "evidence": [
+    "evidence/PAPER.md:197 — 2P4B moving plate | four joints, triangulated with four edges and one diagonal (node 0-2) | assumed by agent M",
+    "evidence/PAPER.md:201 — \"elastic bands\" 10 and 0.5 N/m | read as NEB spring constants (SI Sec. 4.2) | agent M's reading",
+    "evidence/PAPER.md:203 — cable mounts R, S | computed with Eq. 3 on our own paths, with mounting bounds near the structure | assumed"
+   ]
+  }
+ },
+ "task": {
+  "question_set_by": {
+   "code": "lead agent",
+   "question": "Rebuild the two trusses from the paper's data and reproduce its path energies and barriers, then compute all stable states of the designed trusses, the transition states between them, and how the designed pulling cable passes the other stable states near its path.",
+   "evidence": [
+    "evidence/DECISIONS.md:25 — Decided by the lead (BRIEF; no word of the researcher on scope or budget).",
+    "evidence/TIMELINE.md:110 — BRIEF L21-23: two halves, \"reproduce the paper's results with our own model of the same structures, then compute what",
+    "lead_content.py:39 — The lead proposed the paper and the researcher approved it with his answer; the task and its limits were the lead’s."
+   ]
+  }
+ },
+ "agent_work": {
+  "continuation": {
+   "code": "yes",
+   "note": "A quasi-static sweep of the cable length with the truss relaxed at each step (recorded as the 'cable quasi-static sweep'), for all four pulls; no arc-length continuation is recorded.",
+   "evidence": [
+    "evidence/PAPER.md:205 — path method, saddle refinement, sampling of minima, cable quasi-static sweep, BITSS",
+    "examples/multicompatible_truss/README.md:3 — A separate calculation shortens a cable and checks which pose the system reaches."
+   ]
+  },
+  "saddle_search": {
+   "code": "yes",
+   "note": "The project's nudged elastic band with Newton refinement of the saddles (builder); refinement with two-sided releases after Gemini's audit (GPT); on the researcher's request of 19 Nov GPT ran NEB and BITSS on the six connections of the two trusses.",
+   "evidence": [
+    "lead_content.py:42 — The builder computed the paths with the project's elastic band method on its new truss model and compared the barriers with the worksheet of",
+    "lead_content.py:117 — GPT ran the nudged elastic band and the BITSS method on the six connections"
+   ]
+  },
+  "dynamics": {
+   "code": "not recorded",
+   "note": "No record mentions a dynamic simulation of our truss models. The explicit dynamic simulation in the records is the paper's own, of its 3D design, which was not taken.",
+   "evidence": [
+    "evidence/PAPER.md:49 — | Explicit dynamic simulation of the 3D design | computed | SI Sec. 7, SI Fig. 16 |",
+    "evidence/PAPER.md:208 — Not taken: the 3D design, the Fig. 3 stiffness design, the gripper (stage 2, never started; brief L73-74)."
+   ]
+  },
+  "release_check": {
+   "code": "yes",
+   "note": "GPT accepted a transition state only when releases to both sides end, identified by coordinates, in the two states it joins; this verified the two connections of the two-plate truss and resolved the three-plate route into the chain C1 ↔ A1 ↔ C2 ↔ A2 ↔ C3. The builder had matched the ends by energy.",
+   "evidence": [
+    "lead_content.py:105 — GPT accepted a transition state only when releases to both sides end in the two states it is said to join",
+    "examples/multicompatible_truss/README.md:28 — The lower panels draw an edge only when a refined index-one saddle releases to two distinct, identified minima."
+   ]
+  },
+  "failed_attempt": {
+   "code": "yes",
+   "note": "The builder's other band routes did not reach the worksheet's values and its fixed-step Algorithm 1 diverged; NEB and BITSS started from neighbouring minima each verified only three of six connections; the builder's cable for the first three-plate pull stopped short of the target.",
+   "evidence": [
+    "lead_content.py:51 — It tried other routes for the band, found several branches,",
+    "evidence/TIMELINE.md:209 — Algorithm 1 DIVERGED (overflow) ... It ran 10 min without finishing.",
+    "lead_content.py:118 — Started directly from pairs of neighboring stable states, each method verified three of the"
+   ]
+  }
+ },
+ "verification": {
+  "example_review": {
+   "code": "yes",
+   "note": "Gemini 4 Neon audited the example on 19 Nov: it read the paper, the supplement and the data before the builder's working copy, then audited the states, saddles, bands and cables and reran the checks. It wrote no final review (stopped on 25 Nov); GPT 6.2 Astra, the lead that day, checked its audit files and repaired the example, and the Claude lead reran GPT's version. Own code: Gemini's audit scripts refined the saddles, re-ran the bands, computed the first barrier with a five-node plate and classified the 39 states.",
+   "own_code": "yes",
+   "evidence": [
+    "lead_content.py:87 — Gemini 4 Neon read the paper, its supplement, the source data and the figure files, and wrote its own description",
+    "lead_content.py:92 — a fully connected five-node plate gave 0.00338 J against the paper’s 0.00340 J.",
+    "lead_content.py:156 — No written review of this example exists."
+   ]
+  },
+  "rerun": {
+   "code": "yes",
+   "note": "The lead reran the builder's checks (36 PASS, 4 differences) and tests on 19 Nov 00:50; Gemini's scratch run reproduced the five figures bit for bit (87 tests passed); the lead reran GPT's repaired example (26 checks passed) on 19 Nov 20:30–20:35, and the first three-plate pull with the example's code on 20 Nov.",
+   "evidence": [
+    "lead_content.py:74 — The lead reran the checks. 36 passed, none failed, and four comparisons were printed as differences, among them the two disputed barriers.",
+    "lead_content.py:107 — That evening the researcher asked the Claude session to check GPT's work. Its rerun passed 26 checks.",
+    "evidence/TIMELINE.md:435 — RC (18:00:02): pytest 87 passed; check_model passed; a disposable `run.py --plot` reproduced all five PNGs bit for bit;"
+   ]
+  },
+  "source_check": {
+   "code": "yes",
+   "note": "Gemini read the paper, its supplement and the workbook before the builder's files and found that the worksheet named after Fig. 4 disagrees 7.5-fold with the drawn Fig. 4a, Supplementary Eq. 60 and the all-elastic series; the primary check of 27 Nov re-read the factor 7.5 and the peaks from the workbook and Supplementary Table 1 against Eq. 54.",
+   "evidence": [
+    "lead_content.py:89 — CRITICAL INTERNAL DISCREPANCY FOUND IN PAPER SOURCES FOR 2P4B",
+    "evidence/PRIMARY_CHECK_2026-11-27.md:14 — **Factor 7.5: confirmed.** The 2P4B maxima of the 'Fig. 4' worksheet are 0.0253552 and 0.256139.",
+    "evidence/PRIMARY_CHECK_2026-11-27.md:13 — A1,4 at configuration 2 is printed 2.5526. Rotating configuration 1 by −30° about P and moving P to (2, 3) gives 2.55599"
+   ]
+  },
+  "independent_calculation": {
+   "code": "yes",
+   "note": "The transition states and barriers of the six connections were computed again by separate methods: BITSS (GPT, 19 Nov) recovered all six after retries, and after Newton refinement NEB and BITSS agree; Gemini's audit refined the saddles itself and computed the first two-plate barrier with a five-node plate (0.003376 J). Same truss energy code (pin_truss.py) throughout.",
+   "evidence": [
+    "evidence/NUMBERS.md:56 — NEB/BITSS refined barriers (mJ) | 2.954339, 33.92723, 12.69650, 4.936734, 0.4716087, 31.94135 ... NEB and BITSS agree after refinement",
+    "lead_content.py:119 — six, and only two connections were found by both. With scaled coordinates, restarts and one narrow bracket around",
+    "evidence/NUMBERS.md:50 — | Plate triangulation variants (Gemini) | 2P4B 1-2 refined saddle: diag02 0.002954, diag13 0.002968, both diagonals 0.003035, 5-node star 0.003341, 5-node full 0.003376"
+   ]
+  },
+  "convergence_or_sensitivity": {
+   "code": "yes",
+   "note": "Barriers: a band of 52 images gave the same values as 22; plate stiffness 10, 100 and 1000 N/m (first barrier 0.002953, 0.003536, 0.003613 J); Gemini's plate triangulations (four-node and five-node). Three of the four bands stopped at their iteration limit (saddles refined separately), and the count of stable states depends on the sampling (37 to 57 with other seeds and budgets).",
+   "evidence": [
+    "evidence/TIMELINE.md:201 — the 2P4B with 52 images gives the same 0.00295 and 0.03393.",
+    "evidence/NUMBERS.md:49 — | Plate stiffness 10 / 100 / 1000 N/m | 2P4B 1-2: 0.002953 / 0.003536 / 0.003613 |",
+    "lead_content.py:153 — Three of the four bands of the example stop at their"
+   ]
+  },
+  "scripted_comparisons": {
+   "code": "yes",
+   "note": "expected.toml holds 13 entries with tolerance, basis and source: four barrier comparisons with the paper's source data (10 % for the three-plate, 20 % for the two-plate truss) and regression checks of the geometry, the pose and the counts of states. GPT's repaired run.py passed 26 checks in the lead's rerun; the builder's version had 36 PASS lines and 4 differences. The 20 % came from another case; the truss task allowed about 10 %, under which the first two-plate barrier (−13 %) would fail.",
+   "evidence": [
+    "examples/multicompatible_truss/expected.toml:65 — basis = \"20% numerical agreement criterion for the reduced four-joint plate; full profiles compared separately\"",
+    "examples/multicompatible_truss/expected.toml:52 — source = \"source data sheet 'Fig. 4', peak Ee above the first sample, 3P6B path 1-2\"",
+    "lead_content.py:105 — It set the tolerance of the barrier checks to 20 %, a figure that the researcher had given for another case"
+   ]
+  },
+  "text_reviews": {
+   "code": "A, P, C, S, N",
+   "note": "Library index: GPT 6.2 Astra; primary check by Claude Opus 5.5; Gemini 4 Carbon; GPT 6.1 Sol; Gemini 4 Neon."
+  }
+ },
+ "decisions": [
+  {
+   "when": "18 Nov 18:39",
+   "decision": "GLM 5.3, through opencode, builds this case",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "18:39 to 18:43",
+   "decision": "This paper, proposed by the lead and approved by the researcher’s answer; the two trusses of its Fig. 4; a first stage of four hours",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "by 19:04",
+   "decision": "The three-plate design is rebuilt from the paper’s figure files",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "18:50",
+   "decision": "The elastic bands named in the paper are read as the springs of its path method, not as a part of the structure",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "19:31",
+   "decision": "The gap of the two-plate truss is reported as a difference from the paper",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "19:06",
+   "decision": "The times of the record are corrected at once; no helper agents",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "22:28",
+   "decision": "The builder is resumed after the usage limit",
+   "whose_raw": "The lead, on the researcher’s answer for another builder",
+   "actors": [
+    "lead agent",
+    "researcher"
+   ]
+  },
+  {
+   "when": "22:50",
+   "decision": "A cable that cannot push",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "19 Nov 03:36",
+   "decision": "Gemini reviews the case, on a task drafted by GPT",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "19 Nov 18:53",
+   "decision": "GPT edits the case itself",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "19 Nov 18:57",
+   "decision": "The reference of the two-plate truss is the all-elastic series, with a tolerance of 20 %",
+   "whose_raw": "GPT",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "19 Nov 19:01",
+   "decision": "A transition state counts only with two matched releases",
+   "whose_raw": "GPT",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "19 Nov 19:09",
+   "decision": "The plate with four joints is kept and stated as a deviation",
+   "whose_raw": "GPT",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "19 Nov 19:09",
+   "decision": "Barriers are measured from the first image of each path",
+   "whose_raw": "GPT",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "19 Nov 22:14",
+   "decision": "The group’s own search methods are applied",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "22 Nov",
+   "decision": "The example is committed",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "25 Nov",
+   "decision": "Gemini is stopped",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  }
+ ],
+ "consequential_interventions": [
+  {
+   "who": "reviewer",
+   "changed": "comparison",
+   "what": "Gemini 4 Neon, reading the paper and its data before our files, found that the worksheet used as the two-plate reference holds energies about 7.5 times those of the paper's drawn figure, supplementary equation and all-elastic series; against these the barriers differ by −13 % and +1 %, and the eightfold gap was withdrawn as our comparison error.",
+   "evidence": [
+    "lead_content.py:91 — 0.256 J, about 7.5 times as much. Against the consistent sources the builder's barriers differ by −13 % and +1 %.",
+    "evidence/DECISIONS.md:82 — Prompt for the change: Gemini's setup notes (GPS L37-46, 19 Nov 13:20:33), written before Gemini opened M's files:"
+   ]
+  },
+  {
+   "who": "lead agent",
+   "changed": "acceptance",
+   "what": "GPT 6.2 Astra, leading on 19 Nov, accepted a transition state only when releases to both sides reach the two states it joins, which replaced the builder's matching by energy and resolved the three-plate route into four transitions through two intermediate states.",
+   "evidence": [
+    "lead_content.py:140 — ('19 Nov 19:01', 'A transition state counts only with two matched releases', 'GPT', 5),",
+    "lead_content.py:105 — GPT accepted a transition state only when releases to both sides end in the two states it is said to join"
+   ]
+  },
+  {
+   "who": "lead agent",
+   "changed": "interpretation",
+   "what": "The Claude lead's correction 3 stated the eightfold gap from the same worksheet without reading the workbook's values, and the lead told the researcher that the paper's path energies depend on its method; the builder's tests then compared unlike quantities and both called the gap confirmed.",
+   "evidence": [
+    "lead_content.py:81 — stated the eightfold gap in its own correction without reading the workbook’s values.",
+    "evidence/TIMELINE.md:318 — \"So the paper's 2P4B path energies depend on its method rather than on the landscape."
+   ]
+  }
+ ],
+ "outcome": {
+  "agreement_selected": {
+   "code": "partly",
+   "what": "Barriers against the paper's consistent sources: two-plate truss −13 % and +1 % (all-elastic series; within the example's 20 %, not within 10 % for the first), three-plate truss −4 % and +1 % for the two largest barriers (within 10 %); the chain of five states of the paper's Fig. 4c confirmed by two-sided releases. Not agreeing: the valley and second peak of the first three-plate path (about 23 % low), the force levels (model peaks 1/73 to 1/1,030 of the prototype's), and the builder's cable for the first three-plate pull, which stops short.",
+   "evidence": [
+    "lead_content.py:177 — barriers for the two-plate truss are 13 % below and 1 % above ... the two largest barriers are within 4 %.",
+    "lead_content.py:154 — The refined saddle of that segment is 0.0049 J, 23 % below the paper's second peak.",
+    "lead_content.py:156 — The measured peak forces are about 1,030 and 73 times those of our model with its nominal stiffnesses for the two-plate pulls"
+   ]
+  },
+  "unresolved_difference": {
+   "code": "yes",
+   "what": "The worksheet named after Fig. 4 holds two-plate energies about 7.5 times those of the paper's other sources (cause unknown, authors not asked); the first two-plate barrier is 13 % low (attributed in Gemini's audit mostly to the four-joint plate; the example was not changed); the first three-plate path's valley is 0.0026 against 0.0033 J and its refined saddle 23 % below the paper's second peak.",
+   "evidence": [
+    "lead_content.py:152 — We do not know why the worksheet named after Fig. 4 holds values about 7.5 times those of the paper's drawn figure,",
+    "lead_content.py:153 — In Gemini's audit this accounts for most of the 13 % by which our first barrier is low, and the example was not changed.",
+    "lead_content.py:154 — The valley of our band, which stopped at its iteration limit, is 0.0026 J against 0.0033 J in the paper's data"
+   ]
+  },
+  "added_quantity": {
+   "code": "yes",
+   "what": "Transition states refined and verified by releases to both sides for all six connections (two-plate barriers 2.95 and 33.9 mJ; three-plate 12.7, 4.94, 0.47 and 31.9 mJ), which confirm in our model the paper's chain of five states; the classification of the 39 zero-energy states of the three-plate model (34 folded or reflected plates); the miss of the first three-plate pull with our mounts (2.83 m).",
+   "evidence": [
+    "lead_content.py:180 — We add transition states verified by releases to both sides, which confirm in our model the chain of five states",
+    "evidence/NUMBERS.md:51 — Refined saddles (GPT/Gemini, summary.json 19 Nov) | 2P4B C1-C2 0.0029543, C2-C3 0.0339272; 3P6B C1-A1 0.0126965, A1-C2 0.0049367, C2-A2 0.00047161, A2-C3 0.0319413",
+    "evidence/PAPER.md:110 — refinement, Hessian index or count of all stable states of the 2P4B/3P6B is reported."
+   ]
+  },
+  "central_result_rebuilt": {
+   "code": "partly",
+   "what": "The paper's central result is the inverse design of multi-compatible trusses with prescribed stable poses, minimum energy paths between them, and a single pulling cable that guides the truss along its path, verified in prototypes. We rebuilt both designs from the paper's data, its path barriers (within 13 % and 4 %) and its chain of states; our cable for the first three-plate pull, on mounts we chose, does not reach the target (a mount on the other plate in Gemini's audit passes within 0.013 mm), and the paper's own cable was not rebuilt.",
+   "evidence": [
+    "evidence/PAPER.md:25 — energy paths connecting the designed stable states, and compute for a simple and inaccurate pulling actuation guiding",
+    "lead_content.py:180 — Our cable for one pull does not reach its target, which is a limit of our",
+    "lead_content.py:122 — The builder’s cable is on one plate; in Gemini’s audit a mount on the other plate passes within 0.013 mm of the pose"
+   ]
+  }
+ },
+ "coder_notes": "Actors: the builder is GLM 5.3 (opencode); GPT 6.2 Astra was the lead on 19 Nov and is coded 'lead agent' (codebook), although it also repaired the builder's example; the Claude lead (Opus 5.5) led on 18 and from 20 Nov. Times without a date in the DECISIONS rows are of 18 November. Row 2 lists only 'lead agent' because its 'whose' text is 'The lead' (the decision text records the researcher's approval); row 7 lists 'researcher' too because its 'whose' text names the researcher's answer, given for another builder. authors_code_or_data: chose 'code and data used' over 'data used' because the page says the design code was used, although it was only read, not run. continuation: 'yes' rests on the quasi-static sweep of the cable length (natural-parameter stepping with relaxation), not on arc-length continuation. dynamics: 'not recorded' (no record mentions a dynamic run of our models). example_review: 'yes' although no written review exists; Gemini's audit files reached the example through GPT's repair, and the page itself says 'No written review of this example exists'. independent_calculation: 'yes' because BITSS is a separate method that recomputed the six saddles, though in the same energy code. scripted_comparisons: 'yes', with the caveat that the 20 % tolerance was borrowed from another case. Consequential interventions: the researcher's choice of Gemini as reviewer (on a task drafted by GPT that had it read the paper before our files) and the researcher's request for the group's search methods were alternatives to the third choice."
+}

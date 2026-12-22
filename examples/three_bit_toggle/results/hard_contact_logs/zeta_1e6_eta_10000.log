@@ -1,0 +1,7 @@
+[PASS] C open, order A then B: final state: 010
+[PASS] C open, order B then A: final state: 110
+[FAIL] C closed, order A then B: final state: continuation of the load on B failed: no convergence with step 5.1e-08 < ds_min at point 1575
+[FAIL] C closed, order B then A: final state: continuation of the load on A failed: no convergence with step 8.6e-08 < ds_min at point 1348
+[FAIL] every push of Algorithm 1 finished: C closed AB: continuation of the load on B failed: no convergence with step 5.1e-08 < ds_min at point 1575; C closed BA: continuation of the load on A failed: no convergence with step 8.6e-08 < ds_min at point 1348
+Command exited with non-zero status 1
+WALL=35.64 s

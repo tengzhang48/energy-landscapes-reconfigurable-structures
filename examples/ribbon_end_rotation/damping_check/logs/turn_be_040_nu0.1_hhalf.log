@@ -1,0 +1,13 @@
+t 0.50 alpha 0.1679 z +0.2472 first z<0 None wall 54 s
+t 1.00 alpha 0.1729 z +0.0797 first z<0 None wall 117 s
+t 1.50 alpha 0.1779 z +0.1139 first z<0 None wall 191 s
+t 2.00 alpha 0.1829 z +0.0974 first z<0 None wall 275 s
+t 2.50 alpha 0.1879 z +0.1379 first z<0 None wall 336 s
+t 3.00 alpha 0.1929 z +0.2023 first z<0 None wall 392 s
+t 3.50 alpha 0.1979 z -0.1327 first z<0 3.195999999999221 wall 433 s
+t 4.00 alpha 0.2029 z -0.2509 first z<0 3.195999999999221 wall 466 s
+t 4.50 alpha 0.2079 z -0.1999 first z<0 3.195999999999221 wall 497 s
+t 5.00 alpha 0.2129 z -0.1414 first z<0 3.195999999999221 wall 526 s
+t 5.50 alpha 0.2179 z -0.1260 first z<0 3.195999999999221 wall 583 s
+t 6.00 alpha 0.2229 z -0.2041 first z<0 3.195999999999221 wall 636 s
+done {"tag": "turn_be_040_nu0.1_hhalf", "dL": 0.4, "nu": 0.1, "scheme": "be", "h": 5e-05, "t_end": 6.0, "rate": 0.01, "before": 0.002, "first_z_negative": 3.195999999999221, "ends": "U-S-", "alpha_end": 0.22288150599460885, "wall": 636.8090443611145}

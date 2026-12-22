@@ -1,0 +1,3 @@
+# F_bar of the imperfect shell at p_bar=0.19, xi/h=2 measured from the PRELOADED pole
+# (the paper's convention, Sec. 3.3), N=400; written by the mesh reference run
+N=400 F_bar=1.556677

@@ -1,0 +1,45 @@
+{
+  "kind": "actuated",
+  "output": "embedded_forward_t6full0p8a0p3_ua5_seg1.npz",
+  "controls": [
+    2.778158020336644,
+    2.771078794638828,
+    2.7603373230652837,
+    2.743951802880591,
+    2.721617134798469,
+    2.6988036805902333
+  ],
+  "message": "stop condition met",
+  "continuation_converged": true,
+  "points": 6,
+  "n_residual": 23,
+  "n_jacobian": 23,
+  "newton_iterations": [
+    3,
+    3,
+    3,
+    4,
+    4
+  ],
+  "max_grad": 1.7081301650900826e-12,
+  "energy_range": [
+    18.688811415175927,
+    18.691441702772263
+  ],
+  "reaction_range": [
+    -0.02211315771155542,
+    0.08508136619216018
+  ],
+  "shear_range": [
+    10.50155391837796,
+    10.883845534659855
+  ],
+  "seconds": 80.96597075462341,
+  "requested_stop_control": 6.0,
+  "terminal_stop_reached": true,
+  "stop_reason": "reaction_zero",
+  "control_stop_reached": false,
+  "force_zero_reached": true,
+  "time_limit_seconds": 1450.0,
+  "time_limit_reached": false
+}

@@ -1,0 +1,158 @@
+{
+ "rows": [
+  {
+   "dL": 0.4,
+   "dW": 0.37,
+   "alpha_c1": 0.07160903313115292,
+   "alpha_c2": 0.5561711929633829,
+   "z_c1": 0.2718712378858019,
+   "z_c2": 0.10439879298699367,
+   "z0": 0.2490711216474179,
+   "N": 100
+  },
+  {
+   "dL": 0.4,
+   "dW": 0.37,
+   "alpha_c1": 0.06865224299303835,
+   "alpha_c2": 0.5623708102005551,
+   "z_c1": 0.27398345591596496,
+   "z_c2": 0.10642063238807911,
+   "z0": 0.25174789617308574,
+   "N": 200
+  },
+  {
+   "dL": 0.4,
+   "dW": 0.37,
+   "alpha_c1": 0.06730628252229766,
+   "alpha_c2": 0.565400839440545,
+   "z_c1": 0.27497848283915616,
+   "z_c2": 0.10740612531253665,
+   "z0": 0.25300148299822034,
+   "N": 400
+  }
+ ],
+ "extrapolated": {
+  "alpha_c1": 0.06596032205155697,
+  "alpha_c2": 0.5684308686805348,
+  "z0": 0.25425506982335494
+ },
+ "auto": {
+  "alpha_c1": 0.066,
+  "alpha_c2": 0.5691,
+  "z0": 0.2543
+ },
+ "side": [
+  {
+   "N": 100,
+   "dL": 0.4,
+   "dW": 0.36,
+   "alpha_c1": 0.04603666203129407
+  },
+  {
+   "N": 100,
+   "dL": 0.4,
+   "dW": 0.38,
+   "alpha_c1": 0.1008266667777217
+  },
+  {
+   "N": 200,
+   "dL": 0.4,
+   "dW": 0.36,
+   "alpha_c1": 0.0435632338646729
+  },
+  {
+   "N": 200,
+   "dL": 0.4,
+   "dW": 0.38,
+   "alpha_c1": 0.09739112873322865
+  },
+  {
+   "N": 400,
+   "dL": 0.4,
+   "dW": 0.36,
+   "alpha_c1": 0.042439044762091274
+  },
+  {
+   "N": 400,
+   "dL": 0.4,
+   "dW": 0.38,
+   "alpha_c1": 0.09582640859219314
+  }
+ ],
+ "side_extrapolated": [
+  {
+   "dW": 0.36,
+   "N100": 0.04603666203129407,
+   "N200": 0.0435632338646729,
+   "N400": 0.042439044762091274,
+   "extrapolated": 0.041314855659509646,
+   "paper_symbol": 0.0413,
+   "paper_auto": 0.0413,
+   "N200_minus_extrapolated": 0.0022483782051632567,
+   "symbol_minus_auto": 0.0
+  },
+  {
+   "dW": 0.38,
+   "N100": 0.1008266667777217,
+   "N200": 0.09739112873322865,
+   "N400": 0.09582640859219314,
+   "extrapolated": 0.09426168845115764,
+   "paper_symbol": 0.0954,
+   "paper_auto": 0.0945,
+   "N200_minus_extrapolated": 0.0031294402820710165,
+   "symbol_minus_auto": 0.000899999999999998
+  }
+ ],
+ "checks": [
+  [
+   "alpha_c1: first-order convergence (successive differences halve)",
+   true,
+   "ratio 0.455"
+  ],
+  [
+   "alpha_c1: extrapolated N -> infinity vs the paper's AUTO value (1 %)",
+   true,
+   "0.06596 vs 0.066"
+  ],
+  [
+   "alpha_c2: first-order convergence (successive differences halve)",
+   true,
+   "ratio 0.489"
+  ],
+  [
+   "alpha_c2: extrapolated N -> infinity vs the paper's AUTO value (1 %)",
+   true,
+   "0.56843 vs 0.5691"
+  ],
+  [
+   "z0: first-order convergence (successive differences halve)",
+   true,
+   "ratio 0.468"
+  ],
+  [
+   "z0: extrapolated N -> infinity vs the paper's AUTO value (1 %)",
+   true,
+   "0.25426 vs 0.2543"
+  ],
+  [
+   "alpha_c1 at dW/L 0.36: first-order convergence (successive differences halve)",
+   true,
+   "ratio 0.455"
+  ],
+  [
+   "alpha_c1 at dW/L 0.36: extrapolated N -> infinity vs the paper's AUTO value (1 %)",
+   true,
+   "0.04131 vs 0.0413; N = 200 0.04356, paper's symbol 0.0413"
+  ],
+  [
+   "alpha_c1 at dW/L 0.38: first-order convergence (successive differences halve)",
+   true,
+   "ratio 0.455"
+  ],
+  [
+   "alpha_c1 at dW/L 0.38: extrapolated N -> infinity vs the paper's AUTO value (1 %)",
+   true,
+   "0.09426 vs 0.0945; N = 200 0.09739, paper's symbol 0.0954"
+  ]
+ ]
+}

@@ -1,0 +1,91 @@
+{
+  "snapshot": "string_snapshot_stage2_iter15.npz",
+  "path": "descent minus (5 mm cap) + plus_d1 (1 mm cap)",
+  "rows": [
+    {
+      "image": 0,
+      "distance_to_descent_path_mm": 8.595228541010802e-13,
+      "energy_minus_path_energy_Nmm": -8.881784197001252e-15
+    },
+    {
+      "image": 1,
+      "distance_to_descent_path_mm": 0.05949172564969443,
+      "energy_minus_path_energy_Nmm": 4.520293610354997e-05
+    },
+    {
+      "image": 2,
+      "distance_to_descent_path_mm": 0.06030230590710271,
+      "energy_minus_path_energy_Nmm": 2.5065982427463496e-05
+    },
+    {
+      "image": 3,
+      "distance_to_descent_path_mm": 0.06280704675556582,
+      "energy_minus_path_energy_Nmm": 4.8208729875653944e-05
+    },
+    {
+      "image": 4,
+      "distance_to_descent_path_mm": 0.06506184336123617,
+      "energy_minus_path_energy_Nmm": 6.02878415865149e-05
+    },
+    {
+      "image": 5,
+      "distance_to_descent_path_mm": 0.06651112909785416,
+      "energy_minus_path_energy_Nmm": 6.273132450829166e-05
+    },
+    {
+      "image": 6,
+      "distance_to_descent_path_mm": 0.06922176212913564,
+      "energy_minus_path_energy_Nmm": 9.803569625077557e-05
+    },
+    {
+      "image": 7,
+      "distance_to_descent_path_mm": 0.0704788577758692,
+      "energy_minus_path_energy_Nmm": 0.00012549427509789268
+    },
+    {
+      "image": 8,
+      "distance_to_descent_path_mm": 0.07815106052935743,
+      "energy_minus_path_energy_Nmm": 0.00017497100276386846
+    },
+    {
+      "image": 9,
+      "distance_to_descent_path_mm": 0.1449205679070518,
+      "energy_minus_path_energy_Nmm": 0.00025646350199082235
+    },
+    {
+      "image": 10,
+      "distance_to_descent_path_mm": 0.3935340866692405,
+      "energy_minus_path_energy_Nmm": 0.0004423909782005353
+    },
+    {
+      "image": 11,
+      "distance_to_descent_path_mm": 1.097805824571558,
+      "energy_minus_path_energy_Nmm": 0.0008944348251223033
+    },
+    {
+      "image": 12,
+      "distance_to_descent_path_mm": 3.5880156539357086,
+      "energy_minus_path_energy_Nmm": 0.01265843891822449
+    },
+    {
+      "image": 13,
+      "distance_to_descent_path_mm": 15.383310972737895,
+      "energy_minus_path_energy_Nmm": 0.010505685386158703
+    },
+    {
+      "image": 14,
+      "distance_to_descent_path_mm": 23.955710411296835,
+      "energy_minus_path_energy_Nmm": 0.07296839052975557
+    },
+    {
+      "image": 15,
+      "distance_to_descent_path_mm": 8.58458159744236,
+      "energy_minus_path_energy_Nmm": 0.006893255220406402
+    },
+    {
+      "image": 16,
+      "distance_to_descent_path_mm": 8.626657073315785e-11,
+      "energy_minus_path_energy_Nmm": -1.7763568394002505e-14
+    }
+  ]
+}

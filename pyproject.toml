@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reconfig"
+version = "1.0.0"
+description = "Energy landscapes of reconfigurable structures: stable shapes, transition states and minimum-energy paths, with reconstructions of twenty published studies"
+authors = [{name = "Teng Zhang"}, {name = "Jack Panter"}, {name = "Halim Kusumaatmaja"}, {name = "Xueju Wang"}]
+readme = "README.md"
+license = "GPL-2.0-only"
+license-files = ["LICENSE", "LICENSE-CC-BY-4.0"]
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "gmsh>=4.11"]
+plot = ["matplotlib>=3.7"]
+jax = ["jax>=0.4.30"]
+mesh = ["gmsh>=4.11"]              # new meshes of the perforated lattice
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

@@ -1,0 +1,348 @@
+{
+ "study": "Melancon et al. (2021)",
+ "key": "origami",
+ "in_table1": false,
+ "case_folder": "inflatable_origami_lead_2026-11-27",
+ "manuscript_section": "none",
+ "start": {
+  "equations": {
+   "code": "partly",
+   "note": "The paper gives the closed-form geometry (volume, positions of fit, misfit) and defines the inflation condition from arc lengths on the misfit–volume curve, without stating the metric of the arc length or the base of the logarithm. It gives no mechanical model (no stiffness, moduli or finite elements) and leaves one to future work, so the elastic model of our example has no counterpart in the paper.",
+   "evidence": [
+    "lead_content.py:19 — The paper gives no mechanical model of the unit, with no stiffness, moduli or finite elements.",
+    "evidence/PAPER.md:164 — The metric of the arc length (the relative scaling of the Δ and V axes) and the base of",
+    "evidence/PAPER.md:209 — **Taken from the paper as stated:** the closed-form geometry, SI Eqs. 1-15 and 33-40, \"transcribed in NumPy\""
+   ]
+  },
+  "parameters": {
+   "code": "partly",
+   "note": "The design angles, the largest misfits and log h of the fabricated designs, the materials and thicknesses of the film, the faces and the coating, and the edge length of design I-A are printed; no stiffness, modulus, hinge width or size of designs II-B, III-C and IV-D is given.",
+   "evidence": [
+    "evidence/PAPER.md:125 — No stiffness, modulus, hinge width, prototype size of II-B, III-C or IV-D, or mechanical model is given in the main",
+    "evidence/PAPER.md:107 — Fabrication (SI pp. 16-20): faces of \"two 0.5-mm thick layers\" of PLA; hinges of \"0.002-in thick polyester film\""
+   ]
+  },
+  "authors_code_or_data": {
+   "code": "none",
+   "note": "Values were read from the paper's text and figures. The paper's data and code are available from the corresponding author on request; no request was made.",
+   "evidence": [
+    "lead_content.py:170 — Values of the paper were read from its text and figures. No code or data files of the",
+    "evidence/PAPER.md:201 — No deposited data or code."
+   ]
+  },
+  "inputs_we_chose": {
+   "code": "some",
+   "list": [
+    "The elastic model of one closed unit itself: facets with their own nodes, hinges as distributed zero-length springs with rotational springs, the enclosed volume and the work of the pressure (builder; the paper has none).",
+    "Ratio κ of hinge bending to stretching stiffness: default 10⁻⁶, chosen inside the window where the model gives the measured classification, later mapped (builder).",
+    "Rest angle of the hinges: flat by default, mapped from flat to deployed after the review (builder; the lead asked for the map).",
+    "Facet stiffness ratio ρ = 10³, also tested at 10² and 10⁴ (builder).",
+    "Versions of the second design on the inflation boundary (II-B* and, after the review, II-B43.6) beside the printed angles (builder).",
+    "Departures from the printed text: edge pairing ‖AB(2)‖ = ‖AC(1)‖, 4n facets for Designs I and II, Euclidean arc length and log10 for h (builder, stated).",
+    "Estimated inputs (12 Nov): moduli of film, coat and facets from data sheets, a Poisson's ratio marked 'source needed', hinge gaps from Fig. S17, the edge length of III-C calibrated on the injected volume, and k_s calibrated on one measured barrier (builder, after the researcher's request to estimate)."
+   ],
+   "evidence": [
+    "lead_content.py:21 — The stiffness ratio and the rest angle of the hinge are our choices; the paper gives neither.",
+    "evidence/PAPER.md:234 — Defaults of `run.py`: κ = 10⁻⁶, rest = 0, \"a choice made",
+    "evidence/PAPER.md:220 — **Departures from the printed text, each stated:** edges joined as ||AB(2)|| = ||AC(1)||, because Eqs. 37 and 40 give"
+   ]
+  }
+ },
+ "task": {
+  "question_set_by": {
+   "code": "lead agent",
+   "question": "Check the paper's geometry in closed form, then build an elastic model of one unit: its two stable shapes, the barrier between them, the pressure against volume, and why it stays open without pressure.",
+   "evidence": [
+    "evidence/DECISIONS.md:15 — lead's own; \"The landscape questions are mine, from the reading\"",
+    "lead_content.py:23 — The task was to check the paper's geometry in closed form and then to build an elastic model of one unit:",
+    "lead_content.py:25 — No message of the researcher names this study; his instructions that applied to it were general ones, given for several examples at once."
+   ]
+  }
+ },
+ "agent_work": {
+  "continuation": {
+   "code": "yes",
+   "note": "Continuation of the equilibria of the unit under pressure through the folds of pressure and volume (reconfig.continuation), with the volume also prescribed step by step as the syringe pump does.",
+   "evidence": [
+    "examples/inflatable_origami/README.md:405 — (`reconfig.continuation`, `inflation_constraint.png`), passes the folds of both p and V.",
+    "evidence/TIMELINE.md:155 — log h < 0: continuation shows a fold of V for II-B"
+   ]
+  },
+  "saddle_search": {
+   "code": "yes",
+   "note": "The transition state of the unit was found by Newton from the volume path and by string, climbing image and Newton; climbing from each minimum, BITSS and NEB were compared; after the lead's rerun the saddle of design I-A at softer hinges was found from an equilibrium start.",
+   "evidence": [
+    "evidence/TIMELINE.md:155 — iterations, string + climb + Newton finds the TS (REC L119-129).",
+    "evidence/NUMBERS.md:92 — methods (final counting) | Newton from the volume path 1/1, 404 + 130,589 = 130,993; string + climb + Newton 4/4"
+   ]
+  },
+  "dynamics": {
+   "code": "not recorded",
+   "note": "No record mentions a dynamic simulation; all recorded calculations are static (closed-form geometry, stationary states, continuation, transition-state searches, estimates).",
+   "evidence": [
+    "evidence/PAPER.md:245 — **Computed by us, not in the paper:** stationary states and Hessian indices of the unit, transition states, minimum"
+   ]
+  },
+  "release_check": {
+   "code": "partly",
+   "note": "From the transition state of III-C the reviewer's downhill runs reached the expanded and the flat minimum; the lead's second rerun found in three near-critical cases a transition state connected to both states. For II-B and II-B* the flat-side releases slid into the flat basin without converging (the reviewer's finding F4).",
+   "evidence": [
+    "records/REVIEW_H_ORIGAMI.md:365 — *Downhill runs from the III-C transition state:* the + side ends in the expanded minimum (distance 1e-14); the",
+    "evidence/TIMELINE.md:314 — run; each finds a proper transition state connected to both states.\"",
+    "records/REVIEW_H_ORIGAMI.md:122 — So the flat side does slide into the flat basin, but the end is not converged, and the builder's own path"
+   ]
+  },
+  "failed_attempt": {
+   "code": "yes",
+   "note": "BITSS failed in all six runs and NEB in all four; the climb from the flat state failed (a set-up failure); a 'transition state' printed from an unconverged search (design I-A at softer hinges) was none; within isotropic hinges with energy quadratic in the gap, no setting holds the measured barriers, the estimated bending and the measured classification together.",
+   "evidence": [
+    "evidence/NUMBERS.md:92 — climb from flat 0/3 (gtol 1e-7, set-up failure) and 0/3 (gtol 1e-10); BITSS 0/6; NEB 0/4",
+    "lead_content.py:82 — the point printed as \"TS\" is not stationary (gradient 1.5e-4) and has no negative eigenvalue; the barriers printed from it are not barriers.",
+    "lead_content.py:99 — The model, an isotropic hinge with energy quadratic in the gap, cannot hold the measured barriers, the estimated hinge bending and the measured classification"
+   ]
+  }
+ },
+ "verification": {
+  "example_review": {
+   "code": "yes",
+   "note": "Reviewer H (Claude Opus 5.5) reviewed the example on 12 Nov with nine questions from the lead: it wrote its own geometry code before opening the example, its own energy, unpinned Hessians, downhill runs, an independent pressure–volume route and random starts, reran run.py, and listed thirteen findings. The estimate of the afternoon had no independent review, and Gemini's review of 13 Nov was interrupted.",
+   "own_code": "yes",
+   "evidence": [
+    "lead_content.py:63 — before looking at the builder's. It wrote its own geometry code and its own energy, and reran the example.",
+    "evidence/OPEN.md:43 — own explicit-vertex code written before opening the example (06:52-06:56); same numbers and same disagreements with the print",
+    "lead_content.py:145 — The estimate had no independent review, and the lead reran only its short steps; no later review of the example’s physics was made"
+   ]
+  },
+  "rerun": {
+   "code": "yes",
+   "note": "The reviewer reran run.py on a copy (48 PASS / 4 FAIL, identical numbers); the lead reran the corrected example twice from copies (the builder's nine values to every digit, then further single cases near critical values), the short steps of the estimate, and the setup figures (md5 identical).",
+   "evidence": [
+    "evidence/TIMELINE.md:219 — re-run of `run.py` on a copy (48 PASS / 4 FAIL, identical numbers); the three DEMO commands; minima cost.",
+    "evidence/TIMELINE.md:294 — \"I re-ran it for design I-A and got the builder's nine values to every digit.",
+    "lead_content.py:81 — The lead reran the corrected example from a copy before it told the researcher anything as confirmed."
+   ]
+  },
+  "source_check": {
+   "code": "yes",
+   "note": "The reviewer read the paper and made its own figure readings and derivations before the builder's, reproducing the differences from the print with its own code; the primary check of 27 Nov recomputed the paper's Eqs. 1–4 with its own script and re-read the paper's statements.",
+   "evidence": [
+    "lead_content.py:64 — The geometry held, and the reviewer's own code reproduced the same differences from the print, among them the edge pairing",
+    "evidence/PRIMARY_CHECK_2026-11-27.md:3 — viewed Fig. S23c and the page figures, and checked Eqs. 1–4 with my own NumPy script"
+   ]
+  },
+  "independent_calculation": {
+   "code": "yes",
+   "note": "The reviewer's own implementations recomputed the closed-form geometry, the energies at the builder's stationary states (to 1e-12; bending 0.3 % apart by a different fold-angle definition) and thus the barriers of III-C, II-B and II-B*, and the pressure–volume curve by an augmented-Lagrangian route (within 0.5 % of the largest pressure). The estimate of the hinge properties had no independent calculation.",
+   "evidence": [
+    "evidence/NUMBERS.md:78 — reviewer's independent energies (TS, expanded) | III-C 7.3605e-5 / 8.9761e-6 against 7.3619e-5 / 8.9752e-6",
+    "evidence/OPEN.md:45 — pressure-volume curve | reviewer | own augmented-Lagrangian route, 28 volumes, agrees to 0.5 %",
+    "evidence/OPEN.md:43 — own explicit-vertex code written before opening the example (06:52-06:56); same numbers and same disagreements with the print"
+   ]
+  },
+  "convergence_or_sensitivity": {
+   "code": "yes",
+   "note": "Sensitivity to the two chosen inputs: a map of the stable states over the stiffness ratio and the rest angle (a band a factor 11.5 wide, none at rest angles from 0.7 up); the facet stiffness ratio tested tenfold either way; the estimated inputs evaluated over ranges. A discretization refinement does not apply to this unit of facets.",
+   "evidence": [
+    "lead_content.py:76 — The measured classification comes out only in a band of the stiffness ratio a factor of 11.5 wide",
+    "lead_content.py:44 — A third, the stiffness of the facets relative to the hinges, was set high and also tested tenfold either way."
+   ]
+  },
+  "scripted_comparisons": {
+   "code": "yes",
+   "note": "run.py compares the closed-form geometry with the paper's printed and read values against stated tolerances and sources (expected.toml, 24 entries) and ends with the number of failed check lines: the final run had 3 of 47 check lines failing (the printed II-B angles), with the model-against-experiment comparisons reported as differences. Before the review the classification had been printed as five PASS lines at a chosen κ.",
+   "evidence": [
+    "examples/inflatable_origami/README.md:38 — Every `run.py` run ends with the number of check lines that failed, names them, and exits with code 1 if any did.",
+    "evidence/NUMBERS.md:44 — Final state (EX/README L96-147; run of 13 Nov 17:51-18:13 \"3 of 47 check lines failed\", exit 1, HB5).",
+    "evidence/NUMBERS.md:51 — | Δmax/‖AB‖ II-B printed angles | 8.58e-2 | 1.229e-1 | +43 % | 8.9e-3, box [0.1142, 0.1318] | **FAIL** |"
+   ]
+  },
+  "text_reviews": {
+   "code": "P, C, S, N",
+   "note": "Library index: primary check by Claude Opus 5.5; Gemini 4 Carbon; GPT 6.1 Sol; Gemini 4 Neon. No GPT 6.2 Astra review (usage limit)."
+  }
+ },
+ "decisions": [
+  {
+   "when": "12 Nov 03:48",
+   "decision": "This paper as the third application example, from its title and the lead’s recall",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "04:08",
+   "decision": "The three papers are reproduced",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "04:15",
+   "decision": "The task: the geometry in closed form, then an elastic model of one unit, with no stiffness fitted",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "05:15",
+   "decision": "A stiffness ratio inside the window, with the classification printed as passing checks",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "by 05:46",
+   "decision": "A second version of the second design, on the inflation boundary",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "06:48",
+   "decision": "An independent review with nine questions",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "07:42",
+   "decision": "All findings applied; the isotropic hinge kept as an assumption; a map over both unknowns",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "09:37 to 11:18",
+   "decision": "Two reruns by the lead, including the options offered to a reader",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "11:29",
+   "decision": "The missing numbers are estimated; the authors are not contacted now",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "12:45",
+   "decision": "Demonstrations need not reproduce the papers completely; the example is closed after the estimate",
+   "whose_raw": "The researcher (the bar); the lead (its reading)",
+   "actors": [
+    "researcher",
+    "lead agent"
+   ]
+  },
+  {
+   "when": "13:07",
+   "decision": "The sentence “not a calibrated model” is written into the example; the defaults stay",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "13 Nov 17:34",
+   "decision": "The example is committed",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "20 to 21 Nov",
+   "decision": "The example is not among the analysis studies of its section",
+   "whose_raw": "The lead; no reason recorded",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "24 Nov",
+   "decision": "The last sentence about the example leaves the manuscript",
+   "whose_raw": "The lead, after Gemini’s finding",
+   "actors": [
+    "lead agent",
+    "reviewer"
+   ]
+  }
+ ],
+ "consequential_interventions": [
+  {
+   "who": "reviewer",
+   "changed": "interpretation",
+   "what": "Reviewer H showed that the builder's five passed checks of the measured classification compare the model with an experiment and follow from the stiffness ratio chosen inside the window, and from hinges at rest flat; the lines became differences and a map over both inputs followed.",
+   "evidence": [
+    "lead_content.py:65 — These lines compare the model with an experiment, so they are not like for like, and they follow from choosing κ = 1e-6",
+    "lead_content.py:76 — The measured classification comes out only in a band of the stiffness ratio a factor of 11.5 wide"
+   ]
+  },
+  {
+   "who": "researcher",
+   "changed": "input",
+   "what": "The researcher's decision to estimate the missing numbers (and not to contact the authors) led to hinge properties estimated from the paper's materials: calibrated on one measured barrier, the hinge stiffness came out 300 times below the film's, and no setting of the hinge model held barriers, bending and classification together.",
+   "evidence": [
+    "evidence/DECISIONS.md:22 — [message of the researcher, wording not published]",
+    "lead_content.py:98 — Calibrated on one measured barrier, it comes out 300 times below the film’s value and ten times above that of the coating alone"
+   ]
+  },
+  {
+   "who": "lead agent",
+   "changed": "scope",
+   "what": "On 20 Nov the lead's figure design left the origami unit out of the analysis studies of its section with no recorded reason, and on 24 Nov, after Gemini's 'Ghost worked example' finding, the lead removed the last sentence that named the example; it is not in Table 1.",
+   "evidence": [
+    "evidence/DECISIONS.md:28 — the lead's figure design dropped it without a stated reason",
+    "lead_content.py:119 — Gemini, reviewing that evening, headed its finding “Ghost worked example”, and the lead removed the sentence."
+   ]
+  }
+ ],
+ "outcome": {
+  "agreement_selected": {
+   "code": "partly",
+   "what": "Geometry: the example triangles of Fig. 1 and the volume and largest misfit of Designs I-A and III-C within stated tolerances (III-C largest misfit +0.04 %, open volume +0.07 %); the printed angles of II-B fail (largest misfit +43 %, open volume +8.2 %). Model: two stable shapes with a transition state and suction past it, as measured; the measured classification only in a narrow band of two inputs the paper does not give, and not for every design with estimated hinge properties; the barrier ratio of III-C 0.88 against 1.28 to 1.88 from readings of the measured curves.",
+   "evidence": [
+    "evidence/NUMBERS.md:48 — Δmax/‖AB‖ III-C | 9.93e-2 | 9.934e-2 | +0.04 % | 4.5e-3, rounding box [0.0950, 0.1038]",
+    "lead_content.py:166 — Our closed-form check reproduces the paper's geometry for its first and third design but not for the printed angles of its second design",
+    "lead_content.py:168 — classification of the three designs only in a narrow band of two inputs that the paper does not give, and with hinge"
+   ]
+  },
+  "unresolved_difference": {
+   "code": "yes",
+   "what": "For the printed angles of II-B the closed-form calculation gives a largest misfit 43 % above the printed value and an open volume 8.2 % above our reading; a printed log h value lies outside every definition tried; the ratio of the two barriers of III-C is 0.88 in the model against 1.28 to 1.88 from readings of the measured curves; within isotropic hinges with energy quadratic in the gap, no setting holds the measured barriers, the estimated bending stiffness and the measured classification together.",
+   "evidence": [
+    "lead_content.py:143 — For the printed angles of the second design our closed-form calculation gives a largest misfit 43 % above the printed value",
+    "lead_content.py:143 — The ratio of the two barriers of the third design is 0.88 in the model at its defaults, against 1.28 to 1.88",
+    "lead_content.py:143 — no hinge holds the measured barriers, the estimated bending stiffness and the measured classification together"
+   ]
+  },
+  "added_quantity": {
+   "code": "yes",
+   "what": "For one unit of the paper's designs: stationary states with Hessian indices, the transition state between the flat and the open shape, barriers both ways (III-C 7.36e-5 forward and 6.46e-5 back in model units), minimum energy paths, the region of the two hinge inputs that gives the measured classification, the model's pressure–volume curves with deployment and folding pressures, and a comparison of transition-state methods.",
+   "evidence": [
+    "evidence/PAPER.md:245 — **Computed by us, not in the paper:** stationary states and Hessian indices of the unit, transition states, minimum",
+    "evidence/NUMBERS.md:77 — III-C barriers forward / back | 7.362e-5 / 6.464e-5 (back = 88 % of forward)",
+    "evidence/PAPER.md:151 — **Not computed:** a mechanical model, an energy of the structure as a function of its shape, stationary states,"
+   ]
+  },
+  "central_result_rebuilt": {
+   "code": "partly",
+   "what": "The paper's central result is a geometric design of inflatable origami made bistable by the misfit of its triangles, verified on centimeter prototypes (pressure–volume curves and energies integrated from them) and combined into meter-scale arches and shelters. We rebuilt the closed-form geometry of Designs I-A and III-C (not the printed angles of II-B; IV-D not checked) and, in our model, the paper's ordering of designs by largest misfit; the measured classification only within a narrow band of inputs the paper does not give; the arch, the shelter and Design IV were not modeled.",
+   "evidence": [
+    "evidence/OPEN.md:156 — says \"We then combine these units to build functional structures at the metre scale, such as arches and emergency",
+    "lead_content.py:166 — at every rest angle computed, the modeled designs lose bistability in its order of largest misfit.",
+    "evidence/OPEN.md:131 — **Not modelled:** the arch (two unit types joined by rectangular facets), Design IV"
+   ]
+  }
+ },
+ "coder_notes": "Not in Table 1 (in_table1 false, manuscript_section 'none'). Why the page says the example dropped out of the manuscript: no figure of the example was ever in the manuscript, which shows only the paper's own shelter photograph in a gallery. On 20 Nov the lead's plan of main results (Opus 5.5 turns) still had the origami unit as the study of holding a shape; about five hours later, asked by the researcher for a new design of the figures, the lead (Fable 5.2 turns) listed two other candidates taken from the case studies of 19–20 Nov and left the origami unit out. That night Gemini advised against the paper as purely geometric with no energy landscape computed, which the page calls only partly true of the paper (it reports energy landscapes integrated from its measured curves) and says nothing of our example, whose results Gemini had not been given. No record gives a reason for leaving the example out, and the researcher said nothing about it (lead_content.py:114-116; evidence/OPEN.md:85-87; DECISIONS.md D15). One sentence of Section 8 kept naming the example from v34 (16 Nov); a writing agent asked the researcher on 24 Nov whether to keep it and got no recorded answer, and after Gemini's finding 'Ghost worked example' of 24 Nov the lead removed it (lead_content.py:117-119). Whether the example belongs in the review is recorded as undecided. Other notes: no message of the researcher names this study, so question_set_by is 'lead agent' (the lead chose the paper from its title and recall and wrote the task); the researcher's general decisions (approval, estimate, no contact, demonstrations, commit) are in the decisions. Times without a date are of 12 November. dynamics 'not recorded' (no record mentions one). release_check: chose 'partly' over 'yes' because the flat-side releases of II-B and II-B* did not converge, while III-C and the near-critical cases were checked on both sides. equations and parameters 'partly': the geometry is stated, the mechanics is absent. Consequential interventions: the lead's rerun that found an unrefined 'transition state' (calculation) was an alternative to the third choice."
+}

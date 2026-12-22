@@ -1,0 +1,336 @@
+{
+ "study": "Leanza et al. (2026)",
+ "key": "rod",
+ "in_table1": true,
+ "case_folder": "rod_origami_lead_2026-11-27",
+ "manuscript_section": "5",
+ "start": {
+  "equations": {
+   "code": "stated",
+   "note": "The supplement states the Kirchhoff rod theory (inextensible, unshearable, linear constitutive relations, rectangular-section torsion series), the clamped boundary conditions, the continuation solver and the small pre-twist used as imperfection. Our builder used a full-length discrete rod with perfect geometry instead of the paper's half rod with pre-twist, a deviation stated in its setup.",
+   "evidence": [
+    "evidence/PAPER.md:71 — Theory | \"The Kirchhoff rod theory (46) is employed\"; \"the rod is assumed to be inextensible and unshearable\"; linear constitutive relations Eq. 3",
+    "evidence/PAPER.md:74 — Imperfection | \"a small pre-twist as an initial geometric imperfection is introduced in both methods."
+   ]
+  },
+  "parameters": {
+   "code": "stated",
+   "note": "Length, thickness, h/t, the four natural curvatures, and E and ν (the authors' simulation inputs; no measured specimen modulus) are given, as are the hexagon edge and base masses of the six-rod unit.",
+   "evidence": [
+    "evidence/PAPER.md:227 — E, ν | 2.6 GPa, 0.33 | 2.6 GPa, 0.33 | Leanza SM Text 3 and Lee Section 4.5: the authors' simulation inputs",
+    "evidence/PAPER.md:70 — Rods | \"All rods were designed with an h/t of 4 or height and thickness of 2.2 and 0.55 mm\""
+   ]
+  },
+  "authors_code_or_data": {
+   "code": "none",
+   "note": "No code or data files of the authors were used; none are supplied with the supplement. The curves of Fig. 2C were digitized from the embedded image, and the thresholds are the printed values of Fig. S3C.",
+   "evidence": [
+    "lead_content.py:160 — No code or data files of the authors were used, and no figure of either paper is reproduced.",
+    "evidence/PAPER.md:124 — curves were therefore digitized from the embedded image by our worker (Part C)."
+   ]
+  },
+  "inputs_we_chose": {
+   "code": "some",
+   "list": [
+    "Control and condition of the barrier calculation: one rod of 1.27 turns held at a shortening of 0.73 of its length (builder; no readable record says why this value).",
+    "The printed spiral represented by a constant natural curvature (builder).",
+    "Placement of the six rods at the midpoints of a regular hexagon, read from Movie S2, with the unit restricted to cyclic sixfold symmetry (builder).",
+    "Contact only as a geometric screen without contact forces, with the 2.27 mm section diagonal as the clearance diagnostic (builder)."
+   ],
+   "evidence": [
+    "lead_content.py:63 — For the barrier the builder held the rod of 1.27 turns at a shortening of 0.73 of its length. No readable record says why",
+    "evidence/PAPER.md:240 — \"The measured spiral is represented by constant natural curvature\"",
+    "evidence/PAPER.md:245 — Six-rod unit: \"six copies of a radial rod are placed at the midpoints of a regular hexagon with 64 mm sides."
+   ]
+  }
+ },
+ "task": {
+  "question_set_by": {
+   "code": "shared",
+   "question": "Build one rod model for both rod papers, compare the four single rods of this paper with forces in newtons, and investigate minima, folds, released states and a transition barrier for a specified control, with the energy landscape as the focus.",
+   "evidence": [
+    "evidence/DECISIONS.md:20 — [message of the researcher, wording not published]",
+    "lead_content.py:44 — the researcher asked for the three examples, built by GPT 6.2 Sol, with the landscape as the focus.",
+    "evidence/TIMELINE.md:137 — Investigate minima, folds, released states and a transition barrier for a specified control."
+   ]
+  }
+ },
+ "agent_work": {
+  "continuation": {
+   "code": "yes",
+   "note": "Pseudo-arclength continuation of the stationary branches of the rod under imposed shortening, through folds and beyond the second instability; the states of the barrier came from continuation and releases.",
+   "evidence": [
+    "records/three_landscapes_2026-11-19/rodori/worktree/examples/rodori/README.md:89 — Pseudo-arclength finds stationary continuation branches through folds.",
+    "lead_content.py:94 — The rod barriers had come from continuation and releases."
+   ]
+  },
+  "saddle_search": {
+   "code": "yes",
+   "note": "The builder found an index-one state at fixed shortening between the outward bow and a folded shape and refined it; on the researcher's request of 19 Nov GPT ran the package's NEB and BITSS on the single rod: both failed from the two stable shapes alone, while a band seeded along the softest mode and BITSS brackets around the known saddle gave the same saddle after Newton refinement.",
+   "evidence": [
+    "lead_content.py:63 — It found a state with one unstable direction between the outward bow and a folded",
+    "lead_content.py:97 — Started from the two stable shapes alone, both methods failed. Started from the outward bow and a shape stepped along its softest mode"
+   ]
+  },
+  "dynamics": {
+   "code": "no",
+   "note": "The example is a static model; the paper's dynamic results (Fig. 5) were not part of it.",
+   "evidence": [
+    "evidence/DECISIONS.md:40 — frame; not the paper's twisted six-rod states with contact, Fig. 4 tension tests or Fig. 5 dynamics.",
+    "records/three_landscapes_2026-11-19/rodori/worktree/examples/rodori/README.md:74 — Dynamic transmission is outside this static model."
+   ]
+  },
+  "release_check": {
+   "code": "yes",
+   "note": "Both signs of the unstable mode at the saddle, at two amplitudes, relaxed to the outward minimum A and the folded minimum B (centerline error at most 3.4e−16 m, two distinct destinations; checks passed on both meshes). This check rejected the first destination candidate.",
+   "evidence": [
+    "lead_content.py:80 — A destination counts only after a downhill check from the saddle",
+    "evidence/NUMBERS.md:76 — (README L45); each pair reached A (27.086 / 27.033 mJ) and B (9.085 / 9.029 mJ); centerline error ≤ 3.4e−16 m (N = 32),"
+   ]
+  },
+  "failed_attempt": {
+   "code": "yes",
+   "note": "The first folded destination, taken from a nearby planar winding branch, had one unstable direction, passed through itself and was missed by one release by 18.5 mm, and was rejected; the first planar bow gave thresholds in the wrong curvature trend; NEB and BITSS from the two stable shapes alone failed.",
+   "evidence": [
+    "lead_content.py:65 — The builder's first complete run reported two failures of its own checks. The folded shape that it had taken",
+    "lead_content.py:50 — The first converged planar sign predicted secondary losses near 0.89 to 0.93, in the wrong curvature trend for the paper.",
+    "lead_content.py:97 — Started from the two stable shapes alone, both methods failed. Started from the outward bow and a shape stepped along its softest mode"
+   ]
+  }
+ },
+ "verification": {
+  "example_review": {
+   "code": "no",
+   "note": "Apart from the Claude session's check of 19 Nov, which reran the example's eleven checks and looked at its figures, no independent review of the example by another model was made, although that check asked for one. GPT, the lead, audited its own builder's work with separate calculations (coded under independent_calculation).",
+   "own_code": "no",
+   "evidence": [
+    "lead_content.py:138 — Apart from the Claude session's check of 19 November, which reran the example's eleven checks, no independent review of the example by another model",
+    "evidence/OPEN.md:78 — No independent review of the rod example by another model took place"
+   ]
+  },
+  "rerun": {
+   "code": "yes",
+   "note": "The Claude session reran run.py --check-only on 19 Nov (11 checks, exit 0); this mode reads the archived results, prints the checks and regenerates the figures. No later rerun; the NEB and BITSS session reused the 48-interval model read-only.",
+   "evidence": [
+    "evidence/TIMELINE.md:319 — Claude reran RodOri `run.py --check-only`: \"11 checks, exit 0\" (CGPT19 L56; reruns \"20:30 UTC\").",
+    "records/three_landscapes_2026-11-19/rodori/worktree/examples/rodori/README.md:22 — The second reads the archived results, prints the mechanics checks and regenerates the figures."
+   ]
+  },
+  "source_check": {
+   "code": "yes",
+   "note": "GPT (the lead, not the builder) read the paper's captions and supplement and wrote its threshold calculation from the supplement's equations; the primary check of 27 Nov re-read Fig. S3C (Δc/L = 0.839, 0.752, 0.654, 0.588) and the paper's statements.",
+   "evidence": [
+    "evidence/PRIMARY_CHECK_2026-11-27.md:9 — Fig. S3C has rows \"Rod model\" and \"FEA\" and prints Δc/L = 0.839, 0.752, 0.654, 0.588.",
+    "lead_content.py:34 — extension. It noticed in a caption that the first paper normalizes its theory and its experiments by two forces,"
+   ]
+  },
+  "independent_calculation": {
+   "code": "yes",
+   "note": "Thresholds (main compared quantity): GPT's separate half-rod shooting calculation from the supplement's Eqs. 10–12 gave 0.8390, 0.7515, 0.6543 and 0.5880, which round to the printed values; it was written a minute after an encrypted message of the builder, so independence of information cannot be shown. GPT's continuation also checked the paper's theory curves beyond the peak. Barrier (added quantity): NEB and BITSS on the example's 48-interval model gave, after Newton refinement, the same saddle (0.1257 and 18.13 mJ); one BITSS bracket around the known saddle passed the strict endpoint test.",
+   "evidence": [
+    "lead_content.py:54 — The lead wrote a calculation of its own from the equations of the paper's supplement, looping over both bows",
+    "evidence/TIMELINE.md:177 — the analytical planar elastica. Independent half-rod shooting calculation\", with a loop over both planar signs from",
+    "evidence/NUMBERS.md:107 — After Newton refinement all successful trials give the same saddle to every printed digit (0.1257112 / 18.12992,"
+   ]
+  },
+  "convergence_or_sensitivity": {
+   "code": "yes",
+   "note": "Mesh refinement of the rod: thresholds on 32, 48 and 64 intervals (shift from 48 to 64 at most 0.00043, tolerance 0.002); barriers on 32 and 48 intervals (smaller barrier 0.1199 to 0.1257 mJ, shift 0.00584 mJ against a tolerance of 0.02 mJ). No sensitivity to the chosen shortening or curvature of the barrier was computed.",
+   "evidence": [
+    "evidence/NUMBERS.md:18 — Check `max_secondary_mesh_shift` (48 to 64 intervals): 0.00043; tol. 0.002",
+    "evidence/NUMBERS.md:73 — Check `barrier_refinement_mJ` (smaller barrier, 32 vs 48): 0.00584 mJ; tol. 0.02 mJ",
+    "lead_content.py:137 — The two barriers hold for one rod, one natural curvature and one shortening, chosen without a recorded reason,"
+   ]
+  },
+  "scripted_comparisons": {
+   "code": "partly",
+   "note": "expected.toml has 11 tolerance-bearing checks with basis and source (analytic bending and torsion energies, the Euler load against its analytic value at the nominal geometry, virtual work, mesh shifts of the thresholds and of the smaller barrier, saddle indices, downhill destinations, a contact test); the builder's final run and the Claude rerun passed all 11. The comparison of the thresholds with the paper's Fig. S3C is a README table without a tolerance check.",
+   "evidence": [
+    "evidence/TIMELINE.md:255 — final `run.py` 125.30 s, \"passed the eleven tolerance-bearing checks and exited zero\"",
+    "records/three_landscapes_2026-11-19/rodori/worktree/examples/rodori/expected.toml:23 — source = 'classical Euler load 4π²EI/L² at E = 2.6 GPa and nominal Leanza geometry'",
+    "records/three_landscapes_2026-11-19/rodori/worktree/examples/rodori/README.md:37 — The 64-interval predictions differ by at most 0.00091 in Δ/L from the printed inextensible half-rod model."
+   ]
+  },
+  "text_reviews": {
+   "code": "P, C, S, N",
+   "note": "Library index: primary check by Claude Opus 5.5; Gemini 4 Carbon; GPT 6.1 Sol; Gemini 4 Neon. No GPT 6.2 Astra review (usage limit). One page for the rod and the assembly."
+  }
+ },
+ "decisions": [
+  {
+   "when": "19 Nov 03:57",
+   "decision": "The two rod papers are one linked reproduction, with the assembly predicted from its rods",
+   "whose_raw": "GPT",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "04:53",
+   "decision": "All three examples, built by GPT 6.2 Sol, with the landscape as the focus",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "04:54",
+   "decision": "The task: one rod model, a barrier under a stated control, no constrained points counted as minima",
+   "whose_raw": "GPT",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "04:56",
+   "decision": "A full-length rod with perfect geometry and no fitting, fixed before the run",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "04:58",
+   "decision": "Both bows are kept",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "05:06",
+   "decision": "A destination counts only after a downhill check from the saddle",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "05:13",
+   "decision": "No free folded minimum is claimed; the assembly is reported as unresolved",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "12:29",
+   "decision": "The simulation work is closed",
+   "whose_raw": "GPT, after the researcher judged the examples enough",
+   "actors": [
+    "lead agent",
+    "researcher"
+   ]
+  },
+  {
+   "when": "20:40 to 21:21",
+   "decision": "A page of case studies, rebuilt after criticism",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "22:14",
+   "decision": "The group’s own search methods are run on the rod",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "20 Nov 12:44",
+   "decision": "Claude leads again and GPT reviews",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "20 Nov 14:41",
+   "decision": "The sentence that no run passes the endpoint test is withdrawn",
+   "whose_raw": "The Claude lead, after GPT’s review",
+   "actors": [
+    "lead agent",
+    "reviewer"
+   ]
+  },
+  {
+   "when": "24 Nov",
+   "decision": "The conditions of the two barriers are restored in the manuscript",
+   "whose_raw": "The Claude lead, after findings of GPT and Gemini",
+   "actors": [
+    "lead agent",
+    "reviewer"
+   ]
+  }
+ ],
+ "consequential_interventions": [
+  {
+   "who": "builder",
+   "changed": "calculation",
+   "what": "The builder's own downhill check from the saddle rejected the first folded destination (one unstable direction, self-crossing, 18.5 mm from a release), and the actual destination was re-equilibrated; the reverse barrier moved from 18.07 to 18.12 mJ on the coarser mesh.",
+   "evidence": [
+    "lead_content.py:70 — state that the release actually reaches and tested the other releases against that.",
+    "lead_content.py:71 — The reverse barrier had moved from 18.07 to 18.12 mJ on the coarser mesh with"
+   ]
+  },
+  {
+   "who": "builder",
+   "changed": "calculation",
+   "what": "After the first planar bow gave thresholds in the wrong curvature trend, the builder tried the other bow, which gave the paper's rod-model thresholds; both bows were kept.",
+   "evidence": [
+    "lead_content.py:52 — The builder tried the other bow one minute later and obtained 0.84, 0.75, 0.65 and 0.59, the paper's rod-model thresholds.",
+    "lead_content.py:50 — The first converged planar sign predicted secondary losses near 0.89 to 0.93, in the wrong curvature trend for the paper."
+   ]
+  },
+  {
+   "who": "reviewer",
+   "changed": "interpretation",
+   "what": "GPT 6.1 Sol and Gemini found that the shortened manuscript of 24 Nov gave the two barriers without their conditions, under a figure of the six-rod unit and without saying the calculation was ours; the lead restored the rod of 1.27 turns, the shortening of 0.73 and 'in our calculation'.",
+   "evidence": [
+    "lead_content.py:106 — On 24 November the shortened manuscript gave the two barriers without their conditions, cited a figure of the",
+    "lead_content.py:107 — GPT 6.1 Sol and Gemini both found this, and the lead restored the rod of 1.27 turns, the shortening of 0.73"
+   ]
+  }
+ ],
+ "outcome": {
+  "agreement_selected": {
+   "code": "yes",
+   "what": "The four thresholds of the second instability: the builder's rod model lies within 0.0009 of the rod length of the paper's printed rod-model values on its finest mesh (64 intervals), and GPT's separate calculation agrees to the printed precision; GPT's continuation follows the paper's theory curves beyond the peak (RMS 0.7 to 1.1 % of the rod length). Like the paper's theory, the model snaps later and at higher force than the measured rods.",
+   "evidence": [
+    "lead_content.py:55 — On its finest mesh of 64 intervals, the builder's rod model differs from the paper's printed values by up to 0.0009 of the rod length.",
+    "lead_content.py:147 — The single rods agree with the paper's theory and, like it, snap later and at higher force than the measured rods",
+    "evidence/NUMBERS.md:44 — Post-peak paper-theory curves against GPT's audit continuation (AUD/rod_postpeak_comparison.csv): RMS Δ/L 0.01007,"
+   ]
+  },
+  "unresolved_difference": {
+   "code": "no",
+   "what": "No difference between our rod model and the paper's theory remains open beyond 0.0009 of the rod length on the finest mesh. The measured snaps (Δ/L about 0.65, 0.63, 0.50) come earlier than both theories (0.752, 0.654, 0.588), which the paper attributes to geometric imperfections. Not reproduced rather than different: the measured post-snap paths, and the stable twisted states of the six-rod unit with their finite element energies.",
+   "evidence": [
+    "lead_content.py:147 — The single rods agree with the paper's theory and, like it, snap later and at higher force than the measured rods",
+    "evidence/OPEN.md:50 — The measured post-snap paths of Fig. 2C are not reproduced: \"The post-snap physical trajectories remain unreproduced\"",
+    "lead_content.py:138 — The paper’s stable twisted states of the unit and their finite element energies were not reproduced, nor were the measured paths after the snap."
+   ]
+  },
+  "added_quantity": {
+   "code": "yes",
+   "what": "For one rod of 1.27 turns at a fixed shortening of 0.73: the transition state between the outward bow and a three-dimensional folded shape and the barriers of 0.126 mJ (out) and 18.13 mJ (back); the dependence of the second instability on the sign of the planar bow; in the six-rod unit, a torque-free index-one point at 65.32° and the fold of the imposed twist at 150.56°.",
+   "evidence": [
+    "lead_content.py:157 — shortening, the transition state between the outward bow and a folded shape and the two barriers, 0.126 and 18.13 mJ,",
+    "evidence/PAPER.md:261 — The bow-sign dependence of the secondary instability (both planar bows; NUMBERS.md N1-N2).",
+    "evidence/PAPER.md:97 — Not computed or printed: an energy barrier, a transition state, a Hessian index, a minimum-energy path, the stability"
+   ]
+  },
+  "central_result_rebuilt": {
+   "code": "partly",
+   "what": "The paper's central result is a multistable platform of naturally curved rods: a six-rod unit with many twisted configurations (11, eight stable on their own, in one design) whose discrete strain-energy landscape is set by the natural curvature, built on single rods whose snapping the curvature sets. We rebuilt the single-rod thresholds and the theory curves beyond the peak; the stable twisted states of the unit and their finite element energies were not reproduced, and the route after the fold of the imposed twist is unresolved.",
+   "evidence": [
+    "evidence/PAPER.md:36 — multistability and configurational richness. For example, a single six-rod RodOri unit can easily access 11 distinct",
+    "lead_content.py:156 — rod model and a separate calculation recover the first paper's four thresholds.",
+    "lead_content.py:138 — The paper’s stable twisted states of the unit and their finite element energies were not reproduced, nor were the measured paths after the snap."
+   ]
+  }
+ },
+ "coder_notes": "Two studies on one page; this file is the single rod and the six-rod unit of Leanza et al. Decision rows assigned here: 1 to 12 and 14 of the page's table (row 13, on 'forces about twice', concerns the assembly only; rows 1 to 4, 7 to 9 and 11 also go to the assembly). Times without a date are of 19 November. GPT 6.2 Astra was the lead on 19 Nov ('lead agent'); the builder is GPT 6.2 Sol; GPT reviewing on 20 Nov and GPT 6.1 Sol and Gemini on 24 Nov are 'reviewer'. Row 8 lists 'researcher' too because its 'whose' text names the researcher's remark. The messages between GPT and its builder are encrypted, so the builder's choices are coded 'as far as the record shows'. question_set_by: chose 'shared' because the researcher redirected the work to the energy landscape and set the scope (all three examples), while GPT designed the barrier task. inputs_we_chose does not list perfect geometry without pre-twist, which is a deviation from a stated input rather than a missing one. dynamics: 'no' because the records say the example is static and did not cover the paper's Fig. 5 dynamics. example_review: 'no' (the page's own statement); the Claude check of 19 Nov is coded as a rerun; own_code 'no' because no reviewer computed. independent_calculation: 'yes' with two caveats: the independence of GPT's threshold calculation from the builder's encrypted message cannot be shown, and the NEB/BITSS saddle used the example's energy code. unresolved_difference: chose 'no' because the gap to the measured rods is shared with the paper's own theory and explained by the paper; the six-rod states are a gap of reproduction, not a difference. agreement_selected 'yes' refers to the thresholds, the comparison the manuscript selects."
+}

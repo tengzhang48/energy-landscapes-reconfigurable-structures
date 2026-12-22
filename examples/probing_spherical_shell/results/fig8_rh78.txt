@@ -1,0 +1,5 @@
+# xi/h, paper r_z (mm, colour-mapped read at sqrt(Rh)=2.876+-0.12), paper p10, paper p90, model horizontal reference r0, horizontal deformed r, reference arc s0 (mm), s0/paper
+0.500 6.124 5.878 6.363 6.188 6.193 6.251 1.021
+1.000 5.907 5.646 6.167 5.912 5.922 5.967 1.010
+2.000 5.950 5.733 6.167 5.917 5.934 5.972 1.004
+3.000 6.384 6.080 6.732 6.255 6.276 6.320 0.990

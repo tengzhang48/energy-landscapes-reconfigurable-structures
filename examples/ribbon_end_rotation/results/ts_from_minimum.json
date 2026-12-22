@@ -1,0 +1,29 @@
+{
+ "runs": [
+  {
+   "method": "continuation from a minimum through its fold",
+   "ok": true,
+   "index": 1,
+   "energy": 38.56692033585837,
+   "found": "s2 (U+S- | U-S-)",
+   "evaluations": 7292,
+   "eval_continuation": 7246,
+   "eval_newton": 46,
+   "points": 69,
+   "folds": [
+    0.5623707562792767
+   ],
+   "message": "left the control range",
+   "wall": 23.680404663085938,
+   "alpha": 0.3,
+   "start": "U+S-"
+  }
+ ],
+ "checks": [
+  [
+   "the continuation from the minimum through its fold ends at s2 (index 1)",
+   true,
+   "s2 (U+S- | U-S-), index 1"
+  ]
+ ]
+}

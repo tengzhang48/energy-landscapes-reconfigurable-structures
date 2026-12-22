@@ -1,0 +1,364 @@
+{
+ "study": "Huang et al. (2024a)",
+ "key": "ring",
+ "in_table1": true,
+ "case_folder": "meta_ribbon_lead_2026-11-27",
+ "manuscript_section": "6",
+ "start": {
+  "equations": {
+   "code": "stated",
+   "note": "The paper states the energy of its discrete Kirchhoff rod (Eq. 1), the rest curvatures of kinks and creases (Eqs. 2-3), the stretching penalty, its dynamic-relaxation solver and a continuous rod for the AUTO branches. Our model replaced the rod by the group's discrete shell (the researcher's choice), so these equations defined what we compared with, not our energy. The missing value of the fold stiffness is coded under parameters.",
+   "evidence": [
+    "evidence/PAPER.md:79 — Energy (Eq. 1, p. 3011): \"The energy, E, which is normalized by the torsional rigidity, GJ, is given by the discrete",
+    "evidence/PAPER.md:199 — The repository's Gingold discrete shell (triangles; membrane and hinge bending) instead of the rod: the researcher's choice"
+   ]
+  },
+  "parameters": {
+   "code": "partly",
+   "note": "Stated: l = 1, w/t = 20, the stiffness ratios a = 274.66, b = 0.69, c = 1, eight folds, the sweep ranges. Not given: a value of the large fold stiffness, the number of nodes, a Poisson's ratio (symbol only), the length of the experimental samples.",
+   "evidence": [
+    "evidence/PAPER.md:190 — Taken from the paper (with page): l = 1 ...; w/t = 20 ...; a = 274.66, b = 0.69, c = 1",
+    "evidence/PAPER.md:85 — \"significantly increased\". No value is given anywhere.",
+    "evidence/PAPER.md:96 — set a = 274.66, b = 0.69, c = 1.00 in all current studies.\" nu appears only as a symbol."
+   ]
+  },
+  "authors_code_or_data": {
+   "code": "none",
+   "note": "The paper offers data and code from the lead contact on request; nothing was requested and none was used. Every comparison value was read from the paper's figures at 600 dpi.",
+   "evidence": [
+    "evidence/PAPER.md:196 — No code or data of the authors was used.",
+    "evidence/PAPER.md:166 — Nothing was requested from the authors.",
+    "lead_content.py:28 — the lead contact on request, and we did not use them."
+   ]
+  },
+  "inputs_we_chose": {
+   "code": "some",
+   "list": [
+    "Poisson's ratio 0.373, derived so that the shell's narrow-strip stiffness ratios equal the paper's a and b (the paper prints no value; its own numbers imply 0.318)",
+    "strip width w = l/100 of the shell (one refinement at l/200)",
+    "mesh of two rows of near-equilateral triangles with a straight seam at each fold (mitred corners for kinks)",
+    "ghost rows outside each free edge with a Young's modulus of 1e-6 of the strip's",
+    "rigid creases by a penalty of 100 times the hinge stiffness (the paper's fold stiffness has no value)",
+    "all creases folding the same way",
+    "units of the displacement d and force F for the comparison with the paper's Fig. 6"
+   ],
+   "evidence": [
+    "evidence/PAPER.md:201 — Poisson's ratio 0.373, derived so that the shell's narrow-strip a and b equal the paper's",
+    "evidence/PAPER.md:204 — Width w = l/100 (one refinement at l/200; the band also at l/400); two rows of near-equilateral triangles; a straight",
+    "evidence/PAPER.md:207 — Rigid creases by a penalty, k = 100 times the hinge stiffness; penalty energy not counted in E."
+   ]
+  }
+ },
+ "task": {
+  "question_set_by": {
+   "code": "shared",
+   "question": "Reproduce the paper's results for the creased ring with the group's shell model, then compute its energy landscape: the equilibria and their stability as the crease angle varies, the range where the open loop and the folded star coexist, and the transition states and barriers between them.",
+   "evidence": [
+    "lead_content.py:39 — [message of the researcher, wording not published]",
+    "lead_content.py:42 — the equilibria as the crease angle varies. It named what the lead expected to find, “the two fold points”",
+    "evidence/DECISIONS.md:27 — Part 1 (the paper's results), Part 2 (branches, coexistence, transition states, barriers)"
+   ]
+  }
+ },
+ "agent_work": {
+  "continuation": {
+   "code": "yes",
+   "note": "Newton steps and pseudo-arclength continuation with the Hessian index at every point, in place of the paper's relaxation sweeps: the open family continued through its fold, the folded family followed down from its stress-free shape at the closure angle, branch switching at pitchforks.",
+   "evidence": [
+    "evidence/DECISIONS.md:53 — Decided by the builder: \"reach new branches as continuation codes do\" (REC L215-220)",
+    "lead_content.py:68 — For the folded family the builder started from the star's stress-free shape and followed it downward in the angle."
+   ]
+  },
+  "saddle_search": {
+   "code": "yes",
+   "note": "Transition states identified as the branch with one unstable direction beyond the fold (continuation with the Hessian index); a held path (prescribed displacement) for the paper's Fig. 6 test; on the kinked ring at 80 degrees a string, an elastic band, a binary image search and first- and second-order climbs, which found no transition state in two rounds; the reviewer's second-order downhill runs.",
+   "evidence": [
+    "lead_content.py:76 — The branch that turns back at the fold, at 116.31 degrees, has one unstable direction at all 224 computed points.",
+    "evidence/TIMELINE.md:265 — string (3 seeds), elastic band (3 seeds, \"blew up at once\"), binary image"
+   ]
+  },
+  "dynamics": {
+   "code": "no",
+   "note": "No dynamic simulation; the paper's dynamic folding runs (its Fig. 5) were not computed by the example.",
+   "evidence": [
+    "records/REVIEW_J_META_RIBBON.md:455 — the dynamic runs (Fig. 5): not",
+    "records/REVIEW_J_META_RIBBON.md:456 — computed by the example and not checked by me."
+   ]
+  },
+  "release_check": {
+   "code": "yes",
+   "note": "The Opus reviewer followed both downhill directions from the transition state at 79.66 degrees and reached the open loop and the star (barriers 13.105 and 17.488, equal to the builder's). One angle only, and these runs are not part of the example's results.",
+   "evidence": [
+    "lead_content.py:90 — It confirmed the model by its own calculations. At 79.66 degrees it followed the two downhill directions from the",
+    "evidence/OPEN.md:70 — the reviewer's two second-order downhill runs from the transition state at 79.657 deg to the two minima"
+   ]
+  },
+  "failed_attempt": {
+   "code": "yes",
+   "note": "The paper's relaxation protocol stalled on the shell past 110 degrees (creases) and 45 degrees (kinks), which led to the change of method; the survey methods found no transition state of the kinked ring in two rounds; the cut phi = 60 degrees was stopped after 11 minutes.",
+   "evidence": [
+    "evidence/TIMELINE.md:122 — creases \"past 110 deg stays, unconverged, on the now unstable unfolded shape instead of jumping\"",
+    "evidence/NUMBERS.md:119 — 0 of 15 stored rows found the TS; the held path and the continuation from the octagon found it"
+   ]
+  }
+ },
+ "verification": {
+  "example_review": {
+   "code": "yes",
+   "note": "A Claude Opus 5.5 subagent of the lead (default effort) reviewed the example on 13 Nov 17:18-18:07, asked whether each statement is true; thirteen findings, five of which changed what the example says about the paper. No GPT or Gemini review of the example itself is recorded.",
+   "own_code": "yes",
+   "evidence": [
+    "evidence/TIMELINE.md:18 — reviewer's transcript: `claude-opus-5-5`, default effort, 17:18:48 to 18:08:24",
+    "records/REVIEW_J_META_RIBBON.md:412 — 7. **Crease transition state at 79.657 deg, downhill both ways** (`downhill.py`, `cont.py`, `dh_crease80.out`,",
+    "evidence/TIMELINE.md:34 — no GPT or Gemini review of the example itself is recorded)."
+   ]
+  },
+  "rerun": {
+   "code": "yes",
+   "note": "The lead reran the corrected example from a clean copy of the repository (46 check lines passed; the figure script stopped on a missing file, fixed and rerun before the commit); the reviewer ran run.py in a copy and regenerated two stored results bit for bit.",
+   "evidence": [
+    "lead_content.py:108 — At 19:27 the lead ran the corrected example from a clean copy of the repository. All 46 check lines passed, and",
+    "evidence/TIMELINE.md:238 — `rolling.py` regenerated \"bit for bit\" and"
+   ]
+  },
+  "source_check": {
+   "code": "yes",
+   "note": "The reviewer read the paper's Fig. 6D at 900 and 1200 dpi (the creased ring is loaded at the creases), fitted the minima of Figs. 3F-I and read Fig. S4; the primary check of 27 Nov re-read the vector paths of Figs. 3F-I and S4.",
+   "evidence": [
+    "evidence/MISTAKES.md:15 — Reviewer's 900/1200 dpi renders of Fig. 6D: \"in every one of the five creased shapes the red circles and the blue squares sit on creases\"",
+    "evidence/PRIMARY_CHECK_2026-11-27.md:9 — Vector data: the stable unfolded branch ends at 110.07°, the stable folded branch starts at 30.00°"
+   ]
+  },
+  "independent_calculation": {
+   "code": "partly",
+   "note": "With its own scripts on the example's shell energy (ring.py), the reviewer recomputed the Hessian index at 17 stored states and, by second-order downhill runs from the transition state at 79.66 degrees, the two barriers there (13.105 and 17.488, equal to the builder's). The branch picture (fold, transition-state family, folded family) was checked at sampled points and not recomputed along its length.",
+   "evidence": [
+    "evidence/NUMBERS.md:51 — Reviewer's independent downhill runs from the TS at 79.657 deg: minima E 20.5975 and 16.2141, barriers 13.105 and",
+    "records/REVIEW_J_META_RIBBON.md:445 — No new sweeps or continuations: the branch picture (fold 116.31 deg, transition-state family, folded family, the",
+    "records/REVIEW_J_META_RIBBON.md:446 — cuts) was checked at sampled stored points (section 3), not recomputed along its length."
+   ]
+  },
+  "convergence_or_sensitivity": {
+   "code": "partly",
+   "note": "One refinement in the strip width (l/200): fold 116.31 to 113.71 degrees, pitchfork 23.11 to 27.75 degrees, barriers at 80 degrees lower by 11.2 and 10.0 %, so not converged; the kink barrier depends on the ghost-row modulus; no refinement in the number of element rows across the strip for the landscape numbers.",
+   "evidence": [
+    "lead_content.py:103 — width, moved the fold from 116.31 to 113.71 degrees and the pitchfork from 23.11 to 27.75 degrees.",
+    "lead_content.py:165 — not in the number of element rows across the strip, and the limits of the barriers for a narrow strip are unknown.",
+    "evidence/NUMBERS.md:88 — rolling barrier at 80 deg (ghost modulus 1e-6 / 1e-5 / 1e-4)"
+   ]
+  },
+  "scripted_comparisons": {
+   "code": "partly",
+   "note": "run.py with expected.toml: 46 check lines, 0 failed, for model checks against exact cases, regression values and the consistency of stored results; one of them compares with the paper (closure angle 131.06 against the Fig. 3F minimum 131.3, tolerance 0.5 degree). All other comparisons with the paper are printed with their source and reading accuracy as differences between two models, without tolerance or PASS/FAIL (74 difference lines at review).",
+   "evidence": [
+    "evidence/NUMBERS.md:124 — run.py: 42 PASS lines and 74 difference lines at review (RV L238-240); 46 lines, 0 failed after corrections",
+    "examples/meta_ribbon/expected.toml:6 — (like_for_like = false, differs = what is not the same). PASS/FAIL checks are this model against its own exact",
+    "evidence/NUMBERS.md:78 — closure angle 131.06 deg (geometry) | check line 131.06 vs 131.3, tol 0.5"
+   ]
+  },
+  "text_reviews": {
+   "code": "A, P, C",
+   "note": "GPT 6.2 Astra, the primary check by Claude Opus 5.5, Gemini 4 Carbon (library index); the second round (S, N) was not made for this page."
+  }
+ },
+ "decisions": [
+  {
+   "when": "13 Nov 12:32",
+   "decision": "The study is added: reproduce, then compute the landscape, with the shell model",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "12:35",
+   "decision": "The brief, which expects two folds",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "13:10",
+   "decision": "Nearly equilateral triangles, after the shell proved too stiff in twist",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "13:26",
+   "decision": "Soft rows outside the free edges; strip width one hundredth of the length",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "14:10",
+   "decision": "Newton steps and continuation in place of relaxation sweeps",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "14:34",
+   "decision": "The folded family is followed from its stress-free shape at the closure angle",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "15:38",
+   "decision": "The comparison of search methods is made on the kinked ring",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "17:18",
+   "decision": "One independent reviewer, an Opus agent",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "17:30",
+   "decision": "Setup figure and snapshots for every example",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "18:09",
+   "decision": "Ten corrections after the review",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "19:29",
+   "decision": "Figures must regenerate from the repository; then the commit",
+   "whose_raw": "The lead; the commit on its reading of a message of the researcher",
+   "actors": [
+    "lead agent",
+    "researcher"
+   ]
+  },
+  {
+   "when": "21 Nov",
+   "decision": "The capsule replaces the ring in the section on mapping",
+   "whose_raw": "The lead, on Gemini’s recommendation",
+   "actors": [
+    "lead agent",
+    "reviewer"
+   ]
+  },
+  {
+   "when": "24 Nov 15:47",
+   "decision": "The ring’s figure moves to the main text",
+   "whose_raw": "The researcher, after a co-author’s comments",
+   "actors": [
+    "researcher",
+    "co-author"
+   ]
+  },
+  {
+   "when": "24 Nov",
+   "decision": "No new calculation of a path between the families for this version",
+   "whose_raw": "The lead; no answer of the researcher on record",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "24 Nov 16:08",
+   "decision": "The wording: one fold and one pitchfork",
+   "whose_raw": "The lead, after agent A’s question",
+   "actors": [
+    "lead agent",
+    "other"
+   ]
+  },
+  {
+   "when": "24 Nov",
+   "decision": "The ring’s place in the shortened manuscript",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  }
+ ],
+ "consequential_interventions": [
+  {
+   "who": "builder",
+   "changed": "calculation",
+   "what": "After the paper's relaxation protocol stalled on the shell, the builder replaced it on its own by Newton steps and continuation with the Hessian index, which produced the fold at 116.31 degrees, the family of transition states and the pitchfork at 23.11 degrees.",
+   "evidence": [
+    "lead_content.py:82 — To give up the paper’s relaxation protocol for Newton steps and continuation. This change produced the fold, the family of transition states and the pitchfork."
+   ]
+  },
+  {
+   "who": "reviewer",
+   "changed": "comparison",
+   "what": "The Opus reviewer found that the paper's Fig. 6D loads the creased ring at the creases, which withdrew the claimed opposite orientation of the shell (the barrier of that test then 0.0110 against 0.0025), and in the same review that the closure angle is geometry and not a difference between the models.",
+   "evidence": [
+    "lead_content.py:93 — The builder had held the ring at the middle of its sides, and the marks in the paper's Fig. 6D lie at the creases.",
+    "evidence/MISTAKES.md:15 — Reviewer's 900/1200 dpi renders of Fig. 6D: \"in every one of the five creased shapes the red circles and the blue squares sit on creases\""
+   ]
+  },
+  {
+   "who": "researcher",
+   "changed": "scope",
+   "what": "After a co-author's comment that the figure adds insight beyond the paper, the researcher moved the ring's figure back into the main text as the review's link between the energy landscape and classical bifurcation diagrams.",
+   "evidence": [
+    "lead_content.py:129 — [message of the researcher, wording not published]",
+    "lead_content.py:138 — The ring’s figure returns to the main text as the review’s link between the energy landscape and classical bifurcation diagrams."
+   ]
+  }
+ ],
+ "outcome": {
+  "agreement_selected": {
+   "code": "partly",
+   "what": "At w = l/100 the open loop lies 0.6 to 2.0 % above the readings of Fig. 3F at 40-100 degrees (11 % below at 20 degrees; reading accuracy 0.45), the folded family 2.5 to 3.7 % above Fig. S4, six creases 1.2 to 2.2 % above Fig. 3D; the transition-state family lies 7 to 10 % above the middle of the paper's dashed branch; the ends of the bistable range are 116.31 and 23.11 degrees against about 110 and 30; the barrier of the Fig. 6 test is 4.4 times the paper's. All are reported as differences between two models, without tolerance verdicts.",
+   "evidence": [
+    "evidence/NUMBERS.md:73 — open family at 20, 40, 60, 80, 100 deg vs Fig. 3F ... -11 %, +0.6 %, +1.0 %, +1.1 %, +2.0 %",
+    "evidence/NUMBERS.md:75 — TS family at 60, 70, 80, 90 deg vs Fig. S4 dashed ... +7 to +10 %",
+    "evidence/NUMBERS.md:100 — creases: barrier | 0.0025 (tol 0.0003) | 0.0110 (strip; 0.0111 with penalty and ghost rows) | 4.4 times"
+   ]
+  },
+  "unresolved_difference": {
+   "code": "yes",
+   "what": "The shell's open family ends at a fold (116.31 degrees; 113.71 at half the width) where the paper's rod has a subcritical pitchfork near 110 degrees, and whether this is physics or discretization is not established; in the paper's Fig. 6 test our energy rise is 4.4 times the paper's; the kinked ring lies up to 19.4 % above Fig. S3.",
+   "evidence": [
+    "lead_content.py:163 — The paper identifies a subcritical pitchfork near 110 degrees where our discretized shell has a fold, and whether the",
+    "lead_content.py:168 — In the paper's test with a prescribed displacement our energy rise is 4.4 times the paper's",
+    "lead_content.py:168 — For the kinked ring our energies exceed those of the paper's Fig. S3 by up to 19.4 %."
+   ]
+  },
+  "added_quantity": {
+   "code": "yes",
+   "what": "The stability index along the unstable family (one unstable direction at all 224 points), which makes it the family of transition states between the open loop and the star; the barriers in both directions (out of the open loop 63.54 at 30 degrees to 0.69 at 110, vanishing at the fold); the type of each end of the range (fold at 116.31, pitchfork at 23.11 degrees).",
+   "evidence": [
+    "lead_content.py:194 — What we add is the stability index along the unstable family, the",
+    "lead_content.py:195 — barrier in both directions, and the type of each end of the range in our model."
+   ]
+  },
+  "central_result_rebuilt": {
+   "code": "partly",
+   "what": "The paper's central result is that kinks fold a ring continuously (supercritical) while seven or more creases make it snap (subcritical), with master curves and an energy map for meta-ribbons. In the shell model eight creases snap, at a fold rather than a pitchfork, six creases do not, eight kinks fold continuously, and the (N - 2)^2 collapse holds within 2-3 % for six and eight creases; other numbers of folds, one cut of Fig. 4 and the dynamics were not computed.",
+   "evidence": [
+    "evidence/PAPER.md:39 — creases trigger abrupt snapping via subcritical bifurcation. Master curves that summarize energy landscapes for",
+    "evidence/OPEN.md:62 — **S5. Not computed:** the cut phi = 60 deg; other numbers of folds (Figs. 2A-K, 3E-K beyond 6 and 8); kinks above",
+    "evidence/NUMBERS.md:86 — stable side-peaked saddle | index 0 at all 599 points from 45.09 to 132.25 deg, no fold"
+   ]
+  }
+ },
+ "coder_notes": "Times without a date in the decisions are of 13 November, as on the page. Choices between two codes: (1) question_set_by 'shared' rather than 'researcher': the researcher asked to reproduce and then compute the landscape with the shell model, and the lead's brief set the specific questions (equilibria against the crease angle, coexistence, transition states, barriers) and expected two folds. (2) equations 'stated': the paper's rod energy is printed, but our energy is the group's shell, chosen by the researcher; the missing fold-stiffness value is coded under parameters ('partly'). (3) release_check 'yes' although only one transition state (79.66 degrees) was released, by the reviewer, outside the example's results. (4) dynamics 'no' rests on the reviewer's statement that the paper's dynamic runs were not computed by the example. (5) example_review own_code 'yes': the reviewer's scripts (statcheck.py, downhill.py, closure3.py) were its own but called the example's ring.py energy. (6) independent_calculation 'partly' (a separate method on the same energy at one angle) rather than 'yes'. (7) convergence_or_sensitivity 'partly' rather than 'yes': one width refinement and a ghost-modulus check were made, the barriers moved about 10 % and are called not converged, and the rows across the strip were never refined. (8) scripted_comparisons 'partly': the PASS/FAIL lines are model checks and regressions, only the closure angle is checked against a paper value, and the paper comparisons are printed as differences. (9) agreement_selected 'partly': some quantities agree within a few per cent, others differ (ends of the range, Fig. 6 barrier). Decisions: row 19:29 lists the researcher because the researcher's 'go' is named; row '24 Nov, no new calculation' lists only the lead because the researcher is named only for a missing answer; agent A of 24 Nov was a manuscript-writing agent (Claude Opus 5.5), coded 'other'; Gemini of 21 Nov coded 'reviewer'. inputs_we_chose leaves out numerical devices with no effect on the results (three point constraints against rigid motion). Interventions not selected: the lead's 'two folds' of 24 Nov, corrected after writing agent A's question, because it concerned the manuscript's wording, not the example; Gemini's recommendation of 21 Nov that took the ring out of the main text. All mistakes described are our agents'; nothing here judges the paper."
+}

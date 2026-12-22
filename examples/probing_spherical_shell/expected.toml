@@ -1,0 +1,36 @@
+# Expected values of the probing-spherical-shell example. Every entry: value, tol, basis (the reason
+# for the tolerance), source (paper page/equation/figure, or "regression value computed here").
+# Entries with like_for_like = false compare our model against the paper's experiment or FEM (a
+# different model); they are reported by reconfig.checks.difference without a verdict.
+
+[shell]
+R_over_h = 78.0                     # R = 25.4 mm, h = 327 um, Secs. 2, 3.2
+E_MPa = 1.26                        # Sec. 4
+nu = 0.5                            # Sec. 4 ("approximately")
+delta_over_h = 0.4                  # Eq. 2, Fig. 2b
+beta0_deg = 11.7                    # Eq. 2, Fig. 2b
+p_bar_levels = [0.0, 0.04, 0.08, 0.12, 0.15, 0.19, 0.23, 0.26, 0.31, 0.34, 0.38]  # Fig. 4 legend
+
+[model_checks]                      # like for like = true: our model against exact or asymptotic formulas or its own regressions
+rest_energy = {value = 0.0, tol = 1e-25, basis = "round-off of the discrete energy", source = "regression"}
+membrane_pole_reldev_0p3 = {value = 0.00015, tol = 0.0005, basis = "regression of the quick pass (perfect dome); bending boundary layer at the clamp plus discretisation", source = "membrane solution; see verification/axisym_shell_clamped"}
+axisym_buckling_pc = {value = 0.9391, tol = 0.01, basis = "regression of the quick pass at N = 100 (0.9482 at N = 200, 0.9509 at N = 400)", source = "Eq. 1 offset of the clamped hemisphere, quantified here"}
+mesh_order = {value = 2.0, tol = 0.4, basis = "Richardson exponent from N = 100/200/400", source = "regression"}
+
+[paper_comparisons]                 # every entry: like_for_like = false (our axisymmetric Hookean shell vs the
+                                    # paper's 3D neo-Hookean FEM and experiments), an accuracy field for references
+                                    # read from figures, reported by reconfig.checks.difference without a verdict
+p_max = {like_for_like = false, ref = 0.43, accuracy = "half a unit of the last printed digit (0.005)", differs = "our Hookean axisymmetric shell against the paper's 3D neo-Hookean S4R FEM", source = "Sec. 3.2 (FEM 0.43, measured 0.42 +/- 0.01)"}
+Fmax_008 = {like_for_like = false, ref = 4.6, accuracy = "about 0.2, and the reference is at p_bar 0.085: cross-pressure", differs = "same model difference; reference read from the figure (accuracy about 0.2)", source = "Fig. 5b, theta = 0 line near p_bar = 0.085"}
+Fmax_015 = {like_for_like = false, accuracy = "about 0.1", ref = 2.73, differs = "same model difference; reference read from the figure (accuracy about 0.1)", source = "Fig. 5b, theta = 0 line"}
+Fmax_025 = {like_for_like = false, accuracy = "about 0.1, more near trace crossovers", ref = 1.12, differs = "same model difference; reference read from the figure (accuracy about 0.1)", source = "Fig. 5b, theta = 0 line"}
+Fmax_035 = {like_for_like = false, accuracy = "about 0.1", ref = 0.39, differs = "same model difference; reference read from the figure (accuracy about 0.1)", source = "Fig. 5b, theta = 0 line"}
+kappa_cubic = {like_for_like = false, accuracy = "half a unit of the last printed digit", ref = 0.44, differs = "the paper's cubic extrapolation applied to our F_max(p) curve", source = "Sec. 5.2 (experiment 0.44, FEM 0.43, buckling test 0.42)"}
+F_over_Eh2_xih4 = {like_for_like = false, ref = 0.0445, accuracy = "0.0008 (labelled-axis reading)", differs = "our Hookean axisymmetric shell against the paper's 3D neo-Hookean FEM", source = "Fig. 7, FEM curve end at xi/h = 4.35"}
+rz_over_sqrtrh_linear = {like_for_like = false, accuracy = "formula, exact for the shallow shell", ref = 2.252, differs = "Eq. 9 is the shallow-shell Reissner value; the paper's FEM also lies below it (Fig. 8a)", source = "Eq. 9 / Fig. 8a"}
+zero_force_threshold = {like_for_like = false, accuracy = "half a unit of the last printed digit", ref = 0.19, differs = "first grid point with a zero within xi_bar <= 8; the continuous threshold is about 0.180", source = "Sec. 5.1"}
+
+[landscape]                         # regression values of this example (new results, no paper counterpart)
+barrier_exponent = {value = 1.588, tol = 0.05, basis = "three points near the fold with the computed N = 200 p_max (1.65 with the N = 400 p_max); a fold gives 3/2", source = "regression"}
+work_over_barrier_019 = {value = 0.998, tol = 0.004, basis = "quadrature of F(xi) sampled at about 0.3 h", source = "regression"}
+ts_index = {value = 1.0, tol = 0.0, basis = "integer Hessian index of the zero-force state, at every pressure", source = "regression"}

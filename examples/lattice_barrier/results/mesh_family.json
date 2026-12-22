@@ -1,0 +1,71 @@
+[
+  {
+    "local_size": 0.8,
+    "coarse_size": 2.0,
+    "n_nodes": 2072,
+    "n_free": 3885,
+    "n_triangles": 3462,
+    "area_mm2": 1400.0745530935374,
+    "area_excess_mm2": 3.905395714626593,
+    "max_reflection_error_mm": 2.52502565863151e-14,
+    "ligament_points": 22,
+    "ligament_nearest_node_max_distance_mm": 0.3443922198430862,
+    "ligament_incident_edge_max_mm": 1.0814856893738627,
+    "ligament_incident_edge_max_range_mm": [
+      0.5801043756044084,
+      1.0814856893738627
+    ],
+    "ligament_incident_edge_median_range_mm": [
+      0.543333333333333,
+      0.8377965394440717
+    ],
+    "positive_min_reference_area_mm2": 0.10934475613126377,
+    "seconds": 0.4026980400085449
+  },
+  {
+    "local_size": 0.5,
+    "coarse_size": 2.0,
+    "n_nodes": 4126,
+    "n_free": 7841,
+    "n_triangles": 7148,
+    "area_mm2": 1397.6790461596056,
+    "area_excess_mm2": 1.509888780694837,
+    "max_reflection_error_mm": 2.52502565863151e-14,
+    "ligament_points": 22,
+    "ligament_nearest_node_max_distance_mm": 0.2968701940379306,
+    "ligament_incident_edge_max_mm": 0.6200925284988422,
+    "ligament_incident_edge_max_range_mm": [
+      0.4144233808497332,
+      0.6200925284988422
+    ],
+    "ligament_incident_edge_median_range_mm": [
+      0.4074999999999964,
+      0.5339040979738946
+    ],
+    "positive_min_reference_area_mm2": 0.05257340906696543,
+    "seconds": 0.08056282997131348
+  },
+  {
+    "local_size": 0.3,
+    "coarse_size": 2.0,
+    "n_nodes": 9450,
+    "n_free": 18225,
+    "n_triangles": 17074,
+    "area_mm2": 1396.723426990327,
+    "area_excess_mm2": 0.5542696114162027,
+    "max_reflection_error_mm": 2.52502565863151e-14,
+    "ligament_points": 22,
+    "ligament_nearest_node_max_distance_mm": 0.16586830629428229,
+    "ligament_incident_edge_max_mm": 0.37767005366501727,
+    "ligament_incident_edge_max_range_mm": [
+      0.2716666666666683,
+      0.37767005366501727
+    ],
+    "ligament_incident_edge_median_range_mm": [
+      0.267879177212311,
+      0.321183230195528
+    ],
+    "positive_min_reference_area_mm2": 0.018593833575165242,
+    "seconds": 0.18348145484924316
+  }
+]

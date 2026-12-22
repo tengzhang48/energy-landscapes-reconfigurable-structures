@@ -1,0 +1,80 @@
+{
+ "implied t (plane stress)": {
+  "inputs": {
+   "theta0_deg": 15.0,
+   "depth": 5.4,
+   "t": 0.5278649078022606,
+   "L": 7.0,
+   "d0": 19.0,
+   "strain": "plane-stress"
+  },
+  "label": "implied t (plane stress)",
+  "potential": {
+   "x_s1": 2.525728809149814e-18,
+   "x_b": 3.531138790947584,
+   "x_s0": 6.151929348531633,
+   "V_b": 0.17193032299009695,
+   "V_s0": 0.0817170046162843,
+   "barrier_from_s0": 0.09021331837381265,
+   "dV": 0.0817170046162843,
+   "k_s1": 0.3434104781345738,
+   "k_s0": 0.17196027086640406
+  },
+  "k_c": 14.166512456870715,
+  "start_barrier_k80": 0.43852988107259616,
+  "start_method_k80": "continuum guess + Newton",
+  "start_barrier_k2100": 2.277830868656652,
+  "start_method_k2100": "continuum guess + Newton",
+  "junction_barrier": 1.5418442562548598,
+  "arrival_H_minus_frozen_p22": 0.15325824110404307,
+  "junction_crossed": false,
+  "final_p": 24.03516312149115,
+  "front_k80": {
+   "propagates": true,
+   "speed": 117.70758999145187,
+   "width": 3.1379472693032016,
+   "E_over_v": 0.5107309844322281,
+   "dV_over_2gamma": 0.5107312788517768
+  },
+  "seconds": 48.57902503013611
+ },
+ "implied t (plane strain)": {
+  "inputs": {
+   "theta0_deg": 15.0,
+   "depth": 5.4,
+   "t": 0.47773556832563957,
+   "L": 7.0,
+   "d0": 19.0,
+   "strain": "plane-strain"
+  },
+  "label": "implied t (plane strain)",
+  "potential": {
+   "x_s1": -4.6745691449534404e-18,
+   "x_b": 3.519893573981133,
+   "x_s0": 6.164922539767643,
+   "V_b": 0.17186756515747878,
+   "V_s0": 0.08051699860615433,
+   "barrier_from_s0": 0.09135056655132445,
+   "dV": 0.08051699860615433,
+   "k_s1": 0.37109804608400665,
+   "k_s0": 0.18807715120333227
+  },
+  "k_c": 13.83298152670593,
+  "start_barrier_k80": 0.4459096464475092,
+  "start_method_k80": "continuum guess + Newton",
+  "start_barrier_k2100": 2.3155259824164744,
+  "start_method_k2100": "continuum guess + Newton",
+  "junction_barrier": 1.5710817630492184,
+  "arrival_H_minus_frozen_p22": 0.15022467451925348,
+  "junction_crossed": false,
+  "final_p": 24.020808308174292,
+  "front_k80": {
+   "propagates": true,
+   "speed": 114.87341379543338,
+   "width": 3.1401332414426832,
+   "E_over_v": 0.5032305145377148,
+   "dV_over_2gamma": 0.5032312412884645
+  },
+  "seconds": 45.11029505729675
+ }
+}

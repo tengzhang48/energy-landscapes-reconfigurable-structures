@@ -1,0 +1,10 @@
+[     1 s] invariant subspace dimension 329
+[    26 s] phi   20.0: D8 E 1.1470 (|g| 3.6e-05), index 2; two-lobed pair -0.73092 -0.73091; next A1 94.379, B1 18.957; open state E 1.1379 index 0 amp45 0.0077, E_open - E_D8 (total) -0.0091
+[    31 s] phi   40.0: D8 E 4.7867 (|g| 7.3e-05), index 2; two-lobed pair -0.90190 -0.90189; next A1 89.362, B1 19.347; open state E 4.7371 index 0 amp45 0.0162, E_open - E_D8 (total) -0.0497
+[    35 s] phi   60.0: D8 E 11.0629 (|g| 1.2e-04), index 2; two-lobed pair -0.69745 -0.69744; next A1 43.270, B1 21.651; open state E 10.9979 index 0 amp45 0.0210, E_open - E_D8 (total) -0.0652
+[    39 s] phi   80.0: D8 E 20.2841 (|g| 1.9e-04), index 2; two-lobed pair -0.39978 -0.39979; next A1 26.337, B1 24.775; open state E 20.2446 index 0 amp45 0.0215, E_open - E_D8 (total) -0.0398
+[    44 s] phi  101.0: D8 E 33.6059 (|g| 2.8e-04), index 2; two-lobed pair -0.14615 -0.14617; next A1 17.958, B1 28.261; open state E 33.5942 index 0 amp45 0.0194, E_open - E_D8 (total) -0.0120
+[    47 s] phi  106.0: D8 E 37.3912 (|g| 3.1e-04), index 2; two-lobed pair -0.12233 -0.12234; next A1 16.647, B1 29.021; open state E 37.3798 index 0 amp45 0.0210, E_open - E_D8 (total) -0.0117
+[    50 s] phi  110.0: D8 E 40.6020 (|g| 3.3e-04), index 2; two-lobed pair -0.12084 -0.12082; next A1 15.729, B1 29.587; open state E 40.5854 index 0 amp45 0.0255, E_open - E_D8 (total) -0.0169
+[    53 s] phi  113.7: D8 E 43.7207 (|g| 3.4e-04), index 2; two-lobed pair -0.13648 -0.13647; next A1 14.973, B1 30.065; open state E 43.6769 index 0 amp45 0.0432, E_open - E_D8 (total) -0.0445
+[    53 s] done

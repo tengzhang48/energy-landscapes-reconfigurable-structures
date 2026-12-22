@@ -1,0 +1,128 @@
+[
+ {
+  "case": "a_onebond",
+  "kind": "small1e-3",
+  "ref_max": 0.0,
+  "max_delta": 1.4883927423881005e-15,
+  "max_mag": 0.017206542291102935,
+  "ratio": 8.650155953516068e-14,
+  "ok": true
+ },
+ {
+  "case": "a_onebond_rot30",
+  "kind": "rot30",
+  "ref_max": 0.0,
+  "max_delta": 6.661338147750939e-16,
+  "max_mag": 3.1806151394325,
+  "ratio": 2.0943552915803216e-16,
+  "ok": true
+ },
+ {
+  "case": "a_onebond_rot90",
+  "kind": "rot90",
+  "ref_max": 0.0,
+  "max_delta": 9.2148511043888e-15,
+  "max_mag": 8.69193032914726,
+  "ratio": 1.0601616390651444e-15,
+  "ok": true
+ },
+ {
+  "case": "a_onebond_rot170",
+  "kind": "rot170",
+  "ref_max": 0.0,
+  "max_delta": 1.7763568394002505e-15,
+  "max_mag": 7.736705151704558,
+  "ratio": 2.2960120678876873e-16,
+  "ok": true
+ },
+ {
+  "case": "a_onebond_rot300",
+  "kind": "rot300",
+  "ref_max": 0.0,
+  "max_delta": 8.881784197001252e-15,
+  "max_mag": 23.28290045640653,
+  "ratio": 3.814724120661409e-16,
+  "ok": true
+ },
+ {
+  "case": "a_onebond_stretch10",
+  "kind": "stretch10",
+  "ref_max": 0.0,
+  "max_delta": 0.0,
+  "max_mag": 0.7000000000000006,
+  "ratio": 0.0,
+  "ok": true
+ },
+ {
+  "case": "a_onebond_random",
+  "kind": "random",
+  "ref_max": 0.0,
+  "max_delta": 8.881784197001252e-15,
+  "max_mag": 17.621944487740876,
+  "ratio": 5.04018396107199e-16,
+  "ok": true
+ },
+ {
+  "case": "b_chain_reference",
+  "kind": "reference",
+  "ref_max": 0.0,
+  "max_delta": 0.0,
+  "max_mag": 0.0,
+  "ratio": 0.0,
+  "ok": true
+ },
+ {
+  "case": "b_chain_small1e-3",
+  "kind": "small1e-3",
+  "ref_max": 0.0,
+  "max_delta": 2.3279128624764667e-11,
+  "max_mag": 0.07265624540723895,
+  "ratio": 3.2040093035753404e-10,
+  "ok": false
+ },
+ {
+  "case": "b_chain_rot30",
+  "kind": "rot30",
+  "ref_max": 0.0,
+  "max_delta": 1.509903313490213e-14,
+  "max_mag": 4.748863761725271,
+  "ratio": 3.1795043809419836e-15,
+  "ok": true
+ },
+ {
+  "case": "b_chain_rot90",
+  "kind": "rot90",
+  "ref_max": 0.0,
+  "max_delta": 1.176836406102666e-14,
+  "max_mag": 10.447908425691393,
+  "ratio": 1.1263846869186055e-15,
+  "ok": true
+ },
+ {
+  "case": "b_chain_rot170",
+  "kind": "rot170",
+  "ref_max": 0.0,
+  "max_delta": 2.1316282072803006e-14,
+  "max_mag": 34.926185132572826,
+  "ratio": 6.103238012365409e-16,
+  "ok": true
+ },
+ {
+  "case": "b_chain_stretch10",
+  "kind": "stretch10",
+  "ref_max": 0.0,
+  "max_delta": 0.0,
+  "max_mag": 0.5000000000000071,
+  "ratio": 0.0,
+  "ok": true
+ },
+ {
+  "case": "b_chain_random",
+  "kind": "random",
+  "ref_max": 0.0,
+  "max_delta": 1.865174681370263e-14,
+  "max_mag": 45.09661817791568,
+  "ratio": 4.135952443289107e-16,
+  "ok": true
+ }
+]

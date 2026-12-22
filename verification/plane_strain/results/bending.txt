@@ -1,0 +1,20 @@
+clamped    up          99 x  4: w_FE = -1.654295e-04 mm, beam theory -2.455907e-04 (Euler-Bernoulli -2.440908e-04), FE/theory = 0.6736
+clamped    up         198 x  8: w_FE = -2.180316e-04 mm, beam theory -2.456406e-04 (Euler-Bernoulli -2.441406e-04), FE/theory = 0.8876
+clamped    up         396 x 16: w_FE = -2.373098e-04 mm, beam theory -2.456406e-04 (Euler-Bernoulli -2.441406e-04), FE/theory = 0.9661
+clamped    up         792 x 32: w_FE = -2.428352e-04 mm, beam theory -2.456406e-04 (Euler-Bernoulli -2.441406e-04), FE/theory = 0.9886
+clamped    alternate   99 x  4: w_FE = -1.873250e-04 mm, beam theory -2.455907e-04 (Euler-Bernoulli -2.440908e-04), FE/theory = 0.7628
+clamped    alternate  198 x  8: w_FE = -2.272312e-04 mm, beam theory -2.456406e-04 (Euler-Bernoulli -2.441406e-04), FE/theory = 0.9251
+clamped    alternate  396 x 16: w_FE = -2.399983e-04 mm, beam theory -2.456406e-04 (Euler-Bernoulli -2.441406e-04), FE/theory = 0.9770
+clamped    alternate  792 x 32: w_FE = -2.435531e-04 mm, beam theory -2.456406e-04 (Euler-Bernoulli -2.441406e-04), FE/theory = 0.9915
+cantilever up          99 x  4: w_FE = -7.931588e-03 mm, beam theory -1.172475e-02 (Euler-Bernoulli -1.171875e-02), FE/theory = 0.6765
+cantilever up         198 x  8: w_FE = -1.044807e-02 mm, beam theory -1.172475e-02 (Euler-Bernoulli -1.171875e-02), FE/theory = 0.8911
+cantilever up         396 x 16: w_FE = -1.135839e-02 mm, beam theory -1.172475e-02 (Euler-Bernoulli -1.171875e-02), FE/theory = 0.9688
+cantilever up         792 x 32: w_FE = -1.161507e-02 mm, beam theory -1.172475e-02 (Euler-Bernoulli -1.171875e-02), FE/theory = 0.9906
+cantilever alternate   99 x  4: w_FE = -9.036647e-03 mm, beam theory -1.172475e-02 (Euler-Bernoulli -1.171875e-02), FE/theory = 0.7707
+cantilever alternate  198 x  8: w_FE = -1.088701e-02 mm, beam theory -1.172475e-02 (Euler-Bernoulli -1.171875e-02), FE/theory = 0.9285
+cantilever alternate  396 x 16: w_FE = -1.148519e-02 mm, beam theory -1.172475e-02 (Euler-Bernoulli -1.171875e-02), FE/theory = 0.9796
+cantilever alternate  792 x 32: w_FE = -1.164841e-02 mm, beam theory -1.172475e-02 (Euler-Bernoulli -1.171875e-02), FE/theory = 0.9935
+[PASS] clamped: the deflection converges to beam theory under refinement (authors' pattern): FE/theory = 0.6736, 0.8876, 0.9661, 0.9886 for refinement 1, 2, 4, 8
+[PASS] clamped: locking on the authors' mesh is measured (FE stiffer than theory): the 99 x 4 mesh deflects 32.6 % less than beam theory
+[PASS] cantilever: the deflection converges to beam theory under refinement (authors' pattern): FE/theory = 0.6765, 0.8911, 0.9688, 0.9906 for refinement 1, 2, 4, 8
+[PASS] cantilever: locking on the authors' mesh is measured (FE stiffer than theory): the 99 x 4 mesh deflects 32.4 % less than beam theory

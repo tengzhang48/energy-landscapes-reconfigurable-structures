@@ -1,0 +1,293 @@
+{
+ "study": "J. Lee, Leanza and Zhao (2026)",
+ "key": "assembly",
+ "in_table1": true,
+ "case_folder": "rod_origami_lead_2026-11-27",
+ "manuscript_section": "5",
+ "start": {
+  "equations": {
+   "code": "partly",
+   "note": "The assembly paper gives no mechanical model: its assembly curve superposes the measured curves of single rods, a method the authors validated on a three-rod assembly. Our model takes the rod theory from the companion paper's supplement (Leanza et al.) and sums independent rods, the computed counterpart of that superposition.",
+   "evidence": [
+    "evidence/PAPER.md:193 — Not computed: energies, barriers, saddles, a mechanical model of the snap displacements.",
+    "evidence/PAPER.md:170 — boundary conditions, obtained by superposing the experimentally measured responses of the constituent RodOri springs.",
+    "evidence/PAPER.md:251 — This model is the counterpart of the paper's superposition, but of computed, not measured, constituent curves."
+   ]
+  },
+  "parameters": {
+   "code": "partly",
+   "note": "The three rod types (natural turns, h/t), the rod length and thickness, the frame mass of 35 g, and E and ν (the authors' simulation inputs) are stated; the number of rods is not given in the text (four of each type is our reading of the drawing).",
+   "evidence": [
+    "evidence/PAPER.md:152 — The metamaterial (p. 6): \"three different types of rods (rod 1: Lκn/2π = 2.00, h/t = 6; rod 2: Lκn/2π = 1.60, h/t = 4;",
+    "lead_content.py:19 — The count of twelve, four of each type, is our reading of the paper's drawing; its text gives no number."
+   ]
+  },
+  "authors_code_or_data": {
+   "code": "none",
+   "note": "No code or data files of the authors were used; Fig. 4b was digitized. The paper's data are available on request and were not requested.",
+   "evidence": [
+    "lead_content.py:160 — No code or data files of the authors were used, and no figure of either paper is reproduced.",
+    "evidence/PAPER.md:209 — Fig. 4b was digitized by our worker."
+   ]
+  },
+  "inputs_we_chose": {
+   "code": "some",
+   "list": [
+    "Number of rods: four of each of the three types, read from the drawing of Fig. 4a (builder).",
+    "Frames held parallel and coaxial with a common shortening, and the reactions of independent rods summed, without rod-rod contact or frame degrees of freedom (builder).",
+    "The rods as in the single-rod model: perfect geometry, ideal clamps, constant natural curvature (builder).",
+    "Frequencies estimated as a single mass on the local slope, which differs from the paper's forced-vibration setup (builder)."
+   ],
+   "evidence": [
+    "evidence/PAPER.md:248 — Lee assembly: \"Fig. 4A shows four rods of each type\" (our reading of the drawing; the text does not give the count);",
+    "evidence/PAPER.md:249 — \"holds the upper and lower clamping frames parallel and coaxial, imposes a common shortening, and sums the independent",
+    "evidence/PAPER.md:252 — Frequencies: \"a frame-only f = (2π)⁻¹√(k/m)\", which \"differs from the paper's forced-vibration setup\" (SETUP L25)."
+   ]
+  }
+ },
+ "task": {
+  "question_set_by": {
+   "code": "lead agent",
+   "question": "Predict the spring assembly from constituent rods computed from the stated geometry, without the paper's measured curves, and test which compression and unloading sequences select the four states under the frame weight, the snap order, the slopes and the resonance ordering.",
+   "evidence": [
+    "evidence/DECISIONS.md:26 — Decided by GPT, its own choice: \"treat the two RodOri papers as one linked reproduction\"",
+    "lead_content.py:36 — of the second paper is a superposition of measured curves, and proposed to predict the constituent curves from",
+    "evidence/TIMELINE.md:140 — compression/unloading sequences select four states under the frame weight, the snap order, slopes and resonance"
+   ]
+  }
+ },
+ "agent_work": {
+  "continuation": {
+   "code": "yes",
+   "note": "The assembly was computed from the continued branches of the three rod types, summed at a common shortening, with the states found where the summed curve meets the frame weight.",
+   "evidence": [
+    "evidence/TIMELINE.md:260 — The assembly calculation (`mechanics_lee` in EX/run.py, L285 and L379, using the continued Lee constituent branches"
+   ]
+  },
+  "saddle_search": {
+   "code": "no",
+   "note": "No transition state of the assembly was computed; the later NEB and BITSS runs covered the single rod only.",
+   "evidence": [
+    "evidence/TIMELINE.md:409 — This is the only later calculation on the rods; it covers the single rod at 48 intervals, not the assembly."
+   ]
+  },
+  "dynamics": {
+   "code": "no",
+   "note": "Static model; the frequencies are single-mass estimates from slopes read from the paper, and dynamic transmission lies outside the model.",
+   "evidence": [
+    "records/three_landscapes_2026-11-19/rodori/worktree/examples/rodori/README.md:74 — Dynamic transmission is outside this static model."
+   ]
+  },
+  "release_check": {
+   "code": "no",
+   "note": "No transition state of the assembly was computed, so there was no release from one.",
+   "evidence": [
+    "evidence/TIMELINE.md:409 — This is the only later calculation on the rods; it covers the single rod at 48 intervals, not the assembly."
+   ]
+  },
+  "failed_attempt": {
+   "code": "yes",
+   "note": "The prediction of the assembly from its rods failed: the snaps come 37 to 63 mm late and the three folded states under the frame weight are not found. It was reported as failing from the first report on, and no repair was attempted.",
+   "evidence": [
+    "lead_content.py:147 — Our model of the assembly, tested against the superposed measured curves, fails, and it was reported as failing from the first report on",
+    "lead_content.py:75 — The independent mechanics predicts the snap order about 37–65 mm late and does not recover the three folded states."
+   ]
+  }
+ },
+ "verification": {
+  "example_review": {
+   "code": "no",
+   "note": "No independent review of the example by another model was made. The Claude session's check of 19 Nov looked at the assembly figure and called the comparison weak, but asked for a review that did not follow.",
+   "own_code": "no",
+   "evidence": [
+    "lead_content.py:138 — Apart from the Claude session's check of 19 November, which reran the example's eleven checks, no independent review of the example by another model",
+    "evidence/OPEN.md:78 — No independent review of the rod example by another model took place"
+   ]
+  },
+  "rerun": {
+   "code": "no",
+   "note": "The Claude check of 19 Nov reran the shared run.py only in check-only mode, which reads the archived results and recomputes nothing; none of its 11 checks concerns the assembly. It regenerated and looked at the assembly figure, which it found weak, but compared no assembly output with the builder's.",
+   "evidence": [
+    "evidence/TIMELINE.md:319 — Claude reran RodOri `run.py --check-only`: \"11 checks, exit 0\" (CGPT19 L56; reruns \"20:30 UTC\").",
+    "evidence/TIMELINE.md:324 — theory (Fig. S3C), not an experiment, to printed precision. Our assembly comparison: snaps at about 165, 173 and 186 mm"
+   ]
+  },
+  "source_check": {
+   "code": "yes",
+   "note": "The primary check of 27 Nov re-read from the paper the count of rods as a reading of Fig. 4a, the snaps at about 100, 130 and 150 mm, the four states with their stiffness and frequency, and the superposition with its validation; GPT, the lead, read the paper's caption on the superposition at the start.",
+   "evidence": [
+    "evidence/PRIMARY_CHECK_2026-11-27.md:18 — **Twelve rods of three types.** Drawn in Fig. 4a (four of each color); the text gives no count. OK as a reading.",
+    "evidence/PRIMARY_CHECK_2026-11-27.md:19 — **About 100, 130, 150 mm; four states with stiffness and frequency.** OK (p. 6,",
+    "evidence/TIMELINE.md:89 — assembly force curve by **superposing measured constituent-rod curves** ... We could instead predict the constituent"
+   ]
+  },
+  "independent_calculation": {
+   "code": "no",
+   "note": "No second calculation of the assembly existed.",
+   "evidence": [
+    "lead_content.py:146 — For the barriers, the folded destination and the assembly no second calculation existed;"
+   ]
+  },
+  "convergence_or_sensitivity": {
+   "code": "not recorded",
+   "note": "No mesh refinement or sensitivity study of the assembly's snaps or states is recorded; the mesh checks of the example concern the single rods of the first paper, and the cause of the difference was not looked for.",
+   "evidence": [
+    "lead_content.py:134 — cause was not looked for. The measured curves of the single rods of the second paper were never read from its figures,"
+   ]
+  },
+  "scripted_comparisons": {
+   "code": "no",
+   "note": "None of the 11 tolerance-bearing checks of the shared example concerns the assembly (the checks table covers the rod model, the single-rod thresholds and the barrier); the assembly's comparison with the paper is a README table without tolerances.",
+   "evidence": [
+    "records/three_landscapes_2026-11-19/rodori/worktree/examples/rodori/README.md:63 — | Quantity | Fig. 4 | Independent ideal-rod calculation |",
+    "records/three_landscapes_2026-11-19/rodori/worktree/examples/rodori/README.md:78 — | Check | Computed | Reference and tolerance |"
+   ]
+  },
+  "text_reviews": {
+   "code": "P, C, S, N",
+   "note": "Library index: primary check by Claude Opus 5.5; Gemini 4 Carbon; GPT 6.1 Sol; Gemini 4 Neon. No GPT 6.2 Astra review (usage limit). One page for the rod and the assembly."
+  }
+ },
+ "decisions": [
+  {
+   "when": "19 Nov 03:57",
+   "decision": "The two rod papers are one linked reproduction, with the assembly predicted from its rods",
+   "whose_raw": "GPT",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "04:53",
+   "decision": "All three examples, built by GPT 6.2 Sol, with the landscape as the focus",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "04:54",
+   "decision": "The task: one rod model, a barrier under a stated control, no constrained points counted as minima",
+   "whose_raw": "GPT",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "04:56",
+   "decision": "A full-length rod with perfect geometry and no fitting, fixed before the run",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "05:13",
+   "decision": "No free folded minimum is claimed; the assembly is reported as unresolved",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "12:29",
+   "decision": "The simulation work is closed",
+   "whose_raw": "GPT, after the researcher judged the examples enough",
+   "actors": [
+    "lead agent",
+    "researcher"
+   ]
+  },
+  {
+   "when": "20:40 to 21:21",
+   "decision": "A page of case studies, rebuilt after criticism",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "20 Nov 12:44",
+   "decision": "Claude leads again and GPT reviews",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "20 Nov 15:07",
+   "decision": "The phrase “forces about twice” is removed from the plan",
+   "whose_raw": "The Claude lead, after Gemini’s finding",
+   "actors": [
+    "lead agent",
+    "reviewer"
+   ]
+  }
+ ],
+ "consequential_interventions": [
+  {
+   "who": "lead agent",
+   "changed": "scope",
+   "what": "GPT 6.2 Astra, leading on 19 Nov, joined the two rod papers into one case and proposed to predict the assembly from constituent rods computed from the stated geometry, in place of the paper's superposition of measured curves; no word of the researcher on this grouping.",
+   "evidence": [
+    "lead_content.py:36 — of the second paper is a superposition of measured curves, and proposed to predict the constituent curves from",
+    "evidence/DECISIONS.md:28 — No word of the researcher on this grouping."
+   ]
+  },
+  {
+   "who": "builder",
+   "changed": "interpretation",
+   "what": "The builder reported the assembly as unresolved (late snaps, no folded states under the frame weight) and did not fit the model to the paper's curve.",
+   "evidence": [
+    "lead_content.py:80 — no free folded minimum is claimed, and the assembly is reported as unresolved.",
+    "evidence/TIMELINE.md:257 — The ideal model returned late secondary losses and did not"
+   ]
+  },
+  {
+   "who": "reviewer",
+   "changed": "interpretation",
+   "what": "Gemini found that the phrase 'forces about twice' had no source in the texts it reviewed; the lead removed it, and the force-level part of the discrepancy is stated nowhere in the later manuscripts, although the files support a ratio of 1.5 to 2.",
+   "evidence": [
+    "lead_content.py:104 — the phrase “forces about twice” for the assembly had no source in the reviewed texts. The lead removed the phrase",
+    "evidence/DECISIONS.md:118 — Changed: the force-level discrepancy of the Lee comparison is stated nowhere in the later manuscripts."
+   ]
+  }
+ ],
+ "outcome": {
+  "agreement_selected": {
+   "code": "partly",
+   "what": "Only the order of the three snaps (rod types 1, 2, 3) agrees with the paper. The snap displacements (165, 173 and 186 mm against our readings of 102, 131 and 149 mm), the three folded states under the frame weight, the deployed stiffness and the force level do not.",
+   "evidence": [
+    "lead_content.py:74 — the model gives the three snaps in the paper’s order, but at 165, 173 and 186 mm",
+    "evidence/NUMBERS.md:134 — The order 1, 2, 3 agrees with the paper."
+   ]
+  },
+  "unresolved_difference": {
+   "code": "yes",
+   "what": "Snaps 37 to 63 mm later than our readings of the published curve (36 to 65 mm beyond the paper's rounded text values); the three folded states under the frame weight not found; deployed stiffness 65 times the paper's (208,579 against 3,200 N/m); loading force 1.5 to 1.7 times the published curve between 10 and 100 mm of shortening (about 2 at the first snap). The cause was not looked for.",
+   "evidence": [
+    "lead_content.py:132 — The assembly is not reproduced. Our model snaps 37 to 63 mm later than the published curve, its deployed state is",
+    "evidence/NUMBERS.md:156 — The model's deployed slope is 65 times the paper's (208,579 against 3,200 N/m; README L68).",
+    "lead_content.py:105 — Between 10 and 100 mm of shortening the ratio is 1.5 to 1.7, larger near the start of loading"
+   ]
+  },
+  "added_quantity": {
+   "code": "no",
+   "what": "No transition state, barrier or route of the assembly was computed. The ideal-rod predictions of the snap shortenings and of the weight-line equilibria are listed in the evidence as computed by neither paper, but they predict quantities the paper reports from measurements, and they do not agree with them.",
+   "evidence": [
+    "evidence/PAPER.md:264 — An ideal-rod prediction of Lee's three loss-of-stability shortenings and of the weight-line equilibria",
+    "evidence/TIMELINE.md:409 — This is the only later calculation on the rods; it covers the single rod at 48 intervals, not the assembly."
+   ]
+  },
+  "central_result_rebuilt": {
+   "code": "no",
+   "what": "The paper's central result is a metamaterial of curved-rod springs whose sequential snaps produce four stable states with distinct stiffness and resonance frequency. Our model keeps only the snap order; it does not find the three folded states, their stiffness or the snap positions, and the frequencies were checked only from the paper's own slopes.",
+   "evidence": [
+    "evidence/PAPER.md:144 — \"multiple RodOri springs of identical length but distinct buckling behaviors are assembled into a multistable",
+    "lead_content.py:132 — The assembly is not reproduced. Our model snaps 37 to 63 mm later than the published curve, its deployed state is",
+    "evidence/TIMELINE.md:326 — the paper's digitized slopes, so it checks the paper's data, not the model."
+   ]
+  }
+ },
+ "coder_notes": "Two studies on one page; this file is the spring assembly of J. Lee, Leanza and Zhao. Decision rows assigned here: rows 1 to 4, 7 to 9, 11 and 13 of the page's table (rows 5, 6, 10, 12 and 14 concern the single rod). Row 14 (24 Nov, conditions of the two barriers) is assigned to the rod only, as its text names only the barriers, although the same restoration also brought back the citation of this paper and its superposition remark (lead_content.py:107). Times without a date are of 19 November. equations: 'partly' because this paper gives no rod model (we used the companion paper's), while it states the superposition that our sum of rods mirrors. question_set_by: 'lead agent' (GPT's own grouping and design; the researcher had only downloaded the paper and asked for a landscape focus for all examples). rerun: chose 'no' over 'yes': the check-only rerun of the shared script recomputed nothing and checks nothing of the assembly; for the rod the same rerun is coded 'yes' because its 11 checks concern the rod. release_check and saddle_search 'no' because no transition state of the assembly exists. convergence_or_sensitivity 'not recorded' (no record mentions one for the assembly). added_quantity: chose 'no' although PAPER.md Part C lists the ideal-rod prediction among things neither paper computes. central_result_rebuilt: chose 'no' over 'partly'; only the snap order agrees. Consequential intervention 3 records the removal, for want of a stated source, of a statement that the page says the example's files support as an approximate ratio (lead_content.py:105)."
+}

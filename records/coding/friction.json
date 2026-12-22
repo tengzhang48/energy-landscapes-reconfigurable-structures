@@ -1,0 +1,327 @@
+{
+ "study": "Sano, Yamaguchi and Wada (2017)",
+ "key": "friction",
+ "in_table1": true,
+ "case_folder": "friction_strip_lead_2026-11-27",
+ "manuscript_section": "7",
+ "start": {
+  "equations": {
+   "code": "stated",
+   "note": "The planar inextensible elastica (Kirchhoff rod equation, clamped top, moment-free tip) and the friction law |Fx| <= mu Fy (Eq. 1) are printed, with the small-strain solution (Eq. 3). The method of the paper's exact curve is deferred to a paper listed as to be published; only the arXiv preprint was read.",
+   "evidence": [
+    "evidence/PAPER.md:175 — **Model** (all from pp. 1-3 and SM pp. 6-9): planar inextensible elastica of length L and bending stiffness EI,",
+    "evidence/PAPER.md:36 — The friction law (p. 1, P L66-72): the tip \"remains stationary if the frictional force from the substrate, F =",
+    "evidence/PAPER.md:168 — method of the exact elastica curve of Fig. 2 is deferred to ref. [51], \"(to be published)\" (P L459)."
+   ]
+  },
+  "parameters": {
+   "code": "stated",
+   "note": "The model is dimensionless: the compression, the friction coefficient and the kinetic-to-static ratio 0.8 of the paper's simulations are given.",
+   "evidence": [
+    "evidence/PAPER.md:183 — **Geometry, material, loading**: none needed beyond the dimensionless model (\"None. Both models are dimensionless and",
+    "evidence/PAPER.md:44 — we use a chain of N = 30 spheres, and a kinetic and static frictional coefficient ratio of, µk/µ = 0.8, which is"
+   ]
+  },
+  "authors_code_or_data": {
+   "code": "none",
+   "note": "No data or code availability is stated and none was used; the curve of Fig. 2 and the values of Figs. 3a and 4c were read from the paper's figures in pixels.",
+   "evidence": [
+    "evidence/PAPER.md:166 — None stated. Searches of the whole arXiv text for \"available\", \"availability\", \"code\" and \"data\"",
+    "evidence/PAPER.md:184 — every input is stated in the papers\", EX/README.md L345-347). No code or data of the authors was used (none is"
+   ]
+  },
+  "inputs_we_chose": {
+   "code": "some",
+   "list": [
+    "the rule for how a slip proceeds: the tip slides quasi-statically down the energy over the tip position and stops where |fx| = 0.8 mu fy (the kinetic ratio of the paper's simulations; the paper's theory leaves the slip process open)",
+    "contact without adhesion, fy > 0, with lift-off where fy reaches zero (the example's condition, stated after the review; the paper's simulated contact is repulsive but the paper does not state the condition in words)",
+    "the protocol of the history example (friction coefficient 0.25, a push to a compression of 0.2145 and back to 0.2), not the paper's push-and-pull cycle"
+   ],
+   "evidence": [
+    "evidence/PAPER.md:193 — **How a slip proceeds** (a choice the paper leaves open): \"Here the tip slides quasi-statically (the shape relaxed at",
+    "evidence/PAPER.md:196 — **Unilateral contact**: fy > 0, lift-off where fy reaches zero (added after review finding F5; EX/SETUP.md L49).",
+    "evidence/PAPER.md:202 — **The history example**: µ = 0.25, a push to ε = 0.2145 (just past the slip) and back to 0.2 (EX/README.md L324-327)."
+   ]
+  }
+ },
+ "task": {
+  "question_set_by": {
+   "code": "shared",
+   "question": "What static friction does to the energy landscape of a strip pushed onto a table: which shapes friction can hold that are not equilibria without friction, when the tip slips and where it ends, and what an energy landscape gives and does not give for such a system.",
+   "evidence": [
+    "lead_content.py:36 — the researcher set the lesson in September, ... Which papers, and which questions, were the lead’s choice, made from the abstracts.",
+    "lead_content.py:21 — which shapes friction can hold, when the tip lets go, and what an energy landscape does and does not tell about",
+    "evidence/DECISIONS.md:28 — L13-18 makes this lesson the target of the example. (T01)"
+   ]
+  }
+ },
+ "agent_work": {
+  "continuation": {
+   "code": "yes",
+   "note": "Equilibrium branches were followed by shooting in the tip position (the bending energy over the tip position at a compression of 0.2, from lift-off to +0.293) and in the compression (the pinned branch and its slip threshold, push and pull).",
+   "evidence": [
+    "evidence/TIMELINE.md:209 — \"The E(ξ) branch was followed only to ξ = +0.29, so whether the second mode connects to the mirror bent",
+    "evidence/NUMBERS.md:53 — | end of the computed branch | +0.2930 | | | | run.json B.reduced |"
+   ]
+  },
+  "saddle_search": {
+   "code": "yes",
+   "note": "The S-shaped second mode without friction (index 1) was found by shooting from an S-shaped guess, and modes 3 and 4 on a discrete chain with Newton and Hessian indices after the review; no path method (NEB, string) was used.",
+   "evidence": [
+    "evidence/TIMELINE.md:183 — maximum near xi = +0.18 where fx changes sign (shooting with an S guess: frictionless",
+    "evidence/NUMBERS.md:36 — modes 3 and 4 | ξ +0.1065, E 13.0046, index 2; ξ +0.0761, E 25.4890, index 3 (200 and 400 links)"
+   ]
+  },
+  "dynamics": {
+   "code": "no",
+   "note": "The slide of the tip is quasi-static (the shape relaxed at every tip position); no time integration; the paper's overdamped 30-sphere chain was not rebuilt.",
+   "evidence": [
+    "evidence/PAPER.md:193 — **How a slip proceeds** (a choice the paper leaves open): \"Here the tip slides quasi-statically (the shape relaxed at",
+    "evidence/DECISIONS.md:63 — What changed: no rebuild of the paper's 30-sphere chain (EX/README.md L358 \"That chain is not rebuilt.\"); all"
+   ]
+  },
+  "release_check": {
+   "code": "yes",
+   "note": "Downhill runs from the frictionless S-shaped saddle to both sides end at the two mirror bent shapes (+-0.5341 on a 100-link chain against +-0.5326 from shooting), first by the reviewer and then by the builder as two check lines.",
+   "evidence": [
+    "evidence/NUMBERS.md:37 — | downhill from the S saddle, both sides | ±0.5341 against ±0.5326 | 0.0112 (chain convergence) | RUN L129-130 |",
+    "evidence/MISTAKES.md:41 — \"My downhill runs from it, both sides ... end at the two mirror bent shapes: ξ = −0.534 and +0.534\"."
+   ]
+  },
+  "failed_attempt": {
+   "code": "yes",
+   "note": "The routine that slides the tip to rest returned unconverged iterates (a stop at fx/fy 0.338 instead of 0.18 at a friction coefficient of 0.225, and a stop past lift-off in the demonstration), found by the builder during the corrections and repaired; Newton on the discrete chain did not converge at two held-tip points.",
+   "evidence": [
+    "lead_content.py:63 — The routine that slides the tip to rest had “returned the last iterate unconverged”.",
+    "evidence/TIMELINE.md:174 — Newton did not converge there ... In run.py the chain is used only with a convergence flag and two resolutions.\""
+   ]
+  }
+ },
+ "verification": {
+  "example_review": {
+   "code": "yes",
+   "note": "Reviewer I, Claude Opus 5.5 at default effort, 29 minutes on 13 Nov, recomputed the model with its own shooting code and with a chain under an explicit contact constraint; it found where the landscape ends (lift-off) among thirteen findings for the strip and the creeping truss. A Gemini review of 13 Nov that covered the example was interrupted; no completed GPT or Gemini review of the example.",
+   "own_code": "yes",
+   "evidence": [
+    "evidence/TIMELINE.md:246 — Own independent checks (RV L278-297): own shooting (`solve_ivp` + `fsolve`), µc 0.103545 / 0.152793 / 0.280705 /",
+    "lead_content.py:55 — In 29 minutes the reviewer recomputed the model with its own",
+    "lead_content.py:101 — No completed review of the example by GPT or Gemini is on record; a Gemini review of 13 November that covered it was interrupted."
+   ]
+  },
+  "rerun": {
+   "code": "yes",
+   "note": "The lead reran the corrected example's scripts on a copy on 13 Nov 14:23 to 14:28 (94 PASS lines and the two failing creep lines, seven single cases, 82 tests) and regenerated the figures at 18:01; agent Q regenerated the strip's results on 22 Nov, equal to the stored results within 1e-6.",
+   "evidence": [
+    "evidence/TIMELINE.md:291 — C1/pytest.log \"82 passed in 99.70s\"; C1/run.log 94 PASS",
+    "evidence/TIMELINE.md:293 — This re-runs the builder's scripts; it is not an independent calculation.",
+    "evidence/TIMELINE.md:387 — equal to results/run.json (within)\" 1e-6."
+   ]
+  },
+  "source_check": {
+   "code": "yes",
+   "note": "The reviewer read the preprint and made its own readings of the curve of Fig. 2; it found that the paper states how only one of the two experimental friction coefficients was obtained, that the friction axis had been read one pixel off, and that the paper's simulated chain is extensible. The primary check of 27 Nov read the whole preprint and re-read Fig. 4c.",
+   "evidence": [
+    "evidence/NUMBERS.md:22 — The reviewer's own readings: 0.1039 / 0.2804 /",
+    "evidence/MISTAKES.md:62 — Reviewer (RV L196-198): \"The paper states the matching only for the aluminium experiment of Fig. 3(a) (µ ≃ 0.225, p. 3),",
+    "evidence/PRIMARY_CHECK_2026-11-27.md:3 — I read the whole arXiv text (P), rendered p. 4 at 200 and 500 dpi,"
+   ]
+  },
+  "independent_calculation": {
+   "code": "yes",
+   "note": "The reviewer's own shooting gave the slip threshold at four compressions (0.103545, 0.152793, 0.280705, 0.326491), the slip path and the history state, and its constrained chain the Hessian indices; the builder's discrete chain also checked the indices of the shooting solutions.",
+   "evidence": [
+    "evidence/TIMELINE.md:247 — 0.326491; constrained chain with Lagrange multipliers, N = 200: indices 0, 1, 0 and \"index 0 at all 22 points\"",
+    "evidence/PAPER.md:204 — **An independent index check**: a chain of 100, 200 and 400 rigid links with the tip held by a penalty of 1e7, for"
+   ]
+  },
+  "convergence_or_sensitivity": {
+   "code": "yes",
+   "note": "RK4 with 200 to 1600 steps (200 against 400 steps: 2.6e-10 relative in the pinned force ratio); chains of 100, 200 and 400 links (first-order convergence of the normal force); modes 3 and 4 at 200 and 400 links.",
+   "evidence": [
+    "evidence/NUMBERS.md:30 — | pinned fx/fy at ε 0.2, 200 vs 400 RK4 steps | 0.2377737849; relative difference 2.6e-10 | 1e-8 relative | RUN L114 |",
+    "evidence/NUMBERS.md:35 — chain fy of the frictionless shape | 2.717 (−1.05 %), 2.731 (−0.53 %) | 2.1 %, 1.05 % (first-order convergence)"
+   ]
+  },
+  "scripted_comparisons": {
+   "code": "yes",
+   "note": "run.py checks expected.toml, with a source for each value and a tolerance with its basis for each like-for-like line (the paper's chain simulations and experiments are printed as differences): for the strip 25 check lines (17 model checks, 8 against the paper), all PASS, and 16 difference lines; the shared example passes 94 of 96, the two failures being creep lines.",
+   "evidence": [
+    "evidence/NUMBERS.md:39 — Part B has 25 check lines (17 model, 8 against the paper), all PASS, and 16 difference lines (RUN).",
+    "examples/friction_and_creep/expected.toml:5 — # basis: the reason for the tolerance. like_for_like = false: run.py reports the comparison as a difference,"
+   ]
+  },
+  "text_reviews": {
+   "code": "A, P, C, S, N",
+   "note": "Reviews of the case page (A: GPT 6.2 Astra; P: primary check by Claude Opus 5.5; C: Gemini 4 Carbon; S: GPT 6.1 Sol; N: Gemini 4 Neon), not of the example."
+  }
+ },
+ "decisions": [
+  {
+   "when": "25 Sep",
+   "decision": "Static friction is a constraint, not a dissipation",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "13 Nov 12:05",
+   "decision": "A small example for contact, friction and creep is added",
+   "whose_raw": "The researcher, on the lead’s question after Gemini’s note",
+   "actors": [
+    "researcher",
+    "lead agent",
+    "reviewer"
+   ]
+  },
+  {
+   "when": "13 Nov 12:06 to 12:10",
+   "decision": "Which papers and which questions, under the researcher’s bar of a demonstration",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "13 Nov, by 12:27",
+   "decision": "The paper’s elastica theory, solved by shooting, with a reduced energy over the tip position",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "13 Nov 12:27 to 13:20",
+   "decision": "A slip proceeds as a slow slide that stops at kinetic friction",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "13 Nov 13:23",
+   "decision": "One independent reviewer with seven questions",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "13 Nov 13:53",
+   "decision": "All points in one round of corrections; no contact along the strip",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "13 Nov 14:28",
+   "decision": "The example is closed after the lead’s rerun",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "13 Nov 17:30",
+   "decision": "Setup figure and snapshots; the commit",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "13 Nov 22:50",
+   "decision": "About 10 % applies only where inputs were guessed, so not here",
+   "whose_raw": "The researcher (the rule); the lead (its application)",
+   "actors": [
+    "researcher",
+    "lead agent"
+   ]
+  },
+  {
+   "when": "21 to 22 Nov",
+   "decision": "The strip is a representative study of its section",
+   "whose_raw": "The lead, on GPT’s recommendation; the researcher agreed",
+   "actors": [
+    "lead agent",
+    "reviewer",
+    "researcher"
+   ]
+  },
+  {
+   "when": "24 Nov",
+   "decision": "The friction criterion in the manuscript, with its conditions",
+   "whose_raw": "The lead, after GPT’s finding",
+   "actors": [
+    "lead agent",
+    "reviewer"
+   ]
+  }
+ ],
+ "consequential_interventions": [
+  {
+   "who": "reviewer",
+   "changed": "interpretation",
+   "what": "Reviewer I found that the energy over the tip position describes a contact state only while the normal force is positive: the landscape ends at lift-off just past the frictionless minimum, and the printed band of held positions was corrected.",
+   "evidence": [
+    "lead_content.py:58 — the friction landscape ends just past the frictionless minimum, where the normal force becomes zero (ξ ≈ −0.544 at ε = 0.2).",
+    "evidence/MISTAKES.md:16 — F5. Unsupported statement (limit not stated): where the friction landscape ends"
+   ]
+  },
+  {
+   "who": "lead agent",
+   "changed": "scope",
+   "what": "The lead decided that the pinned-to-slip picture is enough and that no chain with contact along the strip would be built, so the partially slipped state and the paper's reverse-protocol diagram stayed outside the example.",
+   "evidence": [
+    "lead_content.py:62 — the pinned-to-slip picture is enough, no chain with distributed contact.",
+    "evidence/DECISIONS.md:98 — scope of Part B was narrowed by a decision. (T17-T19)"
+   ]
+  },
+  {
+   "who": "researcher",
+   "changed": "interpretation",
+   "what": "The researcher's correction of 25 September, that static friction is not dissipative but provides constraints, set the lesson that the example was built to show.",
+   "evidence": [
+    "lead_content.py:29 — [message of the researcher, wording not published]",
+    "evidence/DECISIONS.md:28 — L13-18 makes this lesson the target of the example. (T01)"
+   ]
+  }
+ ],
+ "outcome": {
+  "agreement_selected": {
+   "code": "yes",
+   "what": "All 8 like-for-like lines pass: the small-strain constants 4.493410 and 0.4450967 against the printed 4.4934 and 0.4451 (tolerance 5e-5, rounding); the slip threshold within 0.0005 of our pixel readings of the paper's exact curve at four compressions (tolerance 0.004); the end of the curve at a compression of 0.3303 against 0.328 read (tolerance 0.006) and its friction coefficient 0.3564 against 0.3551 (tolerance 0.004).",
+   "evidence": [
+    "evidence/NUMBERS.md:12 — √fy of the pinned strip at εy = 1e-6 | 4.4934 (p. 3) | 4.493410 | +1.03e-5 | 5e-5: rounding ... | PASS",
+    "lead_content.py:65 — the exact threshold for slip lies within 0.0005 of our pixel readings of the paper's curve at four compressions",
+    "evidence/NUMBERS.md:18 — εy where the pinned tip angle reaches 90° | 0.328 (end of the solid curve, read) | 0.3303 | +0.00229 | 0.006"
+   ]
+  },
+  "unresolved_difference": {
+   "code": "yes",
+   "what": "Differences reported without a verdict and not explained: after the slip at a friction coefficient of 0.225 our normal and horizontal forces are 10 % and 29 % below our readings of the paper's simulation (Fig. 3a), with our quasi-static stop rule; at 0.2 the paper's simulated strip first slips between compressions of 0.100 and 0.125 (Fig. 4c), where our threshold and the paper's own exact curve give 0.155.",
+   "evidence": [
+    "lead_content.py:115 — our normal and horizontal forces after the slip are 10 % and 29 % below our readings of its simulation in Fig. 3a.",
+    "lead_content.py:101 — its simulated strip at a friction coefficient of 0.2 first slips between compressions of 0.100 and 0.125, where its exact curve gives 0.155,"
+   ]
+  },
+  "added_quantity": {
+   "code": "yes",
+   "what": "The bending energy over the tip position at fixed compression, whose slope is the force that friction must supply; the band of tip positions that friction holds; the frictionless minimum and the S-shaped transition state (index 1) and modes 3 and 4; the lift-off point where the contact landscape ends; and two held shapes at the same compression and friction reached by two histories.",
+   "evidence": [
+    "lead_content.py:115 — What we add is a reading of it as a landscape: the bending energy over the tip position, the band of positions that friction holds,",
+    "evidence/PAPER.md:109 — **It computes no energy, no energy landscape, no barrier, no transition state and no path.**"
+   ]
+  },
+  "central_result_rebuilt": {
+   "code": "partly",
+   "what": "The paper's central result is the classification of pinned, partially slipped and completely slipped states over compression and friction, with the exact elastica boundary between the pinned and the completely slipped state and a protocol-dependent multistability from the friction law. We rebuilt the pinned-to-completely-slipped boundary and its small-strain constants with the paper's own theory and showed a history dependence; the partially slipped state, which needs contact along the strip, and the reverse-protocol diagram were not modelled.",
+   "evidence": [
+    "lead_content.py:114 — The paper's constants for small compression are reproduced to the printed digits, and our threshold lies within 0.0005 of our readings of its exact boundary",
+    "lead_content.py:99 — The partly slipped state and the paper's diagram for the reverse protocol need contact along a length of the strip,"
+   ]
+  }
+ },
+ "coder_notes": "Inputs we chose coded some although the records state that no input was estimated or guessed: the slip-stop rule is a modelling choice of the builder for a process the paper's theory leaves open, and it sets the compared forces after the slip; the no-adhesion condition and the history protocol are the example's own; none would be the alternative, and this is one of my two least sure codes. Question coded shared rather than lead agent: the page credits the lesson to the researcher's correction of September and the papers and questions to the lead. Continuation coded yes for following branches by shooting in the tip position and the compression (the records say the branch was followed). Saddle search yes for a shooting or Newton solve from a guess near the saddle, not a path method. Release check rests on downhill runs on a discrete chain from the frictionless saddle. Example review yes, own code yes: one Opus reviewer at default effort; the Gemini review that covered it was interrupted. Source check yes: the reviewer read the preprint; the published version was read by no one. Decisions: I listed every actor named in the whose text, so row 2 also lists the lead (its question) and Gemini (its note, coded reviewer), and row 11 lists GPT 6.2 Astra (its recommendation, as reviewer of the figure plan) and the researcher; the page's tally counts row 2 as the researcher's and row 11 as the lead's. Interventions: I chose the reviewer's lift-off finding, the lead's scope decision and the researcher's lesson; the builder's own repair of the slide routine (it changed the stop positions) and GPT 6.1 Sol's restoration of the positive normal force in the manuscript were the alternatives."
+}

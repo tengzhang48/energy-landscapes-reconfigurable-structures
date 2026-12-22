@@ -1,0 +1,371 @@
+# Values this example compares with, from Huang et al. (2024) and from this code.
+#
+# Energies are the paper's normalised energy E = energy x l / GJ with l = 1 (Eq. 1, p. 3011; supp. p. 5); angles in
+# degrees. Every comparison with the paper is between two models (the paper's discrete elastic rod, solved by
+# dynamic relaxation and by AUTO; this repository's shell) and is reported by reconfig.checks.difference
+# (like_for_like = false, differs = what is not the same). PASS/FAIL checks are this model against its own exact
+# cases and against regression values of this code.
+#
+# Values read from figures: the page rendered at 600 dpi; the axis limits at the centres of the frame lines; a curve
+# at the centre of its line. tol is the reading accuracy: the half-width of the line (3 px) plus the calibration of
+# the frame (1 px), in units of the axis: Fig. S4 7.675 px per unit of E (0.5); Fig. S3 30.7 px per unit (0.15);
+# Fig. 2 panels 28.3 px per unit (0.15); Fig. 3D 15.1 px per unit (0.3); Fig. 3E-I 9.07 px per unit (0.45); angles
+# 5.6 px per degree in Fig. 3 (0.7 deg), 15.1 px per degree in Fig. S4 (0.3 deg). A jump is the vertical line of the
+# curve; its drawn width spans 1.6 deg in Fig. 3, so the jump angle is read to +-1 deg.
+
+#
+# Regression values (the entries regression_*) are values of this code's stored results (results/*.json). run.py does
+# not recompute them: it compares the stored results with them, so such a line fails only when a study is rerun and
+# its result changes. The like-for-like lines that carry information in every run are the model checks computed by
+# run.py itself (exact zero-energy shapes, the band) and the checks of the stored results against each other.
+
+[source]
+paper = "W. Huang, T. Yu, K. J. Hsia, S. Adriaenssens, M. Liu, Integration of kinks and creases enables tunable folding in meta-ribbons, Matter 7, 3007-3023 (2024)"
+doi = "10.1016/j.matt.2024.04.031"
+
+# ---------------------------------------------------------------- printed values
+[expected.paper_band_energy]
+value = 13.55
+tol = 0.005
+meaning = "E of the ring without kinks or creases closed into a cylindrical band (psi = 0), 2 pi^2 b"
+source = "supp. p. 7 and p. 9 (printed '2 pi b ~ 13.55'; 13.55 is 2 pi^2 b with b = 0.6865)"
+basis = "rounding of the printed value"
+like_for_like = false
+differs = "shell strip of width l/100 against the rod, which is the narrow-strip limit (13.584 at width l/400, 13.765 at l/100)"
+
+[expected.paper_crease_jump_N8]
+value = 110.0
+tol = 1.0
+meaning = "crease angle at which the unfolded ring with 8 creases loses stability (subcritical bifurcation)"
+source = "supp. p. 11 ('once phi ~ 110 deg, we observe a subcritical bifurcation point')"
+basis = "the paper writes ~ 110 deg; read here as +-1 deg (Fig. S4: the stable branch ends between 109.9 and 111.5 deg)"
+like_for_like = false
+differs = "rod (AUTO and dynamic relaxation) against shell of width l/100 with rigid creases"
+
+# ---------------------------------------------------------------- read from Fig. S4 (creases, N = 8; supp. p. 12)
+[expected.figS4_unfolded]
+phi = [20.0, 40.0, 60.0, 80.0, 100.0, 110.0]
+value = [1.43, 4.72, 10.94, 20.13, 32.6, 40.1]
+tol = 0.5
+meaning = "E of the unfolded (stable) branch, 8 creases"
+source = "Fig. S4 (supp. p. 12), black line, read"
+basis = "reading of the line in Fig. S4 at 600 dpi (3 px half-width + 1 px frame, 7.675 px per unit)"
+like_for_like = false
+differs = "rod (AUTO) against shell of width l/100 with rigid creases"
+
+[expected.figS4_folded]
+phi = [40.0, 60.0, 80.0, 100.0]
+value = [51.1, 30.7, 15.6, 5.67]
+tol = 0.5
+meaning = "E of the folded (stable) branch, 8 creases"
+source = "Fig. S4 (supp. p. 12), black line, read"
+basis = "reading of the line in Fig. S4 at 600 dpi"
+like_for_like = false
+differs = "rod (AUTO) against shell of width l/100 with rigid creases"
+
+[expected.figS4_unstable]
+phi = [60.0, 70.0, 80.0, 90.0]
+value = [36.7, 32.4, 30.55, 31.4]
+tol = 0.5
+meaning = "E of the dashed (unstable) branch between the two stable branches, 8 creases"
+source = "Fig. S4 (supp. p. 12), grey dashed line, read away from the black lines"
+basis = "reading of the dashes in Fig. S4 at 600 dpi"
+like_for_like = false
+differs = "rod (AUTO) against shell; the paper gives no index for its unstable branches"
+
+[expected.figS4_folded_start]
+value = 30.0
+tol = 1.0
+meaning = "crease angle where the folded branch of 8 creases becomes stable (lower end of the bistable interval)"
+source = "Fig. S4 (supp. p. 12), the black line begins between 29.0 and 30.7 deg, read"
+basis = "reading of the end of the line"
+like_for_like = false
+differs = "rod (AUTO) against shell"
+
+# ---------------------------------------------------------------- read from Fig. 3 (creases; p. 3012)
+[expected.fig3F_unfolded]
+phi = [20.0, 40.0, 60.0, 80.0, 100.0]
+value = [1.30, 4.80, 11.14, 20.57, 33.2]
+tol = 0.45
+meaning = "E of the ring with 8 creases before the jump (dynamic relaxation)"
+source = "Fig. 3F (p. 3012), read"
+basis = "reading of the line in Fig. 3F at 600 dpi (9.07 px per unit)"
+like_for_like = false
+differs = "rod (dynamic relaxation) against shell of width l/100 with rigid creases"
+
+[expected.fig3D_N6]
+phi = [40.0, 80.0, 120.0, 155.0]
+value = [2.08, 8.83, 21.71, 39.6]
+tol = 0.3
+meaning = "E of the ring with 6 creases (no jump)"
+source = "Fig. 3D (p. 3012), read"
+basis = "reading of the line in Fig. 3D at 600 dpi (15.1 px per unit)"
+like_for_like = false
+differs = "rod (dynamic relaxation) against shell of width l/100 with rigid creases"
+
+[expected.fig3_jump]
+N = [7, 8, 9, 10, 11]
+value = [152.2, 112.1, 96.9, 83.1, 73.5]
+tol = 1.0
+meaning = "crease angle of the jump (vertical line of the curve)"
+source = "Fig. 3E-I (p. 3012), read"
+basis = "the drawn jump line spans 1.6 deg; its centre is read"
+like_for_like = false
+differs = "rod (dynamic relaxation, angle raised in steps) against the angle where the shell's unfolded branch loses stability"
+
+[expected.fig3_E_before_jump]
+N = [7, 8, 9, 10, 11]
+value = [54.0, 39.4, 37.0, 34.4, 32.6]
+tol = 0.45
+meaning = "E just before the jump (top of the vertical line)"
+source = "Fig. 3E-I (p. 3012), read"
+basis = "reading of the top of the jump line (9.07 px per unit)"
+like_for_like = false
+differs = "rod against shell"
+
+# ---------------------------------------------------------------- read from Fig. S3 and Fig. 2F (kinks, N = 8)
+[expected.figS3_kinks]
+psi = [20.0, 40.0, 60.0, 80.0, 90.0, 100.0, 120.0, 140.0]
+value = [10.9, 2.85, 8.93, 15.29, 16.09, 15.29, 8.93, 2.85]
+tol = 0.15
+meaning = "E of the stable branch, 8 kinks"
+source = "Fig. S3 (supp. p. 10), black line (AUTO), read"
+basis = "reading of the line in Fig. S3 at 600 dpi (30.7 px per unit)"
+like_for_like = false
+differs = "rod (AUTO) against shell of width l/100"
+
+[expected.fig2F_kinks]
+psi = [20.0, 40.0, 60.0, 80.0, 100.0, 120.0, 140.0]
+value = [10.99, 2.95, 8.98, 15.58, 15.71, 9.30, 2.96]
+tol = 0.15
+meaning = "E of the ring with 8 kinks (dynamic relaxation)"
+source = "Fig. 2F (p. 3010), read"
+basis = "reading of the line in Fig. 2F at 600 dpi (28.3 px per unit)"
+like_for_like = false
+differs = "rod (dynamic relaxation) against shell of width l/100; the paper's Fig. 2F lies 0.3 above its Fig. S3 near 80-100 deg"
+
+# ---------------------------------------------------------------- read from Fig. 4B-E (kinks and creases, N = 8; p. 3015)
+# Frames at 600 dpi: 4.27 px per degree; Fig. 4B 17.4 px per unit of E (tol 0.25), 4C 8.70 (0.5), 4D 11.6 (0.35),
+# 4E 21.8 (0.2). Tick marks at 40, 80 and 120 deg are not read as the curve.
+[expected.fig4B_phi60]
+psi = [10.0, 30.0, 50.0, 60.0, 70.0, 80.0, 90.0, 110.0, 120.0]
+value = [1.84, 3.73, 12.45, 17.15, 19.82, 20.42, 19.13, 11.93, 6.77]
+tol = 0.25
+meaning = "E against the kink angle at crease angle 60 deg (continuous)"
+source = "Fig. 4B (p. 3015), read"
+basis = "reading of the line at 600 dpi (3 px half-width + 1 px frame, 17.4 px per unit)"
+like_for_like = false
+differs = "rod (dynamic relaxation) against shell of width l/100 with rigid creases; the paper's crease angle is converted to the shell's fold angle"
+
+[expected.fig4C_phi120]
+psi = [10.0, 30.0, 40.0, 50.0, 56.0, 70.0, 90.0]
+value = [39.77, 41.78, 43.79, 46.61, 1.44, 1.21, 0.92]
+tol = 0.5
+meaning = "E against the kink angle at crease angle 120 deg: before the jump (psi <= 50) and after it"
+source = "Fig. 4C (p. 3015), read"
+basis = "reading of the line at 600 dpi (8.70 px per unit)"
+like_for_like = false
+differs = "rod (dynamic relaxation) against shell"
+
+[expected.fig4C_jump]
+value = 52.8
+tol = 1.0
+meaning = "kink angle of the jump at crease angle 120 deg (E from 47.7 to 1.3)"
+source = "Fig. 4C (p. 3015), the vertical line, read"
+basis = "the vertical line is 8 px (1.9 deg) wide; its centre is read"
+like_for_like = false
+differs = "rod (dynamic relaxation, angle raised in steps) against the angle where the shell's stable branch ends"
+
+[expected.fig4D_psi60]
+phi = [10.0, 20.0, 40.0, 50.0, 60.0, 80.0, 90.0, 96.0, 100.0, 110.0, 120.0]
+value = [9.51, 10.09, 12.65, 14.63, 17.25, 24.35, 28.78, 8.86, 7.14, 3.74, 1.08]
+tol = 0.35
+meaning = "E against the crease angle at kink angle 60 deg: before the jump (phi <= 90) and after it"
+source = "Fig. 4D (p. 3015), read"
+basis = "reading of the line at 600 dpi (11.6 px per unit)"
+like_for_like = false
+differs = "rod (dynamic relaxation) against shell"
+
+[expected.fig4D_jump]
+value = 94.3
+tol = 1.0
+meaning = "crease angle of the jump at kink angle 60 deg (E from 30.9 to 9.2)"
+source = "Fig. 4D (p. 3015), the vertical line, read"
+basis = "the vertical line is 8 px (1.9 deg) wide; its centre is read"
+like_for_like = false
+differs = "rod (dynamic relaxation, angle raised in steps) against the angle where the shell's stable branch ends"
+
+[expected.fig4E_psi120]
+phi = [10.0, 20.0, 40.0, 60.0, 70.0, 80.0, 90.0, 100.0]
+value = [9.33, 9.22, 8.60, 6.85, 4.90, 3.06, 1.72, 0.76]
+tol = 0.2
+meaning = "E against the crease angle at kink angle 120 deg (continuous)"
+source = "Fig. 4E (p. 3015), read"
+basis = "reading of the line at 600 dpi (21.8 px per unit)"
+like_for_like = false
+differs = "rod (dynamic relaxation) against shell"
+
+# ---------------------------------------------------------------- read from Fig. 6 (p. 3017)
+[expected.fig6_kinks_stable]
+value = 15.530
+tol = 0.002
+meaning = "E of the three stable saddle shapes, 8 kinks, psi = 80 deg"
+source = "Fig. 6B (p. 3017), read"
+basis = "reading of the curve's minima against the ticks 15.52, 15.54, 15.56"
+like_for_like = false
+differs = "rod against shell of width l/100"
+
+[expected.fig6_kinks_top]
+value = 15.555
+tol = 0.002
+meaning = "highest E along the displacement path, 8 kinks, psi = 80 deg"
+source = "Fig. 6B (p. 3017), read"
+basis = "reading of the curve's maxima against the ticks"
+like_for_like = false
+differs = "rod against shell"
+
+[expected.fig6_kinks_barrier]
+value = 0.025
+tol = 0.003
+meaning = "highest E along the displacement path minus E of the stable shapes, 8 kinks, psi = 80 deg"
+source = "Fig. 6B (p. 3017), the two readings above (15.555 - 15.530)"
+basis = "difference of two readings of +-0.002 each"
+like_for_like = false
+differs = "rod against shell; the paper's value is the highest energy on its held path, here the free transition state"
+
+[expected.fig6_creases_barrier]
+value = 0.0025
+tol = 0.0003
+meaning = "highest E along the displacement path minus E of the stable shapes, 8 creases, phi = 80 deg"
+source = "Fig. 6E (p. 3017), the two readings below (20.4423 - 20.4398)"
+basis = "difference of two readings of +-0.0002 each"
+like_for_like = false
+differs = "rod against shell; the paper's value is the highest energy on its held path, here the free transition state"
+
+[expected.fig6_kinks_d]
+value = [0.095, 0.14]
+tol = 0.005
+meaning = "held displacement d of the unstable shapes and of the next stable shapes, 8 kinks, psi = 80 deg (the middle stable shape at d = 0)"
+source = "Fig. 6B-C (p. 3017), the markers of the unstable and end shapes, read"
+basis = "reading of the markers' centres against the ticks at 0.05 (about 2 % of the axis)"
+like_for_like = false
+differs = "rod against shell; the same loading points (side midpoints)"
+
+[expected.fig6_creases_d]
+value = [0.025, 0.036]
+tol = 0.002
+meaning = "held displacement d of the unstable shapes and of the next stable shapes, 8 creases, phi = 80 deg (the middle stable shape at d = 0)"
+source = "Fig. 6E-F (p. 3017), the markers of the unstable and end shapes, read"
+basis = "reading of the markers' centres against the ticks at 0.02"
+like_for_like = false
+differs = "rod against shell; the same loading points (creases)"
+
+[expected.fig6_creases_stable]
+value = 20.4398
+tol = 0.0002
+meaning = "E of the three stable shapes, 8 creases, phi = 80 deg"
+source = "Fig. 6E (p. 3017), read"
+basis = "reading of the curve's minima against the ticks 20.439, 20.441, 20.443"
+like_for_like = false
+differs = "rod against shell of width l/100 with rigid creases"
+
+[expected.fig6_creases_top]
+value = 20.4423
+tol = 0.0002
+meaning = "highest E along the displacement path, 8 creases, phi = 80 deg"
+source = "Fig. 6E (p. 3017), read"
+basis = "reading of the curve's maxima against the ticks"
+like_for_like = false
+differs = "rod against shell"
+
+# ---------------------------------------------------------------- regression values of this code
+[expected.band_energy_regression]
+value = 13.76511
+tol = 1e-4
+meaning = "E of the cylindrical band (kinks, psi = 0), width l/100, two rows across"
+source = "computed here (studies of 13 November 2026)"
+basis = "regression value computed here; Newton tolerance |g| <= 1e-6 changes E by less than 1e-6"
+
+[expected.regression_unfolded_N8]
+phi = [40.0, 60.0, 80.0, 100.0]
+value = [4.8280, 11.2500, 20.7897, 33.8718]
+tol = 1e-3
+meaning = "E of the unfolded family, 8 creases (sweep and Newton steps)"
+source = "computed here (results/sweep_creases_N8.json, results/crease_ts_N8.json)"
+basis = "regression value computed here; Newton tolerance |g| <= 1e-5 to 1e-6"
+
+[expected.regression_crease_fold_N8]
+value = 116.3134
+tol = 0.01
+meaning = "crease angle of the fold where the unfolded family of 8 creases ends (deg)"
+source = "computed here (results/crease_ts_N8.json)"
+basis = "regression value computed here; the continuation locates the fold to 1e-3 deg"
+
+[expected.regression_ts_min_N8]
+value = 33.598
+tol = 0.01
+meaning = "lowest energy of the transition-state family, 8 creases"
+source = "computed here (results/crease_ts_N8.json)"
+basis = "regression value computed here; points of the family about 0.4 deg apart"
+
+[expected.regression_ts_end_N8]
+value = 23.111
+tol = 0.01
+meaning = "lower end of the transition-state family (where it meets the folded family), 8 creases (deg)"
+source = "computed here (results/crease_ts_N8.json)"
+basis = "regression value computed here; fold of the continuation located to 1e-3 deg"
+
+[expected.regression_folded_anchor_E]
+value = 0.0
+tol = 1e-12
+meaning = "E of the folded creased ring (8 creases) closed in three turns at phi* = 131.0604 deg"
+source = "closed form: cos(phi*/2) = cos(3 pi/N)/cos(pi/N)"
+basis = "exact zero-energy shape of the model; round-off of the shell energy"
+
+[expected.regression_N6_E]
+phi = [40.0, 80.0, 120.0]
+value = [2.1052, 8.9751, 22.0573]
+tol = 1e-3
+meaning = "E of the ring with 6 creases"
+source = "computed here (results/sweep_creases_N6.json)"
+basis = "regression value computed here; Newton tolerance |g| <= 1e-6"
+
+[expected.fig3F_folded_minimum]
+value = 131.3
+tol = 0.5
+meaning = "crease angle of the minimum of the paper's curve for 8 creases after the jump: the folded zero-energy shape"
+source = "Fig. 3F (p. 3012), read: parabola fits to the black curve for 0.8 < E < 5, 1.2 < E < 6 and 0.8 < E < 3 give 131.4, 131.3 and 131.2 deg (page at 600 dpi, 5.6 px per degree)"
+basis = "spread of the three fits (0.2 deg) plus the line's half-width (0.5 deg)"
+like_for_like = true
+note = "the closure angle cos(phi/2) = cos(3 pi/N)/cos(pi/N) is geometry, the same for the rod and the shell at any width; the paper's text (p. 3013) gives 6 pi/N = 135 deg"
+
+[expected.paper_equal_energies]
+value = 77.0
+tol = 1.0
+meaning = "crease angle where the unfolded and folded stable shapes of 8 creases have equal energy (deg)"
+source = "Fig. S4 (supp. p. 12), crossing of the two black lines, read (75.2 deg single line; 77 deg in the reading note)"
+basis = "reading of the crossing of two lines"
+like_for_like = false
+differs = "rod (AUTO) against shell"
+
+[expected.regression_kinks_stable_N8]
+psi = [50.0, 60.0, 70.0, 80.0, 90.0]
+value = [3.4914, 9.4036, 13.7568, 16.5167, 17.6555]
+tol = 1e-3
+meaning = "E of the stable saddle (peaks at side midpoints), 8 kinks"
+source = "computed here (results/kink_branch_N8_sides.json)"
+basis = "regression value computed here; continuation points about 0.17 deg apart, Newton tolerance |g| <= 1e-6"
+
+[expected.regression_kinks_barrier_N8]
+value = 0.030875
+tol = 1e-5
+meaning = "E of the kink-peaked saddle minus E of the side-peaked saddle, 8 kinks, psi = 80 deg (strip energy)"
+source = "computed here (results/rolling_kinks_N8.json)"
+basis = "regression value computed here; both states Newton-refined to |g| <= 1e-6"
+
+[expected.regression_creases_barrier_N8]
+value = 0.011019
+tol = 1e-5
+meaning = "E of the saddle with peaks at side midpoints minus E of the crease-peaked saddle, 8 creases, phi = 80 deg (strip energy)"
+source = "computed here (results/switch_creases_N8_folds.json)"
+basis = "regression value computed here; both states Newton-refined to |g| <= 1e-6"

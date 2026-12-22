@@ -1,0 +1,68 @@
+{
+  "commands": [
+    "verification/holey_lattice/small_strain_family.py",
+    "--local-sizes",
+    "0.8",
+    "--coarse-size",
+    "2.0",
+    "--amplitude",
+    "-2",
+    "--element",
+    "T6",
+    "--tag",
+    "t6_0p8"
+  ],
+  "method": "exact zero-load linear response d2E/dua2 - mixed@(H^-1 mixed)",
+  "inputs": {
+    "mu_MPa": 0.049,
+    "lam_MPa": 1.1759999999999988,
+    "nu": 0.48,
+    "depth_mm": 40.0,
+    "a_mm": 12.55,
+    "r_mm": 5.46,
+    "L_mm": 50.2,
+    "H_mm": 50.2,
+    "C10_MPa": 0.0245,
+    "element": "T6",
+    "seed_amplitude_mm": -2.0,
+    "coarse_mesh_size_mm": 2.0
+  },
+  "energy_form": "depth * sum_q A_q w_q [mu/2*(tr(F^T F)-3-2 ln J) + lam/2*(ln J)^2]",
+  "units": "MPa=N/mm^2, mm; energy=Nmm, forces=N, slope=N/mm",
+  "paper": {
+    "file": "FigAppendix1_PolarisedMode.npz",
+    "fit_interval_ua_mm": [
+      0.0,
+      0.2
+    ],
+    "points": 4,
+    "linear_fit_points": [
+      0.0,
+      0.05,
+      0.099999,
+      0.174997
+    ],
+    "linear_fit_forces_N": [
+      0.0,
+      0.11778780000000001,
+      0.23590319999999998,
+      0.4136899
+    ],
+    "fit_slope_N_per_mm": 2.36419907518564,
+    "fit_intercept_N": -0.0002435856597580783
+  },
+  "meshes": [
+    {
+      "local_size_mm": 0.8,
+      "element": "T6",
+      "slope_N_per_mm": 256812.64262274478,
+      "slope_over_paper": 108625.64211204571,
+      "initial_reaction_N": -4.800067841575948e-11,
+      "initial_grad_max_N": 4.8318979798330885e-11,
+      "tangent_linear_system_error": 3.637978807091713e-12,
+      "tangent_displacement_max_mm_per_mm": 1.0134204014852124,
+      "seconds": 6.1938440799713135
+    }
+  ],
+  "seconds": 6.7035439014434814
+}

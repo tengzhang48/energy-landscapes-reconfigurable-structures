@@ -1,0 +1,76 @@
+# Values this example compares with, from Knoche and Kierfeld (2011) and from this code.
+#
+# Units: lengths R0, tensions E H0 (the paper's units, p. 5); volumes in V0 = 4 pi R0^3 / 3; pressures in E H0 / R0.
+# basis: the reason for the tolerance. Printed values are known to half a unit of their last digit. For values
+# computed with a discretised meridian, run.py adds our discretisation error, estimated from N = 200, 400, 800
+# (studies/refinement.py), to that tolerance. like_for_like = false: reported as a difference without PASS or FAIL.
+
+[source]
+paper = "S. Knoche and J. Kierfeld, Buckling of spherical capsules, Phys. Rev. E 84, 046608 (2011)"
+doi = "10.1103/PhysRevE.84.046608"
+
+# ---------------------------------------------------------------- classical buckling (Eqs. 35, 36)
+[expected.paper_p_cb_0001]
+value = -0.126
+tol = 0.0005
+basis = "rounding of the printed value"
+source = "p. 8 (p_cb ~ -0.126 E H0/R0), Eq. 35"
+
+[expected.paper_p_cb_001]
+value = -0.4
+tol = 0.05
+basis = "rounding of the printed value (one significant digit)"
+source = "p. 8 (p_cb ~ -0.4 E H0/R0), Eq. 35"
+
+[expected.paper_Vcb_0001]
+value = 0.914
+tol = 0.0005
+basis = "rounding of the printed value"
+source = "p. 7 (V_cb ~ 0.914 V0), Eq. 36"
+like_for_like = false
+differs = "Eq. 36 with the exact p_cb = -4 sqrt(0.001) = -0.12649 gives 0.91333; with the printed, rounded p_cb = -0.126 it gives 0.91364, within the rounding of the printed 0.914 (checked as paper_Vcb_rounded_0001); the authors' marker lines labelled V_cb sit at 0.91316 (Fig. 4 inset) and 0.91339 (Fig. 5 inset); the text prints 0.914"
+
+[expected.paper_Vcb_rounded_0001]
+value = 0.914
+tol = 0.0005
+basis = "rounding of the printed value"
+source = "p. 7 (V_cb ~ 0.914 V0); Eq. 36 with p_cb = -0.126 as printed on p. 8"
+
+[expected.paper_Vcb_001]
+value = 0.77
+tol = 0.005
+basis = "rounding of the printed value"
+source = "p. 8 (V_cb ~ 0.77 V0), Eq. 36"
+like_for_like = false
+differs = "none for this stiffness (p_cb = -0.4 is exact); listed as a difference only to keep the two stiffnesses in the same form; Eq. 36 gives 0.76878"
+
+[expected.paper_Vcb_rounded_001]
+value = 0.77
+tol = 0.005
+basis = "rounding of the printed value"
+source = "p. 8 (V_cb ~ 0.77 V0); Eq. 36 with p_cb = -0.4"
+
+# ---------------------------------------------------------------- branch 2 and 3 (Sec. V C)
+[expected.paper_V_c_0001]
+value = 0.944
+tol = 0.0005
+basis = "rounding of the printed value"
+source = "p. 7 (V_c ~ 0.944 V0)"
+
+[expected.paper_V_c_001]
+value = 0.79
+tol = 0.005
+basis = "rounding of the printed value"
+source = "p. 8 (V_c ~ 0.79 V0)"
+
+[expected.paper_v_si2_0001]
+value = 0.14
+tol = 0.005
+basis = "rounding of the printed value"
+source = "p. 7 (branch 2 intersects itself for V < 0.14 V0)"
+
+[expected.paper_v_si3_0001]
+value = 0.51
+tol = 0.005
+basis = "rounding of the printed value"
+source = "p. 7 (branch 3 intersects itself for V < 0.51 V0)"

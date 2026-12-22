@@ -1,0 +1,39 @@
+{
+  "ua": 4.0,
+  "bracketing_path_indices": [
+    38,
+    39
+  ],
+  "bracketing_path_uas": [
+    3.9452688964904143,
+    4.044984572016382
+  ],
+  "interpolation_fraction": 0.548871611418133,
+  "energy": 22.50450955284787,
+  "axial_reaction": 10.111431694460578,
+  "shear": -4.966960283281761e-11,
+  "grad_max": 8.741840834547432e-09,
+  "newton_converged": false,
+  "eigenvalues": [
+    7.151255042936528e-05,
+    0.005569209732318396,
+    0.014046780098650756,
+    0.022160830805155653,
+    0.03335629692326541,
+    0.047016357165713195
+  ],
+  "stable": true,
+  "central_separation_start": 8.416363668612815,
+  "initial_embedding_reaction": -6.678304229068566e-10,
+  "embedding_reaction_fd": -2.3092638912203256e-09,
+  "mixed_derivative_max_abs_error": 3.7150797993490414e-09,
+  "constrained_residual": 8.741840834547432e-09,
+  "load_top": [
+    -1.983979512741386e-14,
+    6.760367581616986
+  ],
+  "load_bottom": [
+    -1.399231613623813e-14,
+    -5.578020633761971
+  ]
+}

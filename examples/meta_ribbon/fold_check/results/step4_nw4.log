@@ -1,0 +1,6 @@
+[     3 s] n_w = 4: M = 43, 7314 unknowns; start from 110.0 deg, E 46.4470
+[    45 s] relaxed: converged False (200 steps, |g| 6.5e-01), E 41.3601 (two rows: 41.8876), index 0, group order 2
+[   120 s] continuation: 32 points to 115.582 deg (max 115.5824), indices [0, 1], changes [(115.5824, 0, 1)]; stopped after 1 fold(s)
+[   128 s] fold 115.58236 deg: group order 4, lowest mode -1.69e-06 in A1 (invariant), parities [1.0, 1.0, 1.0, 1.0], overlap with branch tangent 1.000000, |v.Fphi|/|Fphi| 3.30e-08
+[   128 s]   lowest by class at the fold: A1 (invariant) -1.686e-06 (next 8.612), A2 1.085 (next 10.09), B1 17.04 (next 59.31), B2 28.24 (next 73.54)
+[   128 s] done

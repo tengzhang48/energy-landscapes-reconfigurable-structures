@@ -1,0 +1,12 @@
+{
+ "mu": 1.0,
+ "N": 16,
+ "tip_y_energy_model": 30.175212965848708,
+ "tip_y_port": 30.17521303844644,
+ "max_position_diff": 1.4500862732802489e-07,
+ "port_residual_at_energy_equilibrium": 0.00023391144922119546,
+ "port_residual_after_relax": 9.577314875257941e-07,
+ "lammps_force_residual_over_P": 9.566879662053797e-07,
+ "lammps_torque_residual_over_PL": 1.4841384761898219e-10,
+ "lammps_vs_port_same_state": 1.417594927234957e-10
+}

@@ -1,0 +1,52 @@
+{
+ "name": "cylinder",
+ "n": 32400,
+ "points": {
+  "unbuckled": {
+   "energy": 11.095154223832836,
+   "grad_max": 8.051214805959717e-09,
+   "index": 0,
+   "lowest_eigenvalue": 0.0008170882914884493,
+   "lambda_max": 1205.6033358678258,
+   "lambda_max_matvecs": 351
+  },
+  "dimple": {
+   "energy": 10.925638694007562,
+   "grad_max": 9.776095058477985e-09,
+   "index": 0,
+   "lowest_eigenvalue": 0.0008321029646126965,
+   "lambda_max": 1205.6972218382766,
+   "lambda_max_matvecs": 331
+  },
+  "TS": {
+   "energy": 11.11991809865291,
+   "grad_max": 2.0787579990688698e-11,
+   "index": 1,
+   "lowest_eigenvalue": -0.004575390127483064,
+   "descends_to": [
+    "unbuckled",
+    "dimple"
+   ],
+   "descent_end_distances": [
+    0.000338747160723791,
+    0.00019534402024720484
+   ]
+  }
+ },
+ "gtol_newton": 1e-08,
+ "D": 33.31425274464829,
+ "G0_2norm": 40.55866701046125,
+ "G0_inf": 10.958878143092377,
+ "straight_line_max_energy": 18.54582644102664,
+ "straight_line_argmax_t": 0.5,
+ "barriers": {
+  "TS": {
+   "from_A": 0.02476387482007425,
+   "from_B": 0.1942794046453482
+  }
+ },
+ "seconds_per_gradient": 0.00019376829965040088,
+ "seconds_per_batch13": 0.0012412520009092987,
+ "device": "gpu",
+ "seconds_total": 29.575350522994995
+}

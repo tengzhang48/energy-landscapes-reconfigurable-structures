@@ -1,0 +1,76 @@
+{
+ "structure": "truss",
+ "n": 2,
+ "method": "climbx",
+ "setting": "0.01",
+ "start": "-soft",
+ "cap": 200000,
+ "probe": false,
+ "scales": {
+  "D": 6.32314932930764,
+  "F": 0.004036799720411418,
+  "eps": 4.036799720411418e-06,
+  "lam_max": 0.21334128314833212,
+  "E_A": 0.14780333519802105,
+  "E_B": 4.1908235589866257e-32,
+  "E_T": 0.17332862264268978,
+  "T": "T",
+  "G0": 0.08212983126074255,
+  "E_max": 2.7003320796648937
+ },
+ "device": "cpu",
+ "method_seconds": 0.3554091453552246,
+ "converged": true,
+ "message": "converged: gradient below eps with negative curvature",
+ "counts": {
+  "grad": 164,
+  "energy": 0,
+  "hvp": 328,
+  "hessians": 164,
+  "factorisations": 0,
+  "mode_fallbacks": 0
+ },
+ "steps": 163,
+ "lowest_eigenvalue": -0.02617496720773496,
+ "curvature_history": [
+  0.044243702284962154,
+  -0.026090136775236656
+ ],
+ "energy": 0.17332862236779634,
+ "grad_max": 3.7916652464805734e-06,
+ "judge": {
+  "raw_energy": 0.17332862236779634,
+  "newton": {
+   "converged": true,
+   "gmax": 4.712972474948742e-17,
+   "steps": 2,
+   "hessians": 2,
+   "message": "",
+   "seconds": 0.0009219646453857422
+  },
+  "index": 1,
+  "reached": "T",
+  "ends": [
+   "S2",
+   "S1"
+  ],
+  "success": true,
+  "raw_gmax": 3.7916652464805485e-06,
+  "raw_nearest": "T",
+  "raw_distance": {
+   "S1": 4.258177814511338,
+   "S2": 2.0889270836081555,
+   "T": 0.00014492564917020914
+  },
+  "lowest_eigenvalue": -0.026176562586420194,
+  "energy": 0.17332862264268983,
+  "reached_distance": 6.77599954797753e-16,
+  "end_energies": [
+   0.14780333519802102,
+   7.297043491980046e-28
+  ],
+  "descent_seconds": 1.2507224082946777
+ },
+ "success": true,
+ "total_seconds": 2.3131844997406006
+}

@@ -1,0 +1,216 @@
+{
+ "mesh": {
+  "n_nodes": [
+   500,
+   500
+  ],
+  "n_triangles": [
+   792,
+   792
+  ],
+  "max_node_distance_mm": 1.8393939384964142e-06,
+  "one_to_one": true,
+  "same_triangles": true,
+  "same_vertex_order": 792
+ },
+ "element": {
+  "n_triangles": 2000,
+  "energy_max_rel_diff": 3.390110650710524e-14,
+  "force_max_rel_diff": 1.0196329839231249e-05,
+  "force_max_rel_diff_tiny_step": 1.139008790499652e-13,
+  "force_diff_ratio_doubled_step": 3.9999555018473982,
+  "stiffness_max_rel_diff": 7.050702145010036e-05,
+  "stiffness_median_rel_diff": 3.0616085296777305e-07
+ },
+ "stored_states": {
+  "states": [
+   {
+    "state": "S1 (Left)",
+    "stored": 0.011286689375,
+    "transcription": 0.011286689375282084,
+    "jax_their_mesh": 0.011286689375282285,
+    "jax_generated_mesh": 0.011286689600394133,
+    "y_c_stored": 5.708811902144,
+    "y_c": 5.708811902144
+   },
+   {
+    "state": "S2 (Right)",
+    "stored": 0.011286689375,
+    "transcription": 0.011286689375281675,
+    "jax_their_mesh": 0.011286689375282894,
+    "jax_generated_mesh": 0.011286689600393827,
+    "y_c_stored": -5.708413006101,
+    "y_c": -5.708413006101
+   },
+   {
+    "state": "BITSS image 1",
+    "stored": 0.020362487236,
+    "transcription": 0.02036248723605282,
+    "jax_their_mesh": 0.0203624872360528,
+    "jax_generated_mesh": 0.020362487453588485,
+    "y_c_stored": 0.560646505249,
+    "y_c": 0.560646505249
+   },
+   {
+    "state": "BITSS image 2",
+    "stored": 0.020362489159,
+    "transcription": 0.020362489159088466,
+    "jax_their_mesh": 0.02036248915908918,
+    "jax_generated_mesh": 0.020362489376609432,
+    "y_c_stored": -0.365643568814,
+    "y_c": -0.365643568814
+   },
+   {
+    "state": "NEB image 1",
+    "stored": 0.011970224048,
+    "transcription": 0.01197022404776734,
+    "jax_their_mesh": 0.011970224047765491,
+    "jax_generated_mesh": 0.011970224280500194,
+    "y_c_stored": 5.343431491826,
+    "y_c": 5.343431491826
+   },
+   {
+    "state": "NEB image 2",
+    "stored": 0.01348069368,
+    "transcription": 0.013480693679683659,
+    "jax_their_mesh": 0.013480693679684616,
+    "jax_generated_mesh": 0.013480693913136261,
+    "y_c_stored": 4.788389409711,
+    "y_c": 4.788389409711
+   },
+   {
+    "state": "NEB image 3",
+    "stored": 0.015255781924,
+    "transcription": 0.015255781924149885,
+    "jax_their_mesh": 0.015255781924149387,
+    "jax_generated_mesh": 0.015255782154504818,
+    "y_c_stored": 4.135516630029,
+    "y_c": 4.135516630029
+   },
+   {
+    "state": "NEB image 4",
+    "stored": 0.016965347211,
+    "transcription": 0.01696534721057378,
+    "jax_their_mesh": 0.01696534721057451,
+    "jax_generated_mesh": 0.016965347436979555,
+    "y_c_stored": 3.406761586472,
+    "y_c": 3.406761586472
+   },
+   {
+    "state": "NEB image 5",
+    "stored": 0.018422601452,
+    "transcription": 0.018422601451904642,
+    "jax_their_mesh": 0.01842260145190524,
+    "jax_generated_mesh": 0.018422601674578973,
+    "y_c_stored": 2.623523938007,
+    "y_c": 2.623523938007
+   },
+   {
+    "state": "NEB image 6",
+    "stored": 0.019520613548,
+    "transcription": 0.019520613548081905,
+    "jax_their_mesh": 0.01952061354808199,
+    "jax_generated_mesh": 0.01952061376780894,
+    "y_c_stored": 1.802426705867,
+    "y_c": 1.802426705867
+   },
+   {
+    "state": "NEB image 7",
+    "stored": 0.02019953055,
+    "transcription": 0.020199530549499994,
+    "jax_their_mesh": 0.020199530549501493,
+    "jax_generated_mesh": 0.020199530767354312,
+    "y_c_stored": 0.956789111305,
+    "y_c": 0.956789111305
+   },
+   {
+    "state": "NEB image 8",
+    "stored": 0.020428941025,
+    "transcription": 0.020428941025431052,
+    "jax_their_mesh": 0.020428941025430816,
+    "jax_generated_mesh": 0.020428941242642634,
+    "y_c_stored": 0.097951850853,
+    "y_c": 0.097951850853
+   },
+   {
+    "state": "NEB image 9",
+    "stored": 0.020199530332,
+    "transcription": 0.02019953033156243,
+    "jax_their_mesh": 0.02019953033156176,
+    "jax_generated_mesh": 0.02019953054941556,
+    "y_c_stored": -0.763795170928,
+    "y_c": -0.763795170928
+   },
+   {
+    "state": "NEB image 10",
+    "stored": 0.019520613117,
+    "transcription": 0.019520613116777344,
+    "jax_their_mesh": 0.019520613116776164,
+    "jax_generated_mesh": 0.019520613336498398,
+    "y_c_stored": -1.618201058814,
+    "y_c": -1.618201058814
+   },
+   {
+    "state": "NEB image 11",
+    "stored": 0.018422600822,
+    "transcription": 0.018422600821785186,
+    "jax_their_mesh": 0.01842260082178519,
+    "jax_generated_mesh": 0.01842260104445939,
+    "y_c_stored": -2.454032496781,
+    "y_c": -2.454032496781
+   },
+   {
+    "state": "NEB image 12",
+    "stored": 0.016965346374,
+    "transcription": 0.016965346373687424,
+    "jax_their_mesh": 0.0169653463736867,
+    "jax_generated_mesh": 0.01696534660009149,
+    "y_c_stored": -3.258129246821,
+    "y_c": -3.258129246821
+   },
+   {
+    "state": "NEB image 13",
+    "stored": 0.015255781023,
+    "transcription": 0.015255781022678671,
+    "jax_their_mesh": 0.015255781022679757,
+    "jax_generated_mesh": 0.015255781253023713,
+    "y_c_stored": -4.01391690217,
+    "y_c": -4.01391690217
+   },
+   {
+    "state": "NEB image 14",
+    "stored": 0.013480692483,
+    "transcription": 0.013480692483175462,
+    "jax_their_mesh": 0.013480692483175849,
+    "jax_generated_mesh": 0.013480692716620824,
+    "y_c_stored": -4.700359184413,
+    "y_c": -4.700359184413
+   },
+   {
+    "state": "NEB image 15",
+    "stored": 0.011970223188,
+    "transcription": 0.011970223188189542,
+    "jax_their_mesh": 0.011970223188188075,
+    "jax_generated_mesh": 0.011970223420917287,
+    "y_c_stored": -5.294239244017,
+    "y_c": -5.294239244017
+   },
+   {
+    "state": "BITSS midpoint",
+    "stored": 0.020437333845,
+    "transcription": 0.020437333844609308,
+    "jax_their_mesh": 0.020437333844609218,
+    "jax_generated_mesh": 0.0204373345235089,
+    "y_c_stored": 0.097501468217,
+    "y_c": 0.09750146821749997
+   }
+  ],
+  "largest_differences": {
+   "transcription": 5.00006286374699e-13,
+   "jax_their_mesh": 4.985074852914551e-13,
+   "jax_generated_mesh": 6.785089018412904e-10,
+   "y_c": 4.999750613521314e-13
+  }
+ },
+ "authors_commit": "7ffa9d4"
+}

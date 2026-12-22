@@ -1,0 +1,218 @@
+{
+  "created_utc": "2026-11-19T00:53:17.482175+00:00",
+  "commands": [
+    "verification/holey_lattice/seed_screen.py",
+    "--local-size",
+    "0.5",
+    "--coarse-size",
+    "2",
+    "--element",
+    "T6",
+    "--amplitudes",
+    "-0.3",
+    "--tag",
+    "selected0p5",
+    "--tag-format",
+    "t6full0p5a{amplitude}",
+    "--scan-step",
+    "5",
+    "--output",
+    "verification/holey_lattice/seed_screen_T6_0p5_a0p3.json"
+  ],
+  "argument_values": {
+    "local_size": 0.5,
+    "coarse_size": 2.0,
+    "element": "T6",
+    "amplitudes": [
+      -0.3
+    ],
+    "tag": "selected0p5",
+    "tag_format": "t6full0p5a{amplitude}",
+    "scan_step": 5,
+    "output": "verification/holey_lattice/seed_screen_T6_0p5_a0p3.json"
+  },
+  "units": "mm, N, MPa, N mm",
+  "eigen_method": "eigsh(H, k=2, sigma=0, which='LM', tol=1e-10)",
+  "scan_range_note": "Only 0 < ua <= 5 mm is used to accept the natural seed path.",
+  "first_negative_NOTE": "A sampled negative eigenvalue is a bracket upper point, not a refined critical control.",
+  "seed_criterion": "Choose by a stable natural left-right-symmetric path and reflection-parity check, not closeness to paper forces.",
+  "cases": [
+    {
+      "tag": "t6full0p5a0p3",
+      "amplitude_mm": -0.3,
+      "element": "T6",
+      "local_size_mm": 0.5,
+      "first_negative_state": null,
+      "minimum_eigenvalue_state": {
+        "ua": 2.0215076339922375,
+        "eigenvalues_N_per_mm": [
+          3.474993542316669e-07,
+          2.535723427827295e-05
+        ],
+        "parities": [
+          -1.0000000000000002,
+          -1.0000000000000002
+        ],
+        "path_index": 20,
+        "grad_max_N": 2.1590836757345855e-12,
+        "force_N": 4.437431636767977
+      },
+      "states": [
+        {
+          "ua": 4.0,
+          "eigenvalues_N_per_mm": [
+            6.749566379388542e-06,
+            0.00012296518143393404
+          ],
+          "parities": [
+            -0.9999999999999998,
+            -1.0
+          ],
+          "force_N": 3.764349905854288,
+          "grad_max_N": 8.784947491680128e-10
+        },
+        {
+          "ua": 5.0,
+          "eigenvalues_N_per_mm": [
+            9.119935284802783e-06,
+            0.0001482002506447379
+          ],
+          "parities": [
+            -1.0000000000000002,
+            -1.0
+          ],
+          "force_N": 3.585125545529286,
+          "grad_max_N": 1.961431017605264e-12
+        }
+      ],
+      "natural_path_scan": [
+        {
+          "ua": 0.39367666617983904,
+          "eigenvalues_N_per_mm": [
+            1.8853291641175372e-05,
+            0.00020514157192539077
+          ],
+          "parities": [
+            -1.0,
+            -1.0
+          ],
+          "path_index": 5,
+          "grad_max_N": 1.5979075701499923e-12,
+          "force_N": 0.8521407175418572
+        },
+        {
+          "ua": 0.942939001876889,
+          "eigenvalues_N_per_mm": [
+            1.30033522403857e-05,
+            0.00015173405946790642
+          ],
+          "parities": [
+            -1.0,
+            -1.0
+          ],
+          "path_index": 10,
+          "grad_max_N": 1.5995607616225982e-12,
+          "force_N": 2.0810987745010827
+        },
+        {
+          "ua": 1.4919224359150713,
+          "eigenvalues_N_per_mm": [
+            6.416364409312732e-06,
+            8.97458612968621e-05
+          ],
+          "parities": [
+            -1.0,
+            -1.0000000000000002
+          ],
+          "path_index": 15,
+          "grad_max_N": 1.5223204641312549e-12,
+          "force_N": 3.351832819396299
+        },
+        {
+          "ua": 2.0215076339922375,
+          "eigenvalues_N_per_mm": [
+            3.474993542316669e-07,
+            2.535723427827295e-05
+          ],
+          "parities": [
+            -1.0000000000000002,
+            -1.0000000000000002
+          ],
+          "path_index": 20,
+          "grad_max_N": 2.1590836757345855e-12,
+          "force_N": 4.437431636767977
+        },
+        {
+          "ua": 2.4739460155255704,
+          "eigenvalues_N_per_mm": [
+            1.844158467532286e-06,
+            5.262573964232282e-05
+          ],
+          "parities": [
+            -1.0000000000000002,
+            -1.0
+          ],
+          "path_index": 25,
+          "grad_max_N": 2.2359041701447424e-12,
+          "force_N": 4.2905904891041
+        },
+        {
+          "ua": 2.969879672167396,
+          "eigenvalues_N_per_mm": [
+            3.750217881430128e-06,
+            8.325003324996961e-05
+          ],
+          "parities": [
+            -1.0,
+            -1.0
+          ],
+          "path_index": 30,
+          "grad_max_N": 1.4595746486434358e-12,
+          "force_N": 4.066106413684597
+        },
+        {
+          "ua": 3.4824657810417343,
+          "eigenvalues_N_per_mm": [
+            5.349468394861636e-06,
+            0.00010561361646790746
+          ],
+          "parities": [
+            -0.9999999999999998,
+            -1.0
+          ],
+          "path_index": 35,
+          "grad_max_N": 1.5975207268148495e-12,
+          "force_N": 3.895365258281874
+        },
+        {
+          "ua": 4.002996411096509,
+          "eigenvalues_N_per_mm": [
+            6.757231415538271e-06,
+            0.00012305487319253777
+          ],
+          "parities": [
+            -1.0,
+            -1.0
+          ],
+          "path_index": 40,
+          "grad_max_N": 1.60286714456781e-12,
+          "force_N": 3.7636844711589843
+        },
+        {
+          "ua": 4.528350693498355,
+          "eigenvalues_N_per_mm": [
+            8.043345661395864e-06,
+            0.00013734149062880055
+          ],
+          "parities": [
+            -1.0,
+            -1.0
+          ],
+          "path_index": 45,
+          "grad_max_N": 1.6349074871691016e-12,
+          "force_N": 3.6601341763175257
+        }
+      ]
+    }
+  ]
+}

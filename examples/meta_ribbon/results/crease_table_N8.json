@@ -1,0 +1,214 @@
+{
+ "N": 8,
+ "rows": [
+  {
+   "phi": 30.0,
+   "open": {
+    "E": 2.6684087420298503,
+    "index": 0,
+    "converged": true,
+    "start_deg": 29.999999999999996,
+    "expected_index": 0
+   },
+   "folded": {
+    "E": 65.90567100267891,
+    "index": 0,
+    "converged": true,
+    "start_deg": 30.98013459408945,
+    "expected_index": 0
+   },
+   "transition state": {
+    "E": 66.21052092648544,
+    "index": 1,
+    "converged": true,
+    "start_deg": 30.053764814991705,
+    "expected_index": 1
+   },
+   "barrier open": 63.54211218445559,
+   "barrier folded": 0.304849923806529
+  },
+  {
+   "phi": 50.0,
+   "open": {
+    "E": 7.673799106585105,
+    "index": 0,
+    "converged": true,
+    "start_deg": 50.0,
+    "expected_index": 0
+   },
+   "folded": {
+    "E": 41.577398912816435,
+    "index": 0,
+    "converged": true,
+    "start_deg": 50.51283587576615,
+    "expected_index": 0
+   },
+   "transition state": {
+    "E": 45.91233955464908,
+    "index": 1,
+    "converged": true,
+    "start_deg": 49.69639460549352,
+    "expected_index": 1
+   },
+   "barrier open": 38.23854044806397,
+   "barrier folded": 4.334940641832645
+  },
+  {
+   "phi": 60.0,
+   "open": {
+    "E": 11.250048826874737,
+    "index": 0,
+    "converged": true,
+    "start_deg": 59.99999999999999,
+    "expected_index": 0
+   },
+   "folded": {
+    "E": 31.624135297803985,
+    "index": 0,
+    "converged": true,
+    "start_deg": 59.21987918676008,
+    "expected_index": 0
+   },
+   "transition state": {
+    "E": 39.50130598885017,
+    "index": 1,
+    "converged": true,
+    "start_deg": 60.12675770462328,
+    "expected_index": 1
+   },
+   "barrier open": 28.25125716197543,
+   "barrier folded": 7.877170691046185
+  },
+  {
+   "phi": 70.0,
+   "open": {
+    "E": 15.604945335151802,
+    "index": 0,
+    "converged": true,
+    "start_deg": 70.0,
+    "expected_index": 0
+   },
+   "folded": {
+    "E": 23.1075607545608,
+    "index": 0,
+    "converged": true,
+    "start_deg": 70.11615788149957,
+    "expected_index": 0
+   },
+   "transition state": {
+    "E": 35.44076398114116,
+    "index": 1,
+    "converged": true,
+    "start_deg": 70.35428703505858,
+    "expected_index": 1
+   },
+   "barrier open": 19.835818645989356,
+   "barrier folded": 12.333203226580359
+  },
+  {
+   "phi": 80.0,
+   "open": {
+    "E": 20.789743907933428,
+    "index": 0,
+    "converged": true,
+    "start_deg": 80.00000000000001,
+    "expected_index": 0
+   },
+   "folded": {
+    "E": 15.992728842218742,
+    "index": 0,
+    "converged": true,
+    "start_deg": 81.01755583228132,
+    "expected_index": 0
+   },
+   "transition state": {
+    "E": 33.68011704982195,
+    "index": 1,
+    "converged": true,
+    "start_deg": 79.65680297813023,
+    "expected_index": 1
+   },
+   "barrier open": 12.890373141888524,
+   "barrier folded": 17.68738820760321
+  },
+  {
+   "phi": 90.0,
+   "open": {
+    "E": 26.859106310095978,
+    "index": 0,
+    "converged": true,
+    "start_deg": 90.00000000000003,
+    "expected_index": 0
+   },
+   "folded": {
+    "E": 10.239726645233388,
+    "index": 0,
+    "converged": true,
+    "start_deg": 89.73622891488206,
+    "expected_index": 0
+   },
+   "transition state": {
+    "E": 34.22347144925061,
+    "index": 1,
+    "converged": true,
+    "start_deg": 90.10705112964753,
+    "expected_index": 1
+   },
+   "barrier open": 7.364365139154632,
+   "barrier folded": 23.98374480401722
+  },
+  {
+   "phi": 100.0,
+   "open": {
+    "E": 33.871803867221814,
+    "index": 0,
+    "converged": true,
+    "start_deg": 100.00000000000004,
+    "expected_index": 0
+   },
+   "folded": {
+    "E": 5.805598808230919,
+    "index": 0,
+    "converged": true,
+    "start_deg": 100.62437152268429,
+    "expected_index": 0
+   },
+   "transition state": {
+    "E": 37.13956852992578,
+    "index": 1,
+    "converged": true,
+    "start_deg": 100.14502034125026,
+    "expected_index": 1
+   },
+   "barrier open": 3.267764662703968,
+   "barrier folded": 31.333969721694864
+  },
+  {
+   "phi": 110.0,
+   "open": {
+    "E": 41.88758022925731,
+    "index": 0,
+    "converged": true,
+    "start_deg": 110.00000000000006,
+    "expected_index": 0
+   },
+   "folded": {
+    "E": 2.647270569250609,
+    "index": 0,
+    "converged": true,
+    "start_deg": 109.32195105026878,
+    "expected_index": 0
+   },
+   "transition state": {
+    "E": 42.57921596300062,
+    "index": 1,
+    "converged": true,
+    "start_deg": 110.0081785353034,
+    "expected_index": 1
+   },
+   "barrier open": 0.6916357337433112,
+   "barrier folded": 39.93194539375001
+  }
+ ],
+ "seconds": 103.25409889221191
+}

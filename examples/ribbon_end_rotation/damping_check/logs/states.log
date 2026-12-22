@@ -1,0 +1,6 @@
+  dL/L 0.4: alpha_c1 0.16488; at alpha_c1 + 1e-3: min 36.86425, s2 38.55672 (index 1), s2 descends to ['U-S-', 'U+S-']
+  dL/L 0.38: alpha_c1 0.19303; at alpha_c1 + 1e-3: min 35.37712, s2 36.38659 (index 1), s2 descends to ['U-S-', 'U+S-']
+  dL/L 0.35: alpha_c1 0.24335; at alpha_c1 + 1e-3: min 32.96571, s2 33.16641 (index 1), s2 descends to ['U-S-', 'U+S-']
+0.4 alpha 0.165881005994682 release 2.837366452506167 barrier@c1 1.7008353952761865 barrier@alpha 1.6924678861796068 release@alpha 2.8526690317493504
+0.38 alpha 0.19402842209836516 release 3.500845290557173 barrier@c1 1.0163934589061299 barrier@alpha 1.0094636224039064 release@alpha 3.517012773313212
+0.35 alpha 0.244348369085596 release 4.76809676951013 barrier@c1 0.204683390286597 barrier@alpha 0.20070293102229897 release@alpha 4.785936919396917

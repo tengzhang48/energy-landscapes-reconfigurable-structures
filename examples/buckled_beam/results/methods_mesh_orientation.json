@@ -1,0 +1,41 @@
+[
+ {
+  "nx": 99,
+  "diagonal": "up",
+  "E_stable": 0.011286689350366821,
+  "energy": 0.020428940992707992,
+  "y_c": 0.0979520665196209,
+  "index": 1,
+  "final_distance": 7.8509540003326945,
+  "midpoint_energy": 0.020430500561002412,
+  "mirror_energy": 0.02056079508181523,
+  "mirror_index": 1,
+  "mirror_y_c": -0.09830069094585057
+ },
+ {
+  "nx": 99,
+  "diagonal": "down",
+  "E_stable": 0.011286689350368239,
+  "energy": 0.020428940992708096,
+  "y_c": -0.09795206651965126,
+  "index": 1,
+  "final_distance": 7.63275693278965,
+  "midpoint_energy": 0.02043038994628129,
+  "mirror_energy": 0.020560795081814034,
+  "mirror_index": 1,
+  "mirror_y_c": 0.0983006909456864
+ },
+ {
+  "nx": 100,
+  "diagonal": "alternate",
+  "E_stable": 0.01000231860887461,
+  "energy": 0.018476709073633073,
+  "y_c": -0.2015774351620965,
+  "index": 1,
+  "final_distance": 7.892015672504265,
+  "midpoint_energy": 0.01847829226389313,
+  "mirror_energy": 0.018476709073632663,
+  "mirror_index": 1,
+  "mirror_y_c": 0.2015774351621014
+ }
+]

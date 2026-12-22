@@ -1,0 +1,126 @@
+{
+  "critical_modes": [
+    {
+      "tag": "sym_perfect_shared",
+      "control": 3.133834034559197,
+      "index": 30,
+      "modes": [
+        {
+          "eigenvalue": 0.0002691870112708256,
+          "reflection_parity": -1.0000000000000002,
+          "reflection_relative_error": 2.0,
+          "central_node_displacement": [
+            -0.039547522728611284,
+            -0.004720979802497821
+          ]
+        },
+        {
+          "eigenvalue": 0.007671798248498457,
+          "reflection_parity": -1.0,
+          "reflection_relative_error": 2.0,
+          "central_node_displacement": [
+            0.0661707795229507,
+            -0.004522375646567022
+          ]
+        },
+        {
+          "eigenvalue": 0.03441489318651188,
+          "reflection_parity": -1.0,
+          "reflection_relative_error": 2.0,
+          "central_node_displacement": [
+            -0.008022337385777512,
+            -0.024527419380902915
+          ]
+        },
+        {
+          "eigenvalue": 0.036225870173891624,
+          "reflection_parity": 1.0,
+          "reflection_relative_error": 2.8737679956423465e-13,
+          "central_node_displacement": [
+            -0.11449491437053805,
+            0.0011887801681531754
+          ]
+        },
+        {
+          "eigenvalue": 0.05289867804641858,
+          "reflection_parity": 1.0,
+          "reflection_relative_error": 1.7058431563045187e-12,
+          "central_node_displacement": [
+            0.09127952581057297,
+            -0.008022889075323248
+          ]
+        },
+        {
+          "eigenvalue": 0.055389719950545965,
+          "reflection_parity": -0.9999999999999998,
+          "reflection_relative_error": 1.9999999999999996,
+          "central_node_displacement": [
+            0.0882635001299823,
+            0.0008203538881740665
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "sym_perfect_free",
+      "control": 4.255423944899909,
+      "index": 40,
+      "modes": [
+        {
+          "eigenvalue": -0.00026387149863759307,
+          "reflection_parity": -0.9999999999999999,
+          "reflection_relative_error": 2.0,
+          "central_node_displacement": [
+            0.03352575379954992,
+            0.006005604603239887
+          ]
+        },
+        {
+          "eigenvalue": 0.0036918193939608837,
+          "reflection_parity": -1.0,
+          "reflection_relative_error": 2.0,
+          "central_node_displacement": [
+            -0.06733606875903497,
+            0.004431999480128637
+          ]
+        },
+        {
+          "eigenvalue": 0.023579497718048136,
+          "reflection_parity": 1.0,
+          "reflection_relative_error": 2.5878047615146008e-12,
+          "central_node_displacement": [
+            -0.11326617056534616,
+            -0.0038378292441295604
+          ]
+        },
+        {
+          "eigenvalue": 0.026943263854427513,
+          "reflection_parity": -0.9999999999999999,
+          "reflection_relative_error": 2.0000000000000004,
+          "central_node_displacement": [
+            -0.007632180618367457,
+            -0.026626383470319915
+          ]
+        },
+        {
+          "eigenvalue": 0.041396591354918084,
+          "reflection_parity": 1.0,
+          "reflection_relative_error": 3.996376328823608e-12,
+          "central_node_displacement": [
+            -0.0867287442492124,
+            0.02407907095982236
+          ]
+        },
+        {
+          "eigenvalue": 0.042050826149928285,
+          "reflection_parity": -1.0,
+          "reflection_relative_error": 2.0,
+          "central_node_displacement": [
+            -0.08677795209650974,
+            0.000991113120819871
+          ]
+        }
+      ]
+    }
+  ]
+}

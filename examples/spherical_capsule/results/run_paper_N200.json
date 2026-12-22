@@ -1,0 +1,1878 @@
+{
+ "N": 200,
+ "cases": {
+  "0.001": {
+   "EB": 0.001,
+   "N": 200,
+   "p_cb": -0.1264911064,
+   "V_cb_eq36": 0.9133277437,
+   "V_cb_eq36_rounded_p": 0.9136353676,
+   "sphere_half": {
+    "v": 0.9547118346,
+    "v_closed": 0.9547105017,
+    "F": 0.005906126834,
+    "F_closed": 0.005906662204
+   },
+   "instability": {
+    "crossings": [
+     {
+      "count": 1,
+      "p": -0.1271843364,
+      "p_over_pcb": 1.005480464,
+      "v": 0.9128962684,
+      "l": 5,
+      "l_weight": 0.9999770899
+     },
+     {
+      "count": 2,
+      "p": -0.1337496792,
+      "p_over_pcb": 1.057384057,
+      "v": 0.9088031631,
+      "l": 6,
+      "l_weight": 0.8368101946
+     }
+    ],
+    "folds_over_pcb": [
+     1.05738342
+    ],
+    "path_points": 325,
+    "n_grad": 808
+   },
+   "search": {
+    "v": 0.85,
+    "start": "discrete sphere",
+    "nodal_rms": [
+     0.0001,
+     0.001
+    ],
+    "runs": 30,
+    "converged": 30,
+    "states": [
+     {
+      "E": 0.02253613363,
+      "p": -0.0301040249,
+      "index_v": 0,
+      "index_p": 1,
+      "label": "one dimple",
+      "count": 30
+     }
+    ],
+    "n_grad": 2021,
+    "n_hess": 535,
+    "failed": []
+   },
+   "search_symmetric": {
+    "runs": 12,
+    "converged": 12,
+    "states": [
+     {
+      "E": 0.02658537635,
+      "p": -0.03475963128,
+      "index_v": 1,
+      "index_p": 2,
+      "label": "two dimples",
+      "count": 10
+     },
+     {
+      "E": 0.0559640951,
+      "p": -0.1171289859,
+      "index_v": 1,
+      "index_p": 2,
+      "label": "crumpled (2 reversed regions)",
+      "count": 2
+     }
+    ]
+   },
+   "branches": {
+    "b2": {
+     "points": 139,
+     "n_grad": 478,
+     "self_intersection": {
+      "V_last_clear": 0.1379433653,
+      "V_first_crossing": 0.1379426741,
+      "p": -0.02765095174
+     },
+     "bifurcation": {
+      "p": -0.1271859316,
+      "p_over_pcb": 1.005493075,
+      "v": 0.9128952489,
+      "last_asymmetry": 0.001183883569,
+      "symmetric_end_asphericity": 0.002743714577
+     },
+     "bifurcation_rejected": null,
+     "volume_minimum": null,
+     "p_extremum": {
+      "v": 0.4931529784,
+      "p_over_pcb": 0.2082173384
+     },
+     "turning": {
+      "V": 3.970929286,
+      "p": -0.05445405511,
+      "E": 0.008363364732,
+      "v": 0.948048016,
+      "p_over_pcb": 0.4304971049
+     },
+     "k_turn": 57,
+     "k_close": 138,
+     "sphere_end": {
+      "v": 0.9129387201,
+      "p_over_pcb": 1.004903479,
+      "asphericity": 0.002743714577,
+      "last": true
+     },
+     "segments": [
+      {
+       "index": [
+        0,
+        0
+       ],
+       "v0": 0.139717662,
+       "v1": 0.4702848438,
+       "p0": -0.02763875928,
+       "p1": -0.02634441493,
+       "k0": 0,
+       "k1": 30
+      },
+      {
+       "index": [
+        1,
+        0
+       ],
+       "v0": 0.5100600991,
+       "v1": 0.9477816654,
+       "p0": -0.02634150604,
+       "p1": -0.0514289588,
+       "k0": 31,
+       "k1": 56
+      },
+      {
+       "index": [
+        1,
+        1
+       ],
+       "v0": 0.9480358002,
+       "v1": 0.9129387201,
+       "p0": -0.05515160813,
+       "p1": -0.1271113529,
+       "k0": 57,
+       "k1": 138
+      }
+     ],
+     "message": "stop condition met; last stretch refined"
+    },
+    "b3": {
+     "points": 81,
+     "n_grad": 384,
+     "self_intersection": {
+      "V_last_clear": 0.5143634576,
+      "V_first_crossing": 0.5143627647,
+      "p": -0.0277513287
+     },
+     "bifurcation": null,
+     "bifurcation_rejected": null,
+     "volume_minimum": null,
+     "p_extremum": null,
+     "turning": {
+      "V": 3.931381169,
+      "p": -0.06545440072,
+      "E": 0.01151323907,
+      "v": 0.9386060162,
+      "p_over_pcb": 0.5174624729
+     },
+     "k_turn": 61,
+     "k_close": 80,
+     "sphere_end": {
+      "v": 0.9088051476,
+      "p_over_pcb": 1.057350416,
+      "asphericity": 0.002796554041,
+      "last": true
+     },
+     "segments": [
+      {
+       "index": [
+        2,
+        1
+       ],
+       "v0": 0.5150445325,
+       "v1": 0.9383975044,
+       "p0": -0.02776627283,
+       "p1": -0.06220983126,
+       "k0": 0,
+       "k1": 60
+      },
+      {
+       "index": [
+        2,
+        2
+       ],
+       "v0": 0.9385845316,
+       "v1": 0.9088051476,
+       "p0": -0.06656078107,
+       "p1": -0.133745424,
+       "k0": 61,
+       "k1": 80
+      }
+     ],
+     "message": "stop condition met"
+    }
+   },
+   "V_c": 0.9435258486,
+   "at_Vc": {
+    "E_sphere": 0.009255618924,
+    "E_ts": 0.009597216559,
+    "E_dimple": 0.009255618924,
+    "p_sphere": -0.07979830686,
+    "p_ts": -0.07150614295,
+    "p_dimple": -0.04408541006,
+    "index_sphere": [
+     0,
+     0
+    ],
+    "index_ts": [
+     1,
+     1
+    ],
+    "index_dimple": [
+     1,
+     0
+    ],
+    "barrier": 0.0003415976357,
+    "E_sphere_rest": 0.009255618924,
+    "relax": {
+     "eigenvalue": -0.0003230258373,
+     "ends": [
+      {
+       "sign": 1.0,
+       "E": 0.009255618924,
+       "index_v": 0,
+       "converged": true,
+       "label": "sphere",
+       "n_grad": 17
+      },
+      {
+       "sign": -1.0,
+       "E": 0.009255618924,
+       "index_v": 0,
+       "converged": true,
+       "label": "one dimple",
+       "n_grad": 21
+      }
+     ]
+    }
+   },
+   "at_Vc_contact": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "saddle_contact": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "saddle_search": {
+    "runs": 8,
+    "converged": 5,
+    "found": [
+     {
+      "E": 0.009597216559,
+      "index_v": 1,
+      "label": "one dimple",
+      "count": 5
+     }
+    ],
+    "n_grad": [
+     61,
+     56,
+     263,
+     63,
+     263,
+     59,
+     266,
+     57
+    ],
+    "failed": [
+     {
+      "seed": 1,
+      "sign": 1.0,
+      "E": 0.09457165833,
+      "label": "crumpled (1 reversed regions)"
+     },
+     {
+      "seed": 2,
+      "sign": 1.0,
+      "E": 0.09334668455,
+      "label": "crumpled (1 reversed regions)"
+     },
+     {
+      "seed": 3,
+      "sign": 1.0,
+      "E": 0.09345088847,
+      "label": "crumpled (1 reversed regions)"
+     }
+    ]
+   },
+   "barrier_volume": [
+    {
+     "v": 0.9136406617,
+     "E_sphere": 0.02210496628,
+     "E_ts": 0.02210509873,
+     "E_dimple": 0.0140187511,
+     "forward": 1.324572506e-07,
+     "backward": 0.008086347636,
+     "index_ts": [
+      1,
+      1
+     ],
+     "index_sphere": [
+      0,
+      0
+     ],
+     "index_dimple": [
+      1,
+      0
+     ]
+    },
+    {
+     "v": 0.9146935741,
+     "E_sphere": 0.02155300941,
+     "E_ts": 0.02155373743,
+     "E_dimple": 0.01386521134,
+     "forward": 7.280159587e-07,
+     "backward": 0.007688526089,
+     "index_ts": [
+      1,
+      1
+     ],
+     "index_sphere": [
+      0,
+      0
+     ],
+     "index_dimple": [
+      1,
+      0
+     ]
+    },
+    {
+     "v": 0.9164484281,
+     "E_sphere": 0.02064950381,
+     "E_ts": 0.02065220872,
+     "E_dimple": 0.01360782037,
+     "forward": 2.704904385e-06,
+     "backward": 0.007044388346,
+     "index_ts": [
+      1,
+      1
+     ],
+     "index_sphere": [
+      0,
+      0
+     ],
+     "index_dimple": [
+      1,
+      0
+     ]
+    },
+    {
+     "v": 0.9199581361,
+     "E_sphere": 0.01890379754,
+     "E_ts": 0.01891436813,
+     "E_dimple": 0.01308703401,
+     "forward": 1.057059179e-05,
+     "backward": 0.005827334118,
+     "index_ts": [
+      1,
+      1
+     ],
+     "index_sphere": [
+      0,
+      0
+     ],
+     "index_dimple": [
+      1,
+      0
+     ]
+    },
+    {
+     "v": 0.9234678441,
+     "E_sphere": 0.01723931732,
+     "E_ts": 0.01726396727,
+     "E_dimple": 0.01255735061,
+     "forward": 2.464995184e-05,
+     "backward": 0.004706616654,
+     "index_ts": [
+      1,
+      1
+     ],
+     "index_sphere": [
+      0,
+      0
+     ],
+     "index_dimple": [
+      1,
+      0
+     ]
+    },
+    {
+     "v": 0.9269775521,
+     "E_sphere": 0.01565545231,
+     "E_ts": 0.01570197943,
+     "E_dimple": 0.01201744944,
+     "forward": 4.652712406e-05,
+     "backward": 0.003684529992,
+     "index_ts": [
+      1,
+      1
+     ],
+     "index_sphere": [
+      0,
+      0
+     ],
+     "index_dimple": [
+      1,
+      0
+     ]
+    },
+    {
+     "v": 0.9304872601,
+     "E_sphere": 0.01415159829,
+     "E_ts": 0.01422980563,
+     "E_dimple": 0.01146560425,
+     "forward": 7.820734251e-05,
+     "backward": 0.002764201382,
+     "index_ts": [
+      1,
+      1
+     ],
+     "index_sphere": [
+      0,
+      0
+     ],
+     "index_dimple": [
+      1,
+      0
+     ]
+    },
+    {
+     "v": 0.9339969681,
+     "E_sphere": 0.01272715758,
+     "E_ts": 0.01284947341,
+     "E_dimple": 0.01089946428,
+     "forward": 0.0001223158254,
+     "backward": 0.00195000913,
+     "index_ts": [
+      1,
+      1
+     ],
+     "index_sphere": [
+      0,
+      0
+     ],
+     "index_dimple": [
+      1,
+      0
+     ]
+    },
+    {
+     "v": 0.9375066761,
+     "E_sphere": 0.01138153894,
+     "E_ts": 0.01156405534,
+     "E_dimple": 0.0103156378,
+     "forward": 0.0001825163987,
+     "backward": 0.001248417539,
+     "index_ts": [
+      1,
+      1
+     ],
+     "index_sphere": [
+      0,
+      0
+     ],
+     "index_dimple": [
+      1,
+      0
+     ]
+    },
+    {
+     "v": 0.9410163842,
+     "E_sphere": 0.0101141575,
+     "E_ts": 0.01037859019,
+     "E_dimple": 0.009708775994,
+     "forward": 0.0002644326885,
+     "backward": 0.0006698141992,
+     "index_ts": [
+      1,
+      1
+     ],
+     "index_sphere": [
+      0,
+      0
+     ],
+     "index_dimple": [
+      1,
+      0
+     ]
+    },
+    {
+     "v": 0.9445260922,
+     "E_sphere": 0.008924434672,
+     "E_ts": 0.00930268938,
+     "E_dimple": 0.009068971734,
+     "forward": 0.0003782547081,
+     "backward": 0.0002337176459,
+     "index_ts": [
+      1,
+      1
+     ],
+     "index_sphere": [
+      0,
+      0
+     ],
+     "index_dimple": [
+      1,
+      0
+     ]
+    },
+    {
+     "v": 0.9462809462,
+     "E_sphere": 0.008358516114,
+     "E_ts": 0.008812424482,
+     "E_dimple": 0.008730030229,
+     "forward": 0.0004539083685,
+     "backward": 8.239425364e-05,
+     "index_ts": [
+      1,
+      1
+     ],
+     "index_sphere": [
+      0,
+      0
+     ],
+     "index_dimple": [
+      1,
+      0
+     ]
+    },
+    {
+     "v": 0.9473338586,
+     "E_sphere": 0.008028185733,
+     "E_ts": 0.008537572276,
+     "E_dimple": 0.00851650652,
+     "forward": 0.0005093865422,
+     "backward": 2.106575561e-05,
+     "index_ts": [
+      1,
+      1
+     ],
+     "index_sphere": [
+      0,
+      0
+     ],
+     "index_dimple": [
+      1,
+      0
+     ]
+    },
+    {
+     "v": 0.9478603148,
+     "E_sphere": 0.007865607832,
+     "E_ts": 0.008407646264,
+     "E_dimple": 0.008404814781,
+     "forward": 0.0005420384316,
+     "backward": 2.831482331e-06,
+     "index_ts": [
+      1,
+      1
+     ],
+     "index_sphere": [
+      0,
+      0
+     ],
+     "index_dimple": [
+      1,
+      0
+     ]
+    }
+   ],
+   "barrier_volume_contact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "barrier_pressure": {
+    "p_max_over_pcb": 0.2082478902,
+    "rows": [
+     {
+      "f": 0.22,
+      "G_sphere": 0.1153589867,
+      "G_ts": 0.1219758606,
+      "barrier": 0.006616873941,
+      "v_ts": 0.7591172087,
+      "index_ts": [
+       1,
+       0
+      ],
+      "E_sphere": 0.001183270522,
+      "label": "one dimple"
+     },
+     {
+      "f": 0.25,
+      "G_sphere": 0.1309067396,
+      "G_ts": 0.1352241795,
+      "barrier": 0.00431743993,
+      "v_ts": 0.8800788461,
+      "index_ts": [
+       1,
+       0
+      ],
+      "E_sphere": 0.001522322166,
+      "label": "one dimple"
+     },
+     {
+      "f": 0.3,
+      "G_sphere": 0.1567238548,
+      "G_ts": 0.1593606227,
+      "barrier": 0.002636767897,
+      "v_ts": 0.9303167629,
+      "index_ts": [
+       1,
+       0
+      ],
+      "E_sphere": 0.002178673053,
+      "label": "one dimple"
+     },
+     {
+      "f": 0.35,
+      "G_sphere": 0.1824221644,
+      "G_ts": 0.1842176701,
+      "barrier": 0.001795505724,
+      "v_ts": 0.9437348602,
+      "index_ts": [
+       1,
+       0
+      ],
+      "E_sphere": 0.002947276514,
+      "label": "one dimple"
+     },
+     {
+      "f": 0.4,
+      "G_sphere": 0.2080027532,
+      "G_ts": 0.2092805822,
+      "barrier": 0.001277828978,
+      "v_ts": 0.9475989941,
+      "index_ts": [
+       1,
+       0
+      ],
+      "E_sphere": 0.003826063219,
+      "label": "one dimple"
+     },
+     {
+      "f": 0.45,
+      "G_sphere": 0.2334666909,
+      "G_ts": 0.2343921174,
+      "barrier": 0.00092542655,
+      "v_ts": 0.9479046529,
+      "index_ts": [
+       1,
+       1
+      ],
+      "E_sphere": 0.004813007605,
+      "label": "one dimple"
+     },
+     {
+      "f": 0.5,
+      "G_sphere": 0.2588150319,
+      "G_ts": 0.2594874045,
+      "barrier": 0.0006723726162,
+      "v_ts": 0.9465580738,
+      "index_ts": [
+       1,
+       1
+      ],
+      "E_sphere": 0.005906126834,
+      "label": "one dimple"
+     },
+     {
+      "f": 0.55,
+      "G_sphere": 0.2840488161,
+      "G_ts": 0.2845341823,
+      "barrier": 0.0004853662378,
+      "v_ts": 0.9443252489,
+      "index_ts": [
+       1,
+       1
+      ],
+      "E_sphere": 0.007103479655,
+      "label": "one dimple"
+     },
+     {
+      "f": 0.6,
+      "G_sphere": 0.3091690688,
+      "G_ts": 0.3095143082,
+      "barrier": 0.0003452393661,
+      "v_ts": 0.9415681612,
+      "index_ts": [
+       1,
+       1
+      ],
+      "E_sphere": 0.008403165354,
+      "label": "one dimple"
+     },
+     {
+      "f": 0.65,
+      "G_sphere": 0.3341768014,
+      "G_ts": 0.3344166859,
+      "barrier": 0.0002398844535,
+      "v_ts": 0.9384790128,
+      "index_ts": [
+       1,
+       1
+      ],
+      "E_sphere": 0.009803322732,
+      "label": "one dimple"
+     },
+     {
+      "f": 0.7,
+      "G_sphere": 0.3590730111,
+      "G_ts": 0.359234117,
+      "barrier": 0.0001611059282,
+      "v_ts": 0.9351690702,
+      "index_ts": [
+       1,
+       1
+      ],
+      "E_sphere": 0.01130212911,
+      "label": "one dimple"
+     },
+     {
+      "f": 0.75,
+      "G_sphere": 0.3838586816,
+      "G_ts": 0.3839617322,
+      "barrier": 0.0001030505455,
+      "v_ts": 0.93170711,
+      "index_ts": [
+       1,
+       1
+      ],
+      "E_sphere": 0.01289779939,
+      "label": "one dimple"
+     },
+     {
+      "f": 0.8,
+      "G_sphere": 0.4085347833,
+      "G_ts": 0.4085961365,
+      "barrier": 6.135324095e-05,
+      "v_ts": 0.928137829,
+      "index_ts": [
+       1,
+       1
+      ],
+      "E_sphere": 0.01458858511,
+      "label": "one dimple"
+     },
+     {
+      "f": 0.85,
+      "G_sphere": 0.4331022733,
+      "G_ts": 0.4331349119,
+      "barrier": 3.263857366e-05,
+      "v_ts": 0.9244914081,
+      "index_ts": [
+       1,
+       1
+      ],
+      "E_sphere": 0.01637277358,
+      "label": "no reversed region"
+     },
+     {
+      "f": 0.9,
+      "G_sphere": 0.4575620959,
+      "G_ts": 0.4575763099,
+      "barrier": 1.421395711e-05,
+      "v_ts": 0.9207889717,
+      "index_ts": [
+       1,
+       1
+      ],
+      "E_sphere": 0.01824868722,
+      "label": "no reversed region"
+     },
+     {
+      "f": 0.95,
+      "G_sphere": 0.4819151827,
+      "G_ts": 0.4819190709,
+      "barrier": 3.888247495e-06,
+      "v_ts": 0.9170473383,
+      "index_ts": [
+       1,
+       1
+      ],
+      "E_sphere": 0.02021468335,
+      "label": "no reversed region"
+     },
+     {
+      "f": 0.97,
+      "G_sphere": 0.4916267377,
+      "G_ts": 0.4916283653,
+      "barrier": 1.627641887e-06,
+      "v_ts": 0.9155448736,
+      "index_ts": [
+       1,
+       1
+      ],
+      "E_sphere": 0.02102594399,
+      "label": "no reversed region"
+     },
+     {
+      "f": 0.98,
+      "G_sphere": 0.4964761844,
+      "G_ts": 0.496477043,
+      "barrier": 8.586229892e-07,
+      "v_ts": 0.9147941927,
+      "index_ts": [
+       1,
+       1
+      ],
+      "E_sphere": 0.02143685132,
+      "label": "no reversed region"
+     },
+     {
+      "f": 0.99,
+      "G_sphere": 0.5013214203,
+      "G_ts": 0.5013217479,
+      "barrier": 3.275631296e-07,
+      "v_ts": 0.9140454324,
+      "index_ts": [
+       1,
+       1
+      ],
+      "E_sphere": 0.02185126016,
+      "label": "no reversed region"
+     },
+     {
+      "f": 0.995,
+      "G_sphere": 0.5037424615,
+      "G_ts": 0.5037426149,
+      "barrier": 1.533964122e-07,
+      "v_ts": 0.913672446,
+      "index_ts": [
+       1,
+       1
+      ],
+      "E_sphere": 0.02205977387,
+      "label": "no reversed region"
+     },
+     {
+      "f": 0.998,
+      "G_sphere": 0.5051945822,
+      "G_ts": 0.5051946615,
+      "barrier": 7.931068402e-08,
+      "v_ts": 0.9134493374,
+      "index_ts": [
+       1,
+       1
+      ],
+      "E_sphere": 0.02218530021,
+      "label": "no reversed region"
+     }
+    ],
+    "contact": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "seconds": 55.55650878
+  },
+  "0.01": {
+   "EB": 0.01,
+   "N": 200,
+   "p_cb": -0.4,
+   "V_cb_eq36": 0.768776141,
+   "V_cb_eq36_rounded_p": 0.768776141,
+   "sphere_half": {
+    "v": 0.8694865477,
+    "v_closed": 0.8694830434,
+    "F": 0.05213829708,
+    "F_closed": 0.0521428411
+   },
+   "instability": {
+    "crossings": [
+     {
+      "count": 1,
+      "p": -0.4084652434,
+      "p_over_pcb": 1.021163109,
+      "v": 0.765014361,
+      "l": 2,
+      "l_weight": 0.9999845593
+     },
+     {
+      "count": 2,
+      "p": -0.4082799707,
+      "p_over_pcb": 1.020699927,
+      "v": 0.7650907021,
+      "l": 3,
+      "l_weight": 0.9999972348
+     }
+    ],
+    "folds_over_pcb": [
+     1.021159652
+    ],
+    "path_points": 261,
+    "n_grad": 616
+   },
+   "search": {
+    "v": 0.7,
+    "start": "discrete sphere",
+    "nodal_rms": [
+     0.0001,
+     0.001
+    ],
+    "runs": 30,
+    "converged": 29,
+    "states": [
+     {
+      "E": 0.2202668258,
+      "p": -0.1781716954,
+      "index_v": 0,
+      "index_p": 1,
+      "label": "one dimple",
+      "count": 29
+     }
+    ],
+    "n_grad": 11326,
+    "n_hess": 1486,
+    "failed": [
+     {
+      "kind": "nodal",
+      "amplitude": 0.001,
+      "seed": 1
+     }
+    ]
+   },
+   "search_symmetric": {
+    "runs": 12,
+    "converged": 12,
+    "states": [
+     {
+      "E": 0.2307912287,
+      "p": -0.1862977904,
+      "index_v": 1,
+      "index_p": 2,
+      "label": "two dimples",
+      "count": 9
+     },
+     {
+      "E": 0.3114962919,
+      "p": -0.5257072753,
+      "index_v": 0,
+      "index_p": 0,
+      "label": "no reversed region",
+      "count": 3
+     }
+    ]
+   },
+   "branches": {
+    "b2": {
+     "points": 55,
+     "n_grad": 241,
+     "self_intersection": {
+      "V_last_clear": 0.4406604687,
+      "V_first_crossing": 0.4406595982,
+      "p": -0.1465516008
+     },
+     "bifurcation": null,
+     "bifurcation_rejected": null,
+     "volume_minimum": null,
+     "p_extremum": null,
+     "turning": {
+      "V": 3.322089052,
+      "p": -0.2938194238,
+      "E": 0.1400477888,
+      "v": 0.7931392649,
+      "p_over_pcb": 0.7345485594
+     },
+     "k_turn": 37,
+     "k_close": 46,
+     "sphere_end": {
+      "v": 0.7655723466,
+      "p_over_pcb": 1.017898278,
+      "asphericity": 0.01263182401,
+      "last": false
+     },
+     "segments": [
+      {
+       "index": [
+        1,
+        0
+       ],
+       "v0": 0.4413968407,
+       "v1": 0.7927274269,
+       "p0": -0.1466543304,
+       "p1": -0.2820271606,
+       "k0": 0,
+       "k1": 36
+      },
+      {
+       "index": [
+        1,
+        1
+       ],
+       "v0": 0.7931387506,
+       "v1": 0.7093640585,
+       "p0": -0.2942449364,
+       "p1": -0.5136911039,
+       "k0": 37,
+       "k1": 54
+      }
+     ],
+     "message": "stop condition met"
+    },
+    "b3": {
+     "points": 70,
+     "n_grad": 325,
+     "self_intersection": {
+      "V_last_clear": 0.5007068285,
+      "V_first_crossing": 0.5007061915,
+      "p": -0.137382077
+     },
+     "bifurcation": null,
+     "bifurcation_rejected": null,
+     "volume_minimum": null,
+     "p_extremum": null,
+     "turning": {
+      "V": 3.294446777,
+      "p": -0.3181868605,
+      "E": 0.1493928997,
+      "v": 0.7865397507,
+      "p_over_pcb": 0.7954671513
+     },
+     "k_turn": 52,
+     "k_close": 69,
+     "sphere_end": {
+      "v": 0.7653581953,
+      "p_over_pcb": 1.019245818,
+      "asphericity": 0.002833691624,
+      "last": true
+     },
+     "segments": [
+      {
+       "index": [
+        2,
+        1
+       ],
+       "v0": 0.5014794638,
+       "v1": 0.7865125702,
+       "p0": -0.1374415074,
+       "p1": -0.3152954019,
+       "k0": 0,
+       "k1": 52
+      },
+      {
+       "index": [
+        2,
+        2
+       ],
+       "v0": 0.7863296563,
+       "v1": 0.7652433347,
+       "p0": -0.3263269512,
+       "p1": -0.4079198966,
+       "k0": 53,
+       "k1": 61
+      },
+      {
+       "index": [
+        1,
+        1
+       ],
+       "v0": 0.7650631865,
+       "v1": 0.7650222978,
+       "p0": -0.4083453011,
+       "p1": -0.4084438381,
+       "k0": 62,
+       "k1": 63
+      },
+      {
+       "index": [
+        0,
+        0
+       ],
+       "v0": 0.7650151533,
+       "v1": 0.7653581953,
+       "p0": -0.4084641391,
+       "p1": -0.4076983271,
+       "k0": 64,
+       "k1": 69
+      }
+     ],
+     "message": "stop condition met"
+    }
+   },
+   "V_c": 0.7896854397,
+   "at_Vc": {
+    "E_sphere": 0.1439772584,
+    "E_ts": 0.1446481536,
+    "E_dimple": 0.1439772584,
+    "p_sphere": -0.3543814654,
+    "p_ts": -0.3305573055,
+    "p_dimple": -0.2610757382,
+    "index_sphere": [
+     0,
+     0
+    ],
+    "index_ts": [
+     1,
+     1
+    ],
+    "index_dimple": [
+     1,
+     0
+    ],
+    "barrier": 0.0006708951662,
+    "E_sphere_rest": 0.1439772584,
+    "relax": {
+     "eigenvalue": -0.0003736035106,
+     "ends": [
+      {
+       "sign": 1.0,
+       "E": 0.1439772584,
+       "index_v": 0,
+       "converged": true,
+       "label": "sphere",
+       "n_grad": 22
+      },
+      {
+       "sign": -1.0,
+       "E": 0.1439772584,
+       "index_v": 0,
+       "converged": true,
+       "label": "one dimple",
+       "n_grad": 21
+      }
+     ]
+    }
+   },
+   "at_Vc_contact": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "saddle_contact": [
+    false,
+    false,
+    false
+   ],
+   "saddle_search": {
+    "runs": 8,
+    "converged": 3,
+    "found": [
+     {
+      "E": 0.1446481536,
+      "index_v": 1,
+      "label": "no reversed region",
+      "count": 3
+     }
+    ],
+    "n_grad": [
+     701,
+     83,
+     694,
+     700,
+     695,
+     86,
+     698,
+     86
+    ],
+    "failed": [
+     {
+      "seed": 0,
+      "sign": 1.0,
+      "E": 1.441792339,
+      "label": "crumpled (1 reversed regions)"
+     },
+     {
+      "seed": 1,
+      "sign": 1.0,
+      "E": 1.447240933,
+      "label": "crumpled (1 reversed regions)"
+     },
+     {
+      "seed": 1,
+      "sign": -1.0,
+      "E": 1.447073214,
+      "label": "crumpled (1 reversed regions)"
+     },
+     {
+      "seed": 2,
+      "sign": 1.0,
+      "E": 1.441030151,
+      "label": "crumpled (1 reversed regions)"
+     },
+     {
+      "seed": 3,
+      "sign": 1.0,
+      "E": 1.446436701,
+      "label": "crumpled (1 reversed regions)"
+     }
+    ]
+   },
+   "barrier_volume": [
+    {
+     "v": 0.7661236747,
+     "E_sphere": 0.1814716329,
+     "E_ts": 0.1814718979,
+     "E_dimple": 0.1669494808,
+     "forward": 2.649814816e-07,
+     "backward": 0.01452241707,
+     "index_ts": [
+      1,
+      1
+     ],
+     "index_sphere": [
+      0,
+      0
+     ],
+     "index_dimple": [
+      1,
+      0
+     ]
+    },
+    {
+     "v": 0.7669506668,
+     "E_sphere": 0.1800686174,
+     "E_ts": 0.1800694012,
+     "E_dimple": 0.1662042877,
+     "forward": 7.838695565e-07,
+     "backward": 0.01386511358,
+     "index_ts": [
+      1,
+      1
+     ],
+     "index_sphere": [
+      0,
+      0
+     ],
+     "index_dimple": [
+      1,
+      0
+     ]
+    },
+    {
+     "v": 0.768328987,
+     "E_sphere": 0.1777445749,
+     "E_ts": 0.1777470922,
+     "E_dimple": 0.1649551658,
+     "forward": 2.517374166e-06,
+     "backward": 0.01279192647,
+     "index_ts": [
+      1,
+      1
+     ],
+     "index_sphere": [
+      0,
+      0
+     ],
+     "index_dimple": [
+      1,
+      0
+     ]
+    },
+    {
+     "v": 0.7710856274,
+     "E_sphere": 0.1731499614,
+     "E_ts": 0.1731608592,
+     "E_dimple": 0.1624286336,
+     "forward": 1.089777103e-05,
+     "backward": 0.01073222553,
+     "index_ts": [
+      1,
+      1
+     ],
+     "index_sphere": [
+      0,
+      0
+     ],
+     "index_dimple": [
+      1,
+      0
+     ]
+    },
+    {
+     "v": 0.7738422678,
+     "E_sphere": 0.1686262336,
+     "E_ts": 0.1686555033,
+     "E_dimple": 0.1598611529,
+     "forward": 2.926961175e-05,
+     "backward": 0.00879435033,
+     "index_ts": [
+      1,
+      1
+     ],
+     "index_sphere": [
+      0,
+      0
+     ],
+     "index_dimple": [
+      1,
+      0
+     ]
+    },
+    {
+     "v": 0.7765989082,
+     "E_sphere": 0.1641729013,
+     "E_ts": 0.1642353551,
+     "E_dimple": 0.1572481249,
+     "forward": 6.245379909e-05,
+     "backward": 0.006987230215,
+     "index_ts": [
+      1,
+      1
+     ],
+     "index_sphere": [
+      0,
+      0
+     ],
+     "index_dimple": [
+      1,
+      0
+     ]
+    },
+    {
+     "v": 0.7793555486,
+     "E_sphere": 0.1597894783,
+     "E_ts": 0.1599058284,
+     "E_dimple": 0.1545838308,
+     "forward": 0.000116350169,
+     "backward": 0.005321997646,
+     "index_ts": [
+      1,
+      1
+     ],
+     "index_sphere": [
+      0,
+      0
+     ],
+     "index_dimple": [
+      1,
+      0
+     ]
+    },
+    {
+     "v": 0.782112189,
+     "E_sphere": 0.1554754832,
+     "E_ts": 0.1556739458,
+     "E_dimple": 0.1518609005,
+     "forward": 0.000198462612,
+     "backward": 0.003813045244,
+     "index_ts": [
+      1,
+      1
+     ],
+     "index_sphere": [
+      0,
+      0
+     ],
+     "index_dimple": [
+      1,
+      0
+     ]
+    },
+    {
+     "v": 0.7848688294,
+     "E_sphere": 0.1512304395,
+     "E_ts": 0.1515493141,
+     "E_dimple": 0.1490693306,
+     "forward": 0.0003188746195,
+     "backward": 0.002479983513,
+     "index_ts": [
+      1,
+      1
+     ],
+     "index_sphere": [
+      0,
+      0
+     ],
+     "index_dimple": [
+      1,
+      0
+     ]
+    },
+    {
+     "v": 0.7876254698,
+     "E_sphere": 0.1470538753,
+     "E_ts": 0.1475462204,
+     "E_dimple": 0.1461943806,
+     "forward": 0.000492345139,
+     "backward": 0.001351839821,
+     "index_ts": [
+      1,
+      1
+     ],
+     "index_sphere": [
+      0,
+      0
+     ],
+     "index_dimple": [
+      1,
+      0
+     ]
+    },
+    {
+     "v": 0.7903821102,
+     "E_sphere": 0.1429453235,
+     "E_ts": 0.1436894425,
+     "E_dimple": 0.1432107553,
+     "forward": 0.0007441189706,
+     "backward": 0.0004786872327,
+     "index_ts": [
+      1,
+      1
+     ],
+     "index_sphere": [
+      0,
+      0
+     ],
+     "index_dimple": [
+      1,
+      0
+     ]
+    },
+    {
+     "v": 0.7917604304,
+     "E_sphere": 0.1409164076,
+     "E_ts": 0.14183167,
+     "E_dimple": 0.1416622596,
+     "forward": 0.0009152624392,
+     "backward": 0.000169410464,
+     "index_ts": [
+      1,
+      1
+     ],
+     "index_sphere": [
+      0,
+      0
+     ],
+     "index_dimple": [
+      1,
+      0
+     ]
+    },
+    {
+     "v": 0.7925874225,
+     "E_sphere": 0.1397071401,
+     "E_ts": 0.140748747,
+     "E_dimple": 0.1407058345,
+     "forward": 0.001041606905,
+     "backward": 4.291249312e-05,
+     "index_ts": [
+      1,
+      1
+     ],
+     "index_sphere": [
+      0,
+      0
+     ],
+     "index_dimple": [
+      1,
+      0
+     ]
+    },
+    {
+     "v": 0.7930009186,
+     "E_sphere": 0.1391047746,
+     "E_ts": 0.1402207646,
+     "E_dimple": 0.1402153768,
+     "forward": 0.001115989994,
+     "backward": 5.387755046e-06,
+     "index_ts": [
+      1,
+      1
+     ],
+     "index_sphere": [
+      0,
+      0
+     ],
+     "index_dimple": [
+      1,
+      0
+     ]
+    }
+   ],
+   "barrier_volume_contact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "barrier_pressure": {
+    "p_max_over_pcb": 0.366635826,
+    "rows": [
+     {
+      "f": 0.22,
+      "ts": null,
+      "note": "no branch-2 state without contact at this pressure"
+     },
+     {
+      "f": 0.25,
+      "ts": null,
+      "note": "no branch-2 state without contact at this pressure"
+     },
+     {
+      "f": 0.3,
+      "ts": null,
+      "note": "no branch-2 state without contact at this pressure"
+     },
+     {
+      "f": 0.35,
+      "ts": null,
+      "note": "no branch-2 state without contact at this pressure"
+     },
+     {
+      "f": 0.4,
+      "G_sphere": 0.6329006458,
+      "G_ts": 0.6927368164,
+      "barrier": 0.05983617064,
+      "v_ts": 0.5934031758,
+      "index_ts": [
+       1,
+       0
+      ],
+      "E_sphere": 0.03456750256,
+      "label": "one dimple"
+     },
+     {
+      "f": 0.45,
+      "G_sphere": 0.7071951865,
+      "G_ts": 0.7480451761,
+      "barrier": 0.04084998967,
+      "v_ts": 0.7060107828,
+      "index_ts": [
+       1,
+       0
+      ],
+      "E_sphere": 0.04297917356,
+      "label": "one dimple"
+     },
+     {
+      "f": 0.5,
+      "G_sphere": 0.7805127122,
+      "G_ts": 0.8092212825,
+      "barrier": 0.02870857023,
+      "v_ts": 0.7490484297,
+      "index_ts": [
+       1,
+       0
+      ],
+      "E_sphere": 0.05213829708,
+      "label": "one dimple"
+     },
+     {
+      "f": 0.55,
+      "G_sphere": 0.8528782436,
+      "G_ts": 0.8729667679,
+      "barrier": 0.02008852431,
+      "v_ts": 0.7706688443,
+      "index_ts": [
+       1,
+       0
+      ],
+      "E_sphere": 0.06200433496,
+      "label": "one dimple"
+     },
+     {
+      "f": 0.6,
+      "G_sphere": 0.9243158263,
+      "G_ts": 0.9380791395,
+      "barrier": 0.01376331316,
+      "v_ts": 0.7827383708,
+      "index_ts": [
+       1,
+       0
+      ],
+      "E_sphere": 0.07253914425,
+      "label": "one dimple"
+     },
+     {
+      "f": 0.65,
+      "G_sphere": 0.9948485823,
+      "G_ts": 1.00395969,
+      "barrier": 0.009111107312,
+      "v_ts": 0.7894368058,
+      "index_ts": [
+       1,
+       0
+      ],
+      "E_sphere": 0.0837068082,
+      "label": "one dimple"
+     },
+     {
+      "f": 0.7,
+      "G_sphere": 1.064498758,
+      "G_ts": 1.070243583,
+      "barrier": 0.005744824625,
+      "v_ts": 0.7925694784,
+      "index_ts": [
+       1,
+       0
+      ],
+      "E_sphere": 0.09547348324,
+      "label": "one dimple"
+     },
+     {
+      "f": 0.75,
+      "G_sphere": 1.133287769,
+      "G_ts": 1.136673581,
+      "barrier": 0.003385811935,
+      "v_ts": 0.7930327131,
+      "index_ts": [
+       1,
+       1
+      ],
+      "E_sphere": 0.1078072567,
+      "label": "one dimple"
+     },
+     {
+      "f": 0.8,
+      "G_sphere": 1.201236241,
+      "G_ts": 1.20304911,
+      "barrier": 0.001812869154,
+      "v_ts": 0.7913352761,
+      "index_ts": [
+       1,
+       1
+      ],
+      "E_sphere": 0.1206780166,
+      "label": "no reversed region"
+     },
+     {
+      "f": 0.85,
+      "G_sphere": 1.268364051,
+      "G_ts": 1.269203967,
+      "barrier": 0.0008399164823,
+      "v_ts": 0.7878112215,
+      "index_ts": [
+       1,
+       1
+      ],
+      "E_sphere": 0.1340573323,
+      "label": "no reversed region"
+     },
+     {
+      "f": 0.9,
+      "G_sphere": 1.334690363,
+      "G_ts": 1.334996031,
+      "barrier": 0.0003056681283,
+      "v_ts": 0.7827109374,
+      "index_ts": [
+       1,
+       1
+      ],
+      "E_sphere": 0.1479183448,
+      "label": "no reversed region"
+     },
+     {
+      "f": 0.95,
+      "G_sphere": 1.40023366,
+      "G_ts": 1.400302104,
+      "barrier": 6.844391209e-05,
+      "v_ts": 0.7762399211,
+      "index_ts": [
+       1,
+       1
+      ],
+      "E_sphere": 0.1622356732,
+      "label": "no reversed region"
+     },
+     {
+      "f": 0.97,
+      "G_sphere": 1.426235752,
+      "G_ts": 1.426263948,
+      "barrier": 2.819580502e-05,
+      "v_ts": 0.7733081541,
+      "index_ts": [
+       1,
+       1
+      ],
+      "E_sphere": 0.1680849632,
+      "label": "no reversed region"
+     },
+     {
+      "f": 0.98,
+      "G_sphere": 1.439191238,
+      "G_ts": 1.439207261,
+      "barrier": 1.602316377e-05,
+      "v_ts": 0.7717740063,
+      "index_ts": [
+       1,
+       1
+      ],
+      "E_sphere": 0.1710350909,
+      "label": "no reversed region"
+     },
+     {
+      "f": 0.99,
+      "G_sphere": 1.452116535,
+      "G_ts": 1.452124503,
+      "barrier": 7.96756381e-06,
+      "v_ts": 0.7701960312,
+      "index_ts": [
+       1,
+       1
+      ],
+      "E_sphere": 0.1740019792,
+      "label": "no reversed region"
+     },
+     {
+      "f": 0.995,
+      "G_sphere": 1.458567905,
+      "G_ts": 1.458573119,
+      "barrier": 5.213937841e-06,
+      "v_ts": 0.7693909935,
+      "index_ts": [
+       1,
+       1
+      ],
+      "E_sphere": 0.1754916623,
+      "label": "no reversed region"
+     },
+     {
+      "f": 0.998,
+      "G_sphere": 1.462435128,
+      "G_ts": 1.462439037,
+      "barrier": 3.908460608e-06,
+      "v_ts": 0.7689029211,
+      "index_ts": [
+       1,
+       1
+      ],
+      "E_sphere": 0.1763874611,
+      "label": "no reversed region"
+     }
+    ],
+    "contact": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "seconds": 122.8863599
+  }
+ },
+ "paper": true,
+ "seconds": 178.4441354
+}

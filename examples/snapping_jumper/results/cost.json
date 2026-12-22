@@ -1,0 +1,23 @@
+{
+ "seconds": {
+  "fe_gradient": 0.00011256439247517847,
+  "fe_energy": 4.600358253810555e-05,
+  "fe_sparse_hessian": 0.001298665066618317,
+  "red_gradient": 0.00025466049752139954,
+  "red_energy": 0.00014851173749775627,
+  "red_hvp": 0.0010790602175256936,
+  "red_dense_hessian": 0.051013093048823066
+ },
+ "in_fe_gradients": {
+  "fe_gradient": 1.0,
+  "fe_energy": 0.4086868105138113,
+  "fe_sparse_hessian": 11.537085912000858,
+  "red_gradient": 2.2623539462317503,
+  "red_energy": 1.3193491674599012,
+  "red_hvp": 9.586159475463226,
+  "red_dense_hessian": 453.19032002124425
+ },
+ "n_free": 386,
+ "n_reduced": 385,
+ "note": "wall times on a shared machine, one thread; ratios to one full-model gradient"
+}

@@ -1,0 +1,56 @@
+{
+  "tag": "t6full0p5a0p3",
+  "local_size_mm": 0.5,
+  "coarse_size_mm": 2.0,
+  "seed_amplitude_mm": -0.3,
+  "nodes": 15408,
+  "triangles": 7148,
+  "n_free": 29997,
+  "initial_min_area_mm2": 0.052094685258400164,
+  "initial_min_quadrature_J": 0.9999999999998863,
+  "element": "T6",
+  "seed_interpolation": "linear",
+  "extend_tag": null,
+  "extend_ua": null,
+  "max_reflection_error_mm": 2.7648689236744232e-14,
+  "states": [
+    {
+      "ua": 4.0,
+      "F_a_N": 3.764349905854288,
+      "shear_mm": 3.8087270745811224e-14,
+      "energy_Nmm": 12.628821674071464,
+      "min_deformed_area_mm2": 0.05141974599530683,
+      "min_deformed_quadrature_J": 0.935186601504036,
+      "grad_max_N": 8.784947491680128e-10,
+      "newton_converged": true,
+      "newton_iterations": 1,
+      "seconds": 14.195643901824951
+    },
+    {
+      "ua": 5.0,
+      "F_a_N": 3.585125545529286,
+      "shear_mm": 7.0909468754796065e-15,
+      "energy_Nmm": 16.297145430545484,
+      "min_deformed_area_mm2": 0.05133570055144977,
+      "min_deformed_quadrature_J": 0.9102561633784463,
+      "grad_max_N": 1.961431017605264e-12,
+      "newton_converged": true,
+      "newton_iterations": 2,
+      "seconds": 32.74347472190857
+    }
+  ],
+  "continuation": {
+    "kind": "compression",
+    "output": "compression_t6full0p5a0p3.npz",
+    "points": 51,
+    "max_grad": 5.1894558842261016e-12,
+    "requested_stop_control": 5.0,
+    "control_stop_reached": true,
+    "original_jacobian_counts_and_time": "Unavailable: pre-report archive failed after saving the NPZ",
+    "recovery": {
+      "source_npz": "compression_t6full0p5a0p3.npz",
+      "continuation_rerun": false
+    }
+  },
+  "seconds": 32.754127979278564
+}

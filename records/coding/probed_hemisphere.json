@@ -1,0 +1,374 @@
+{
+ "study": "Abbasi, Yan and Reis (2021)",
+ "key": "probed_hemisphere",
+ "in_table1": true,
+ "case_folder": "probed_shell_lead_2026-11-27",
+ "manuscript_section": "4",
+ "start": {
+  "equations": {
+   "code": "partly",
+   "note": "The paper states its normalisations (Eqs. 1, 3-5), the dimple profile (Eq. 2), the Reissner and Pogorelov formulas and its finite element setup (a 3D incompressible neo-Hookean shell with S4R elements and a rigid indenter), but no shell energy that our model could use. Our axisymmetric Hookean shell takes the continuum energy of Knoche and Kierfeld (2011) from the capsule example; the enthalpy G = E + pV is our formulation.",
+   "evidence": [
+    "evidence/PAPER.md:45 — \"incompressible neo-Hookean material, with a Young's modulus of E = 1.26 ± 0.01 MPa ...\"",
+    "evidence/PAPER.md:139 — Our own model choices (not the paper's): an axisymmetric Hookean shell (stretching plus bending, the continuum energy of",
+    "evidence/PAPER.md:77 — profiles, r_z. Not computed or printed: an energy, an enthalpy, a barrier, a transition state, a Hessian index, a path."
+   ]
+  },
+  "parameters": {
+   "code": "stated",
+   "note": "R = 25.4 mm, h = 327 micrometres (R/h = 78), the dimple of Eq. 2 (depth 0.4 h, half-angle 11.7 degrees, inward), E = 1.26 MPa, Poisson's ratio about 0.5, the eleven pressures of Fig. 4 and the travel up to 8 in normalized units, all from the paper.",
+   "evidence": [
+    "evidence/PAPER.md:43 — \"radius R = 25.4 mm and thickness h = 327 ± 11 ... yielding a radius-to-thickness ratio of R/h = 78\"",
+    "evidence/NUMBERS.md:13 — Defect | δ/h = 0.4 ± 0.02, β° = 11.7° ± 0.05°, inward",
+    "lead_content.py:224 — We used the dimensions and material properties reported in the paper and read values from its"
+   ]
+  },
+  "authors_code_or_data": {
+   "code": "none",
+   "note": "No code or data files of the authors were used; the paper has no data or code availability statement. Reference values were read from its raster Figs. 4, 5b, 7 and 8.",
+   "evidence": [
+    "lead_content.py:225 — No code or data files of the authors were used, and no figure of the paper is reproduced;",
+    "evidence/PAPER.md:119 — The text has no data-availability or code-availability statement (searched the flow text for \"availab\", \"data\","
+   ]
+  },
+  "inputs_we_chose": {
+   "code": "none",
+   "list": [],
+   "evidence": [
+    "evidence/PAPER.md:126 — Taken from the paper (agent L's Step 0 table, BASE/SETUP.md L11-25, \"confirmed in the PDF\"): R = 25.4 mm, ...",
+    "lead_content.py:74 — The builder imposed the displacement of the pole in place of a model of the probe’s tip, which the task allowed,"
+   ]
+  }
+ },
+ "task": {
+  "question_set_by": {
+   "code": "shared",
+   "question": "Reproduce the paper's force curves for a probe at the defect with an axisymmetric shell model, then compute the transition state of the pressurized shell and its barrier, and test whether the probe reaches that state and its work measures that barrier.",
+   "evidence": [
+    "lead_content.py:27 — We set out to reproduce the paper's curves for a probe at the defect with an axisymmetric shell model, and then",
+    "lead_content.py:45 — the researcher chose the paper and the model that builds it, and gave the lead the role of instructing and monitoring.",
+    "evidence/TIMELINE.md:62 — transition state of the pressurized imperfect shell and its barrier against pressure; whether the probe passes through"
+   ]
+  }
+ },
+ "agent_work": {
+  "continuation": {
+   "code": "yes",
+   "note": "Each probe curve is a sequence of constrained equilibria under an imposed pole displacement, at eleven pressures; the pressure branch was followed to its fold (0.4168 of the classical pressure); the reviewer continued the unprobed shell in pressure and found index-1 states down to 0.12.",
+   "evidence": [
+    "evidence/NUMBERS.md:150 — L, first report | \"~32 constrained equilibria, 2 s, robust\"",
+    "evidence/TIMELINE.md:184 — eleven probe curves at N = 200 \"all in 18 s\"; zero force \"at xi_bar = 7.36, 5.47, 4.38, 2.77, 1.93, 1.06 for p_bar =",
+    "evidence/TIMELINE.md:377 — probe on N=200 finds an index-one state even at 0.12\"."
+   ]
+  },
+  "saddle_search": {
+   "code": "yes",
+   "note": "The zero-force state of each probe curve was classified by its Hessian index; eigenvector following and a string method with a climb at 0.34 of the classical pressure; on 19 Nov GPT ran the nudged elastic band and BITSS at 0.23 on the researcher's request.",
+   "evidence": [
+    "evidence/TIMELINE.md:202 — REC L203-218 (14:28): \"The state where F returns to zero on the descending branch has Hessian index EXACTLY 1 at every",
+    "evidence/NUMBERS.md:151 — 844 / 891 energy- / volume-gradient calls, 373 Hessians | trust 0.02: \"1 of 3 to the saddle\"; trust 0.003: \"2 of 3\"",
+    "lead_content.py:151 — GPT ran the nudged elastic band and the BITSS method on the shell at 0.23 of the classical pressure."
+   ]
+  },
+  "dynamics": {
+   "code": "not recorded",
+   "note": "No dynamic simulation is mentioned; the work used quasi-static equilibria of the enthalpy at fixed pressure.",
+   "evidence": [
+    "evidence/PAPER.md:142 — G = E + pV with V between the shell and the equator plane (mid-surface volume, not outer-surface pressure); the probe as"
+   ]
+  },
+  "release_check": {
+   "code": "yes",
+   "note": "The reviewer (GPT 6.2 Sol) computed dense Hessians and downhill runs from the zero-force state at eight pressures; Gemini confirmed index-1 saddles at all eight pressures with downhill connections on both sides (to the preloaded and the inverted state of the plate-free model).",
+   "evidence": [
+    "evidence/TIMELINE.md:465 — Confirmed (GRV L141-147): fold 0.4141/0.4163/0.4168; index-1 saddles at all 8 pressures with two-sided downhill",
+    "evidence/TIMELINE.md:369 — dense Hessians and downhill runs at N = 151 for eight pressures (RV L79-92); Simpson work/barrier 0.99999986 (RV L96-102);"
+   ]
+  },
+  "failed_attempt": {
+   "code": "yes",
+   "note": "The builder's first figure reading from pixels failed and was parked; its string method failed twice; GPT's nudged elastic band and BITSS started from a straight path between the two stable states both failed, and BITSS from the indented pair failed.",
+   "evidence": [
+    "lead_content.py:152 — from the two stable states with a straight path between them, both failed.",
+    "evidence/TIMELINE.md:222 — from checked data but not visually inspected\"; \"the string method failed twice\"; \"Budget: about 3 h 20 min of wall time",
+    "evidence/TIMELINE.md:126 — Builder's decision, REC L28-31: \"Mistake so far, kind (method): I tried to calibrate Fig. 7 before having any curve of"
+   ]
+  }
+ },
+ "verification": {
+  "example_review": {
+   "code": "yes",
+   "note": "Reviewer: GPT 6.2 Sol at high effort (Codex), 18 Nov 19:26 to 19:42 UTC, on the researcher's request. It wrote its own setup from the paper before opening the builder's files, built an independent Hermite shell model for the buckling pressure, re-solved the builder's model for the saddle and the probe work, and listed twelve findings. A second check of the corrections by Gemini 4 Neon (19 Nov) found none of the twelve cleanly closed.",
+   "own_code": "yes",
+   "evidence": [
+    "lead_content.py:98 — The reviewer wrote its own description of the setup from the paper before it opened the builder's files, built an",
+    "evidence/TIMELINE.md:44 — Reviewer 1: Codex CLI (`codex exec`), model gpt-6.2-sol, reasoning effort high (`X/run_codex_review.sh` L6).",
+    "REVIEW_RESPONSE_2026-11-27.md:21 — the independent model gave the buckling pressure; the saddle and the work were recomputed on the builder's model"
+   ]
+  },
+  "rerun": {
+   "code": "yes",
+   "note": "The lead reran the checks and tests after each round (17:36, 18:04, 22:42 on 18 Nov); Gemini ran the scripts and found that the finer probe-work script crashed and that a run without stored curves exited without error; Claude reran run.py after GPT's repairs (9 pass, 0 fail, 10 differences); agent Q regenerated the shell row on 22 Nov.",
+   "evidence": [
+    "evidence/TIMELINE.md:430 — Lead's rerun CHK/abbasi_check_2242 (22:42:45-22:46:33): \"7 passed, 0 failed, 10 differences\", line 13 \"0.041696 vs",
+    "evidence/TIMELINE.md:460 — \"fine_work.py crashes unmodified with NameError: name 'np' is not defined (fine_work.py:21) while its metadata and",
+    "evidence/TIMELINE.md:497 — experimental base plane (looked at). My rerun of run.py (20:30 UTC): 9 PASS, 0 FAIL, 10 differences, exit 0\""
+   ]
+  },
+  "source_check": {
+   "code": "yes",
+   "note": "The reviewer read the paper and wrote its setup first, and re-read the axis labels of Fig. 7, finding that the builder's force scale came from the theory lines; the lead read the paper's figures for the builder, which cannot view images; the primary check (Claude Opus 5.5) re-read 0.43 and 0.42 and the probe-work statement from the paper.",
+   "evidence": [
+    "evidence/TIMELINE.md:356 — Order from RLOG: paper read and pages rendered, `X/PAPER_SETUP.md` written by 19:27:23 (paper pages rendered",
+    "evidence/TIMELINE.md:380 — Who caught: Codex (finding 3, RV L19): \"The labeled decades in the raster are at x=276.0,643.5 and y=411.0,119.5. The",
+    "evidence/PRIMARY_CHECK_2026-11-27.md:14 — 0.43 and 0.42: OK (p. 4 L253-254). Fig. 7 is the perfect shell: OK."
+   ]
+  },
+  "independent_calculation": {
+   "code": "yes",
+   "note": "Buckling pressure: the reviewer's independent Hermite (r, z) shell gave 0.41702 against the builder's 0.41684. Transition state and barrier: the nudged elastic band started from an indented shape found the same saddle without being given it; Simpson quadrature by the reviewer and by Gemini gave probe work equal to the barrier within five parts per million. The force differences with the paper were not recomputed by a second implementation apart from the reviewer's probe curve at 0.31.",
+   "evidence": [
+    "evidence/TIMELINE.md:367 — Independent work: Hermite (r, z) shell with 80/160/320 elements, fold 0.41702676, 0.41702224, 0.41702201 (RV L53);",
+    "lead_content.py:153 — shape indented by ten thicknesses, the nudged elastic band found the transition state without being given it.",
+    "evidence/NUMBERS.md:116 — Gemini, Simpson, 32 subintervals (N = 200) | 0.999995 | 0.999997 | 0.999998"
+   ]
+  },
+  "convergence_or_sensitivity": {
+   "code": "yes",
+   "note": "Buckling pressure at 100, 200 and 400 segments (0.4141, 0.4163, 0.4168); mesh order about 1.95; the reviewer's tests of a neo-Hookean membrane law and a Koiter bending strain (0.12 % and 0.61 % change of the fold); the cubic extrapolation's dependence on the fit interval; probe work at several quadrature steps.",
+   "evidence": [
+    "evidence/NUMBERS.md:27 — L, N = 100 / 200 / 400 | 0.4141 / 0.4163 / 0.4168",
+    "evidence/NUMBERS.md:31 — \"the membrane-law choice changes the fold by 0.12% ... The bending strain choice changes the fold by 0.61%\"",
+    "evidence/NUMBERS.md:59 — 0.47406 / 0.42300 / no real root | \"Its accuracy and error sign depend strongly on the chosen fit interval\""
+   ]
+  },
+  "scripted_comparisons": {
+   "code": "partly",
+   "note": "expected.toml lists every comparison with the paper with its reference value, reading accuracy and source, but all are like_for_like = false and reported as differences without a verdict; tolerance checks exist only for model checks and regression values. run.py gave 7 pass, 0 fail, 10 differences in the builder's final state and 9, 0, 10 after GPT's repairs; before those repairs a run without stored curves exited without error with force errors above 100 %.",
+   "evidence": [
+    "examples/probing_spherical_shell/expected.toml:3 — # Entries with like_for_like = false compare our model against the paper's experiment or FEM (a",
+    "examples/probing_spherical_shell/expected.toml:4 — # different model); they are reported by reconfig.checks.difference without a verdict.",
+    "evidence/NUMBERS.md:167 — 7 / 0 / 10 (17:35, 17:36, 18:04, 22:43); 9 / 0 / 10 after GPT (19 Nov 20:30)"
+   ]
+  },
+  "text_reviews": {
+   "code": "A, P, C, S, N",
+   "note": "Library index row of the probed-shell page: A (GPT 6.2 Astra), P (check against the paper and primary records, Claude Opus 5.5), C (Gemini 4 Carbon), S (GPT 6.1 Sol), N (Gemini 4 Neon)."
+  }
+ },
+ "decisions": [
+  {
+   "when": "18 Nov 12:33",
+   "decision": "This paper, now",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "18 Nov 12:33",
+   "decision": "The builder is GLM 5.3 through opencode; the lead instructs and monitors",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "18 Nov 12:37",
+   "decision": "The capsule’s model is reused; first stage only; four hours",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "18 Nov about 13:12",
+   "decision": "The figure reading is set aside until the model exists",
+   "whose_raw": "The builder; reversed in part by the lead",
+   "actors": [
+    "builder",
+    "lead agent"
+   ]
+  },
+  {
+   "when": "18 Nov about 13:46",
+   "decision": "The force scale of Fig. 7 is taken from the two theory lines",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "18 Nov by 13:47",
+   "decision": "The probe is an imposed displacement of the pole",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "18 Nov 14:59",
+   "decision": "The deliverables are repaired inside the first stage",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "18 Nov 15:35",
+   "decision": "Wait for the same model at its usage limit",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "18 Nov 17:40",
+   "decision": "A hypothesis on the differences in the maximum force is tested",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "18 Nov 19:25",
+   "decision": "An independent review by GPT 6.2 Sol",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "18 Nov 19:44",
+   "decision": "All twelve findings go back to the builder, to fix or dispute",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "18 Nov 22:28",
+   "decision": "The same builder is resumed after its second limit",
+   "whose_raw": "The lead, on its reading of the researcher’s earlier choice",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "18 Nov 22:46 to 19 Nov 01:59",
+   "decision": "The builder’s table of fixes is accepted and reported as done",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "19 Nov 02:03 to 03:36",
+   "decision": "GPT leads; Gemini re-checks the twelve findings",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "19 Nov 18:53",
+   "decision": "GPT repairs the case itself; the builder is not resumed",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "19 Nov 22:14",
+   "decision": "The group’s own search methods are run on the shell",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "20 to 21 Nov",
+   "decision": "The shell is proposed as a study for the review’s analysis figure",
+   "whose_raw": "The lead (Claude Fable 5.2 by then); who accepted the plan is not recorded",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "22 Nov",
+   "decision": "The example is committed",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  }
+ ],
+ "consequential_interventions": [
+  {
+   "who": "reviewer",
+   "changed": "comparison",
+   "what": "The reviewer (GPT 6.2 Sol) found that the force axis of the paper's Fig. 7 had been calibrated from the drawn theory lines instead of the axis labels, so the reported agreement with the paper's simulated perfect-shell curve (+0.4 %) became a difference of -6.3 %.",
+   "evidence": [
+    "lead_content.py:105 — Figure 7 has a wrong force calibration",
+    "lead_content.py:107 — of the curve is −6.3 % where the example had reported +0.4 %. The agreement of scene 2 came from the calibration."
+   ]
+  },
+  {
+   "who": "reviewer",
+   "changed": "interpretation",
+   "what": "The reviewer found that the computed collapsed state passes through the plane of the experiment's base plate, so the inverted state and its reverse barrier belong to a model without the plate and not to the experiment.",
+   "evidence": [
+    "lead_content.py:114 — is sealed to a plate in that plane. The collapsed state is therefore a state of a model without that plate and",
+    "evidence/TIMELINE.md:400 — crossing of the closure plane at r=0.93168 R\"; \"the physical collapse state and its reverse barrier remain unresolved."
+   ]
+  },
+  {
+   "who": "reviewer",
+   "changed": "acceptance",
+   "what": "Gemini 4 Neon, asked by the researcher to re-check the builder's fixes, found none of the twelve findings cleanly closed (ten partly, two open), reversing the lead's acceptance of 'all twelve fixed'; GPT 6.2 Astra then repaired the case on the researcher's instruction and the builder was not resumed.",
+   "evidence": [
+    "lead_content.py:133 — 0 of 12 prior findings are cleanly closed (10 partially closed, 2 open, 0 unverified)",
+    "lead_content.py:141 — GPT 6.2 Astra made the repairs itself in twenty minutes, and the builder was not started again."
+   ]
+  }
+ ],
+ "outcome": {
+  "agreement_selected": {
+   "code": "partly",
+   "what": "Buckling pressure 0.4168 of the classical value against 0.42 +/- 0.01 measured (-0.8 %, inside the experimental interval) and 0.43 from the paper's simulation (-3.0 %); the paper's cubic extrapolation applied to our maximum forces gives 0.4448 against its 0.44 (+1.1 %). All are reported as differences without a tolerance because the models are not alike; the force curves differ more (see unresolved_difference).",
+   "evidence": [
+    "evidence/NUMBERS.md:27 — difference, not like for like: −3.0 % of FEM 0.43, −0.8 % of measured 0.42",
+    "evidence/NUMBERS.md:58 — 0.44 (experiment) | 0.44481 | +1.09 % of 0.44; +6.7 % of our own 0.4168",
+    "lead_content.py:66 — In the model, the shell buckles at 0.4168 of the classical pressure, where the paper's"
+   ]
+  },
+  "unresolved_difference": {
+   "code": "yes",
+   "what": "Maximum probe forces up to 14 % below the paper's Fig. 5b (-7.3 % at 0.25 and -14.4 % at 0.35 of the classical pressure, readings accurate to about 0.1 in normalized force); at 0.31 our peak about 15 % below the reviewer's reading of Fig. 4 and the zero of force about half a shell thickness earlier; the perfect-shell force 6.3 % below the paper's simulation at the end of Fig. 7; buckling 3 % below the paper's simulation. None is explained.",
+   "evidence": [
+    "lead_content.py:191 — that curve, buckles at 0.4168 against the 0.43 of the paper's simulation, and gives maximum probe forces up to 14 %",
+    "lead_content.py:192 — below the paper's Fig. 5b. None of these differences is explained.",
+    "lead_content.py:116 — At 0.31 our maximum force is about 15 % below its reading of the paper’s simulated curve"
+   ]
+  },
+  "added_quantity": {
+   "code": "yes",
+   "what": "The zero-force state is a transition state of the enthalpy (one unstable direction) among axisymmetric shapes at eight pressures from 0.19 to 0.41 of the classical pressure; the fixed-pressure barrier falls from 8.53e-6 to 1.29e-8 EhR^2 between 0.23 and 0.41; the probe work equals the barrier within five parts per million; the barrier vanishes at the fold with exponent 1.50 (reviewer); a reverse barrier for the model without a plate. The paper states the work-barrier equality with references and prints no energy, barrier or stability analysis.",
+   "evidence": [
+    "lead_content.py:221 — The zero-force state is a transition state of the unprobed shell among axisymmetric shapes",
+    "evidence/NUMBERS.md:91 — ΔG, N = 200 (L; Gemini identical) | 1.64117e-5 | 8.53252e-6 | 5.00669e-6",
+    "evidence/PAPER.md:77 — profiles, r_z. Not computed or printed: an energy, an enthalpy, a barrier, a transition state, a Hessian index, a path."
+   ]
+  },
+  "central_result_rebuilt": {
+   "code": "partly",
+   "what": "The paper's main finding is that the buckling pressure can be inferred non-destructively from the maximum probe force when the probe is close to the defect, and not when it is away from it (probe angles up to 30 degrees), because the indentation stays localized. The probe at the defect was modeled (force curves, maximum forces, the cubic extrapolation); the probe away from the defect, which needs a 3D shell, was never started, and the page states that the main finding was not tested.",
+   "evidence": [
+    "evidence/PAPER.md:24 — Main finding (p. 1, P L32-36): \"the critical buckling point can be inferred non-destructively by tracking the maxima",
+    "lead_content.py:219 — The paper's main finding, that probing predicts buckling only near the defect, was not tested by us, since the probe",
+    "evidence/NUMBERS.md:58 — 0.44 (experiment) | 0.44481 | +1.09 % of 0.44; +6.7 % of our own 0.4168"
+   ]
+  }
+ },
+ "coder_notes": "Agents: the builder was GLM 5.3 run through opencode ('agent L'), which cannot view images; the lead was Claude Opus 5.5 on 18-19 Nov (Claude Fable 5.2 from 20 Nov); the reviewer was GPT 6.2 Sol (Codex, high); Gemini 4 Neon re-checked the corrections; GPT 6.2 Astra led and repaired the case on 19 Nov and is coded lead agent for that day, as the codebook says. The committed files carry GPT's repairs although the commit message credits the builder alone. Choices between codes: (1) equations partly, because the paper specifies a 3D finite element model but no shell energy for the axisymmetric model we built; the energy came from the capsule example. (2) inputs_we_chose none: dimensions, defect, material and pressures are the paper's; the axisymmetric Hookean shell, the imposed displacement of the pole in place of the indenter, the enthalpy with the volume to the equator plane and the absence of the base plate are simplifications of a setup that the paper does specify, not inputs it leaves out; a coding that counts model simplifications as chosen inputs would give some. (3) agreement_selected partly: the buckling pressure and the extrapolation are close to the paper's values, while the force curves differ by up to 14-15 %; no paper comparison has a tolerance. (4) central_result_rebuilt partly: half of the paper's main finding (the probe at the defect) was modeled and the other half (away from the defect) was not; the page says the main finding was not tested, so a strict reading would give no. (5) own_code yes refers to the buckling pressure from the reviewer's independent model; the saddle and probe work were recomputed on the builder's model. (6) The paper comparisons were made by the builder against figure readings with stated accuracy; the Fig. 7 calibration that produced the earlier +0.4 % agreement was approved by the lead at 13:46 and corrected only by the review. (7) Decision row 'The builder; reversed in part by the lead' is coded with both actors; 'The lead, on its reading of the researcher’s earlier choice' and 'The lead (Claude Fable 5.2 by then); who accepted the plan is not recorded' are coded with the lead only, as the page's tally counts them. (8) Interventions left out of the three: the reviewer's finding that the probe-work integrator dropped a sample (calculation); the lead's correction 1 forbidding calibration of the paper's figures with our own curves (comparison); the researcher's request to run the group's own search methods, which found the same saddle with the nudged elastic band. (9) Dates were added to the 'when' fields from the page's note that times without a date are of 18 November."
+}

@@ -1,0 +1,92 @@
+# Values this example compares with.
+#
+# The paper reports which states are reached and in which order (Fig. 2, Fig. S3) but no
+# angles or energies of the switches. The switching angles below are read from the authors'
+# published LAMMPS logs (Zenodo 10.5281/zenodo.16934736, uniform-B-reconfiguration-simulations/
+# lammps/*/log.lammps): the angle of the field at the peaks of the kinetic energy during the
+# rotations (thermo output every 5000 steps, i.e. every 0.18 deg of field rotation). Those runs are
+# damped dynamics with b = 0.01 and the field rotating at 720 deg/s. Compared is the main switch of
+# each rotation (in both logs a smaller event can precede or follow it). The tolerance (15 deg; 0.0015
+# in b), set before the comparison, is used only between this model's damped dynamics and the
+# authors' (dynamic peak against dynamic peak). The quasi-static folds computed by run.py are a
+# different quantity (where a state ceases to exist); they are not compared with these values by a
+# tolerance: run.py tests only that each fold comes before the peak of its switch and prints the delay.
+#
+# basis: no reason for the size of the 15 deg (or of 0.0015 in b) is recorded, only that it was written
+# before the comparison. For orientation: the logs sample the field every 0.18 deg, and the peaks of one
+# switch in a log spread over up to 11.7 deg (Rmag-cw, rotation 2). Angles are compared without per cent.
+
+[source]
+paper = "Z. Wang, G. Alkuino, S. J. Avis, Y. Li, X. Zhang, Y. Zhang, S. Li, H. Kusumaatmaja, T. Zhang, X. Wang, Device 4, 100986 (2026)"
+doi = "10.1016/j.device.2025.100986"
+code = "Zenodo record 10.5281/zenodo.16934736 (Magnetic_acutation.zip)"
+case = "creased magnetic ribbon, 30 % compression, G = 0.72 MPa, (ln J)^2 coefficient 10 G, adhesion wall, gravity, b = 0.01 (the deposited runs), y frozen in the field stage"
+
+[expected.sequence_left]
+value = "L-R-L"
+meaning = "left-peak-magnetised: state with the field at 180 deg, after 180 deg clockwise, after another 180 deg clockwise"
+from = "Fig. 2A (the text on p. 3 says 'right-peak' for the last state; the figure and the authors' snapshot show the left peak)"
+
+[expected.sequence_right]
+value = "R-L-R"
+meaning = "right-peak-magnetised, same protocol"
+from = "Fig. S3"
+
+[expected.sequence_center]
+value = "R-C-L"
+meaning = "centre-peak-magnetised: field at a small angle (2 deg in the code), then 180 and 360 deg counterclockwise"
+from = "Fig. 2B"
+
+[expected.sequence_flat]
+value = "C-C-C"
+meaning = "flat-magnetised: no change of state during the rotation"
+from = "Fig. 2C"
+
+[expected.angle_left_rotate1]
+value = 5.4
+tol = 15.0
+basis = "chosen here; no reason recorded (set before the comparison)"
+meaning = "left-magnetised, first rotation (clockwise from 180 deg): field angle of the L -> R switch (deg)"
+from = "Lmag-cw/log.lammps, rotation 1: kinetic-energy peaks at 6.7 and 4.1 deg"
+
+[expected.angle_left_rotate2]
+value = -89.0
+tol = 15.0
+basis = "chosen here; no reason recorded (set before the comparison)"
+meaning = "left-magnetised, second rotation: main switch, R -> the C branch (deg); L follows in a small event"
+from = "Lmag-cw/log.lammps, rotation 2: kinetic-energy plateau from -87.5 to -90.5 deg"
+
+[expected.angle_right_rotate1]
+value = 36.0
+tol = 15.0
+basis = "chosen here; no reason recorded (set before the comparison)"
+meaning = "right-magnetised, first rotation: R -> L (deg)"
+from = "Rmag-cw/log.lammps, rotation 1: peaks at 39.4 and 32.6 deg"
+
+[expected.angle_right_rotate2]
+value = -135.0
+tol = 15.0
+basis = "chosen here; no reason recorded (set before the comparison)"
+meaning = "right-magnetised, second rotation: L -> R (deg)"
+from = "Rmag-cw/log.lammps, rotation 2: peaks from -129.4 to -141.1 deg (and a small one at -149.2)"
+
+[expected.angle_center_rotate1]
+value = 73.0
+tol = 15.0
+basis = "chosen here; no reason recorded (set before the comparison)"
+meaning = "centre-magnetised, first rotation (counterclockwise from 2 deg): R -> C (deg)"
+from = "Cmag-ccw/log.lammps, rotation 1: peaks at 72.4-73.5 deg"
+
+[expected.angle_center_rotate2]
+value = 312.5
+tol = 15.0
+basis = "chosen here; no reason recorded (set before the comparison)"
+meaning = "centre-magnetised, second rotation: C -> L (deg)"
+from = "Cmag-ccw/log.lammps, rotation 2: peak at 312.5 deg"
+
+[expected.b_center_ramp]
+value = 0.008
+tol = 0.0015
+basis = "chosen here; no reason recorded (set before the comparison)"
+meaning = "centre-magnetised, field ramped at 2 deg: strength at which C goes to R"
+from = "Cmag-ccw/log.lammps, ramp: kinetic energy rises from b = 0.006, peaks at b = 0.0082-0.0085, back to the baseline at 0.00875"

@@ -1,0 +1,170 @@
+{
+ "P3 start at a free end (k = 80 N/m)": {
+  "reference": {
+   "barrier": 0.4164100729992435,
+   "kind": "index-1 saddle",
+   "index": 1,
+   "grad": 2.1617103573513955e-14
+  },
+  "methods": {
+   "NEB-CI, start from step states (variant)": [
+    {
+     "seed": 0,
+     "success": true,
+     "kind": "index-1 saddle",
+     "index": 1,
+     "grad": 9.335586470538004e-11,
+     "dE": 3.730349362740526e-14,
+     "barrier": 0.4164100729992808,
+     "n_E": 420024,
+     "n_g": 380004,
+     "n_H": 3,
+     "seconds": 158.78059577941895,
+     "note": "band: not converged after 20000 iterations"
+    }
+   ],
+   "Climb along the softest mode (single-ended)": [
+    {
+     "seed": 0,
+     "success": true,
+     "kind": "index-1 saddle",
+     "index": 1,
+     "grad": 2.675498711468549e-13,
+     "dE": 6.350475700855895e-14,
+     "barrier": 0.4164100729991791,
+     "n_E": 1,
+     "n_g": 904,
+     "n_H": 2,
+     "seconds": 2.87962007522583,
+     "note": "climb converged: largest gradient component below gtol; 902 steps, 11 mode refreshes (their Hessian-vector products not counted)"
+    },
+    {
+     "seed": 1,
+     "success": false,
+     "kind": "index-1 saddle",
+     "index": 1,
+     "grad": 1.5631921451708664e-10,
+     "dE": 0.4162418630336049,
+     "barrier": 0.8326519360328484,
+     "n_E": 1,
+     "n_g": 472,
+     "n_H": 2,
+     "seconds": 0.035247087478637695,
+     "note": "climb converged: largest gradient component below gtol; 470 steps, 6 mode refreshes (their Hessian-vector products not counted)"
+    },
+    {
+     "seed": 2,
+     "success": false,
+     "kind": "index-1 saddle",
+     "index": 1,
+     "grad": 6.9339534114476464e-12,
+     "dE": 0.4162418621677082,
+     "barrier": 0.8326519351669517,
+     "n_E": 1,
+     "n_g": 427,
+     "n_H": 2,
+     "seconds": 0.045185089111328125,
+     "note": "climb converged: largest gradient component below gtol; 425 steps, 6 mode refreshes (their Hessian-vector products not counted)"
+    },
+    {
+     "seed": 3,
+     "success": true,
+     "kind": "index-1 saddle",
+     "index": 1,
+     "grad": 7.911519167741507e-13,
+     "dE": 5.062616992290714e-14,
+     "barrier": 0.4164100729992941,
+     "n_E": 1,
+     "n_g": 299,
+     "n_H": 2,
+     "seconds": 0.24114155769348145,
+     "note": "climb converged: largest gradient component below gtol; 297 steps, 4 mode refreshes (their Hessian-vector products not counted)"
+    },
+    {
+     "seed": 4,
+     "success": false,
+     "kind": "index-1 saddle",
+     "index": 1,
+     "grad": 9.35473920549157e-13,
+     "dE": 0.41624186216775083,
+     "barrier": 0.8326519351669943,
+     "n_E": 1,
+     "n_g": 498,
+     "n_H": 2,
+     "seconds": 0.03509235382080078,
+     "note": "climb converged: largest gradient component below gtol; 496 steps, 6 mode refreshes (their Hessian-vector products not counted)"
+    },
+    {
+     "seed": 5,
+     "success": true,
+     "kind": "index-1 saddle",
+     "index": 1,
+     "grad": 1.8142848334790074e-12,
+     "dE": 4.796163466380676e-14,
+     "barrier": 0.41641007299929145,
+     "n_E": 1,
+     "n_g": 325,
+     "n_H": 2,
+     "seconds": 0.21100234985351562,
+     "note": "climb converged: largest gradient component below gtol; 323 steps, 5 mode refreshes (their Hessian-vector products not counted)"
+    },
+    {
+     "seed": 6,
+     "success": false,
+     "kind": "index-1 saddle",
+     "index": 1,
+     "grad": 9.345264839755174e-11,
+     "dE": 0.41624186303416266,
+     "barrier": 0.8326519360334061,
+     "n_E": 1,
+     "n_g": 438,
+     "n_H": 2,
+     "seconds": 0.03489279747009277,
+     "note": "climb converged: largest gradient component below gtol; 436 steps, 6 mode refreshes (their Hessian-vector products not counted)"
+    },
+    {
+     "seed": 7,
+     "success": false,
+     "kind": "index-1 saddle",
+     "index": 1,
+     "grad": 6.213168868285379e-12,
+     "dE": 0.4162418630342648,
+     "barrier": 0.8326519360335083,
+     "n_E": 1,
+     "n_g": 432,
+     "n_H": 2,
+     "seconds": 0.03249478340148926,
+     "note": "climb converged: largest gradient component below gtol; 430 steps, 6 mode refreshes (their Hessian-vector products not counted)"
+    },
+    {
+     "seed": 8,
+     "success": true,
+     "kind": "index-1 saddle",
+     "index": 1,
+     "grad": 1.4411319360085884e-12,
+     "dE": 4.1300296516055823e-14,
+     "barrier": 0.4164100729992848,
+     "n_E": 1,
+     "n_g": 300,
+     "n_H": 2,
+     "seconds": 0.06805014610290527,
+     "note": "climb converged: largest gradient component below gtol; 298 steps, 4 mode refreshes (their Hessian-vector products not counted)"
+    },
+    {
+     "seed": 9,
+     "success": false,
+     "kind": "index-1 saddle",
+     "index": 1,
+     "grad": 3.52374657230925e-11,
+     "dE": 0.4162258360321598,
+     "barrier": 0.8326359090314033,
+     "n_E": 1,
+     "n_g": 455,
+     "n_H": 2,
+     "seconds": 0.03386664390563965,
+     "note": "climb converged: largest gradient component below gtol; 453 steps, 6 mode refreshes (their Hessian-vector products not counted)"
+    }
+   ]
+  }
+ }
+}

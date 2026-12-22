@@ -1,0 +1,35 @@
+{
+ "method": "NEB, straight start",
+ "params": {},
+ "rows": [
+  {
+   "iterations": 200000,
+   "converged": false,
+   "message": "stopped at max_iter before convergence",
+   "max_force": 2.5168917838378028e-05,
+   "climb_started": -1,
+   "highest": 0.018623149802013347,
+   "raw_energy": 0.018623149802013347,
+   "raw_distance_to_T": 10.927964081258482,
+   "newton": "failed",
+   "reached": "Newton failed",
+   "detail": "damped Newton did not reach gtol = 1e-11 in 80 steps (|g|max 3.12e-05)",
+   "seed": 0,
+   "gradient_evaluations": 3000017,
+   "wall_seconds": 942.8534746170044
+  }
+ ],
+ "summary": {
+  "success": "0/1",
+  "reached_otherwise": [
+   "Newton failed"
+  ],
+  "evaluations_median": 3000017.0,
+  "evaluations_range": [
+   3000017,
+   3000017
+  ],
+  "wall_seconds_median": 942.8534746170044
+ },
+ "device": "cpu"
+}

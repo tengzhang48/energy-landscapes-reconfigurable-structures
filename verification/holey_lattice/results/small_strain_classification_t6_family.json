@@ -1,0 +1,92 @@
+{
+  "commands": [
+    "verification/holey_lattice/small_strain_family.py",
+    "--local-sizes",
+    "0.8",
+    "0.5",
+    "0.3",
+    "--coarse-size",
+    "2.0",
+    "--amplitude",
+    "-2",
+    "--element",
+    "T6",
+    "--tag",
+    "t6_family"
+  ],
+  "method": "exact zero-load linear response E_uu + mixed.T@dx/du = E_uu - mixed.T@H^-1 mixed",
+  "inputs": {
+    "mu_MPa": 0.049,
+    "lam_MPa": 1.1759999999999988,
+    "nu": 0.48,
+    "depth_mm": 40.0,
+    "a_mm": 12.55,
+    "r_mm": 5.46,
+    "L_mm": 50.2,
+    "H_mm": 50.2,
+    "C10_MPa": 0.0245,
+    "element": "T6",
+    "seed_amplitude_mm": -2.0,
+    "coarse_mesh_size_mm": 2.0
+  },
+  "energy_form": "depth * sum_q A_q w_q [mu/2*(tr(F^T F)-3-2 ln J) + lam/2*(ln J)^2]",
+  "units": "MPa=N/mm^2, mm; energy=Nmm, forces=N, slope=N/mm",
+  "paper": {
+    "file": "FigAppendix1_PolarisedMode.npz",
+    "fit_interval_ua_mm": [
+      0.0,
+      0.2
+    ],
+    "points": 4,
+    "linear_fit_points": [
+      0.0,
+      0.05,
+      0.099999,
+      0.174997
+    ],
+    "linear_fit_forces_N": [
+      0.0,
+      0.11778780000000001,
+      0.23590319999999998,
+      0.4136899
+    ],
+    "fit_slope_N_per_mm": 2.36419907518564,
+    "fit_intercept_N": -0.0002435856597580783
+  },
+  "meshes": [
+    {
+      "local_size_mm": 0.8,
+      "element": "T6",
+      "slope_N_per_mm": 1.8969721638131887,
+      "slope_over_paper": 0.8023741248034436,
+      "initial_reaction_N": -4.800067841575948e-11,
+      "initial_grad_max_N": 4.8318979798330885e-11,
+      "tangent_linear_system_error": 3.637978807091713e-12,
+      "tangent_displacement_max_mm_per_mm": 1.0134204014852124,
+      "seconds": 6.200505971908569
+    },
+    {
+      "local_size_mm": 0.5,
+      "element": "T6",
+      "slope_N_per_mm": 1.883415628428338,
+      "slope_over_paper": 0.7966400326421115,
+      "initial_reaction_N": 4.58170554044671e-11,
+      "initial_grad_max_N": 6.912866734855866e-11,
+      "tangent_linear_system_error": 4.092726157978177e-12,
+      "tangent_displacement_max_mm_per_mm": 1.013337263496366,
+      "seconds": 12.387898921966553
+    },
+    {
+      "local_size_mm": 0.3,
+      "element": "T6",
+      "slope_N_per_mm": 1.8785917770001106,
+      "slope_over_paper": 0.7945996581749788,
+      "initial_reaction_N": 2.7110119837706393e-10,
+      "initial_grad_max_N": 1.0041242599987915e-10,
+      "tangent_linear_system_error": 8.185452315956354e-12,
+      "tangent_displacement_max_mm_per_mm": 1.0132969282038842,
+      "seconds": 37.95418906211853
+    }
+  ],
+  "seconds": 58.079644203186035
+}

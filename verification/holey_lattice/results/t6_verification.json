@@ -1,0 +1,55 @@
+{
+  "plane_strain_modulus": 3.2,
+  "beam": [
+    {
+      "nx": 99,
+      "ny": 4,
+      "diagonal": "alternate",
+      "support": "cantilever",
+      "n_unknowns": 990,
+      "node_x": 50.0,
+      "w_fe": -0.00903664676605005,
+      "w_euler_bernoulli": -0.01171875,
+      "w_timoshenko": -0.01172475,
+      "ratio_fe_over_timoshenko": 0.7707325756242179,
+      "element": "T3"
+    },
+    {
+      "element": "T6",
+      "nx": 99,
+      "ny": 4,
+      "support": "cantilever",
+      "diagonal": "alternate",
+      "n_unknowns": 3564,
+      "w_fe": -0.011689350087916685,
+      "w_timoshenko": -0.01172475,
+      "ratio_fe_over_timoshenko": 0.9969807533565053,
+      "seconds": 0.5796294212341309
+    },
+    {
+      "element": "T6",
+      "nx": 198,
+      "ny": 8,
+      "support": "cantilever",
+      "diagonal": "alternate",
+      "n_unknowns": 13464,
+      "w_fe": -0.011701150069842823,
+      "w_timoshenko": -0.01172475,
+      "ratio_fe_over_timoshenko": 0.9979871698622846,
+      "seconds": 0.9891130924224854
+    }
+  ],
+  "lattice": {
+    "element": "T6",
+    "nodes": 1686,
+    "triangles": 730,
+    "free": 3193,
+    "initial_reaction_N": 415.8051913903399,
+    "reaction_fd_N": 415.8051917194427,
+    "reaction_fd_error_N": 3.2910276104303193e-07,
+    "top_translation_spread_mm": 0.0,
+    "initial_quadrature_J_min": 0.9999999999999769
+  },
+  "seconds": 3.524914264678955,
+  "passed": true
+}

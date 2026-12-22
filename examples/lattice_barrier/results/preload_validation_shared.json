@@ -1,0 +1,92 @@
+{
+  "tag": "shared",
+  "top_mode": "shared",
+  "path_tag": "sym_profile_seedm2",
+  "amplitude": -2.0,
+  "mesh": 2.5,
+  "reference_comparison": {
+    "compared_points": 55,
+    "force_rmse_N": 3.408521203522748,
+    "shear_rmse_mm": 0.0607881411192746
+  },
+  "states": [
+    {
+      "ua": 4.0,
+      "bracketing_path_indices": [
+        38,
+        39
+      ],
+      "bracketing_path_uas": [
+        3.9452688964904143,
+        4.044984572016382
+      ],
+      "interpolation_fraction": 0.548871611418133,
+      "energy": 22.50450955284787,
+      "axial_reaction": 10.111431694460578,
+      "shear": -4.966960283281761e-11,
+      "grad_max": 8.741840834547432e-09,
+      "newton_converged": false,
+      "eigenvalues": [
+        7.151255042936528e-05,
+        0.005569209732318396,
+        0.014046780098650756,
+        0.022160830805155653,
+        0.03335629692326541,
+        0.047016357165713195
+      ],
+      "stable": true,
+      "central_separation_start": 8.416363668612815,
+      "initial_embedding_reaction": -6.678304229068566e-10,
+      "embedding_reaction_fd": -2.3092638912203256e-09,
+      "mixed_derivative_max_abs_error": 3.7150797993490414e-09,
+      "constrained_residual": 8.741840834547432e-09,
+      "load_top": [
+        -1.983979512741386e-14,
+        6.760367581616986
+      ],
+      "load_bottom": [
+        -1.399231613623813e-14,
+        -5.578020633761971
+      ]
+    },
+    {
+      "ua": 5.0,
+      "bracketing_path_indices": [
+        48,
+        49
+      ],
+      "bracketing_path_uas": [
+        4.9665892937539695,
+        5.070775626639365
+      ],
+      "interpolation_fraction": 0.32068223653463485,
+      "energy": 32.476838237964074,
+      "axial_reaction": 9.825732501072162,
+      "shear": -5.482310633151009e-13,
+      "grad_max": 8.297917908350882e-12,
+      "newton_converged": true,
+      "eigenvalues": [
+        6.77294178464912e-05,
+        0.00917644096006674,
+        0.021042779033744772,
+        0.0216832557015137,
+        0.03827046780524783,
+        0.0447450524935786
+      ],
+      "stable": true,
+      "central_separation_start": 6.5364911012004,
+      "initial_embedding_reaction": 9.531654979189064e-15,
+      "embedding_reaction_fd": -1.4210854715202002e-09,
+      "mixed_derivative_max_abs_error": 3.433186179790937e-09,
+      "constrained_residual": 8.297917908350882e-12,
+      "load_top": [
+        -1.983979512741386e-14,
+        6.760367581616986
+      ],
+      "load_bottom": [
+        -1.399231613623813e-14,
+        -5.578020633761971
+      ]
+    }
+  ]
+}

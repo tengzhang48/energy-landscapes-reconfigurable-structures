@@ -1,0 +1,24 @@
+{
+  "baseline": {
+    "period_steps": 960,
+    "peak_Re_mean_chord": 5.6991242627965555,
+    "peak_Mach": 0.1926082494012128,
+    "max_force_first_10_steps_lattice": 0.0,
+    "peak_force_lattice": 0.12774087488651276,
+    "end_force_lattice": 0.0004619181854650378,
+    "down_to_lowest_pose_lattice_impulse": 4.902677263595244,
+    "recovery_lattice_impulse": -4.910976205426778,
+    "cycle_lattice_impulse": -0.008298941831533568
+  },
+  "candidate": {
+    "period_steps": 960,
+    "peak_Re_mean_chord": 7.056851997205446,
+    "peak_Mach": 0.23849416976885343,
+    "max_force_first_10_steps_lattice": 0.0,
+    "peak_force_lattice": 0.16563595831394196,
+    "end_force_lattice": 0.0003121770278085023,
+    "down_to_lowest_pose_lattice_impulse": 5.420933456663988,
+    "recovery_lattice_impulse": -5.1217611482861685,
+    "cycle_lattice_impulse": 0.2991723083778197
+  }
+}

@@ -1,0 +1,2 @@
+# p_max/p_c of the imperfect shell at N=400 (written by the buckling_pressure run)
+p_max=0.41684

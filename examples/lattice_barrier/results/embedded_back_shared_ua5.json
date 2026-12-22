@@ -1,0 +1,36 @@
+{
+  "kind": "actuated",
+  "output": "embedded_back_shared_ua5.npz",
+  "controls": [
+    1.1065894071328113,
+    1.0982079777650333,
+    1.0856122526043603,
+    1.066666532636362,
+    1.0413107069331276
+  ],
+  "message": "stop condition met",
+  "continuation_converged": true,
+  "points": 5,
+  "n_residual": 15,
+  "n_jacobian": 15,
+  "newton_iterations": [
+    2,
+    2,
+    3,
+    3
+  ],
+  "max_grad": 1.652322723089128e-11,
+  "energy_range": [
+    32.68862432895464,
+    32.71706937155963
+  ],
+  "reaction_range": [
+    0.4240369196787994,
+    0.44731922710323263
+  ],
+  "shear_range": [
+    3.011856626434588,
+    3.103530041214098
+  ],
+  "seconds": 10.267603397369385
+}

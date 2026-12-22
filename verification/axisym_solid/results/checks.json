@@ -1,0 +1,294 @@
+{
+ "sphere": [
+  {
+   "Jm": null,
+   "nt": 2,
+   "ns": 8,
+   "kappa_ratio": 10000.0,
+   "element": "AxisymSolid",
+   "points": 30,
+   "la_end": 1.9080934948774042,
+   "max_err_over_pmax": 0.006030243065495466,
+   "p_max_fe_sampled": 0.22557650073843943,
+   "la_at_p_max_sampled": 1.4530868550971514,
+   "seconds": 1.4130408763885498,
+   "n_free": 48
+  },
+  {
+   "Jm": null,
+   "nt": 4,
+   "ns": 16,
+   "kappa_ratio": 10000.0,
+   "element": "AxisymSolid",
+   "points": 22,
+   "la_end": 1.9582971453139473,
+   "max_err_over_pmax": 0.001461621016370106,
+   "p_max_fe_sampled": 0.22524235725275948,
+   "la_at_p_max_sampled": 1.4666248745526875,
+   "seconds": 1.5519022941589355,
+   "n_free": 160
+  },
+  {
+   "Jm": null,
+   "nt": 8,
+   "ns": 32,
+   "kappa_ratio": 10000.0,
+   "element": "AxisymSolid",
+   "points": 21,
+   "la_end": 1.9101279622461103,
+   "max_err_over_pmax": 0.0003221152850617673,
+   "p_max_fe_sampled": 0.22514716818134844,
+   "la_at_p_max_sampled": 1.4717739153567813,
+   "seconds": 1.7347490787506104,
+   "n_free": 576
+  },
+  {
+   "Jm": null,
+   "nt": 8,
+   "ns": 32,
+   "kappa_ratio": 1000.0,
+   "element": "AxisymSolid",
+   "points": 25,
+   "la_end": 1.918155575982735,
+   "max_err_over_pmax": 0.0013036425730876449,
+   "p_max_fe_sampled": 0.22487726656366688,
+   "la_at_p_max_sampled": 1.48538696018089,
+   "seconds": 1.7116527557373047,
+   "n_free": 576
+  },
+  {
+   "Jm": null,
+   "nt": 8,
+   "ns": 32,
+   "kappa_ratio": 100000.0,
+   "element": "AxisymSolid",
+   "points": 42,
+   "la_end": 1.9141646012040057,
+   "max_err_over_pmax": 0.0003738919652185267,
+   "p_max_fe_sampled": 0.22512940155838962,
+   "la_at_p_max_sampled": 1.4814800185633819,
+   "seconds": 2.2547264099121094,
+   "n_free": 576
+  },
+  {
+   "Jm": 24.0,
+   "nt": 2,
+   "ns": 8,
+   "kappa_ratio": 10000.0,
+   "element": "AxisymSolid",
+   "points": 24,
+   "la_end": 1.900452298800922,
+   "max_err_over_pmax": 0.005780481505285465,
+   "p_max_fe_sampled": 0.2385869967378056,
+   "la_at_p_max_sampled": 1.5548494421053094,
+   "seconds": 1.2670400142669678,
+   "n_free": 48
+  },
+  {
+   "Jm": 24.0,
+   "nt": 4,
+   "ns": 16,
+   "kappa_ratio": 10000.0,
+   "element": "AxisymSolid",
+   "points": 21,
+   "la_end": 1.9247859027075305,
+   "max_err_over_pmax": 0.0013992168965596935,
+   "p_max_fe_sampled": 0.23826483378910887,
+   "la_at_p_max_sampled": 1.599059722166946,
+   "seconds": 1.4643616676330566,
+   "n_free": 160
+  },
+  {
+   "Jm": 24.0,
+   "nt": 8,
+   "ns": 32,
+   "kappa_ratio": 10000.0,
+   "element": "AxisymSolid",
+   "points": 21,
+   "la_end": 1.9366345838378802,
+   "max_err_over_pmax": 0.00030589141550222066,
+   "p_max_fe_sampled": 0.2381548319647794,
+   "la_at_p_max_sampled": 1.605919657539164,
+   "seconds": 1.7512664794921875,
+   "n_free": 576
+  },
+  {
+   "Jm": 24.0,
+   "nt": 8,
+   "ns": 32,
+   "kappa_ratio": 1000.0,
+   "element": "AxisymSolid",
+   "points": 18,
+   "la_end": 1.951924398121782,
+   "max_err_over_pmax": 0.002148938548956432,
+   "p_max_fe_sampled": 0.23796059781278806,
+   "la_at_p_max_sampled": 1.5841827891300637,
+   "seconds": 1.6914386749267578,
+   "n_free": 576
+  },
+  {
+   "Jm": 24.0,
+   "nt": 8,
+   "ns": 32,
+   "kappa_ratio": 100000.0,
+   "element": "AxisymSolid",
+   "points": 30,
+   "la_end": 1.930723470530762,
+   "max_err_over_pmax": 0.00035815427261745505,
+   "p_max_fe_sampled": 0.23826760301154182,
+   "la_at_p_max_sampled": 1.5727952459935435,
+   "seconds": 2.0226352214813232,
+   "n_free": 576
+  }
+ ],
+ "locking_sphere": [
+  {
+   "Jm": null,
+   "nt": 4,
+   "ns": 16,
+   "kappa_ratio": 100.0,
+   "element": "AxisymSolid",
+   "points": 12,
+   "la_end": 1.3157661810437993,
+   "max_err_over_pmax": 0.007653194547171559,
+   "p_max_fe_sampled": 0.21347806033726155,
+   "la_at_p_max_sampled": 1.3157661810437993,
+   "seconds": 1.1253840923309326,
+   "n_free": 160
+  },
+  {
+   "Jm": null,
+   "nt": 4,
+   "ns": 16,
+   "kappa_ratio": 100.0,
+   "element": "PointwiseVolume",
+   "points": 12,
+   "la_end": 1.329905710293089,
+   "max_err_over_pmax": 0.02066034517775205,
+   "p_max_fe_sampled": 0.2199894760134287,
+   "la_at_p_max_sampled": 1.329905710293089,
+   "seconds": 1.2245957851409912,
+   "n_free": 160
+  },
+  {
+   "Jm": null,
+   "nt": 4,
+   "ns": 16,
+   "kappa_ratio": 1000.0,
+   "element": "AxisymSolid",
+   "points": 12,
+   "la_end": 1.3453906673088945,
+   "max_err_over_pmax": 0.0010208769437839757,
+   "p_max_fe_sampled": 0.2190685136877829,
+   "la_at_p_max_sampled": 1.3453906673088945,
+   "seconds": 1.1670985221862793,
+   "n_free": 160
+  },
+  {
+   "Jm": null,
+   "nt": 4,
+   "ns": 16,
+   "kappa_ratio": 1000.0,
+   "element": "PointwiseVolume",
+   "points": 15,
+   "la_end": 1.3045173252403706,
+   "max_err_over_pmax": 0.2631560739369092,
+   "p_max_fe_sampled": 0.26193920279594046,
+   "la_at_p_max_sampled": 1.3045173252403706,
+   "seconds": 1.137467384338379,
+   "n_free": 160
+  },
+  {
+   "Jm": null,
+   "nt": 4,
+   "ns": 16,
+   "kappa_ratio": 10000.0,
+   "element": "AxisymSolid",
+   "points": 12,
+   "la_end": 1.3379572414949137,
+   "max_err_over_pmax": 0.0015082304023969612,
+   "p_max_fe_sampled": 0.2183837183885106,
+   "la_at_p_max_sampled": 1.3379572414949137,
+   "seconds": 1.1551995277404785,
+   "n_free": 160
+  },
+  {
+   "Jm": null,
+   "nt": 4,
+   "ns": 16,
+   "kappa_ratio": 10000.0,
+   "element": "PointwiseVolume",
+   "points": 49,
+   "la_end": 1.3004186438380803,
+   "max_err_over_pmax": 2.6387388319541367,
+   "p_max_fe_sampled": 0.7427753001366755,
+   "la_at_p_max_sampled": 1.2097506467180608,
+   "seconds": 1.532593011856079,
+   "n_free": 160
+  },
+  {
+   "Jm": null,
+   "nt": 4,
+   "ns": 16,
+   "kappa_ratio": 100000.0,
+   "element": "AxisymSolid",
+   "points": 15,
+   "la_end": 1.3108378091545831,
+   "max_err_over_pmax": 0.0015903716061711163,
+   "p_max_fe_sampled": 0.214593093632199,
+   "la_at_p_max_sampled": 1.3108378091545831,
+   "seconds": 1.3602032661437988,
+   "n_free": 160
+  },
+  {
+   "Jm": null,
+   "nt": 4,
+   "ns": 16,
+   "kappa_ratio": 100000.0,
+   "element": "PointwiseVolume",
+   "points": 1212,
+   "la_end": 1.3016136698729925,
+   "max_err_over_pmax": 26.358038181262426,
+   "p_max_fe_sampled": 5.784250541405803,
+   "la_at_p_max_sampled": 1.1829638812312997,
+   "seconds": 19.007951736450195,
+   "n_free": 160
+  }
+ ],
+ "locking_cap": [
+  {
+   "kappa_ratio": 100.0,
+   "dpdV_mean_dilatation": 0.13764941879938222,
+   "dpdV_pointwise": 0.14718968634123392
+  },
+  {
+   "kappa_ratio": 1000.0,
+   "dpdV_mean_dilatation": 0.13943118376245361,
+   "dpdV_pointwise": 0.18206677678937064
+  },
+  {
+   "kappa_ratio": 10000.0,
+   "dpdV_mean_dilatation": 0.1396120200628003,
+   "dpdV_pointwise": 0.35890689811433957
+  },
+  {
+   "kappa_ratio": 100000.0,
+   "dpdV_mean_dilatation": 0.13963013062704216,
+   "dpdV_pointwise": 1.5988506783929368
+  }
+ ],
+ "derivatives": {
+  "cap eta 8.5 roller ring": {
+   "grad_rel_err": 2.8807686580378335e-08,
+   "vol_grad_rel_err": 5.821415414089328e-11,
+   "hess_max_abs_diff": 2.9103830456733704e-11,
+   "hess_max_abs": 100783.25123092995
+  },
+  "cap eta 8.5 clamped no ring": {
+   "grad_rel_err": 6.47564016939929e-07,
+   "vol_grad_rel_err": 2.2862857948510131e-10,
+   "hess_max_abs_diff": 2.1827872842550278e-11,
+   "hess_max_abs": 96132.34953641292
+  }
+ }
+}

@@ -1,0 +1,380 @@
+{
+ "study": "Huang et al. (2024b)",
+ "key": "ribbon",
+ "in_table1": true,
+ "case_folder": "turned_ribbon_lead_2026-11-27",
+ "manuscript_section": "6",
+ "start": {
+  "equations": {
+   "code": "stated",
+   "note": "The paper states its anisotropic rod (stiffnesses, Eq. 5), the clamped boundary conditions (Eq. 7) and their discrete form, the damping force and the implicit Euler scheme of its discrete elastic rods. Its two labellings of the material frame (p. 4 and Eq. 12 against p. 3 and Eq. 7) left the pairing of the bending stiffnesses to be decided; the builder took the frame of Eq. 7, and the reviewer found Eq. 12 right in the frame of p. 5.",
+   "evidence": [
+    "evidence/PAPER.md:57 — Stiffnesses (Eq. 5, p. 4): \"EA = EWh, EI1 = (1/12) E W³ h, EI2 = (1/12) E W h³",
+    "evidence/PAPER.md:64 — Boundary conditions (Eq. 7, p. 5): left end r(0,t) = [0,0,0]",
+    "evidence/PAPER.md:162 — curvature toward m1. Builder (REC L33-37): \"Eq. (12) as printed ... inconsistent with Eqs. (3)-(5) and (7)\";"
+   ]
+  },
+  "parameters": {
+   "code": "partly",
+   "note": "Stated: L, W, h, E, density, EI1/EI2 = 400, GJ/EI2 = 1.4562, N = 200, the time step, the cases of each figure. Not given: values of the lumped masses and angular masses, the clamp position within the end edge, external loads, and the criterion by which an overdamped run has arrived on the lower branch.",
+   "evidence": [
+    "evidence/PAPER.md:54 — Ribbon (p. 9): \"length L = 1.0 m, width W = 0.2 m ... thickness h = 0.01 m,",
+    "evidence/PAPER.md:72 — Masses (p. 6): \"a lumped mass (and angular mass) at each node (and edge)\"; no values.",
+    "evidence/PAPER.md:194 — Clamp position within the end edge: x0 = r(0) (not given by the paper;"
+   ]
+  },
+  "authors_code_or_data": {
+   "code": "none",
+   "note": "The paper makes data available on request and its code is not public; nothing was requested. All comparison values were read from the vector paths of the published figures, and only Eq. 37 is a printed number.",
+   "evidence": [
+    "lead_content.py:192 — No code or data of the authors was used, and no figure of the paper is reproduced;",
+    "evidence/PAPER.md:153 — p. 19: \"Data availability: Data will be made available on request.\""
+   ]
+  },
+  "inputs_we_chose": {
+   "code": "some",
+   "list": [
+    "the angular mass of each edge, the polar moment of the rectangle (not given; the thin-direction value was also run)",
+    "the clamp position within the end edge, x0 = r(0)",
+    "the criterion of arrival of an overdamped run, within 1e-3 L of the static lower branch (the paper states none)",
+    "the pairing of the bending stiffnesses with the frame of Eq. 7 (in-plane bending gets EI1), given the paper's two labellings",
+    "no external load and no gravity (the external load of the paper's equations is unspecified)"
+   ],
+   "evidence": [
+    "evidence/PAPER.md:197 — Edge angular mass ρWh(W² + h²)/12 per length (polar moment of the rectangle), not given;",
+    "evidence/PAPER.md:202 — The arrival criterion of the overdamped circles (paper states none): within 1e-3 L of the static lower branch.",
+    "evidence/PAPER.md:193 — In-plane bending gets EI1 (the physical pairing; frame of Eq. 7), tested with circular arcs."
+   ]
+  }
+ },
+ "task": {
+  "question_set_by": {
+   "code": "lead agent",
+   "question": "Reproduce the ribbon's equilibrium branches and folds, and compute what the paper's energy argument refers to: the transition states between the shapes, the barrier as it vanishes at each fold, and the energy released by a snap beside the barrier that follows.",
+   "evidence": [
+    "lead_content.py:48 — The choice of this paper, its place in that group and the questions of the example were the lead’s.",
+    "lead_content.py:28 — We set out to reproduce the branches and the folds, and to compute what the",
+    "lead_content.py:29 — second explanation refers to: the transition states between the shapes, the barrier as it falls to zero at each"
+   ]
+  }
+ },
+ "agent_work": {
+  "continuation": {
+   "code": "yes",
+   "note": "Trust-region Newton and pseudo-arclength continuation of the discrete rod in the clamp rotation, through both folds and over the fold maps; continuation of known transition states.",
+   "evidence": [
+    "lead_content.py:59 — In our discrete rod model, continued through its fold, each stable branch returns as a branch with one unstable direction.",
+    "evidence/PAPER.md:189 — statics by trust-region Newton and pseudo-arclength continuation instead of AUTO and"
+   ]
+  },
+  "saddle_search": {
+   "code": "yes",
+   "note": "Transition states by continuing each minimum through its fold (the builder); constrained minimization by the reviewer; string method from a straight path finished by a climb and Newton steps (misses at 40 iterations, finds at 200); softest-mode climbs (none reached the transition state); continuation of a known transition state.",
+   "evidence": [
+    "evidence/DECISIONS.md:54 — \"Every transition state came from continuing a minimum through its fold.",
+    "lead_content.py:109 — the string method misses the transition state with 40 iterations and finds it with 200.",
+    "evidence/NUMBERS.md:130 — softest-mode climb, configuration 1 (80 units of travel; s2 is 103.4 away) | 0/5 at α 0.3; 0/2 at α 0.03"
+   ]
+  },
+  "dynamics": {
+   "code": "yes",
+   "note": "Implicit Euler (the paper's) and implicit midpoint runs: overdamped and underdamped delays, seven releases at a fixed angle just past a fold in place of the slow turning runs, and eight fast runs at 1.00 rad/s from rest; the full slow-rotation histories were not run.",
+   "evidence": [
+    "evidence/TIMELINE.md:154 — REC L197-205: implicit Euler (the paper's) and implicit midpoint; 1 s snap test",
+    "lead_content.py:65 — For the dynamics the builder made one economy. It replaced the slow turning runs by releases at a fixed angle",
+    "evidence/NUMBERS.md:98 — Fast runs at 1.00 rad/s from α = 0 at rest: 8/8 as the paper (REC L322)."
+   ]
+  },
+  "release_check": {
+   "code": "yes",
+   "note": "Descents from both transition states at zero rotation reach the two minima each joins (s1: U+S+ and U+S-; s2: U+S- and U-S-), in the builder's record and in the reviewer's own small-step descents both ways.",
+   "evidence": [
+    "records/REVIEW_D_RIBBON.md:32 — plain Newton; dense eigh; small-step descents both ways ... descends to U+S+ and U+S-; barrier 0.394989 J",
+    "records/REVIEW_D_RIBBON.md:33 — descends to U+S- and U-S-; barrier 5.381309 J"
+   ]
+  },
+  "failed_attempt": {
+   "code": "yes",
+   "note": "The existing L-BFGS minimizer did not converge on the new rod; the string method from a straight path at 40 iterations and the softest-mode climbs did not reach the transition state; the first overdamped delays were set by the runs' stop time and were withdrawn.",
+   "evidence": [
+    "evidence/DECISIONS.md:46 — \"L-BFGS (existing) on the clamped ribbon (N=200, 785 unknowns): 20000 iterations, 4.1 s, gmax 5.2e-6,",
+    "evidence/NUMBERS.md:126 — string, 12 images, 40 iterations, then climb and Newton, straight-line start | 0/1 | 65,378",
+    "evidence/NUMBERS.md:111 — before the review (artifact) ... power 0.734; \"within 12.9 %\""
+   ]
+  }
+ },
+ "verification": {
+  "example_review": {
+   "code": "yes",
+   "note": "A Claude Opus 5.5 subagent of the lead (default effort) reviewed the example on 11 Nov 17:10-18:09, told not to take the builder's report, text or tests as evidence; it found five statements that did not hold. No GPT or Gemini review of the example itself is on record.",
+   "own_code": "yes",
+   "evidence": [
+    "lead_content.py:89 — rod against closed forms of its own, found the shapes with its own minimizer, located both transition states by",
+    "evidence/TIMELINE.md:18 — reviewer's transcript ... `claude-opus-5-5`, default effort, 581 lines, 17:10:46 to 18:09:06",
+    "lead_content.py:160 — review of the example itself by GPT or Gemini is on record."
+   ]
+  },
+  "rerun": {
+   "code": "yes",
+   "note": "The reviewer reran run.py from a copy (29/29, line for line as the record); after the corrections the lead reran the main script from a copy (31 PASS, 1 FAIL); the setup agent (15 Nov) and agent Q (22 Nov) recomputed states with the example's code and matched the stored results.",
+   "evidence": [
+    "lead_content.py:112 — The lead reran the main script of the corrected example from a copy: 31 checks passed and one failed, the random starts.",
+    "records/REVIEW_D_RIBBON.md:30 — `run.py` from a copy (`example_copy/`, log `run_default.log`) | confirmed | 29/29 PASS in about 4 min."
+   ]
+  },
+  "source_check": {
+   "code": "yes",
+   "note": "The reviewer read the paper's figures itself (the vector paths of Figs. 5B and 5D, Fig. A.15, Fig. 11 at 220 dpi) and checked the setup table against the paper (p. 9, Eq. 7); the primary check re-read the whole text and rendered pp. 10, 14 and 16.",
+   "evidence": [
+    "records/REVIEW_D_RIBBON.md:41 — my own reading of the Fig. 5B/5D vector paths; ... | readings confirmed; **clamp explanation not supported**",
+    "records/REVIEW_D_RIBBON.md:40 — Fig. 11 at 220 dpi, slowest column | confirmed",
+    "evidence/PRIMARY_CHECK_2026-11-27.md:3 — I read the whole PDF text (md5 08b2481e…), rendered pp. 10, 14, 16,"
+   ]
+  },
+  "independent_calculation": {
+   "code": "yes",
+   "note": "With its own scripts (own closed forms and energy check, own minimizer, constrained minimization, own continuation) on the example's rod energy, the reviewer recomputed both transition states and barriers at zero rotation (0.394989 and 5.381309 J), the 3/2 law at both folds (exponents 1.5023 and 1.4953), the release of 2.8374 J against the barrier of 1.7008 J, and the extrapolated fold angles.",
+   "evidence": [
+    "records/REVIEW_D_RIBBON.md:27 — 5 random smooth rods: model energy against my own energy from (x, m1) with my own parallel transport, no reference frame",
+    "records/REVIEW_D_RIBBON.md:35 — my continuation of U+S+ and s1 to alpha_c - eps, eps = 3e-2 to 3e-4; ... | confirmed | beta 1.5023",
+    "records/REVIEW_D_RIBBON.md:39 — release 2.8374 J, barrier 1.7008 J (builder 2.8374, 1.7008)"
+   ]
+  },
+  "convergence_or_sensitivity": {
+   "code": "yes",
+   "note": "Refinement of the rod (N = 100, 200, 400; first order) with Richardson extrapolation to within 0.12 % of the paper's continuation values; sensitivity of the delays to the time step (0.04 %), the angular mass (0.5 % at most) and the arrival tolerance (5e-4, 1e-3, 2e-3 L).",
+   "evidence": [
+    "evidence/NUMBERS.md:44 — Convergence in N (REC L336-338; README L97-101): N = 100/200/400: α_c1 0.071609/0.068652/0.067306;",
+    "evidence/NUMBERS.md:116 — Sensitivity: thin-direction angular mass −0.14 % (z = 0), −0.36 to −0.45 % (arrival); h ="
+   ]
+  },
+  "scripted_comparisons": {
+   "code": "yes",
+   "note": "run.py and the studies check against expected.toml, each entry with value, tolerance, source figure and basis (most tolerances 'chosen here; no reason recorded'): run.py 31 PASS and 1 FAIL (a stable shape not reached by random starts), studies 60 PASS and 3 FAIL (two fold angles, the arrival exponent).",
+   "evidence": [
+    "examples/ribbon_end_rotation/README.md:341 — | `expected.toml` | the values `run.py` checks, with tolerances and sources |",
+    "evidence/NUMBERS.md:144 — 11 Nov 19:06-19:16 | 31 PASS, 1 FAIL (U−S+ not reached at α = 0.1) | 60 PASS, 3 FAIL (two folds; arrival power)",
+    "examples/ribbon_end_rotation/expected.toml:23 — from = \"Fig. 5B and Fig. 5D, discrete-simulation symbol at dL/L = 0.40, dW/L = 0.37 (read); AUTO line 0.0660\""
+   ]
+  },
+  "text_reviews": {
+   "code": "A, P, C, S, N",
+   "note": "GPT 6.2 Astra, the primary check by Claude Opus 5.5, Gemini 4 Carbon, GPT 6.1 Sol and Gemini 4 Neon (library index)."
+  }
+ },
+ "decisions": [
+  {
+   "when": "11 Nov 14:02",
+   "decision": "Reproduce representative papers from the point of view of the energy landscape",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "14:26",
+   "decision": "Papers without a landscape calculation; the ribbon moves to that group",
+   "whose_raw": "The researcher (the request); the lead (the group)",
+   "actors": [
+    "researcher",
+    "lead agent"
+   ]
+  },
+  {
+   "when": "14:30",
+   "decision": "What the builder must deliver",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "about 14:45",
+   "decision": "A new discrete rod model for the ribbon",
+   "whose_raw": "The builder, as the task instructed",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "about 14:50",
+   "decision": "Newton steps with the exact Hessian in place of the existing minimizer",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "15:09 to 15:35",
+   "decision": "Transition states by continuation through the folds, not by path searches",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "15:34",
+   "decision": "Shapes named by the definition in the paper’s text, not by its figure labels",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "15:52",
+   "decision": "Releases at a fixed angle stand in for the slow turning runs",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "16:36",
+   "decision": "The old runs are restarted on one thread each",
+   "whose_raw": "The researcher, as read by the lead",
+   "actors": [
+    "researcher",
+    "lead agent"
+   ]
+  },
+  {
+   "when": "17:10",
+   "decision": "An independent reviewer, and what it must check",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "18:29",
+   "decision": "The review is applied; disagreement is allowed",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "18:30 to 19:07",
+   "decision": "The delay is measured on events; the zero crossing is the like-for-like one",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "12 Nov 01:17",
+   "decision": "Every tolerance is stated",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "13 Nov 17:34",
+   "decision": "The example is committed",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "13 Nov 22:50",
+   "decision": "About 10 % only where inputs were guessed",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "13 and 15 Nov",
+   "decision": "Setup and snapshot figures",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "20 to 21 Nov",
+   "decision": "Which figure of the paper stands for the study in the review",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "22 to 24 Nov",
+   "decision": "Two candidates are drawn for the third study of a section, and the choice is left to the co-authors",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  }
+ ],
+ "consequential_interventions": [
+  {
+   "who": "reviewer",
+   "changed": "comparison",
+   "what": "The reviewer found that the overdamped delays (exponent 0.734, within 12.9 % of the paper's Fig. 8C) had been set by the runs' stop time; the builder re-measured them on events, giving 0.610 against 0.613 at the zero crossing and 0.717 at arrival, which fails 2/3 plus or minus 0.05.",
+   "evidence": [
+    "lead_content.py:95 — the last sample of the run, taken 11 s after z(1/2) = 0, so the exponent 0.734 ... are artifacts.",
+    "lead_content.py:106 — Measured where the midpoint crosses zero ... the exponents are 0.610 and 0.611."
+   ]
+  },
+  {
+   "who": "reviewer",
+   "changed": "interpretation",
+   "what": "The reviewer showed that a third stable shape exists up to a turning angle of 0.113, which the example's text had denied; all four branches were then traced (four, three, two and one stable shapes as the end turns), and the random-start check now fails openly.",
+   "evidence": [
+    "lead_content.py:96 — The second was a sentence of the example, that only two stable shapes exist between the two folds. A third is",
+    "lead_content.py:107 — the ribbon has four, three, two and then one stable shape as the end turns."
+   ]
+  },
+  {
+   "who": "researcher",
+   "changed": "acceptance",
+   "what": "The researcher restricted the 10 % allowance to comparisons in which an input had to be guessed, so the two missed fold angles stayed failing, while the arrival exponent, which depends on estimated masses and on the definition of arrival, was listed as within about 10 %.",
+   "evidence": [
+    "lead_content.py:119 — [message of the researcher, wording not published]",
+    "lead_content.py:121 — two missed fold angles nothing had been guessed, so they stayed failing. The exponent at arrival, which depends on"
+   ]
+  }
+ ],
+ "outcome": {
+  "agreement_selected": {
+   "code": "partly",
+   "what": "Both main fold angles within 0.5 % of the paper's discrete-rod values (+0.37 % and -0.43 %, tolerance 2 %), the extrapolated folds within 0.12 % of its continuation, 26 of 28 fold angles within tolerance, all 15 tested snap outcomes, and the delay exponent at the zero crossing (0.610 against 0.613). Two first-fold angles miss (5.5 % and 2.1 % against tolerances of 2.4 % and 2 %), and the arrival exponent misses 2/3 plus or minus 0.05 by 0.0003.",
+   "evidence": [
+    "evidence/NUMBERS.md:35 — α_c1 | 0.0684 (Fig. 5B/5D discrete symbol; AUTO 0.0660) | 0.068652 | +0.37 % | 2 % | yes",
+    "evidence/NUMBERS.md:53 — The two misses: α_c1 at ΔW/L = 0.36: 0.04356 against 0.0413 (5.5 %, tolerance 2.4 %); at 0.38: 0.09739 against 0.0954",
+    "evidence/OPEN.md:85 — \"All 15 tested snap outcomes agree with the published simulations, including seven fixed-angle releases just beyond a fold and eight runs with rapid clamp rotation.\""
+   ]
+  },
+  "unresolved_difference": {
+   "code": "yes",
+   "what": "Two first-fold angles of the parameter sweep (at dW/L = 0.36 and 0.38) miss the paper's discrete values by 5.5 % and 2.1 %, cause not established; the overdamped arrival exponent 0.717 misses 2/3 plus or minus 0.05 by 0.0003, with the paper's arrival criterion unknown.",
+   "evidence": [
+    "lead_content.py:153 — Two of the fold angles miss the paper’s discrete values by 2.1 % and 5.5 % ... and the cause is not established.",
+    "lead_content.py:154 — paper's criterion for the arrival of the overdamped ribbon is unknown to us, and with ours the exponent fails its check"
+   ]
+  },
+  "added_quantity": {
+   "code": "yes",
+   "what": "Index and energy of the transition states on the unstable branches that the paper draws: barriers of 0.395 J and 5.381 J at zero rotation, each vanishing with exponent 3/2 at its fold; the energy released by the snaps (0.95 J and 7.29 J) and by the first snap beside the next barrier (4.77 J against 0.20 J at a compression of 0.35; 2.84 J against 1.70 J at 0.40).",
+   "evidence": [
+    "lead_content.py:189 — Our transition states lie on the unstable branches that the paper already draws. What we add is their index and",
+    "lead_content.py:190 — energy, the barrier with its 3/2 law at two folds, and the comparison of released energy with the next barrier.",
+    "lead_content.py:60 — Without any turning, the one between the two upper shapes lies 0.39 J above them, and the one"
+   ]
+  },
+  "central_result_rebuilt": {
+   "code": "partly",
+   "what": "The paper's central results are the two snap-through paths among the ribbon's stable shapes, the scaling of the delay, and phase diagrams of mode skipping and selection over rate and damping. The static branches and folds were rebuilt, the delay laws in part (zero-crossing exponent 0.610 against 0.613, underdamped 0.783 against 4/5), and 15 snap outcomes agree; the phase diagrams and the full slow-rotation histories were not recomputed.",
+   "evidence": [
+    "evidence/PAPER.md:35 — \"Through a parametric study using numerical simulations, we construct general phase diagrams for both",
+    "lead_content.py:187 — The paper's equilibrium branches are reproduced.",
+    "evidence/OPEN.md:55 — Not run: the full slow-rotation histories of Figs. 10-11 (\"25 to 45 s of simulated time each\", README L325-326);"
+   ]
+  }
+ },
+ "coder_notes": "Times without a date in the decisions are of 11 November, as on the page; its last two rows point to the closing section (scene 6). Choices between two codes: (1) question_set_by 'lead agent': the researcher's goal (landscape, papers without a landscape calculation) was general and for several papers; the page states that the choice of this paper and the questions of the example were the lead's. (2) equations 'stated' despite the two labellings of the frame, which the builder resolved and the reviewer explained as a convention. (3) independent_calculation 'yes' rather than 'partly': the reviewer's own search code recomputed the main added quantities on the example's rod energy, after checking that energy against its own; the comparison at a compression of 0.35 (4.77 against 0.20 J) was not recomputed by the reviewer. (4) agreement_selected 'partly' rather than 'yes': the main fold angles and all snap outcomes agree, but two fold angles and the arrival exponent fail their checks. (5) central_result_rebuilt 'partly': the phase diagrams of Figs. 11 and 14 and the slow runs were not rebuilt. (6) release_check 'yes' rests on the builder's statement that each transition state joins its two minima and on the reviewer's descents both ways at zero rotation. Decisions: row 'about 14:45' lists only the builder because the lead is referred to only as 'the task'; row 16:36 lists both the researcher and the lead (his short reply, read by the lead). inputs_we_chose leaves out departures from stated inputs (time step 0.02 s for the overdamped runs, fixed-angle releases in place of the slow runs) and the gauge of the reference frame, which does not change the discrete twist. Interventions not selected: the withdrawal of the untested clamp explanation (the misses stay failing with cause open), the builder's new rod with two bending stiffnesses (instructed conditionally by the lead's task). The page notes that the manuscript's 'compute no transition states' and its 'Fig. 4B' source were corrected in the draft of 30 November. All mistakes described are our agents'; nothing here judges the paper."
+}

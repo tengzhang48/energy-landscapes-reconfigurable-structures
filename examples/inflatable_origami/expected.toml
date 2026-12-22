@@ -1,0 +1,209 @@
+# Values this example compares with, from Melancon, Gorissen, Garcia-Mora, Hoberman, Bertoldi (2021).
+#
+# Printed numbers are compared within the effect of the rounding of their inputs where those inputs are printed
+# rounded (the design angles), plus the rounding of the number itself. Values read from figures carry
+# "(read, pixel)": positions measured on the page rendered at 300 dpi, axes calibrated on the frame lines and
+# tick marks; the tolerance is 3 pixels (about the width of a plotted line) unless stated.
+#
+# basis: the reason for the tolerance. like_for_like = false: run.py reports the comparison as a difference,
+# without PASS or FAIL; differs says what is not the same.
+#
+# Lengths in ||AB(1)||, volumes in ||AB(1)||^3, angles in degrees.
+
+[source]
+paper = "D. Melancon, B. Gorissen, C. J. Garcia-Mora, C. Hoberman, K. Bertoldi, Multistable inflatable origami structures at the metre scale, Nature 592, 545-550 (2021)"
+doi = "10.1038/s41586-021-03407-4"
+
+# --- Fig. 1d: the triangles (30, 50) and (30, 33) --------------------------------------------------------
+
+[expected.fig1d_wc1]
+value = 0.7564
+tol = 0.007
+meaning = "w_A^c of triangle (alpha, beta) = (30, 50): dotted line w_A^c(1)"
+from = "Fig. 1d (read, pixel): line centre at x = 575.5 px; w = 0 at 255.3 px, 423.3 px per unit (ticks 0.2, 0.4, 0.6). A second calibration on the same page, with the ticks found at 339.0, 423.5 and 508.5 px (423.75 px per unit, zero at 254.25 px), reads 0.7581"
+basis = "reading of the figure: 3 px"
+
+[expected.fig1d_wVmax1]
+value = 0.5450
+tol = 0.007
+meaning = "w_A at the largest volume of triangle (30, 50): dotted line w_A^Vmax(1)"
+from = "Fig. 1d (read, pixel): line centre at x = 486 px (second calibration: 0.5469)"
+basis = "reading of the figure: 3 px"
+
+[expected.fig1d_Vmax1]
+value = 2.494e-2
+tol = 0.026e-2
+meaning = "largest volume V_ABC/||AB||^3 of triangle (30, 50): black dot on the dashed curve"
+from = "Fig. 1d (read, pixel): dot centre at y = 1647.2 px; right axis 117.6 px per 1e-2, zero at 1940.5 px (second calibration: 2.481e-2)"
+basis = "reading of the figure: 3 px"
+
+[expected.fig1d_Dmax1]
+value = 6.95e-2
+tol = 0.04e-2
+meaning = "largest incompatibility Delta_ABC/||AB|| of triangle (30, 50): top of the solid curve"
+from = "Fig. 1d (read, pixel): centre of the 6-px line at its top, y = 1428.5 px; left axis 73.9 px per 1e-2 (second calibration: 6.932e-2)"
+basis = "reading of the figure: 3 px"
+
+[expected.fig1d_wc2]
+value = 0.3336
+tol = 0.007
+meaning = "w_A^c of triangle (30, 33): dotted line w_A^c(2)"
+from = "Fig. 1d (read, pixel): line centre at x = 396.5 px (second calibration: 0.3357)"
+basis = "reading of the figure: 3 px"
+
+[expected.fig1d_wVmax2]
+value = 0.3761
+tol = 0.007
+meaning = "w_A at the largest volume of triangle (30, 33): dotted line w_A^Vmax(2)"
+from = "Fig. 1d (read, pixel): line centre at x = 414.5 px; 0.3761 with the first calibration, 0.3782 with the second (the dot on the curve, x = 415 px: 0.3773 and 0.3794)"
+basis = "reading of the figure: 3 px"
+differs = "at the reading limit: the closed form sin(33 deg)/sqrt(2) = 0.3851 lies 2.9 to 3.8 px (0.007 to 0.009) from the two readings of the line, against a reading accuracy of 3 px; whether the line is drawn off the largest volume is not established"
+
+[expected.fig1d_Vmax2]
+value = 1.396e-2
+tol = 0.026e-2
+meaning = "largest volume of triangle (30, 33): black dot on the dashed curve"
+from = "Fig. 1d (read, pixel): dot centre at y = 1776.3 px (second calibration: 1.390e-2)"
+basis = "reading of the figure: 3 px"
+
+# --- log h (Eq. 4): the metric of the arc lengths and the base of the logarithm are not stated -----------
+
+[expected.logh_tri1]
+value = -1.46
+tol = 0.005
+meaning = "log h_ABC of triangle (30, 50)"
+from = "p. 546 (printed)"
+basis = "rounding of the printed value"
+like_for_like = false
+differs = "arc-length metric and log base not stated (here: Euclidean in (V/||AB||^3, Delta/||AB||), log10); no scaling of the axes gives h below 0.412 (log10 -0.385, ln -0.886, log2 -1.278); the colour of Fig. S5e at (30, 50) is that of log h = -0.70 (band of a filled contour plot, read)"
+
+[expected.logh_tri2]
+value = 0.322
+tol = 0.0005
+meaning = "log h_ABC of triangle (30, 33)"
+from = "p. 546 (printed)"
+basis = "rounding of the printed value"
+like_for_like = false
+differs = "arc-length metric and log base not stated (here: log10 of the Euclidean arc-length ratio); with log2 the same ratio gives +0.325"
+
+[expected.logh_IIIC]
+value = 0.544
+tol = 0.0005
+meaning = "log h of Design III-C"
+from = "SI p. 14 (printed)"
+basis = "rounding of the printed value"
+like_for_like = false
+differs = "arc-length metric and log base not stated; any scaling of the axes gives log10 h in [0.060, 0.293], ln h in [0.138, 0.674]"
+
+# --- Designs: printed numbers ------------------------------------------------------------------------------
+
+[expected.IIIC_Dmax]
+value = 9.93e-2
+tol = 4.5e-3
+meaning = "Delta_max/||AB|| of Design III-C, (37.1, 30.0) and (37.1, beta2 from Eq. 40); Delta = 4(Delta1 + Delta2)"
+from = "p. 548 and SI p. 14 (printed)"
+basis = "rounding of the printed angles to 0.1 deg, with alpha(2) = alpha(1) as Designs III require, moves Delta_max over [0.0950, 0.1038] (computed here); plus 0.5e-4 for the printed value"
+
+[expected.IIIC_beta2]
+value = 40.6
+tol = 0.34
+meaning = "beta(2) of Design III-C from Eq. (40) with alpha(1) = 37.1, beta(1) = 30.0"
+from = "p. 548 and SI p. 14 (printed)"
+basis = "rounding of the printed alpha(1) = alpha(2), beta(1) moves beta(2) over [40.23, 40.81]; plus 0.05 for the printed beta(2)"
+
+[expected.IIB_Dmax]
+value = 8.58e-2
+tol = 8.9e-3
+meaning = "Delta_max/||AB|| of Design II-B, (43.6, 25.2) and (46.4, beta2 from Eq. 37); Delta = 8(Delta1 + Delta2), all 16 facets"
+from = "p. 548 and SI p. 12 (printed)"
+basis = "rounding of the printed angles to 0.1 deg moves Delta_max over [0.1142, 0.1318] (computed here)"
+
+[expected.IIB_beta2]
+value = 33.5
+tol = 0.50
+meaning = "beta(2) of Design II-B from Eq. (37) with alpha(1) = 43.6, beta(1) = 25.2, alpha(2) = 46.4"
+from = "p. 548 and SI p. 12 (printed)"
+basis = "rounding of the printed alpha(1), beta(1) moves beta(2) over [32.87, 33.76]; plus 0.05 for the printed beta(2)"
+
+[expected.IA_Dmax]
+value = 2.67e-2
+tol = 0.85e-3
+meaning = "Delta_max/||AB|| of Design I-A, taken on the boundary log h = 0 (SI p. 12) at alpha(1) = 22 deg"
+from = "p. 547 and SI p. 12 (printed)"
+basis = "rounding of the printed alpha(1) = 22 deg: on log h = 0, Delta_max runs over [0.02667, 0.02830] for alpha(1) in [21.5, 22.5]; plus 0.5e-4 for the printed value. The printed 0.0267 is the lower end of that range (alpha(1) = 21.5 deg); at 22 deg the value is 0.02749"
+
+[expected.IA_beta2]
+value = 14.0
+tol = 3.2
+meaning = "beta(2) of Design I-A from Eq. (36) with alpha(1) = 22, beta(1) = 35, alpha(2) = 68"
+from = "p. 547 and SI p. 12 (printed)"
+basis = "rounding of the printed angles to 1 deg moves beta(2) over [11.65, 17.11]; plus 0.5 for the printed beta(2)"
+
+# --- Figs. S11c-S13c: volume of the expanded state (where the curve drops to Delta = 0) --------------------
+
+[expected.S11c_Vc]
+value = 0.1000
+tol = 0.0028
+meaning = "V/||AB||^3 of the expanded stable state of Design I-A"
+from = "Fig. S11c (read, pixel): right edge of the vertical drop at x = 1294 px minus half the 6-px line; 2745 px per unit"
+basis = "reading of the figure (3 px = 0.0011) and the rounding of alpha(1) = 22 deg on log h = 0 (V_c over [0.0981, 0.1046])"
+
+[expected.S12c_Vc]
+value = 0.0840
+tol = 0.0016
+meaning = "V/||AB||^3 of the expanded stable state of Design II-B"
+from = "Fig. S12c (read, pixel): right edge of the drop at x = 1327 px minus half the line; 3660 px per unit"
+basis = "reading of the figure (3 px = 0.0008) and the rounding of the printed angles (V_c over [0.0901, 0.0917])"
+
+[expected.S13c_Vc]
+value = 0.0475
+tol = 0.0010
+meaning = "V/||AB||^3 of the expanded stable state of Design III-C"
+from = "Fig. S13c (read, pixel): right edge of the drop at x = 1299 px minus half the line; 5485 px per unit"
+basis = "reading of the figure (3 px = 0.00055) and the rounding of the printed angles with alpha(2) = alpha(1) (V_c over [0.0471, 0.0479])"
+
+# --- Fig. 2j: the measured pressure-volume curve of III-C, compared as shapes (Part 2) ----------------------
+
+[expected.fig2j_IIIC]
+p_ratio = 0.336
+V_ratio = 0.617
+barrier_ratio = 1.88
+V_ratio_bridged = 0.593
+barrier_ratio_bridged = 1.80
+value = 0.0
+tol = 0.0
+meaning = "III-C: peak pressure / |lowest pressure| (0.959 / 2.852 kPa); volume where p falls through zero / volume where it rises through zero, both from the start of the curve (6.42 / 10.40 ml); integral of the negative lobe / integral of the positive lobe (7.28 / 3.88 mJ)"
+from = "Fig. 2j (read, pixel: the yellow curve traced column by column at 300 dpi; V axis 5.87 px per ml, p axis 73.6 px per kPa; start of the curve at 13.0 ml). Two plotted markers hide the curve: the open start marker (0 to 1.2 ml, where the trace reads the marker) and the start marker of the II-B curve, which sits on the descending zero of III-C (6.1 to 6.7 ml). Bridged by straight lines (from (0, 0) and across the second marker), the trace gives a descending zero at 6.17 ml, lobes 4.10 and 7.37 mJ, volume ratio 0.593 and barrier ratio 1.80"
+basis = "reading of the figure: 0.3 ml and 0.05 kPa"
+like_for_like = false
+differs = "stiffnesses not given in the paper (kappa = 1e-6, rho = 1e3 chosen here); the prototypes start from a fabricated state with a non-zero rest angle (SI p. 20), the model from the flat state; Fig. S23c (mean of three specimens) gives 0.42, 0.64 and 1.28"
+
+[expected.fig2j_IIB]
+p_ratio = 0.26
+barrier_ratio = 2.14
+value = 0.0
+tol = 0.0
+meaning = "II-B: peak pressure / |lowest pressure| (0.13 / 0.495 kPa); integral of the negative lobe / integral of the positive lobe (4.64 / 2.17 mJ)"
+from = "Fig. 2j (read, pixel: the red curve traced column by column at 300 dpi; start of the curve at 20.3 ml)"
+basis = "reading of the figure: 0.3 ml and 0.05 kPa (the peak, 0.13 kPa, is near the reading accuracy)"
+like_for_like = false
+differs = "stiffnesses not given in the paper (kappa = 1e-6, rho = 1e3 chosen here); prototype size of II-B not stated; start state of the prototype not flat (SI p. 20); Fig. S23b gives 0.17 and 3.2"
+
+[expected.fig2j_ratio_IIIC_IIB]
+value = 5.76
+tol = 0.6
+meaning = "lowest pressure of III-C / lowest pressure of II-B (-2.852 / -0.495 kPa)"
+from = "Fig. 2j (read, pixel)"
+basis = "reading of the figure: 0.05 kPa on each"
+like_for_like = false
+differs = "the model uses the same k_s and ||AB|| for both designs; the prototype sizes of II-B and III-C are not stated; Fig. S23 gives -2.72 / -0.78 = 3.5"
+
+# --- Part 2: regression values of this code (same model, same parameters) --------------------------------
+
+[expected.reg_III-C]
+barrier_forward = 7.3619e-5
+barrier_back = 6.4643e-5
+value = 0.0
+tol = 1e-3
+from = "this code: kappa = 1e-6, rho = 1e3, rest = 0 (results/run_default.json)"
+basis = "regression value of this code; the transition state is converged to |grad| < 1e-11"

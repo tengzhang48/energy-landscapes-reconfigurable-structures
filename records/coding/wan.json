@@ -1,0 +1,348 @@
+{
+ "study": "Wan et al. (2024)",
+ "key": "wan",
+ "in_table1": true,
+ "case_folder": "beam_and_straw_lead_2026-11-27",
+ "manuscript_section": [
+  "4",
+  "6"
+ ],
+ "start": {
+  "equations": {
+   "code": "stated",
+   "note": "Clamped buckled strip: compressible neo-Hookean energy of Eq. (2.9), plane strain, linear triangles, with the group's MATLAB element available. Two-bar truss: the energy of Section 2 and Fig. 1 (four spring energies).",
+   "evidence": [
+    "evidence/PAPER.md:203 — Energy, Eq. (2.9), p. 6: ... plane strain, linear triangles.",
+    "examples/von_mises_truss/README.md:7 — Source: G. Wan et al., *J. Mech. Phys. Solids* 183, 105503 (2024), Section 2",
+    "examples/von_mises_truss/README.md:23 — **Energy.** The sum of the four spring energies; `model.py` writes it and"
+   ]
+  },
+  "parameters": {
+   "code": "partly",
+   "note": "Strip: thickness, length, mu, lambda, mesh sizes and search settings are in the paper and the code (the code's mesh has 99 divisions of 1.0101 mm, not 1 mm). Not stated: the pivot of the end rotation (5 and 17 degree cases), the full inputs of the 17 degree case (no rotated case in the repository) and which section is held on the symmetric path. Truss: lengths and spring constants are printed; the units of the torsional springs were read so that energies are plain sums (energies left unitless).",
+   "evidence": [
+    "evidence/PAPER.md:204 — Beam (p. 6): \"t = 2 mm and original length L = 100 mm. [...] μ = 1 MPa, λ = 3 MPa.",
+    "evidence/PAPER.md:301 — No input was estimated except the rotation setup, which the paper does not give in full.",
+    "examples/von_mises_truss/README.md:28 — **Units.** The paper prints *k* in N/mm and *k*θ in J/rad, but its energies"
+   ]
+  },
+  "authors_code_or_data": {
+   "code": "code and data used",
+   "note": "The group's public MATLAB repository (one commit, 7ffa9d4): the mesh was taken from the ABAQUS input, the element transcribed (agreement 3.4e-14), and the stored states, BITSS history and bands were used as references. From 16:56 UTC on 11 Nov the published scripts were run in MATLAB R2025a in copies; two of them ran only after one- or two-line changes. No rotated case is in the repository. For the truss, the records name no data or code of the authors.",
+   "evidence": [
+    "evidence/PAPER.md:268 — cloned it (depth 1) and used: the mesh from the ABAQUS file (500 nodes, 792 CPE3), the element energy (transcribed;",
+    "lead_content.py:99 — From 16:56 the builder ran the published scripts in copies. The script for the stable state runs and reproduces",
+    "evidence/PAPER.md:273 — Not in the repository: any rotated case (\"No end rotation is in the published files (the 5 and 17 degree cases are"
+   ]
+  },
+  "inputs_we_chose": {
+   "code": "some",
+   "list": [
+    "the pivot of the end rotation: the mid-thickness node of the end, named the primary pivot in the builder's setup before any run (the two corners give values 9 to 11 % off at 5 degrees) (builder)",
+    "the sense of the 17 degree turn, where the paper's text and its Figs. 2a and 6 differ; both senses were run, at most 2.3e-4 mJ apart (builder)",
+    "the reading of 'the middle section held' on the symmetric path, since the mesh has no node row at mid-span; three readings were computed (builder)"
+   ],
+   "evidence": [
+    "lead_content.py:75 — The builder's setup file, written at 14:23 before any run, named the middle of the end as the primary pivot.",
+    "evidence/PAPER.md:293 — Both senses of the 17° turn (text \"clockwise\" against Fig. 2a/Fig. 6), with energies differing by at most 2.3e-4 mJ",
+    "evidence/PAPER.md:295 — Three readings of the symmetric constraint (README L82-85)."
+   ]
+  }
+ },
+ "task": {
+  "question_set_by": {
+   "code": "shared",
+   "question": "Reproduce the paper's transition states, paths and barriers of the clamped buckled strip (1 %, 5 and 17 degrees) on the authors' mesh, following the group's public code, map the landscape behind them, and use the strip and the paper's two-bar truss to compare search methods.",
+   "evidence": [
+    "evidence/TIMELINE.md:80 — a literal transcription of the authors' MATLAB element\", the 1 %, 5° numbers, the landscape (a)-(d) and methods at",
+    "lead_content.py:44 — the researcher asked for the programme and for more papers without a landscape calculation. The choice of these two papers and the tasks were the lead’s.",
+    "lead_content.py:104 — That the group’s MATLAB code is used, and run on this machine."
+   ]
+  }
+ },
+ "agent_work": {
+  "continuation": {
+   "code": "yes",
+   "note": "The stable shapes, the transition state and its mirror image were carried from the unrotated strip through the end rotation (5 and 17 degrees); the barrier was followed to the fold at 8.582 degrees where one stable shape vanishes; states were also followed in compression. The reviewer used its own continuation from the 1 % states.",
+   "evidence": [
+    "evidence/TIMELINE.md:150 — T' carried through the rotation is an index-1 saddle at 0.0245744 whose downhill paths reach S2 and S1. The paper",
+    "lead_content.py:127 — one stable shape vanishes at a turning angle of 8.58 degrees, where the barrier ... goes to zero with the exponent of a fold.",
+    "records/REVIEW_B_BEAM.md:35 — my own continuation from the 1 % states, right (code: top) end clockwise, centre pivot"
+   ]
+  },
+  "saddle_search": {
+   "code": "yes",
+   "note": "Strip: the authors' second-order BITSS route (MATLAB scripts and a Python transcription of fsolve's rules), gradient-only BITSS, NEB with FIRE, string method with a climb, single-ended climb, Newton refinement with Hessian index; on 22 Nov the methods under one protocol (strip 8 of 36 runs). Truss: the eight methods of the 11 Nov survey and agent P's protocol (25 of 36).",
+   "evidence": [
+    "evidence/TIMELINE.md:254 — RECB L431-464 and EXB/README L362-383: gradient-only BITSS (f = 0.05, inner cap 300) reached T or T'; string + climb",
+    "evidence/PAPER.md:290 — A JAX plane-strain model, its verification, and a Python \"MATLAB route\" that follows fsolve's dogleg (second_order.py).",
+    "evidence/TIMELINE.md:440 — Lead (LL20 L564-568, 16:47:36): \"I recounted every cell from results/runs/*.json: truss 25/36, beam 8/36, strip 0/36,"
+   ]
+  },
+  "dynamics": {
+   "code": "not recorded",
+   "note": "No record mentions a dynamic simulation of the strip or the truss. The paper's dynamic ABAQUS runs concern the bistable unit, which was not rebuilt.",
+   "evidence": [
+    "evidence/PAPER.md:187 — (Section 3, Figs. 2-6); the bistable unit, symmetric and asymmetric (Section 4, Figs. 7-9, 11; ABAQUS dynamic and",
+    "evidence/PAPER.md:299 — Methods with its own settings (gradient-only BITSS with a 300-step inner cap, NEB-FIRE, string + climb, single-ended"
+   ]
+  },
+  "release_check": {
+   "code": "yes",
+   "note": "Every candidate saddle was refined by Newton steps, classified by its Hessian index and tested by sliding downhill; the transition state is the lowest index-1 saddle whose two downhill paths reach S1 and S2. The mirror saddle at 5 degrees reaches both stable shapes; the reviewer's own descents from T reached S1 and S2.",
+   "evidence": [
+    "evidence/DECISIONS.md:128 — rotation), each classified and tested by sliding downhill; T = the lowest index-1 saddle joining S1 and S2.\"",
+    "records/REVIEW_B_BEAM.md:35 — T index 1 (-2.616e-6, +3.857e-5); downhill from T reaches S1 and S2",
+    "evidence/TIMELINE.md:150 — T' carried through the rotation is an index-1 saddle at 0.0245744 whose downhill paths reach S2 and S1. The paper"
+   ]
+  },
+  "failed_attempt": {
+   "code": "yes",
+   "note": "The first comparison at 5 degrees failed because the search reached the higher saddle (0.02457 against 0.0171 mJ); elastic bands from the straight line and from descent paths never converged within 200,000 iterations; the builder's first 'MATLAB route' used dogleg rules it had written itself; on the truss at h = 3.0, BITSS with f = 0.5 succeeded 2 of 6 times.",
+   "evidence": [
+    "lead_content.py:75 — Its first comparison at 5 degrees had failed, since the search reached the higher saddle, 0.02457 mJ;",
+    "evidence/TIMELINE.md:255 — 3 of 5 (2 T'); NEB from the straight line and from the descent paths \"never converged\" at 200,000 iterations;",
+    "evidence/MISTAKES.md:76 — \"My first 'MATLAB route' used dogleg rules I wrote myself [...] and I called it the authors' route.\""
+   ]
+  }
+ },
+ "verification": {
+  "example_review": {
+   "code": "yes",
+   "note": "An independent reviewer (Claude Opus 5.5) reviewed the strip example, the builder's MATLAB runs and its record on 11 Nov, 18:30 to 19:03 UTC, briefed that the paper and code are the group's own; it confirmed the model, the 1 % and 5 degree numbers, the indices and the two stops of the published scripts, and found that four claims did not hold. It recomputed with its own NumPy energy, Newton and continuation, or in MATLAB. No review of the truss example is recorded in these records.",
+   "own_code": "yes",
+   "evidence": [
+    "lead_content.py:113 — Does not hold as written. Four claims.",
+    "evidence/TIMELINE.md:20 — (meta \"Review buckled beam example\", opus, no effort set; 195 assistant lines, `claude-opus-5-5`; 18:30:17 to 19:03:49)",
+    "records/REVIEW_B_BEAM.md:14 — the 39 of 59 frozen rows in the stored BITSS history. I recomputed each of these with my own code or in MATLAB."
+   ]
+  },
+  "rerun": {
+   "code": "yes",
+   "note": "The reviewer ran run.py and the tests in a copy (all printed numbers equal to the builder's table; 23 tests passed); the lead reran the tests after the corrections (23 of 23) and, on 13 Nov, seeds 0 to 2 of the single-ended climb, which reached the transition state 3 of 3 times against the stored '1 of 5'. The 20 Nov pilot reran the truss-and-straw methods comparison.",
+   "evidence": [
+    "records/REVIEW_B_BEAM.md:33 — run in a copy (`run_py_out.txt`), 369 s | 27 PASS, 5 FAIL (17 degrees), exit 1 | all printed numbers equal to the builder's table",
+    "evidence/TIMELINE.md:300 — Lead (S1 L5344, 19:21:24): \"I re-ran its tests (23 of 23 pass).\" Fixed the existing saddle.py bug on the base branch",
+    "lead_content.py:131 — a climb that the table gives as reaching the transition state in 1 of 5 starts reached it in 3 of 3."
+   ]
+  },
+  "source_check": {
+   "code": "yes",
+   "note": "The reviewer read the paper (material and energy on p. 6; page citations corrected; it found that the paper reports neither of the two 'failure cases' attributed to it for the beam). The primary check of the page (Claude Opus 5.5) re-read 0.0091 and 0.0193 mJ, the indentation passage (p. 9), the code statement (p. 16) and that the 17 degree case is at 5 % compression (p. 11).",
+   "evidence": [
+    "records/REVIEW_B_BEAM.md:30 — read paper p. 6 and code; own NumPy energy and analytic gradient",
+    "evidence/MISTAKES.md:88 — \"the paper reports neither for the beam\" (RVB L280-284)",
+    "evidence/PRIMARY_CHECK_2026-11-27.md:9 — **Beam, scene 0: OK** (BITSS then NEB; 0.0091 and 0.0193 mJ; indentation \"passes through the saddle point\", p. 9; code, p. 16)"
+   ]
+  },
+  "independent_calculation": {
+   "code": "yes",
+   "note": "Strip: the reviewer's own NumPy energy gave the authors' stored S1 = S2 to all 12 digits, its own Newton gave T = 0.0204289410 with index 1, and its own continuation gave the 5 and 17 degree energies; the authors' MATLAB scripts, a separate implementation, reproduced the stored stable state, bands and indentation. The truss values were not computed again by a separate implementation in these records.",
+   "evidence": [
+    "records/REVIEW_B_BEAM.md:30 — stored S1 = S2 = 0.011286689375 from my code (all 12 digits); builder's JAX energy minus mine: 3.5e-17 (S1)",
+    "records/REVIEW_B_BEAM.md:34 — my Newton from the authors' stored N = 15 band image 8, dense eigenvalues (`check_flat_rot5.py`) | confirmed | T = 0.0204289410",
+    "evidence/TIMELINE.md:237 — Runs (RECB L301-357; logs in MAT/logs/): stable state \"runs; [...] equals the stored [...] to 5.9e-10 mm\";"
+   ]
+  },
+  "convergence_or_sensitivity": {
+   "code": "yes",
+   "note": "A mesh refined once in each direction (198 x 8) lowers the 1 % barrier by 16.2 % (0.007665 against 0.009142 mJ); a checkerboard mesh makes T and its mirror equal; corner pivots, both senses of the 17 degree turn, and the reviewer's sensitivities to angle and compression were computed for the turned cases.",
+   "evidence": [
+    "evidence/NUMBERS.md:62 — 1 %, barrier | 0.0091 (p. 9) | 0.009142 | +0.46 % | 0.0001 | within | 0.007665 (−16.2 %)",
+    "evidence/NUMBERS.md:91 — mesh bias T' − T | 1.32e-4 mJ (T' 0.0205607951, index 1); checkerboard mesh T = T' = 0.0184767091",
+    "evidence/NUMBERS.md:80 — sensitivities | dE/dφ −0.000978, +0.001243, −0.000954 mJ/°; dE/dε +0.00985, +0.01593, +0.02151 mJ per 1 %"
+   ]
+  },
+  "scripted_comparisons": {
+   "code": "yes",
+   "note": "Strip: expected.toml gives each printed value with its tolerance (0.00005 mJ for energies, 0.0001 mJ for barriers), basis and page; run.py has 22 checks and, since 12 Nov, reports the five 17 degree comparisons as differences without PASS or FAIL (like_for_like = false). Truss: von_mises_truss/run.py compares five published values with expected.toml (tolerances 0.0005 and 0.001).",
+   "evidence": [
+    "evidence/NUMBERS.md:69 — 27 checks: 22 within, 5 outside (17°); since 12 Nov 22 checks + 5 differences",
+    "examples/buckled_beam/expected.toml:15 — # basis: the reason for each tolerance. like_for_like = false marks a comparison whose inputs",
+    "examples/von_mises_truss/expected.toml:2 — # Tolerance: half a unit in the last digit the paper prints. Barriers are"
+   ]
+  },
+  "text_reviews": {
+   "code": "P, C, S, N",
+   "note": "Library index row of the beam-and-straw page: P (check against the paper and primary records, Claude Opus 5.5), C (Gemini 4 Carbon), S (GPT 6.1 Sol), N (Gemini 4 Neon). No GPT 6.2 Astra review (usage limit until 30 Nov)."
+  }
+ },
+ "decisions": [
+  {
+   "when": "11 Nov 14:02",
+   "decision": "Representative work is reproduced from the point of view of the landscape, and methods are compared",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "11 Nov 14:03 to 14:08",
+   "decision": "The straw and the beam first; one builder each",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "11 Nov 14:26",
+   "decision": "More papers without a landscape calculation",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "11 Nov 14:23 to 15:06",
+   "decision": "The pivot of the rotation; which saddle point is the transition state",
+   "whose_raw": "The beam builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "11 Nov 16:36",
+   "decision": "The runs are started again under a rule on threads",
+   "whose_raw": "The lead, on its reading of a message of the researcher",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "11 Nov 16:43 to 16:50",
+   "decision": "The group’s MATLAB code is used and run on this machine",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "11 Nov 16:50",
+   "decision": "Where a group has public code, the reproduction follows its route",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "11 Nov 18:30",
+   "decision": "An independent review of the beam, with a rule for statements about the group’s paper and code",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "11 Nov 19:16",
+   "decision": "Costs are given side by side without a ratio; the band result is stated plainly",
+   "whose_raw": "The beam builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "12 Nov 01:17",
+   "decision": "Every check states its tolerance",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "13 Nov",
+   "decision": "Both examples are committed",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "15 Nov",
+   "decision": "The beam’s path figure is redrawn from the stored band",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "20 to 22 Nov",
+   "decision": "Larger structures for the comparison of methods",
+   "whose_raw": "The researcher (the question); the lead (the structures)",
+   "actors": [
+    "researcher",
+    "lead agent"
+   ]
+  }
+ ],
+ "consequential_interventions": [
+  {
+   "who": "researcher",
+   "changed": "calculation",
+   "what": "The researcher's two messages turned the reading of the group's MATLAB code as text into running the published scripts as the reference, which found the undefined variable and the band-output stop by test, the frozen rows of the stored search history and that a differing version wrote the stored search files.",
+   "evidence": [
+    "lead_content.py:92 — [message of the researcher, wording not published]",
+    "lead_content.py:96 — [message of the researcher, wording not published]",
+    "evidence/DECISIONS.md:110 — Changed: the `min_iter` stop, the band output block, the frozen BITSS history and the fsolve tolerance mechanism"
+   ]
+  },
+  {
+   "who": "reviewer",
+   "changed": "interpretation",
+   "what": "The independent reviewer (Claude Opus 5.5) corrected four statements of the builder: the Jacobian rule of the like-for-like route, an eightfold cost ratio that was not like for like, two settings called the paper's failure cases, and the fold exponents (1.55-1.59 and 0.51-0.52 refitted to 1.50 and 0.50); the builder accepted all eleven findings.",
+   "evidence": [
+    "evidence/TIMELINE.md:281 — like for like. (3) The README calls BITSS with f = 0.5 and the straight-start band 'the paper's failure cases'; the",
+    "evidence/TIMELINE.md:283 — bisection value. With the fold angle fitted, they are 1.50 and 0.50. Undecided. The 17-degree gap. [...] Also",
+    "lead_content.py:118 — I agree with all eleven findings and dispute none."
+   ]
+  },
+  {
+   "who": "builder",
+   "changed": "input",
+   "what": "The builder took the mid-thickness node of the end as the pivot of the rotation, which the paper does not state, and, after its first 5 degree comparison had reached the higher saddle, took the lowest index-1 saddle joining S1 and S2 as the transition state; with both, all five printed 5 degree values were reproduced, while corner pivots are about 9 to 11 % off.",
+   "evidence": [
+    "lead_content.py:75 — The builder's setup file, written at 14:23 before any run, named the middle of the end as the primary pivot.",
+    "evidence/DECISIONS.md:115 — Decision: RECB L138-139: \"Corner pivots: top 0.0093556 / 0.0156713, bottom 0.0075161 / 0.0131222 (about +-11 %):",
+    "evidence/DECISIONS.md:129 — Changed: the 5° comparison passes; T' at 5° reported as a second index-1 saddle (T11)."
+   ]
+  }
+ ],
+ "outcome": {
+  "agreement_selected": {
+   "code": "partly",
+   "what": "Strip on the authors' mesh: at 1 %, E(S1) = E(S2) = 0.011287, E(T) = 0.020429 and barrier 0.009142 mJ against 0.0113, 0.0204 and 0.0091; at 5 degrees all five printed values within rounding (0.00005 mJ for energies, 0.0001 mJ for barriers); symmetric barrier 0.019358 against 0.0193 (within 0.0001, and the printed value inside the range of three readings). Truss: 0.1478, 0.1733, 0.0255 and 0.0317 against 0.148, 0.173, 0.025 and 0.032 (tolerances 0.0005 and 0.001). The 17 degree case does not agree within rounding.",
+   "evidence": [
+    "lead_content.py:74 — At 1 % compression the model gives the two stable shapes at 0.011287 mJ, the transition state at 0.020429 mJ",
+    "lead_content.py:75 — With the right end turned by 5 degrees all five printed numbers are reproduced.",
+    "examples/von_mises_truss/README.md:67 — | Barrier out of S2, over T | 0.0255 | 0.025 |"
+   ]
+  },
+  "unresolved_difference": {
+   "code": "yes",
+   "what": "Strip, left end turned by 17 degrees at 5 % compression: E(S1) +1.4 %, E(S2) -0.53 %, E(T) -0.85 %, barriers -2.4 % and -4.4 %; no single or paired change of the unstated pivot, sense, angle or compression matches all three energies; asked of the researcher on 11 and 12 Nov with no answer on record. Also open: the paper's statement that the mirror saddle disappears at 5 degrees, where our model has an index-1 mirror saddle 0.0075 mJ above T (the printed barriers stand).",
+   "evidence": [
+    "lead_content.py:166 — where our three energies differ from the printed ones by 0.5 to 1.4 % and the two barriers by 2.4 and 4.4 %",
+    "evidence/TIMELINE.md:287 — sensitivities, \"no single change, and no pair of changes, matches all three. The printed E_T is the value that fits",
+    "lead_content.py:80 — In our model the mirror saddle lies 0.0075 mJ above the transition state, so the paper's printed barriers stand."
+   ]
+  },
+  "added_quantity": {
+   "code": "yes",
+   "what": "Hessian indices of the stationary points (T and its mirror index 1, an index-2 point, an index-3 nearly straight state), the mirror saddle followed under rotation (index 1 at 5 degrees, 0.0245744 mJ), the fold at 8.582 degrees where one stable shape vanishes (exponents 1.498 and 0.499), the barrier against compression (the straight strip is the transition state below about 0.40 %), and the 16 % drop of the 1 % barrier on a refined mesh. The paper cites its earlier stability diagram for the rotated ends.",
+   "evidence": [
+    "lead_content.py:190 — We add the indices of the stationary points, the mirror saddle followed under rotation, and the fold at which one stable shape vanishes.",
+    "evidence/PAPER.md:232 — Not computed: Hessian indices of T or of the symmetric saddle; mesh convergence (the reviewer searched for \"mesh\",",
+    "evidence/PAPER.md:296 — The landscape beyond the paper: T' and its index, the index-2 point Sigma and the index-3 nearly straight state, the"
+   ]
+  },
+  "central_result_rebuilt": {
+   "code": "partly",
+   "what": "The paper's central result is the joining of BITSS and the nudged elastic band to finite elements, shown on the buckled beam (transition state, path, barriers, turned cases) and on a bistable unit whose computed asymmetric path was followed successfully in experiments. The beam results and the two-bar truss were rebuilt; the bistable unit and its experiment were not.",
+   "evidence": [
+    "evidence/PAPER.md:177 — Abstract (p. 1): \"we integrate energy landscape exploration algorithms into finite element method (FEM). We first",
+    "evidence/PAPER.md:184 — Measured: the PDMS asymmetric bistable unit, switched along the MEP and by uniaxial compression (Section 4.3,",
+    "lead_content.py:190 — On the published mesh its energies and barriers at 1 % and at 5 degrees round to the printed values"
+   ]
+  }
+ },
+ "coder_notes": "Table 1 lists two structures for Wan et al. (2024): the clamped buckled strip (the 'beam' of the page) and the two-bar truss. The records for the truss are thin. It was reproduced in October 2026 in the companion code (examples/von_mises_truss, five published values checked in expected.toml), before the period of the case page; the page has no scene on it, and its builder, date and any review are not recorded in this case folder. It appears in the records as one of the two small landscapes of the eight-method survey of 11 Nov (h = 3.5 from the paper, and h = 3.0, the repository's own exercise, which the lead's task first attributed to the paper; the straw builder caught this), in the pilot figure of 20 Nov, in agent P's protocol of 22 Nov (truss 25 of 36 runs) and in manuscript Section 6, whose barrier 0.02553 and straight-push rise 0.03170 are the example's 0.0255 and 0.0317. Choices between codes: (1) parameters partly, because the pivot, the full 17 degree inputs and the held section are not stated, while geometry, material, mesh and search settings are; stated would be defensible if only the 1 % case counted. (2) agreement_selected partly because of the 17 degree case, which the records class as not like for like (inputs not given in full) and which the lead listed under 'some inputs guessed, difference within about 10 %' after the researcher's 10 % remark of 13 Nov; the 1 % and 5 degree cases and the truss agree within rounding. (3) dynamics not recorded: no record mentions a dynamic simulation of the strip or truss. (4) central_result_rebuilt partly because the abstract's emphasized result, the bistable unit's computed path confirmed in experiment, was not rebuilt. (5) example_review, own_code and independent_calculation concern the strip only. (6) Interventions left out of the three: the straw builder's catch of the lead's misattribution of the h = 3.0 truss case (interpretation); the researcher's tolerance instruction and the lead's rule that moved the five 17 degree comparisons from FAIL to differences (acceptance, 12 Nov); the lead's redrawing of the path figure from the stored band (15 Nov). (7) The lead's statement to the researcher that BITSS needed about 390,000 gradient evaluations per start belonged to another method and was never named as wrong; it is not coded. (8) Decision row 'The lead, on its reading of a message of the researcher' is coded with the lead only, as the page's own tally counts it among the lead's decisions. (9) Dates were added to the 'when' fields from the page's note that times without a date are of 11 November."
+}

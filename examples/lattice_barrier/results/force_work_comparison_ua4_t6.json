@@ -1,0 +1,82 @@
+{
+  "ua_mm": 4.0,
+  "element": "T6",
+  "physical_seed_amplitude_mm": -0.3,
+  "reference": {
+    "dataset_per_point_displacement_mm": 0.97554,
+    "dataset_force_N": 0.7874087,
+    "dataset_single_bar_area_to_force_limit_Nmm": 0.4168756091574101
+  },
+  "conventions": {
+    "displacement": "one loading point u_n = internal separation/2",
+    "force": "one bar force N",
+    "work": "single-bar area N mm; not an unforced minimum-energy barrier",
+    "force_limit_event": "Independently checked pitch cusp on the actual ordered curve",
+    "comparison_scope": "Two meshes only; no convergence proof or fitted inputs."
+  },
+  "cases": {
+    "0p5mm": {
+      "report": "actuated_t6full0p5a0p3_s30_ua4_branched_verified.json",
+      "pitch": {
+        "separation_mm": 2.090811574950507,
+        "per_point_displacement_mm": 1.0454057874752536,
+        "force_N": 0.7873912751176406,
+        "single_bar_area_Nmm": 0.42982123989119553,
+        "separation_work_Nmm": 0.8596424797823911,
+        "percent_difference_to_reference": {
+          "per_point_displacement": 7.16175528171614,
+          "force": -0.0022129400347418522,
+          "single_bar_area": 3.1053941390217443
+        }
+      },
+      "first_descending_zero": {
+        "separation_mm": 2.2691997679939004,
+        "per_point_displacement_mm": 1.1345998839969502,
+        "force_N": -8.909539772616881e-14,
+        "single_bar_area_Nmm": 0.48658568155940196,
+        "separation_work_Nmm": 0.9731713631188039
+      },
+      "displacement_limit": {
+        "separation_mm": 2.262953352829076,
+        "single_bar_area_Nmm": 0.48735883851263156,
+        "separation_work_Nmm": 0.9747176770252631
+      }
+    },
+    "0p8mm": {
+      "report": "actuated_t6full0p8a0p3_ua4_branched_verified.json",
+      "pitch": {
+        "separation_mm": 2.06011584956096,
+        "per_point_displacement_mm": 1.03005792478048,
+        "force_N": 0.7878816882948019,
+        "single_bar_area_Nmm": 0.4246888025246449,
+        "separation_work_Nmm": 0.8493776050492898,
+        "percent_difference_to_reference": {
+          "per_point_displacement": 5.588486866810178,
+          "force": 0.0600689698757345,
+          "single_bar_area": 1.8742265547813741
+        }
+      },
+      "first_descending_zero": {
+        "separation_mm": 2.191514592126489,
+        "per_point_displacement_mm": 1.0957572960632445,
+        "force_N": -9.885148255506238e-14,
+        "single_bar_area_Nmm": 0.47078241961208106,
+        "separation_work_Nmm": 0.9415648392241621
+      },
+      "displacement_limit": {
+        "separation_mm": 2.202083291510882,
+        "single_bar_area_Nmm": 0.472917141026963,
+        "separation_work_Nmm": 0.945834282053926
+      }
+    }
+  },
+  "fine_relative_to_coarse_percent": {
+    "pitch_separation": 1.489999962676319,
+    "pitch_force": -0.062244520268347064,
+    "pitch_single_bar_area": 1.208517233334113,
+    "zero_separation": 3.544816728417555,
+    "zero_single_bar_area": 3.356808004925629,
+    "displacement_limit_single_bar_area": 3.0537479471155837
+  },
+  "status": "Verified two-mesh work quantities; not a global minimum/MEP/landscape-barrier certificate."
+}

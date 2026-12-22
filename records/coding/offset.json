@@ -1,0 +1,352 @@
+{
+ "study": "Guo et al. (2024)",
+ "key": "offset",
+ "in_table1": true,
+ "case_folder": "offset_strip_jumper_lead_2026-11-27",
+ "manuscript_section": "6",
+ "start": {
+  "equations": {
+   "code": "partly",
+   "note": "The paper states the assumptions of its elastica (inextensible, no shear, combined elastica curves of three units) and its finite element setup (ABAQUS 2D beam, dimensions, material, rigid bodies at 10 % of the length from each end); the elastica equations of its supplement are images and were not read for the evidence file; no contact law or pusher geometry is given. Our model is an inextensible planar elastica with a frictionless point tip.",
+   "evidence": [
+    "evidence/PAPER.md:96 — Elastica assumptions | \"Neglecting axial and shear deformations\"; \"We assume that the length of the deflected centroidal axis of the column does not change",
+    "evidence/PAPER.md:101 — Pusher shape, contact, friction | not stated in the text or SI (SETUP.md L12: \"Tip radius, contact law settings ... remain unspecified\")",
+    "evidence/PAPER.md:11 — equations are images and were not read."
+   ]
+  },
+  "parameters": {
+   "code": "partly",
+   "note": "Stated: strip length 100 mm, width 12.7 mm, thickness 50 micrometres, modulus 194 GPa (Poisson's ratio and density unused by the elastica), the shortening and the offsets, the pusher stations 10 % inside each clamp. Not stated: the pusher's dimensions and contact, and where and how the central actuator of the symmetric strip acts.",
+   "evidence": [
+    "evidence/PAPER.md:95 — \"a spring steel beam 50 ... in thickness and 12.7 mm in width, with Young's modulus E of 194 GPa",
+    "evidence/PAPER.md:100 — Central actuation | \"central actuators\" for the symmetric beam; location, pusher shape and direction not stated"
+   ]
+  },
+  "authors_code_or_data": {
+   "code": "none",
+   "note": "The paper offers data from the corresponding author on request and gives no code, input files or tabulated traces; nothing was requested. All published values were read from the paper's raster figures.",
+   "evidence": [
+    "evidence/PAPER.md:154 — No code, no FE input files, no tabulated force traces.",
+    "lead_content.py:149 — Values of the paper were read from its figures. No code or data files of",
+    "lead_content.py:150 — the authors were used, and no figure of the paper is reproduced."
+   ]
+  },
+  "inputs_we_chose": {
+   "code": "some",
+   "list": [
+    "the pusher as a smooth frictionless point tip under the centerline, with the contact point solved on the strip (the paper's rigid body has unstated shape and contact)",
+    "the stroke measured from first contact (the paper does not state the origin of its displacement)",
+    "the central push at x = (S - h)/2 between level clamps at h/S = 0.4 (the paper gives no location)",
+    "no gravity, transverse plate stiffness or self-contact in the planar elastica"
+   ],
+   "evidence": [
+    "evidence/PAPER.md:175 — a \"Smooth frictionless point tip under the centerline\" whose contact",
+    "evidence/PAPER.md:176 — point is solved on the beam, instead of the paper's rigid body of unstated shape; stroke zero at first contact; the",
+    "evidence/PAPER.md:177 — central control at x = (S − h)/2 with level clamps and h/S = 0.4 \"from the adjacent tests\" (the paper gives no"
+   ]
+  }
+ },
+ "task": {
+  "question_set_by": {
+   "code": "lead agent",
+   "question": "Does the push from the easier, low-barrier side lower the work needed to reach the same transition state, or does it select a different path between the two buckled shapes?",
+   "evidence": [
+    "lead_content.py:22 — The question was set by GPT before any",
+    "lead_content.py:23 — calculation: does the push from the easier side lower the work needed to reach the same transition state, or",
+    "evidence/DECISIONS.md:9 — GPT's own choice (S-gpt L1970), after 55 s of reading"
+   ]
+  }
+ },
+ "agent_work": {
+  "continuation": {
+   "code": "yes",
+   "note": "Pseudo-arclength continuation of the pusher (contact) branches through their displacement folds to zero reaction, where each meets a transition state of the unloaded strip; GPT followed the wells and both saddles in the offset with its own solver.",
+   "evidence": [
+    "records/three_landscapes_2026-11-19/jumper/worktree/examples/offset_beam_jumper/SETUP.md:20 — Pseudo-arclength tracks stationary shapes through the fold for diagnostic purposes.",
+    "evidence/TIMELINE.md:197 — \"The near-end pusher branches reach different unloaded saddles when continued past the displacement folds. At the",
+    "evidence/TIMELINE.md:180 — branches followed from v/S = 0.5 to 0 and 0.52-0.60."
+   ]
+  },
+  "saddle_search": {
+   "code": "yes",
+   "note": "Root search from five seeds per state, a projected string of 25 images (converged on the low route, not on the high route) and Newton refinement from its highest image; GPT's collocation with the constrained second variation; later the group's NEB and BITSS re-found both saddles at six offsets, with the route given through the starting path.",
+   "evidence": [
+    "evidence/NUMBERS.md:34 — root search: 5 seeds per state, 106 and 85 residual evaluations (left, right saddle); string 25 images",
+    "lead_content.py:88 — All 24 runs found their transition state ... of the lead's elastica values.",
+    "lead_content.py:89 — The route had been given to each search through the starting path, which GPT stated."
+   ]
+  },
+  "dynamics": {
+   "code": "no",
+   "note": "Static elastica only; the motion after the loss of stability was not simulated (held-tip releases used gradient relaxation), and a ballistic jump model was excluded by the task.",
+   "evidence": [
+    "records/three_landscapes_2026-11-19/jumper/worktree/examples/offset_beam_jumper/SETUP.md:8 — The static inextensible elastica uses E only.",
+    "evidence/TIMELINE.md:130 — Report the device-level implication for trigger effort. Do not substitute a ballistic",
+    "evidence/OPEN.md:73 — the motion after the fold \"has not been tested against a measured trajectory\" (v62 S5)."
+   ]
+  },
+  "release_check": {
+   "code": "yes",
+   "note": "Two-sided descents from each saddle reach both wells at all six offsets (12 PASS lines); the NEB and BITSS trials ended in both wells.",
+   "evidence": [
+    "evidence/NUMBERS.md:31 — Two-sided descents | each saddle reaches both wells at all six offsets (12 PASS lines)",
+    "evidence/TIMELINE.md:126 — saddle, displace along its unstable mode and relax both ways."
+   ]
+  },
+  "failed_attempt": {
+   "code": "yes",
+   "note": "The first comparison read the paper's bar charts from a resized crop (low-side differences of 47 to 72 %) and a contact-derivative check failed; the log of that run was kept. The high-route string did not converge. The central push was not reproduced, and an explanation of it was proposed, adopted and withdrawn.",
+   "evidence": [
+    "evidence/TIMELINE.md:216 — Original run log RECORD_FIRST_RUN.txt preserves both the finite-difference failure and incorrect paper",
+    "evidence/TIMELINE.md:262 — saddle, but the projected high-route string itself does not converge for either tested seed.",
+    "lead_content.py:64 — The central point-probe comparison remains unresolved even after testing the symmetry-retained path and an asymmetric continuation."
+   ]
+  }
+ },
+ "verification": {
+  "example_review": {
+   "code": "no",
+   "note": "No review of the example by a second agent took place. The Claude session (Opus 5.5) checked GPT's work on 19 Nov by rerunning the example and commenting on its results, and asked for a review by another model, which was never made; later GPT and Gemini reviews concerned pages and the manuscript, checked against saved files.",
+   "own_code": "no",
+   "evidence": [
+    "evidence/OPEN.md:15 — **An independent review of the jumper example by another model never took place.** Claude asked for one",
+    "evidence/MISTAKES.md:4 — No independent review of the jumper example by another model took",
+    "lead_content.py:141 — model by a second model, which the first check asked for, was not made (scenes 3 and 4)."
+   ]
+  },
+  "rerun": {
+   "code": "yes",
+   "note": "Claude (Opus 5.5) reran run.py on 19 Nov, with printed checks identical line for line to the builder's 55; on 20 Nov it reran four of GPT's NEB/BITSS trials at an offset of 50 % and obtained the barriers to every printed digit; agent Q derived the manuscript figure from saved data.",
+   "evidence": [
+    "evidence/TIMELINE.md:302 — That rerun's printed checks are identical line for line to EX/results/checks.txt",
+    "evidence/TIMELINE.md:405 — GPT's barriers and release destinations to every printed digit: the jumper at v/S = 0.5 (four trials)"
+   ]
+  },
+  "source_check": {
+   "code": "yes",
+   "note": "Model inputs were re-read from the paper by agents other than the builder: the primary check of 27 Nov (Opus) confirmed the setup values and the missing pusher dimensions on pp. 4 and 9, and the evidence compiler quoted the strip's dimensions and modulus from the paper. GPT's results note says that checking the paper's figure exposed the pixel error of the first comparison, but who caught it is not established, and no one re-digitized the compared values.",
+   "evidence": [
+    "evidence/PRIMARY_CHECK_2026-11-27.md:13 — **Setup caption; pusher dimensions not given: OK** (p. 4, p. 9; REC L6).",
+    "evidence/TIMELINE.md:222 — first comparison; the agent corrected it and reran the checks.\" RES L39: \"Checking the actual jumper figure exposed a",
+    "evidence/OPEN.md:21 — checked the contact branches, the work to the folds, the held-tip releases, the figure readings or the centre push."
+   ]
+  },
+  "independent_calculation": {
+   "code": "partly",
+   "note": "GPT (the lead) solved the unloaded elastica a second time with its own collocation code and recovered the wells, both saddles and the barriers (0.20454 and 5.84389 mJ against 0.2046 and 5.8440); NEB and BITSS used the example's energy with the route given. The contact calculations that are compared with the paper (peak forces, strokes, work to the folds) had no second implementation.",
+   "evidence": [
+    "evidence/TIMELINE.md:173 — collocation (`scipy.solve_bvp`) of the planar inextensible elastica with both clamps prescribed, constrained second",
+    "evidence/NUMBERS.md:25 — Low barrier, v/S = 0.5 | 0.2046 mJ (\"0.205\") | 0.20454 mJ (0.20453865 in the comparison CSV) | 0.2045667 mJ",
+    "lead_content.py:129 — No second implementation checked the contact calculations; Claude reran the same code, and later reviews checked texts against its saved files."
+   ]
+  },
+  "convergence_or_sensitivity": {
+   "code": "yes",
+   "note": "40 to 56 sine modes (peak force within 8.1e-5 N, fold stroke within 5.1e-4 mm), a 24-mode check and halving of the continuation step, each a PASS line; sensitivity to the chosen pusher station (1 mm either way: low-side peak 0.078 to 0.114 N). The shape of the pusher was not varied.",
+   "evidence": [
+    "evidence/NUMBERS.md:88 — 40→56 modes 8.1e-5 N (2e-3) and 5.1e-4 mm (0.05); step halving 2.5e-14 mm (0.002) and 2.0e-7 mJ (2e-5)",
+    "evidence/NUMBERS.md:48 — Station ±1 mm | peak 0.078-0.114 N, fold 2.80-4.14 mm",
+    "lead_content.py:44 — It reported only a station shift of 1 mm either way ... and did not vary the pusher’s shape."
+   ]
+  },
+  "scripted_comparisons": {
+   "code": "partly",
+   "note": "run.py writes results/checks.txt: 55 PASS lines with tolerances from expected.toml, all numerical checks of the model itself (derivatives, closed forms, refinement, work). The comparisons with the paper's Fig. 2 (forces, strokes, curves, shapes, stability boundary, central push) are printed with their source as differences 'not like for like', without tolerance or verdict.",
+   "evidence": [
+    "evidence/NUMBERS.md:84 — 55 PASS, 0 FAIL in the final run (checks L9-L63; S-jmp L706), including: free KKT derivative 5.1e-8 (tolerance 2e-6);",
+    "evidence/NUMBERS.md:59 — Differences at all offsets (checks L80-L127, \"not like for like: inextensible beam with ideal point tip vs reported simulation or",
+    "records/three_landscapes_2026-11-19/jumper/worktree/examples/offset_beam_jumper/results/checks.txt:121 — 0.5 LES Exp F_N 0.093582 vs 0.08979591837 N (Fig. 2G digitization); difference +0.00379 (+4.22 %); not like for like"
+   ]
+  },
+  "text_reviews": {
+   "code": "P, C, S, N",
+   "note": "The primary check by Claude Opus 5.5, Gemini 4 Carbon, GPT 6.1 Sol and Gemini 4 Neon (library index); no GPT 6.2 Astra review (usage limit)."
+  }
+ },
+ "decisions": [
+  {
+   "when": "19 Nov 03:57",
+   "decision": "This paper first, with the question of one transition state or two routes",
+   "whose_raw": "GPT",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "04:53",
+   "decision": "All three examples, built by GPT 6.2 Sol, with the landscape as the focus",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "04:54",
+   "decision": "One task for three examples; predictions preserved before independent checks",
+   "whose_raw": "GPT",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "04:55",
+   "decision": "An inextensible elastica with a frictionless point pusher",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "04:56",
+   "decision": "Downhill paths and pusher calculations before either pass is called the device’s route",
+   "whose_raw": "GPT",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "04:56 to 05:04",
+   "decision": "A second solution of the unloaded problem by the lead itself",
+   "whose_raw": "GPT",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "05:06",
+   "decision": "The axes of the paper’s bar charts are read again from the printed ticks",
+   "whose_raw": "The builder; GPT also reports the catch",
+   "actors": [
+    "builder",
+    "lead agent"
+   ]
+  },
+  {
+   "when": "12:29",
+   "decision": "Closing the simulation work is proposed",
+   "whose_raw": "GPT, agreeing with the researcher’s remark",
+   "actors": [
+    "lead agent",
+    "researcher"
+   ]
+  },
+  {
+   "when": "21:06 to 21:21",
+   "decision": "The page of case studies is checked and rebuilt",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "21:15 to 21:57",
+   "decision": "The center push is stated as unexplained, with the symmetric peak of 1.095 N",
+   "whose_raw": "Claude’s check (the advice); GPT (the change)",
+   "actors": [
+    "reviewer",
+    "lead agent"
+   ]
+  },
+  {
+   "when": "22:14",
+   "decision": "The group’s own search methods are run, with the route given to each search",
+   "whose_raw": "The researcher (the request); GPT (the route)",
+   "actors": [
+    "researcher",
+    "lead agent"
+   ]
+  },
+  {
+   "when": "20 Nov 12:44",
+   "decision": "Claude leads again and GPT reviews",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "23 to 24 Nov",
+   "decision": "Fold and transition state are told apart in caption and text",
+   "whose_raw": "The Claude lead, after findings of GPT 6.1 Sol",
+   "actors": [
+    "lead agent",
+    "reviewer"
+   ]
+  },
+  {
+   "when": "24 Nov",
+   "decision": "The study stands in one section of the review",
+   "whose_raw": "The Claude lead, as a default not confirmed by the researcher",
+   "actors": [
+    "lead agent"
+   ]
+  }
+ ],
+ "consequential_interventions": [
+  {
+   "who": "builder",
+   "changed": "comparison",
+   "what": "The builder re-read the axes of the paper's bar charts from the printed ticks, which replaced low-side differences of 47 to 72 % in the first comparison by agreement within about 12 % of the measured peak forces (GPT also reports the catch).",
+   "evidence": [
+    "lead_content.py:56 — the low-side forces at offsets of 40 and 50 % were 47 to 72 % below the paper's values.",
+    "evidence/DECISIONS.md:16 — Re-read Fig. 2G/H on the native raster with the printed ticks; keep the first run's log; refine the finite-difference step without widening the tolerance"
+   ]
+  },
+  {
+   "who": "reviewer",
+   "changed": "interpretation",
+   "what": "Claude's check of GPT's page refuted the contact explanation of the failed central push (first Claude's own) with the example's symmetric peak of 1.095 N, and GPT then stated the central push as unexplained.",
+   "evidence": [
+    "lead_content.py:84 — Suppressing the asymmetric mode therefore does not explain the measurement.",
+    "lead_content.py:85 — GPT removed the explanation from its page that evening and stated the center push as unexplained, with the symmetric peak of 1.095 N."
+   ]
+  },
+  {
+   "who": "reviewer",
+   "changed": "interpretation",
+   "what": "GPT 6.1 Sol, reviewing the manuscript, found that a push does not carry the strip to the saddle of its route because the transition state lies beyond the fold; caption and text now say that the work to each fold is close to the barrier and that fold and transition state are different states.",
+   "evidence": [
+    "lead_content.py:97 — GPT 6.1 Sol, reviewing the manuscript on 23 November, found it wrong: the transition state lies on the branch beyond the fold"
+   ]
+  }
+ ],
+ "outcome": {
+  "agreement_selected": {
+   "code": "partly",
+   "what": "Peak forces of the near-end pushes 0.094 and 0.524 N at the largest offset against 0.090 and 0.502 N measured and 0.102 and 0.571 N computed by the paper (our readings); over all offsets -11.8 to +4.3 % against the measurements and 7.7 to 10.0 % below the finite-element values; critical displacements -9.0 to +23.1 % from the measurements; the stability boundary within 0.403 percentage points RMS, 19 of 20 experimental markers. Reported as differences without tolerance verdicts; the central push does not agree.",
+   "evidence": [
+    "lead_content.py:145 — the paper's stability boundary and, for the pushes near the ends, its critical forces within about 12 % of our readings of its measured values",
+    "lead_content.py:145 — Its critical displacements differ more, by −9.0 to +23.1 % from our readings of the measured values ... up to 15.5 %",
+    "evidence/NUMBERS.md:33 — Phase boundary against the paper's Fig. 2C | 0.403 percentage points RMS; 19 of 20 experimental markers"
+   ]
+  },
+  "unresolved_difference": {
+   "code": "yes",
+   "what": "The central push of the symmetric strip: the model loses stability at 0.11 N after 0.5 mm (with symmetry held it peaks at 1.095 N at 22.46 mm) against about 0.52 N after 30 mm measured and about 0.57 N in the paper's finite elements (our readings); cause not established. The peak forces lie a uniform 7.7 to 10.0 % below the finite-element values, with no cause recorded.",
+   "evidence": [
+    "lead_content.py:124 — The push at the center of the symmetric strip is not reproduced: the model becomes unstable at 0.11 N after 0.5 mm,",
+    "lead_content.py:125 — and with symmetry enforced it peaks at 1.095 N, against about 0.52 N after 30 mm in the paper. No cause is established.",
+    "evidence/OPEN.md:67 — **A uniform 8 % below the FEA peaks.** The model's peak forces lie 7.7 to 10.0 % below the paper's FEA markers at"
+   ]
+  },
+  "added_quantity": {
+   "code": "yes",
+   "what": "The unloaded landscape, which the paper does not compute: two transition states between the same two buckled shapes, with barriers of 4.367 mJ for both routes at level clamps and 0.205 and 5.844 mJ at an offset of half the length (28.6-fold); the branch of each push, continued past its fold, reaches the transition state of a different route; the work to each fold (0.2047 and 5.856 mJ) is close to the barrier, fold and transition state being different states.",
+   "evidence": [
+    "lead_content.py:145 — We add the unloaded landscape: two transition states between the same two shapes,",
+    "lead_content.py:146 — with barriers of 0.205 and 5.844 mJ at the largest offset against 4.37 mJ for both at zero offset",
+    "evidence/PAPER.md:116 — **Not computed or printed anywhere in the paper or SI text:** an elastic energy, an energy along a path, a barrier"
+   ]
+  },
+  "central_result_rebuilt": {
+   "code": "partly",
+   "what": "The paper's central result is the offset-buckling design with a low-barrier side, which reduces the critical force and displacement up to six and nine times against conventional symmetric designs, and the insect-scale jumpers built on it. The stability boundary and the near-end force peaks were rebuilt; the symmetric central push, apparently the paper's baseline, was not reproduced, and the jumpers were outside the model.",
+   "evidence": [
+    "evidence/PAPER.md:32 — Fcrit and displacement Dcrit required for actuation, achieving reductions of up to six and nine times, respectively,",
+    "lead_content.py:146 — The paper’s stated baseline is conventional symmetric designs, apparently the central push our model does not reproduce",
+    "evidence/PAPER.md:183 — What the example did not use: the robot (airbag pressures, jumps); Fig. S1 at h/S = 0.6; the movies."
+   ]
+  }
+ },
+ "coder_notes": "Times without a date in the decisions are of 19 November, as on the page. GPT 6.2 Astra led the work on 19 Nov and is coded 'lead agent'; the Claude session (Opus 5.5) checked GPT's work that evening and is coded 'reviewer' for row 21:15-21:57; it led from 20 Nov 12:44. Choices between two codes: (1) example_review 'no' rather than 'yes': Claude's check of 19 Nov reran the code and commented on the results, the tests and the central push, but the records state that the review by another model, which that check itself asked for, never took place; the rerun is coded under rerun. (2) source_check 'yes' rather than 'no': it rests on the re-reading of the setup inputs from the paper by the primary check and the evidence compiler; nobody re-digitized the compared values, and who first saw the misread axes is not established. (3) equations 'partly': the elastica's assumptions and the finite element setup are stated, its supplement equations are images not read for the evidence file, and no contact law is given. (4) independent_calculation 'partly': a separate solver confirmed the barriers (the added quantity), none checked the contact calculations (the compared quantity). (5) scripted_comparisons 'partly' rather than 'no': the comparisons are scripted with their sources, but without tolerances or verdicts. (6) dynamics 'no' rests on the example's statement that the elastica is static and on the task's exclusion of a ballistic model. (7) agreement_selected 'partly': near-end forces agree within about 12 %, the strokes less well, the central push not at all. Decisions: row 12:29 lists the researcher because the researcher's remark is named (the page counts the row as GPT's); row 24 Nov lists only the lead because the researcher is named only as not confirming. inputs_we_chose leaves out the alignment of each digitized curve at its first visible rise, a reading convention. Interventions not selected: a message of the researcher that the examples suffice, after which GPT proposed closing the simulation work (scope), and the researcher's request to run the group's NEB and BITSS. All mistakes described are our agents'; nothing here judges the paper."
+}

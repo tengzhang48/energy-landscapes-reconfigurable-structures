@@ -1,0 +1,35 @@
+C open   A->B: final 010  [A: Fmax 6.83 N, Fmin 2.77 N, H 0.405, B: Fmax 15.35 N, Fmin -19.18 N, H -1.250, barrier 152.3 mJ]
+C open   B->A: final 110  [B: Fmax 15.35 N, Fmin -19.18 N, H -1.250, barrier 152.3 mJ, A: Fmax 10.51 N, Fmin -5.29 N, H -0.504, barrier 74.7 mJ]
+C closed A->B: final 111  [A: Fmax 10.51 N, Fmin -5.29 N, H -0.504, barrier 74.7 mJ, B: Fmax 1306.69 N, Fmin -2349.30 N, H -1.798, barrier 11272.1 mJ]
+C closed B->A: final 111  [B: Fmax 23.13 N, Fmin -49.18 N, H -2.126, barrier 243.8 mJ, A: Fmax 1094.16 N, Fmin -1788.75 N, H -1.635, barrier 8071.5 mJ]
+run time 48.5 s
+[PASS] gradient against finite differences: largest relative error 1.5e-10 (limit 1e-7)
+[PASS] Eqs. (3)-(6) against rigid motions of the panels: largest difference 1.4e-14 mm (limit 1e-10 mm)
+[PASS] energy and gradient of the rest state against zero: |U| = 5.1e-25 mJ (limit 1e-12 mJ), largest |grad| component 5.7e-10 N or N mm (limit 1e-8)
+[PASS] U_hinge of the compatible states against zero: largest U_hinge 5.6e-25 mJ (limit 1e-12 mJ)
+[PASS] energy change under a rigid rotation (without U_constraint): relative change 6.2e-16 (limit 1e-12)
+[PASS] k_coupler from Eq. (9) and Appendix A against the printed value: 0.42633 vs 0.4261 N m (Appendix A); difference +0.000231 (+0.0543 %); tolerance 0.001 (0.235 %): chosen here; no reason recorded (the printed 0.07 J has one significant digit)
+[PASS] C open, order A then B: final state: 010 (A, B, C) vs paper 010; minimum
+[PASS] C open, order B then A: final state: 110 (A, B, C) vs paper 110; minimum
+[PASS] C closed, order A then B: final state: 111 (A, B, C) vs paper 111; minimum
+[PASS] C closed, order B then A: final state: 111 (A, B, C) vs paper 111; minimum
+[PASS] C open: the order matters (non-commutative): 010 vs 110
+[PASS] C closed: the order does not matter (commutative): 111 vs 111
+[PASS] state 000 is a minimum: minimum
+[PASS] state 001 is a minimum: minimum
+[PASS] state 010 is a minimum: minimum
+[PASS] state 110 is a minimum: minimum
+[PASS] state 101 is a minimum: minimum
+[PASS] state 111 is a minimum: minimum
+[PASS] state 011 is a minimum: minimum
+[PASS] zero modes N0 of state 000 (Fig. D.1): 2 vs paper 2
+[PASS] zero modes N0 of state 001 (Fig. D.1): 1 vs paper 1
+[PASS] zero modes N0 of state 010 (Fig. D.1): 1 vs paper 1
+[PASS] zero modes N0 of state 110 (Fig. D.1): 1 vs paper 1
+[PASS] zero modes N0 of state 101 (Fig. D.1): 1 vs paper 1
+[PASS] zero modes N0 of state 111 (Fig. D.1): 0 vs paper 0
+[PASS] zero modes N0 of state 011 (Fig. D.1): 0 vs paper 0
+[PASS] path 00-10-11 needs more energy than 00-01-11 (Fig. 10(b), Fig. 12): 2.915e-02 > 2.136e-02
+[FAIL] ratio of the two summed barriers against 3.4/2.4 (Fig. 10 caption): 1.365 vs 1.4167 (Fig. 10 caption: 3.4e-3 / 2.4e-3); difference -0.0521 (-3.68 %); tolerance 0.05 (3.53 %): rounding of the two printed values (3.35/2.45 to 3.45/2.35)
+Command exited with non-zero status 1
+WALL=50.08 s

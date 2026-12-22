@@ -1,0 +1,357 @@
+{
+ "study": "Qing et al. (2026)",
+ "key": "swimmer",
+ "in_table1": true,
+ "case_folder": "swimmer_lead_2026-11-27",
+ "manuscript_section": "6",
+ "start": {
+  "equations": {
+   "code": "partly",
+   "note": "The paper states its Cosserat rod equations with the connection and closure conditions of its 12-beam frame, used for the frame's geometry only (no energy, force or stability from the model). Our arm of two strips pin-joined at the tip is not the paper's model, and the paper computes no flow for the jellyfish mode (its flow solver covers the fish and rotor modes). The fixture curve needs no equation beyond integrating the measured force.",
+   "evidence": [
+    "evidence/PAPER.md:58 — Structure (p. 12; SI pp. 2-8): \"Cosserat rod model is used in the static equilibrium model of the structure\";",
+    "evidence/PAPER.md:66 — The structural model gives geometry only. The paper reports no energy, force, stability index or barrier from it."
+   ]
+  },
+  "parameters": {
+   "code": "partly",
+   "note": "Ribbon thickness, width, gap and arm lengths, the test rate and the snap pressures are given; the elastic moduli, the dimensional stroke of the force test and the chamber volume are not.",
+   "evidence": [
+    "evidence/NUMBERS.md:9 — Ribbon thickness, width; gap; arm length | 0.55 mm; 2.5 mm; 18 mm; AL = 35, 45, 60 mm",
+    "evidence/NUMBERS.md:23 — | E, G, chamber volume, dimensional stroke | not given | P, SI (my search) |"
+   ]
+  },
+  "authors_code_or_data": {
+   "code": "none",
+   "note": "The paper says that all data and code are in the paper and its supplement; no data files or code were published with it. The force curves were digitized from Fig. 2B, the fixture stroke read from Movie S2 and the fin motion from Movie S3 (readings of published figures and movies, not authors' data files).",
+   "evidence": [
+    "evidence/PAPER.md:138 — No numerical data files, source data or code were published with the supplement used here",
+    "lead_content.py:198 — We read values from the paper's figures and movies; no code or data files of the authors were used, and no figure of"
+   ]
+  },
+  "inputs_we_chose": {
+   "code": "some",
+   "list": [
+    "the dimensional stroke of the test fixture, read from Movie S2 by template matching (30.74, 30.37 and 30.00 mm), not printed in the paper",
+    "the 18 mm of Fig. S3B read as the inner-edge gap, giving a 20.5 mm centreline spacing of the strip roots",
+    "strip roots clamped flat and rigid (the ring replaced by rigid supports)",
+    "a moment-free pin joining the strip tips (the paper's tips are bonded and its rod model welds the beams with prescribed rotations)",
+    "straight, strain-free strips (no residual strain from trimming or heat treatment)",
+    "no modulus: energies in units of weak-axis EI/L, with G/E = 0.4 (1/3 and 1/2 as limits)",
+    "fin motion tracked in Movie S3 and represented by one effective rigid-fin angle",
+    "fluid models of our own: rigid fins with prescribed motion, quadratic normal drag with an unknown drag coefficient for four fins, and one fin in an immersed-boundary lattice-Boltzmann code on a 30^3 grid"
+   ],
+   "evidence": [
+    "evidence/PAPER.md:149 — Dimensional fixture stroke (not printed) | read from Movie S2 by template matching against its 20 mm scale bar: 30.74, 30.37, 30.00 mm",
+    "evidence/PAPER.md:153 — Arm material | E and G not reported; energies in units of weak-axis EI/L; G/E = 0.4 with 1/3 and 1/2 as limits",
+    "evidence/PAPER.md:154 — Arm boundary conditions | roots clamped flat and rigid (\"the ring replaced by rigid supports\"); tips joined by a moment-free pin"
+   ]
+  }
+ },
+ "task": {
+  "question_set_by": {
+   "code": "shared",
+   "question": "Reproduce the paper's three fixture energy curves and say what kind of landscape they are (a work curve along one fixture coordinate; an arm against the frame), and test with a flow calculation whether a downstroke 20 % shorter in time gives more upward impulse in the jellyfish mode (a statement fixed by the builder, not a claim of the paper).",
+   "evidence": [
+    "lead_content.py:26 — The task had two parts: to reproduce the paper's three energy curves and to",
+    "lead_content.py:27 — The statement tested, that a downstroke 20 % shorter in time gives more upward impulse, was fixed by the builder at 04:59",
+    "lead_content.py:55 — the researcher set the direction in seven messages: function, then the landscape, ... The design of the two-part task and its limits were GPT’s."
+   ]
+  }
+ },
+ "agent_work": {
+  "continuation": {
+   "code": "yes",
+   "note": "The builder's two-sided continuation of the arm in the height of the tip, at 12 and 24 elements, from each stable shape (it found no index-one link); the treated fixture curve was also analysed under a prescribed constant load (folds at 0.861 and 0.055 N).",
+   "evidence": [
+    "evidence/TIMELINE.md:242 — rod stiffness and geometry checks, and the two-sided height continuation at 12 and",
+    "evidence/TIMELINE.md:243 — 24 elements. Both apparent height maxima refined to index two.",
+    "evidence/NUMBERS.md:63 — | Treated, dead-load folds | — | — | 0.861 N and 0.055 N | SW/RESULTS.md L35 |"
+   ]
+  },
+  "saddle_search": {
+   "code": "yes",
+   "note": "GPT (the lead on 19 Nov) searched the stationary points itself, from the planar index-3 state along its negative-curvature modes, and found four index-one saddles and two intermediate minima; the builder's string between the two vertical minima diverged and stayed unconverged; the group's NEB and BITSS, started from adjacent minima, recovered the four connections that evening.",
+   "evidence": [
+    "evidence/TIMELINE.md:329 — configuration. At eight elements the index-two solutions seeded four index-one saddles and a pair of stable",
+    "evidence/TIMELINE.md:453 — Result: all eight trials verified, index 1, barriers 0.8484172595 / 0.0840669773 EI/L; NEB 224 iterations, BITSS 15"
+   ]
+  },
+  "dynamics": {
+   "code": "yes",
+   "note": "Fluid only, with prescribed motion: a quasi-steady drag estimate for four rigid fins and one immersed-boundary lattice-Boltzmann run of one rigid fin for one startup cycle at a peak Reynolds number of 5.7 (baseline) and 7.1 (candidate), about a thousand times below that of the fins in water. No dynamics of the frame or the arm.",
+   "evidence": [
+    "evidence/PAPER.md:159 — (b) one rigid triangular fin in the group's in-house immersed-boundary lattice-Boltzmann code ([an in-house code]), 30³ grid, prescribed motion, still water, first cycle only",
+    "lead_content.py:134 — The single-fin run had a peak Reynolds number of 5.7."
+   ]
+  },
+  "release_check": {
+   "code": "yes",
+   "note": "GPT released each of the four saddles of the arm to both sides, at two amplitudes per sign and at 8, 12 and 24 elements, each reaching the intended minima; the NEB and BITSS runs verified the same destinations.",
+   "evidence": [
+    "lead_content.py:87 — It started from the flat state, followed its unstable directions downward, and released each saddle that it found to both sides.",
+    "evidence/NUMBERS.md:85 — Destination checks | 2 amplitudes (0.1, 0.2) × 2 signs × 4 saddles × 3 meshes, all consistent;"
+   ]
+  },
+  "failed_attempt": {
+   "code": "yes",
+   "note": "The builder's tip-height sweep found no index-one link and passed over the intermediate minima; its string between the two vertical minima diverged and, after GPT's repair of the time step, stayed unconverged after 1,500 iterations and was excluded; the first immersed-boundary run started with the fin mesh centred on the pivot.",
+   "evidence": [
+    "lead_content.py:76 — No index-one link was established by that sweep.",
+    "evidence/TIMELINE.md:308 — remained unconverged after 1,500 iterations. With the stiffness-scaled time step their maximum energies were"
+   ]
+  }
+ },
+ "verification": {
+  "example_review": {
+   "code": "no",
+   "note": "The records state that no independent review of the example by another model was made. Claude Opus 5.5 (the Claude session, checking GPT's work at the researcher's request) reran the example and looked at its figures on 19 Nov 20:34, judging the arm map a prediction for an idealized arm and the flow support weak, and on 20 Nov reran the NEB and BITSS trials and found the flow run's low Reynolds number; it asked for a review by another model, which was not made. GPT 6.2 Astra reviewed Claude's page on 20 Nov, not the example. These checks are coded under rerun.",
+   "own_code": "no",
+   "evidence": [
+    "lead_content.py:176 — Beyond Claude's reruns and checks, no full review of the example by another model was made, although Claude asked for one on 19 November.",
+    "evidence/DECISIONS.md:103 — No independent review was set up for the swimmer, unlike the shell and truss (Codex and Gemini) of 18-19 Nov."
+   ]
+  },
+  "rerun": {
+   "code": "yes",
+   "note": "Claude reran the example's run.py in place on 19 Nov 20:30 (30 checks, exit 0, 4 min 19 s; the rerun overwrote four figures of the morning) and reran the NEB and BITSS trials of the arm on 20 Nov 12:34 to 12:37, reproducing GPT's barriers and release destinations to every printed digit.",
+   "evidence": [
+    "evidence/NUMBERS.md:125 — | Claude's rerun 19 Nov 20:30 | 30 checks, exit 0, 4 min 19 s | CG19 L56 |",
+    "evidence/TIMELINE.md:471 — CG20 L24-25: reruns 12:34-12:37 \"reproduced GPT's barriers and release destinations to every printed digit: the jumper"
+   ]
+  },
+  "source_check": {
+   "code": "yes",
+   "note": "Limited and late: on 27 Nov the evidence collector (Claude Opus 5.5) read the paper and its supplement and recorded that the paper's model welds the rods at the tips, against our moment-free pin; the primary check read the paper in full and re-read Fig. 2C (a second minimum on the original and trimmed curves, none on the treated one). No reviewer re-read the force curves or the end work from the paper.",
+   "evidence": [
+    "evidence/PAPER.md:154 — the paper's model welds rods with prescribed relative rotations (SI Eqs. 14, 19, 20) and includes the 12-beam frame",
+    "evidence/PRIMARY_CHECK_2026-11-27.md:9 — Rendered Fig. 2C: \"Stable #2\" on the original and trimmed curves; the treated curve has a shoulder and no second minimum.",
+    "evidence/PRIMARY_CHECK_2026-11-27.md:3 — Read: main PDF and supplement in full, p. 3 rendered;"
+   ]
+  },
+  "independent_calculation": {
+   "code": "partly",
+   "note": "The added barriers of the arm (0.848 and 0.084 EI/L) were computed again by separate methods (NEB and BITSS, started from adjacent minima) and agree to ten digits, but on the same arm energy function; no independent implementation of the arm exists. The fixture work and the flow tests were not computed again by another method or agent.",
+   "evidence": [
+    "lead_content.py:171 — The map was found by one model, GPT, and confirmed only by runs on the same energy function;",
+    "lead_content.py:172 — no independent implementation exists, the count of equilibria is open, and the two strings never converged.",
+    "evidence/TIMELINE.md:458 — The NEB/BITSS runs import `Pair` and `trace_descent` from `swimmer_stationary_graph.py` (NB/swimmer_case.py L4): the same"
+   ]
+  },
+  "convergence_or_sensitivity": {
+   "code": "yes",
+   "note": "The arm at 8, 12 and 24 elements (barrier from a vertical minimum 0.8848, 0.8623, 0.8484 EI/L, -1.6 % from 12 to 24 elements, not converged to 1 %); tip height for G/E from 1/3 to 1/2; zero-force points insensitive to the smoothing window; drag impulse resampled at 12, 24 and 36 frames per second. No grid or cycle convergence for the immersed-boundary run.",
+   "evidence": [
+    "evidence/NUMBERS.md:82 — | Barrier from a vertical minimum | 0.88481 (8 el.), 0.86227 (12), 0.84842 (24) |",
+    "evidence/NUMBERS.md:75 — | Upper tip height for G/E 1/3 to 1/2 (16 el.) | 15.771 to 16.472 mm | SW/RESULTS.md L41 |",
+    "evidence/NUMBERS.md:113 — | Grid or cycle convergence | \"No grid or periodic-state convergence has been established\" |"
+   ]
+  },
+  "scripted_comparisons": {
+   "code": "partly",
+   "note": "run.py checks expected.toml, with a tolerance, basis and source for each key (RECORD_FINAL_CHECKS.txt: 30 PASS, 0 FAIL). Only three of the checks are against the paper, the counts of minima on Fig. 2C (2, 2 and 1, tolerance 0); the end work against Fig. 2C (-11 to -25 %) and the tip travel against Fig. 2H are printed as not like for like, without a tolerance; the other checks are numerical and closed-form checks. The arm has no paper counterpart.",
+   "evidence": [
+    "records/three_landscapes_2026-11-19/swimmer/RECORD_FINAL_CHECKS.txt:16 — PASS original_projected_minima 2.000000 vs 2 (Qing et al., Fig. 2C); difference +0 (+0 %); tolerance 0 (0 %)",
+    "records/three_landscapes_2026-11-19/swimmer/RECORD_FINAL_CHECKS.txt:8 — original endpoint work 17.014 vs 19.18664734 mJ (Fig. 2B–C and Movie S2); difference -2.17 (-11.3 %); not like for like",
+    "evidence/NUMBERS.md:122 — | GPT's final default run (05:23-05:27) | 30 PASS, 0 FAIL;"
+   ]
+  },
+  "text_reviews": {
+   "code": "P, C, S, N",
+   "note": "Reviews of the case page (P: primary check by Claude Opus 5.5; C: Gemini 4 Carbon; S: GPT 6.1 Sol; N: Gemini 4 Neon), not of the example; no GPT 6.2 Astra review of the page (usage limit)."
+  }
+ },
+ "decisions": [
+  {
+   "when": "19 Nov 03:56",
+   "decision": "The four papers are read and judged for reproduction; the swimmer ranks last",
+   "whose_raw": "The researcher (the question); GPT (the ranking)",
+   "actors": [
+    "researcher",
+    "lead agent"
+   ]
+  },
+  {
+   "when": "19 Nov 03:59 to 04:07",
+   "decision": "What the case is to show: function, the landscape, a link between them",
+   "whose_raw": "The researcher, in six messages",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "19 Nov 04:07",
+   "decision": "A pressure cycle with more impulse as the extension; barrier against speed is not the headline",
+   "whose_raw": "GPT, pushing back at the researcher’s invitation",
+   "actors": [
+    "lead agent",
+    "researcher"
+   ]
+  },
+  {
+   "when": "19 Nov 04:53",
+   "decision": "GPT designs the tasks, GPT 6.2 Sol implements; the focus is the landscape",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "19 Nov 04:54",
+   "decision": "A task in two parts, with the flow comparison frozen before it is computed",
+   "whose_raw": "GPT",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "19 Nov 04:59",
+   "decision": "Equal work is downgraded to matched motion",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "19 Nov 05:00",
+   "decision": "The isolated arm with a pin at the tip, as a limiting model",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "19 Nov 05:02",
+   "decision": "The stroke of the fixture is read from the movie, not fitted",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "19 Nov 05:15",
+   "decision": "A search of the arm’s stationary points by the lead itself",
+   "whose_raw": "GPT",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "19 Nov 05:22",
+   "decision": "The builder is interrupted and the lead finishes the example",
+   "whose_raw": "GPT",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "19 Nov 12:29",
+   "decision": "The examples are enough for a review; the simulation work is closed",
+   "whose_raw": "The researcher (enough for a review); GPT (closing the simulation work)",
+   "actors": [
+    "researcher",
+    "lead agent"
+   ]
+  },
+  {
+   "when": "19 Nov 22:14",
+   "decision": "The group’s own search methods are run on the arm",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "20 Nov 12:44",
+   "decision": "Claude leads again and GPT reviews",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "20 Nov",
+   "decision": "The flow test is stated as undecided, the cause of the cancellation as open",
+   "whose_raw": "The Claude lead (the regime); GPT’s objection (the cause left open)",
+   "actors": [
+    "lead agent",
+    "reviewer"
+   ]
+  },
+  {
+   "when": "22 to 24 Nov",
+   "decision": "A panel without a model of ours is replaced by our arm’s energy; the arm is shown as an idealized model beside a monostable device",
+   "whose_raw": "The Claude lead (its own catch on 22 Nov; after findings of GPT 6.1 Sol and Gemini on 24 Nov)",
+   "actors": [
+    "lead agent",
+    "reviewer"
+   ]
+  }
+ ],
+ "consequential_interventions": [
+  {
+   "who": "lead agent",
+   "changed": "calculation",
+   "what": "GPT 6.2 Astra, leading on 19 Nov, searched the arm's stationary points itself and found the two intermediate minima, four saddles and two routes that the builder's tip-height sweep had passed over; this became the case's one new result.",
+   "evidence": [
+    "lead_content.py:88 — The isolated swimmer-arm model turned up two stable intermediate shapes with the same tip position.",
+    "evidence/DECISIONS.md:91 — Changed: four minima and four saddles; the two intermediate minima \"missed by the height sweep\" (REC L196)."
+   ]
+  },
+  {
+   "who": "researcher",
+   "changed": "scope",
+   "what": "In seven messages the researcher moved the question from swimming to the energy landscape and partly back, ending with the landscape as the focus, which gave the task its two parts: the landscape and a flow test.",
+   "evidence": [
+    "lead_content.py:37 — [message of the researcher, wording not published]",
+    "lead_content.py:50 — [message of the researcher, wording not published]"
+   ]
+  },
+  {
+   "who": "lead agent",
+   "changed": "interpretation",
+   "what": "On 20 Nov the Claude session found that the flow run had a peak Reynolds number of 5.7 against several thousand for the fins in water, so the flow test decides nothing about stroke timing; on GPT's objection the cause of the near cancellation was left open.",
+   "evidence": [
+    "lead_content.py:133 — At Re ≈ 6 viscous forces dominate, and a reciprocal stroke gives little net impulse (exactly none at Re = 0).",
+    "lead_content.py:141 — The page states the Reynolds number and that the flow test decides nothing; on GPT’s objection the cause of the cancellation is left open."
+   ]
+  }
+ ],
+ "outcome": {
+  "agreement_selected": {
+   "code": "partly",
+   "what": "Integrating the digitized force over the stroke read from Movie S2 reproduces the shape of the paper's three energy curves (RMS 0.15 to 0.74 % of each curve's own end work) and the number of resting positions (2, 2 and 1, tolerance 0); the end work lies 2.0 to 3.0 mJ (11 to 25 %) below the paper's curves, reported without a tolerance.",
+   "evidence": [
+    "lead_content.py:69 — each integrated force curve matches the shape of the paper’s energy curve with an RMS error of 0.15 to 0.74 %.",
+    "evidence/NUMBERS.md:62 — Projected minima (check against Fig. 2C) | 2 = 2 PASS | 2 = 2 PASS | 1 = 1 PASS ... (tolerance 0)",
+    "evidence/NUMBERS.md:53 — | Difference to Fig. 2C end, mJ (%) | −2.17 (−11.3 %) | −2.98 (−24.6 %) | −1.98 (−11.4 %) |"
+   ]
+  },
+  "unresolved_difference": {
+   "code": "yes",
+   "what": "The end work along the fixture is 2.0 to 3.0 mJ (11 to 25 %) below the paper's energy curves with the stroke read from the movie (strokes of 34 to 41 mm instead of 30 to 31 mm would close it; cause open); the tip travel read from Movie S3 is 18.5 to 19 % below the paper's Fig. 2H.",
+   "evidence": [
+    "lead_content.py:173 — With the stroke read from a movie, the work along the fixture ends 11 to 25 % below the paper's energy curves.",
+    "evidence/OPEN.md:45 — trajectory plot (−18.5 %, −19 %); no record resolves it (\"No rescaling applied\", REC L161)."
+   ]
+  },
+  "added_quantity": {
+   "code": "yes",
+   "what": "For an idealized isolated arm (two strips pin-joined at the tip, clamped flat roots): four stable shapes, four index-one saddles, barriers of 0.848 and 0.084 EI/L, and two routes between the raised and lowered arm that coincide in tip height (strip midpoints differing by 6.06 mm with opposite signs); also the dead-load folds of the treated frame (0.861 and 0.055 N) from the paper's force curve.",
+   "evidence": [
+    "lead_content.py:89 — The idealized arm has four stable shapes and four transition states. Between raised and lowered there are two routes,",
+    "lead_content.py:92 — alone the two routes are the same curve. Leaving a raised or lowered shape costs 0.848 and leaving an"
+   ]
+  },
+  "central_result_rebuilt": {
+   "code": "no",
+   "what": "The paper's central result is a feather-star swimmer whose frame, made monostable by trimming and heat treatment, turns two pneumatic inputs into three swimming modes, with measured speeds, velocimetry and computed flows. No model of the frame, of its treatment or of the swimming was built: the paper's measured force was integrated (recovering the shape of its energy curves and their minima), and the four-minimum arm is an idealized model, not the monostable device.",
+   "evidence": [
+    "lead_content.py:196 — a property of our idealized isolated arm and not a statement about the paper's device, which is monostable by design.",
+    "lead_content.py:197 — Our two flow calculations do not test the paper's results on swimming.",
+    "evidence/PAPER.md:163 — The paper's CFD, PIV, swimming speeds, CoT and the 16-state frame were not reproduced."
+   ]
+  }
+ },
+ "coder_notes": "Example review coded no, following the records' explicit statements (no independent review; Claude asked for one); Claude Opus 5.5's reruns and checks of 19 and 20 Nov examined the example's results and found the low Reynolds number, so yes with own code no was the alternative, and this is one of my two least sure codes. Central result coded no: the energy curves were recovered only by integrating the paper's own measured force, which I did not count as rebuilding; partly was the alternative. Question coded shared: the researcher set the direction in seven messages, GPT designed the two-part task, and the builder fixed the tested statement. Dynamics coded yes for prescribed-motion fluid runs only. Equations partly: the paper's rod equations exist but describe the whole frame, and our isolated-arm model and fluid tests are our own. Scripted comparisons partly: the script has tolerances and sources, but against the paper only for the counts of minima. Source check yes rests on the 27 Nov evidence and primary check, after the manuscript used the study. Independent calculation partly: separate methods on the same energy. In the decisions, GPT 6.2 Astra is the lead agent on 19 Nov and the Claude session on 20 to 24 Nov; GPT 6.2 Astra (20 Nov), GPT 6.1 Sol and Gemini (24 Nov) are reviewers. I listed every actor named in the whose text (row 3 names the researcher's invitation; rows 14 and 15 name reviewers' objections and findings); the page's tally counts row 3 as GPT's and rows 14 and 15 as the Claude lead's. The third intervention is coded lead agent because the codebook makes the Claude session the lead outside 19 Nov; at 12:37 on 20 Nov Claude was checking GPT's work and took the lead at 12:44. The builder's own remark of 19 Nov 05:13 on the low Reynolds number preceded Claude's finding."
+}

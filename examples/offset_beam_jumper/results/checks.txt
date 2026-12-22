@@ -1,0 +1,135 @@
+Finished offset v/S=0.0
+Finished offset v/S=0.1
+Finished offset v/S=0.2
+Finished offset v/S=0.3
+Finished offset v/S=0.4
+Finished offset v/S=0.5
+Finished 24-mode discretization check
+Finished 56-mode discretization check
+PASS free_derivative  0.000000051 vs 0 (Analytical free KKT derivative against independent finite differences); difference +5.13e-08; tolerance 2e-06: Centered directional difference with step 1e-5
+PASS contact_derivative  0.00000035 vs 0 (Analytical point-contact KKT derivative against independent finite differences); difference +3.5e-07; tolerance 2e-05: Centered directional difference with refined steps 1e-5, 3e-6 and 1e-6
+PASS phase_error  0.000012 vs 0 (Complete-elliptic-integral full-period boundary); difference +1.15e-05; tolerance 0.0001: Spectral approximation error in nondimensional offset
+PASS symmetry_force  0.000000000000 vs 0 N (Parallel clamps, v/S=0, reflected probe positions); difference +3.09e-14; tolerance 1e-07: Reflection and equilibrium solver precision
+PASS 0.0 index down  0.000000 vs 0 (Projected free Lagrangian Hessian); difference +0; tolerance 0: index definition
+PASS 0.0 index up  0.000000 vs 0 (Projected free Lagrangian Hessian); difference +0; tolerance 0: index definition
+PASS 0.0 index left_pass  1.000000 vs 1 (Projected free Lagrangian Hessian); difference +0 (+0 %); tolerance 0 (0 %): index definition
+PASS 0.0 index right_pass  1.000000 vs 1 (Projected free Lagrangian Hessian); difference +0 (+0 %); tolerance 0 (0 %): index definition
+PASS well_energy_error  0.000022 vs 0 mJ (Complete elliptic integral for a full pendulum orbit); difference +2.22e-05; tolerance 0.0005: Energy accuracy for the finite basis
+PASS well_stress_error  0.018 vs 0 MPa (Complete elliptic integral and pendulum first integral for well stress); difference +0.0179; tolerance 0.05: Position integration and peak localization using 301 arclength samples
+PASS well_energy_split  0.000000000012 vs 0 mJ (Both minima at the same fixed clamps); difference +1.21e-11; tolerance 1e-09: Half-turn and arclength reversal symmetry
+PASS 0.0 connections left_pass  2.000000 vs 2 (Both signed saddle displacements); difference +0 (+0 %); tolerance 0 (0 %): distinct endpoints at the root tolerance
+PASS descent_energy_increase  0.000000000 vs 0 mJ (Both signs of each unloaded unstable eigenmode); difference +0; tolerance 1e-08: Projected descent line-search precision
+PASS 0.0 connections right_pass  2.000000 vs 2 (Both signed saddle displacements); difference +0 (+0 %); tolerance 0 (0 %): distinct endpoints at the root tolerance
+PASS separation_saddle_distance  0.000000000016 vs 0 (Free KKT root vs contact continuation to zero reaction); difference +1.62e-11; tolerance 1e-07: Equilibrium solve in angle coefficient space
+PASS tip_gap  -0.000000000044 vs 0 mm (Verify all crossings of the pusher axis on the accessible branch); difference -4.42e-11; tolerance 1e-07: Point-contact geometry solver precision
+PASS work_error  0.00000021 vs 0 mJ (Elastic energy increase vs integrated pusher work); difference +2.14e-07; tolerance 2e-05: Quadrature of cubic Hermite force and stroke in pseudo-arclength
+PASS force_zero_at_peak  0.000000000026 vs 0 (Lowest force-controlled projected Hessian eigenvalue at force turning point); difference +2.55e-11; tolerance 2e-06: Equilibrium and arclength event location precision
+PASS disp_zero_at_fold  0.00000000013 vs 0 (Lowest displacement-controlled projected Hessian eigenvalue at stroke turning point); difference +1.31e-10; tolerance 2e-06: Equilibrium and arclength event location precision
+PASS force_refinement  0.000081 vs 0 N (Independent basis refinement at v/S=0 and 0.5); difference +8.1e-05; tolerance 0.002: Resolve peak reactions to 0.002 N when enriching the basis from 40 to 56 modes
+PASS fold_refinement  0.00051 vs 0 mm (Independent basis refinement at v/S=0 and 0.5); difference +0.000514; tolerance 0.05: Resolve fold stroke to 0.05 mm when enriching the basis from 40 to 56 modes
+PASS 0.1 index down  0.000000 vs 0 (Projected free Lagrangian Hessian); difference +0; tolerance 0: index definition
+PASS 0.1 index up  0.000000 vs 0 (Projected free Lagrangian Hessian); difference +0; tolerance 0: index definition
+PASS 0.1 index left_pass  1.000000 vs 1 (Projected free Lagrangian Hessian); difference +0 (+0 %); tolerance 0 (0 %): index definition
+PASS 0.1 index right_pass  1.000000 vs 1 (Projected free Lagrangian Hessian); difference +0 (+0 %); tolerance 0 (0 %): index definition
+PASS 0.1 connections left_pass  2.000000 vs 2 (Both signed saddle displacements); difference +0 (+0 %); tolerance 0 (0 %): distinct endpoints at the root tolerance
+PASS 0.1 connections right_pass  2.000000 vs 2 (Both signed saddle displacements); difference +0 (+0 %); tolerance 0 (0 %): distinct endpoints at the root tolerance
+PASS 0.2 index down  0.000000 vs 0 (Projected free Lagrangian Hessian); difference +0; tolerance 0: index definition
+PASS 0.2 index up  0.000000 vs 0 (Projected free Lagrangian Hessian); difference +0; tolerance 0: index definition
+PASS 0.2 index left_pass  1.000000 vs 1 (Projected free Lagrangian Hessian); difference +0 (+0 %); tolerance 0 (0 %): index definition
+PASS 0.2 index right_pass  1.000000 vs 1 (Projected free Lagrangian Hessian); difference +0 (+0 %); tolerance 0 (0 %): index definition
+PASS 0.2 connections left_pass  2.000000 vs 2 (Both signed saddle displacements); difference +0 (+0 %); tolerance 0 (0 %): distinct endpoints at the root tolerance
+PASS 0.2 connections right_pass  2.000000 vs 2 (Both signed saddle displacements); difference +0 (+0 %); tolerance 0 (0 %): distinct endpoints at the root tolerance
+PASS 0.3 index down  0.000000 vs 0 (Projected free Lagrangian Hessian); difference +0; tolerance 0: index definition
+PASS 0.3 index up  0.000000 vs 0 (Projected free Lagrangian Hessian); difference +0; tolerance 0: index definition
+PASS 0.3 index left_pass  1.000000 vs 1 (Projected free Lagrangian Hessian); difference +0 (+0 %); tolerance 0 (0 %): index definition
+PASS 0.3 index right_pass  1.000000 vs 1 (Projected free Lagrangian Hessian); difference +0 (+0 %); tolerance 0 (0 %): index definition
+PASS 0.3 connections left_pass  2.000000 vs 2 (Both signed saddle displacements); difference +0 (+0 %); tolerance 0 (0 %): distinct endpoints at the root tolerance
+PASS 0.3 connections right_pass  2.000000 vs 2 (Both signed saddle displacements); difference +0 (+0 %); tolerance 0 (0 %): distinct endpoints at the root tolerance
+PASS 0.4 index down  0.000000 vs 0 (Projected free Lagrangian Hessian); difference +0; tolerance 0: index definition
+PASS 0.4 index up  0.000000 vs 0 (Projected free Lagrangian Hessian); difference +0; tolerance 0: index definition
+PASS 0.4 index left_pass  1.000000 vs 1 (Projected free Lagrangian Hessian); difference +0 (+0 %); tolerance 0 (0 %): index definition
+PASS 0.4 index right_pass  1.000000 vs 1 (Projected free Lagrangian Hessian); difference +0 (+0 %); tolerance 0 (0 %): index definition
+PASS 0.4 connections left_pass  2.000000 vs 2 (Both signed saddle displacements); difference +0 (+0 %); tolerance 0 (0 %): distinct endpoints at the root tolerance
+PASS 0.4 connections right_pass  2.000000 vs 2 (Both signed saddle displacements); difference +0 (+0 %); tolerance 0 (0 %): distinct endpoints at the root tolerance
+PASS 0.5 index down  0.000000 vs 0 (Projected free Lagrangian Hessian); difference +0; tolerance 0: index definition
+PASS 0.5 index up  0.000000 vs 0 (Projected free Lagrangian Hessian); difference +0; tolerance 0: index definition
+PASS 0.5 index left_pass  1.000000 vs 1 (Projected free Lagrangian Hessian); difference +0 (+0 %); tolerance 0 (0 %): index definition
+PASS 0.5 index right_pass  1.000000 vs 1 (Projected free Lagrangian Hessian); difference +0 (+0 %); tolerance 0 (0 %): index definition
+PASS 0.5 connections left_pass  2.000000 vs 2 (Both signed saddle displacements); difference +0 (+0 %); tolerance 0 (0 %): distinct endpoints at the root tolerance
+PASS 0.5 connections right_pass  2.000000 vs 2 (Both signed saddle displacements); difference +0 (+0 %); tolerance 0 (0 %): distinct endpoints at the root tolerance
+PASS held destination angle error  0.00000026 vs 0 (Independent unloaded minimum); difference +2.59e-07; tolerance 1e-06: angle-space relaxation tolerance
+PASS held tip gap  -0.000000000047 vs 0 mm (Check all crossings of the probe line after overtravel); difference -4.71e-11; tolerance 1e-07: inequality projection tolerance
+PASS fold_step_refinement  0.000000000000 vs 0 mm (Independent arclength step refinement at v/S=0.5); difference +2.49e-14; tolerance 0.002: Resolve fold stroke to 0.002 mm after halving the continuation step
+PASS work_step_refinement  0.00000020 vs 0 mJ (Independent arclength step refinement at v/S=0.5); difference +2e-07; tolerance 2e-05: Resolve the small work difference between the fold and saddle when halving the continuation step
+
+Published Figure 2 comparisons
+  0.0 LES force curve  0.071 N RMSE over 3.77–13.58 mm (6 points)
+  0.0 HES force curve  0.054 N RMSE over 0.38–13.58 mm (33 points)
+  0.5 LES force curve  0.027 N RMSE over 0.38–3.40 mm (5 points)
+  0.5 HES force curve  0.048 N RMSE over 0.00–20.38 mm (55 points)
+  v/S=0.0, free rest shape 0.26 mm RMS. 420.22 vs 455 MPa (Fig. 2D); difference -34.8 (-7.64 %); not like for like: elastic section stress vs Abaqus von Mises field
+  v/S=0.0, LES peak shape 6.60 mm RMS. 659.80 vs 844 MPa (Fig. 2D); difference -184 (-21.8 %); not like for like: elastic section stress vs Abaqus von Mises field
+  v/S=0.0, LES fold shape 0.29 mm RMS. 794.83 vs 844 MPa (Fig. 2D); difference -49.2 (-5.83 %); not like for like: elastic section stress vs Abaqus von Mises field
+  v/S=0.0, HES peak shape 6.59 mm RMS. 659.80 vs 844 MPa (Fig. 2D); difference -184 (-21.8 %); not like for like: elastic section stress vs Abaqus von Mises field
+  v/S=0.0, HES fold shape 0.28 mm RMS. 794.83 vs 844 MPa (Fig. 2D); difference -49.2 (-5.83 %); not like for like: elastic section stress vs Abaqus von Mises field
+  v/S=0.5, free rest shape 0.38 mm RMS. 298.08 vs 323 MPa (Fig. 2D); difference -24.9 (-7.72 %); not like for like: elastic section stress vs Abaqus von Mises field
+  v/S=0.5, LES peak shape 3.57 mm RMS. 318.29 vs 355 MPa (Fig. 2D); difference -36.7 (-10.3 %); not like for like: elastic section stress vs Abaqus von Mises field
+  v/S=0.5, LES fold shape 0.32 mm RMS. 327.98 vs 355 MPa (Fig. 2D); difference -27 (-7.61 %); not like for like: elastic section stress vs Abaqus von Mises field
+  v/S=0.5, HES peak shape 10.23 mm RMS. 702.01 vs 648 MPa (Fig. 2D); difference +54 (+8.34 %); not like for like: elastic section stress vs Abaqus von Mises field
+  v/S=0.5, HES fold shape 0.35 mm RMS. 599.40 vs 648 MPa (Fig. 2D); difference -48.6 (-7.5 %); not like for like: elastic section stress vs Abaqus von Mises field
+  0.0 LES FEA F_N 0.52183 vs 0.5795918367 N (Fig. 2G digitization); difference -0.0578 (-9.97 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.0 LES Exp F_N 0.52183 vs 0.587755102 N (Fig. 2G digitization); difference -0.0659 (-11.2 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.0 LES FEA D_mm 13.852 vs 14.4 mm (Fig. 2H digitization); difference -0.548 (-3.81 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.0 LES Exp D_mm 13.852 vs 14.55 mm (Fig. 2H digitization); difference -0.698 (-4.8 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.0 HES FEA F_N 0.52183 vs 0.5714285714 N (Fig. 2G digitization); difference -0.0496 (-8.68 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.0 HES Exp F_N 0.52183 vs 0.5918367347 N (Fig. 2G digitization); difference -0.07 (-11.8 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.0 HES FEA D_mm 13.852 vs 14.4 mm (Fig. 2H digitization); difference -0.548 (-3.81 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.0 HES Exp D_mm 13.852 vs 14.55 mm (Fig. 2H digitization); difference -0.698 (-4.8 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.1 LES FEA F_N 0.46329 vs 0.5020408163 N (Fig. 2G digitization); difference -0.0387 (-7.72 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.1 LES Exp F_N 0.46329 vs 0.5183673469 N (Fig. 2G digitization); difference -0.0551 (-10.6 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.1 LES FEA D_mm 12.001 vs 12.3 mm (Fig. 2H digitization); difference -0.299 (-2.43 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.1 LES Exp D_mm 12.0006 vs 9.75 mm (Fig. 2H digitization); difference +2.25 (+23.1 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.1 HES FEA F_N 0.56210 vs 0.612244898 N (Fig. 2G digitization); difference -0.0501 (-8.19 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.1 HES Exp F_N 0.56210 vs 0.6204081633 N (Fig. 2G digitization); difference -0.0583 (-9.4 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.1 HES FEA D_mm 15.714 vs 16.05 mm (Fig. 2H digitization); difference -0.336 (-2.09 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.1 HES Exp D_mm 15.714 vs 17.25 mm (Fig. 2H digitization); difference -1.54 (-8.9 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.2 LES FEA F_N 0.38983 vs 0.4244897959 N (Fig. 2G digitization); difference -0.0347 (-8.16 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.2 LES Exp F_N 0.38983 vs 0.4285714286 N (Fig. 2G digitization); difference -0.0387 (-9.04 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.2 LES FEA D_mm 10.035 vs 10.65 mm (Fig. 2H digitization); difference -0.615 (-5.77 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.2 LES Exp D_mm 10.0354 vs 9 mm (Fig. 2H digitization); difference +1.04 (+11.5 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.2 HES FEA F_N 0.58136 vs 0.6326530612 N (Fig. 2G digitization); difference -0.0513 (-8.11 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.2 HES Exp F_N 0.58136 vs 0.6040816327 N (Fig. 2G digitization); difference -0.0227 (-3.76 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.2 HES FEA D_mm 17.6932 vs 17.7 mm (Fig. 2H digitization); difference -0.00683 (-0.0386 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.2 HES Exp D_mm 17.693 vs 17.55 mm (Fig. 2H digitization); difference +0.143 (+0.816 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.3 LES FEA F_N 0.30298 vs 0.3306122449 N (Fig. 2G digitization); difference -0.0276 (-8.36 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.3 LES Exp F_N 0.30298 vs 0.3102040816 N (Fig. 2G digitization); difference -0.00723 (-2.33 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.3 LES FEA D_mm 7.9331 vs 8.25 mm (Fig. 2H digitization); difference -0.317 (-3.84 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.3 LES Exp D_mm 7.9331 vs 8.4 mm (Fig. 2H digitization); difference -0.467 (-5.56 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.3 HES FEA F_N 0.57960 vs 0.6326530612 N (Fig. 2G digitization); difference -0.053 (-8.39 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.3 HES Exp F_N 0.57960 vs 0.587755102 N (Fig. 2G digitization); difference -0.00815 (-1.39 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.3 HES FEA D_mm 19.667 vs 19.65 mm (Fig. 2H digitization); difference +0.0173 (+0.0879 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.3 HES Exp D_mm 19.667 vs 17.55 mm (Fig. 2H digitization); difference +2.12 (+12.1 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.4 LES FEA F_N 0.20281 vs 0.2244897959 N (Fig. 2G digitization); difference -0.0217 (-9.66 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.4 LES Exp F_N 0.20281 vs 0.2040816327 N (Fig. 2G digitization); difference -0.00127 (-0.624 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.4 LES FEA D_mm 5.7311 vs 6 mm (Fig. 2H digitization); difference -0.269 (-4.48 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.4 LES Exp D_mm 5.7311 vs 6.3 mm (Fig. 2H digitization); difference -0.569 (-9.03 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.4 HES FEA F_N 0.55927 vs 0.6081632653 N (Fig. 2G digitization); difference -0.0489 (-8.04 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.4 HES Exp F_N 0.55927 vs 0.6163265306 N (Fig. 2G digitization); difference -0.0571 (-9.26 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.4 HES FEA D_mm 21.014 vs 21 mm (Fig. 2H digitization); difference +0.0137 (+0.0652 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.4 HES Exp D_mm 21.014 vs 20.7 mm (Fig. 2H digitization); difference +0.314 (+1.52 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.5 LES FEA F_N 0.09358 vs 0.1020408163 N (Fig. 2G digitization); difference -0.00846 (-8.29 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.5 LES Exp F_N 0.093582 vs 0.08979591837 N (Fig. 2G digitization); difference +0.00379 (+4.22 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.5 LES FEA D_mm 3.4227 vs 4.05 mm (Fig. 2H digitization); difference -0.627 (-15.5 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.5 LES Exp D_mm 3.4227 vs 3.3 mm (Fig. 2H digitization); difference +0.123 (+3.72 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.5 HES FEA F_N 0.52374 vs 0.5714285714 N (Fig. 2G digitization); difference -0.0477 (-8.35 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.5 HES Exp F_N 0.52374 vs 0.5020408163 N (Fig. 2G digitization); difference +0.0217 (+4.32 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.5 HES FEA D_mm 20.531 vs 20.85 mm (Fig. 2H digitization); difference -0.319 (-1.53 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  0.5 HES Exp D_mm 20.531 vs 18.15 mm (Fig. 2H digitization); difference +2.38 (+13.1 %); not like for like: inextensible beam with ideal point tip vs reported simulation or fixture
+  FEA center first loss force 0.11094 vs 0.5714285714 N (Fig. 2G/H); difference -0.46 (-80.6 %); not like for like: point probe and specified stability criterion vs published center setup
+  FEA center first loss stroke 0.484 vs 33 mm (Fig. 2G/H); difference -32.5 (-98.5 %); not like for like: point probe and specified stability criterion vs published center setup
+  FEA center symmetry-held peak force 1.09537 vs 0.5714285714 N (Fig. 2G/H); difference +0.524 (+91.7 %); not like for like: point probe and specified stability criterion vs published center setup
+  Exp center first loss force 0.11094 vs 0.5183673469 N (Fig. 2G/H); difference -0.407 (-78.6 %); not like for like: point probe and specified stability criterion vs published center setup
+  Exp center first loss stroke 0.484 vs 29.85 mm (Fig. 2G/H); difference -29.4 (-98.4 %); not like for like: point probe and specified stability criterion vs published center setup
+  Exp center symmetry-held peak force 1.09537 vs 0.5183673469 N (Fig. 2G/H); difference +0.577 (+111 %); not like for like: point probe and specified stability criterion vs published center setup
+  Fig. 2C paper phase boundary RMS deviation (percentage points) 0.403
+  Fig. 2C experimental classifications that differ (h/S, v/S in %) [[40, 60, 'monostable', 'bistable', np.float64(60.20976231035654)]]

@@ -1,0 +1,9 @@
+[PASS] mesh: generated 99 x 4 mesh is the authors' mesh: 500 nodes, 792 triangles, same triangles True, same vertex order 792/792, largest node offset 1.8e-06 mm (their coordinates are printed to 9 digits)
+[PASS] element: energy equals the authors' element: largest relative difference 3.4e-14 over 2000 random triangles
+[PASS] element: gradient equals the authors' complex-step force with a tiny step (dh = 1e-20): largest relative difference 1.1e-13
+[PASS] element: with the authors' dh = 1e-5 the force differs by the complex step's truncation: largest relative difference 1.0e-05 (most distorted random triangles); doubling dh multiplies it by 4.000 (truncation error proportional to dh^2 gives 4)
+[PASS] element: Hessian agrees with the authors' complex-step stiffness to its accuracy: largest relative difference 7.1e-05 (median 3.1e-07); their second derivative comes from real parts of complex steps of 1e-5, which carry rounding of about 1e-16/1e-10
+[PASS] stored states: the transcription gives the authors' stored energies: largest difference 5.0e-13 mJ over 20 states (stored to 1e-12)
+[PASS] stored states: the JAX energy on the authors' mesh gives their stored energies: largest difference 5.0e-13 mJ
+[PASS] stored states: the JAX energy on the generated mesh agrees to the mesh's printed precision: largest difference 6.8e-10 mJ (reference nodes differ by up to 2e-6 mm)
+[PASS] stored states: y_c is minus the code's x of node 56: largest difference 5.0e-13 mm

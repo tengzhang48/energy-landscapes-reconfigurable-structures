@@ -1,0 +1,346 @@
+{
+ "study": "Raney et al. (2016)",
+ "key": "chain",
+ "in_table1": true,
+ "case_folder": "signal_chain_lead_2026-11-27",
+ "manuscript_section": "6",
+ "start": {
+  "equations": {
+   "code": "stated",
+   "note": "The chain equation (Eq. 3) and the pulse-barrier estimate (Eq. 4) are printed; the unit potential is described as the result of a corotational beam model with E = 1.8 MPa and the boundary conditions of Fig. S3A. The polynomial coefficients of the potential are not printed, and the main text (linear elastic) and the SI (neo-Hookean) describe the beam material differently.",
+   "evidence": [
+    "evidence/PAPER.md:169 — Taken from the paper (stated values): Eq. 3; m = 0.419 g; γ = 0.08 N s/m ...",
+    "evidence/PAPER.md:161 — The polynomial coefficients of V are not",
+    "evidence/PAPER.md:58 — differ (linear elastic against neo-Hookean)."
+   ]
+  },
+  "parameters": {
+   "code": "partly",
+   "note": "Mass, damping, connector stiffnesses, end-to-end distance, beam length and slenderness and modulus are given; the depth of the beams, their tilt at rest, the precompression as a function of d, the unit spacing and the chain ends are not.",
+   "evidence": [
+    "evidence/PAPER.md:170 — d = 19.0 mm undeformed; L = 7 mm and L/t = 18 (t = 0.389 mm); neo-Hookean, E = 1.8 MPa",
+    "evidence/PAPER.md:76 — out-of-plane depth of the beams, the undeformed tilt (drawn in Fig. S3A), v0 as a function of d, unit spacing, chain",
+    "lead_content.py:49 — The list held the depth of the beams out of the plane, their tilt at rest, the spacing of the units and the"
+   ]
+  },
+  "authors_code_or_data": {
+   "code": "none",
+   "note": "The paper has no data or code availability statement and no code or data files were used. The unit potential of Fig. 3A and the comparison values were read from the paper's figures by digitizing (a reading of published figures, not authors' data files).",
+   "evidence": [
+    "evidence/PAPER.md:160 — No data or code availability statement in the main text or the SI (both read in full).",
+    "evidence/PAPER.md:174 — Taken from the paper's figures (readings, labelled \"read\"): the potential V(x; d) of Fig. 3A at d = 17.0, 17.5, 18.0,"
+   ]
+  },
+  "inputs_we_chose": {
+   "code": "some",
+   "list": [
+    "the unit potential V(x; d) read from the paper's Fig. 3A and fitted with an eighth-order polynomial (its coefficients are not printed)",
+    "beam depth 5.4 mm (the printed thickness of a connector), with the potential proportional to the depth",
+    "tilt of the beams at rest, 15.0 degrees, read from the drawing of Fig. S3A",
+    "precompression v0 = (19.0 mm - d)/2",
+    "plane stress (plane strain run as a second case after the review)",
+    "free chain ends",
+    "a soft interface spring at the junction (a stiff one also run)",
+    "the first unit moved to its lower state and held (a released first unit starts no front)",
+    "300 units for fronts at k = 2100 N/m (the chain length behind the paper's maps is not stated)",
+    "unit spacing 12.4 mm, read from Fig. 1A, to convert speeds to m/s",
+    "in the estimate step, the beam thickness calibrated on the barrier of Fig. 3A (0.528 mm plane stress, 0.478 mm plane strain) against the design value 0.389 mm, after the lead rejected a best value from the photograph"
+   ],
+   "evidence": [
+    "evidence/PAPER.md:174 — Taken from the paper's figures (readings, labelled \"read\"): the potential V(x; d) of Fig. 3A at d = 17.0, 17.5, 18.0,",
+    "evidence/PAPER.md:179 — Assumed by the builder (SETUP section 2 \"Inputs the paper does not state\" and section 3): beam depth 5.4 mm (the",
+    "evidence/PAPER.md:187 — Calibrated (declared): the thickness at which the beam model gives the Fig. 3A barrier at"
+   ]
+  }
+ },
+ "task": {
+  "question_set_by": {
+   "code": "lead agent",
+   "question": "How much stored energy separates the front stopped at the junction from a state that passes it, whether a front is held or free in the static energy, and whether the static landscape alone explains the one-way behaviour of the diode.",
+   "evidence": [
+    "lead_content.py:45 — the researcher approved the three papers that the lead proposed. The questions of the example were the lead’s.",
+    "lead_content.py:28 — separates the stopped chain from a state that can pass the junction, and whether a front is held or free in the",
+    "evidence/TIMELINE.md:96 — The landscape questions are mine, from the reading; the builders must test them by"
+   ]
+  }
+ },
+ "agent_work": {
+  "continuation": {
+   "code": "yes",
+   "note": "The beam of one unit was moved across between its two stable states under displacement control (the paper's procedure, SI p. 2), with the stability checked at every step, for d from 16.7 to 19.0 mm. No record uses the word continuation, and no continuation of chain states is recorded.",
+   "evidence": [
+    "examples/signal_chain/README.md:56 — then moved across under displacement control, as in SI p. 2 and Fig. S3A;",
+    "examples/signal_chain/README.md:75 — The beam path is stable at every step (lowest Hessian eigenvalue positive) and bistable for every d from 16.7 to"
+   ]
+  },
+  "saddle_search": {
+   "code": "yes",
+   "note": "BITSS, NEB-CI, string, Newton, a front-coordinate (constrained) method and a single-ended climb along the softest mode (added after the review) were compared on three problems (pinned front, junction, start at a free end); the reviewer searched stationary states with its own energy and Hessian, including 60 random minimisations of |grad E|^2 per case.",
+   "evidence": [
+    "evidence/PAPER.md:192 — the junction against damping, a methods comparison (BITSS, NEB-CI, string, Newton, front coordinate, climb).",
+    "evidence/TIMELINE.md:191 — tridiagonal Hessian and finite-difference index; downhill runs from both sides of each saddle; 60 random minimisations"
+   ]
+  },
+  "dynamics": {
+   "code": "yes",
+   "note": "Eq. 3 was integrated for the fronts and the diode (central-difference Newmark), with a scan of the damping down to 7.8e-5 N s/m; the reviewer integrated the chain with its own DOP853 code.",
+   "evidence": [
+    "lead_content.py:94 — thousandth of the paper's value, where the chain holds up to 2.76 mJ on arrival, and the front did not cross",
+    "evidence/TIMELINE.md:190 — own DOP853 integrator, 124.99 units/s; own NumPy energy with analytic"
+   ]
+  },
+  "release_check": {
+   "code": "yes",
+   "note": "The reviewer ran downhill from both sides of each saddle (a step of 1e-3 mm along the negative mode, then L-BFGS and Newton): the junction saddle relaxes to the frozen front and to the all-switched chain, and the start saddles to the all-unswitched and all-switched chains.",
+   "evidence": [
+    "records/REVIEW_F_SIGNAL_CHAIN.md:230 — sides of each saddle (step 1e-3 mm along the negative mode, then L-BFGS and Newton).",
+    "records/REVIEW_F_SIGNAL_CHAIN.md:239 — | diode junction saddle (p = 34.95) | 8.3e-15 | 1 | frozen front and all switched | 1.4369 / 4.2985 mJ |"
+   ]
+  },
+  "failed_attempt": {
+   "code": "yes",
+   "note": "BITSS between the two uniform states converged to an index-12 symmetric state and was recorded as a method failure; Newton found the junction saddle in 0 of 10 runs; a first unit displaced and released started no front; the speed check failed in every run.",
+   "evidence": [
+    "evidence/TIMELINE.md:133 — BITSS between the two uniform states converged to an index-12 symmetric state:",
+    "evidence/NUMBERS.md:118 — | P2 junction | 10/10, 6055 | ... 0/10 (stalls at |grad| 6.85e-3 N, RV L250-251)",
+    "evidence/DECISIONS.md:55 — Releasing unit 1 at x = 0 does not start a front (it returns to x^s0) for any case."
+   ]
+  }
+ },
+ "verification": {
+  "example_review": {
+   "code": "yes",
+   "note": "Reviewer F, Claude Opus 5.5 at default effort, 35 minutes on 12 Nov (06:29 to 07:05), wrote a second beam model (rotation-free discrete elastica), integrated the chain with its own DOP853 code and located the stationary states with its own energy and Hessian; fourteen findings, all confirmed by the builder. No GPT or Gemini review of the example; a Gemini note on the whole project (13 Nov) summarized it and misstated its speed check.",
+   "own_code": "yes",
+   "evidence": [
+    "lead_content.py:76 — second beam model of another kind, integrated the chain with its own code, and located the stationary states of",
+    "evidence/OPEN.md:43 — reviewer's rotation-free discrete elastica, 60 and 120 segments, \"differ by at most 0.2 %\" (RV L191-205) | yes |",
+    "evidence/OPEN.md:56 — Not done by anyone: a GPT or Gemini review of the example itself; the AND/OR gates;"
+   ]
+  },
+  "rerun": {
+   "code": "yes",
+   "note": "The lead reran the corrected example's scripts on a copy on 12 Nov 07:35 to 07:43 (the speed line still failing; 77 tests passed), reran the estimate step at 12:26 (464 and 72 numbers identical to the builder's; 78 tests) and regenerated the setup and snapshot figures on 13 Nov. The chain at the calibrated thickness was not rerun.",
+   "evidence": [
+    "evidence/TIMELINE.md:245 — C1/pytest.log \"77 passed\". This re-runs the builder's scripts; it is not an independent calculation.",
+    "evidence/OPEN.md:49 — | corrected example (07:35) | lead | re-ran the builder's scripts on a copy (C1/) | re-execution only |",
+    "evidence/OPEN.md:51 — \"as the builder reports; not re-run by Claude\" (PLAN L796) | no |"
+   ]
+  },
+  "source_check": {
+   "code": "yes",
+   "note": "The reviewer read the paper and its supplement and made its own readings of Figs. 3A, S3A, S3B, S4B, 2A, 2E, 3B, 3C and 3D (agreement with the builder's about 1 %), checked both readings of Eq. 4 and found the reversed-axis reading of Figs. 3B and 3D. The primary check of 27 Nov re-read the paper's statements on the diode, the missing inputs and Fig. 3.",
+   "evidence": [
+    "evidence/TIMELINE.md:192 — own readings of Figs. 3A, S3A, S3B, S4B, 2A, 2E, 3B, 3C, 3D; 6 sample methods runs.",
+    "evidence/TIMELINE.md:194 — Verdict (RV L13-17): code right for its inputs; readings agree to about 1 %;",
+    "evidence/PRIMARY_CHECK_2026-11-27.md:3 — The paper's main text and SI flow texts were read in full ... and p. 9725 was rendered to view Fig. 3."
+   ]
+  },
+  "independent_calculation": {
+   "code": "yes",
+   "note": "The reviewer's own code recomputed the unit potential (discrete elastica, within 0.2 %), the front speed (124.99 against 125.0 units/s), the stationary states, indices and barriers of the chain (junction barrier 1.4369 mJ, k_c 14.64 N/m) and the energy brought to the junction (0.162 mJ at the paper's damping), which it used to correct the diode explanation.",
+   "evidence": [
+    "evidence/OPEN.md:44 — own DOP853 integrator, 124.99 units/s (RV L114, L223)",
+    "evidence/OPEN.md:45 — stationary states, indices, barriers, k_c ... own NumPy energy, analytic and finite-difference Hessians, downhill runs from both sides, 60 random searches per case",
+    "evidence/MISTAKES.md:21 — Reviewer's own integrator and energy (`X/own_diode_energy.log`, 06:52:52): H − E_frozen at p = 22: 0.162 mJ (γ = 0.08)"
+   ]
+  },
+  "convergence_or_sensitivity": {
+   "code": "yes",
+   "note": "Beam: 40 and 80 elements with Richardson extrapolation and an order test (1.96); speed against time step, chain length, mass, the reading of the potential and the damping; k_c against the reading of the potential; the unit barrier against thickness, depth, tilt, beam length and d0 (it scales nearly as the cube of the thickness); a damping scan of the stop at the junction.",
+   "evidence": [
+    "evidence/NUMBERS.md:14 — | order of convergence | 2 | 1.96 | | limit 1.8 | PASS |",
+    "evidence/NUMBERS.md:65 — Sensitivity of the speed (REC L85-87, L232-233; RV L107-118):",
+    "evidence/NUMBERS.md:142 — Sensitivity (REC L269-272): d ln V_b/d ln t = 2.93 (17.5 mm), 2.83-2.87 (18.5); depth exactly 1; plane strain ×1.333;"
+   ]
+  },
+  "scripted_comparisons": {
+   "code": "yes",
+   "note": "run.py compares with expected.toml, where each value has its source and each like-for-like line a tolerance with its basis (the other lines are printed as differences without a verdict): 49 PASS and 2 FAIL at hand-in, 50 PASS and 1 FAIL (the front speed, -12.2 % against 9.72 %) after the review; landscape.py --check-only 40 PASS and verify_beam.py 12 PASS.",
+   "evidence": [
+    "evidence/NUMBERS.md:70 — Check totals (each only with the tables above): run.py 49 PASS + 2 FAIL (06:28, HB1); 50 PASS + 1 FAIL (07:35, HB2; lead's",
+    "examples/signal_chain/expected.toml:8 — # basis: the reason for the tolerance. like_for_like = false: run.py reports the comparison as a difference,"
+   ]
+  },
+  "text_reviews": {
+   "code": "A, P, C",
+   "note": "Reviews of the case page (A: GPT 6.2 Astra; P: primary check by Claude Opus 5.5; C: Gemini 4 Carbon), not of the example; this page had no second round (S, N)."
+  }
+ },
+ "decisions": [
+  {
+   "when": "12 Nov 04:08",
+   "decision": "This paper is reproduced, with two other application papers",
+   "whose_raw": "The researcher (approval of the lead’s proposal)",
+   "actors": [
+    "researcher",
+    "lead agent"
+   ]
+  },
+  {
+   "when": "12 Nov 04:15",
+   "decision": "The questions of the example, fixed before any result",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "12 Nov, about 05:00",
+   "decision": "Two potentials are kept, and the unknown depth is not fitted",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "12 Nov, about 05:10",
+   "decision": "The first unit is held, because a released unit starts no front",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "12 Nov 06:28",
+   "decision": "The example is handed in with the speed check failing",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "12 Nov 06:29 and 07:06",
+   "decision": "One independent reviewer; all fourteen findings acted on",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "12 Nov 11:29",
+   "decision": "The missing inputs are estimated; the authors are not contacted",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "12 Nov 12:27",
+   "decision": "No best thickness from the photograph; a declared calibration instead",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "12 Nov 12:45",
+   "decision": "Demonstrations, not full reproduction; no further rounds",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "13 Nov 17:30",
+   "decision": "Setup figure and snapshots for every demonstration",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "13 Nov 22:50",
+   "decision": "About 10 % only where inputs were guessed",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "21 to 22 Nov",
+   "decision": "The signal chain represents its section in the review’s analysis figure",
+   "whose_raw": "The lead, on Gemini’s proposal",
+   "actors": [
+    "lead agent",
+    "reviewer"
+   ]
+  },
+  {
+   "when": "24 Nov",
+   "decision": "A wrong cause in the manuscript is corrected",
+   "whose_raw": "The lead, on Gemini’s finding",
+   "actors": [
+    "lead agent",
+    "reviewer"
+   ]
+  }
+ ],
+ "consequential_interventions": [
+  {
+   "who": "reviewer",
+   "changed": "interpretation",
+   "what": "Reviewer F (Claude Opus 5.5) replaced the kinetic energy of the arriving front by its total energy above the frozen state and showed that at low damping the front holds more than the barrier and still stops, so the claim that the static landscape alone explains the diode was withdrawn.",
+   "evidence": [
+    "lead_content.py:85 — At gamma = 0.005 the energy available at the valley (1.51 mJ) is above the barrier, and the front still stops.",
+    "evidence/MISTAKES.md:21 — The diode explanation compares the wrong energies, and the gamma = 0.005 run contradicts it."
+   ]
+  },
+  {
+   "who": "lead agent",
+   "changed": "input",
+   "what": "The lead re-measured the paper's photograph and rejected the builder's best beam thickness of 0.52 mm, chosen after the builder knew which value closes the gap; the photograph gives only an upper bound, and the thickness became a declared calibration on Fig. 3A.",
+   "evidence": [
+    "lead_content.py:116 — I looked at the photograph myself and do not think it supports a best value: The image blur is 0.30 mm ...",
+    "evidence/DECISIONS.md:92 — Decided by: the lead: \"the photograph gives an upper bound (0.69 mm) and the design gives 0.389 mm; inside that range it"
+   ]
+  },
+  {
+   "who": "researcher",
+   "changed": "scope",
+   "what": "The researcher's message that demonstrations, not full reproduction, are needed closed the example with the two speed differences and the logic gates left open.",
+   "evidence": [
+    "lead_content.py:122 — [message of the researcher, wording not published]",
+    "evidence/DECISIONS.md:104 — This is the one decision that changed the direction of the work on this study."
+   ]
+  }
+ ],
+ "outcome": {
+  "agreement_selected": {
+   "code": "partly",
+   "what": "Like-for-like with the paper's own potential: width at 80 N/m 3.19 against 3.38 units (tolerance 1.3); E_tot 0.204 mJ within the printed 0.2 to 0.3 mJ (N = 4) and 0.735 against 1 mJ (tolerance 0.5 mJ); E/v = dV/(2 gamma) within 3e-6 (tolerance 1e-3); the diode stops a front from the soft side and passes one from the stiff side. The front speed fails: 125.0 against 142.4 units/s read from the paper's simulated map (-12.2 % against a tolerance of 9.72 %).",
+   "evidence": [
+    "evidence/NUMBERS.md:49 — | front speed, paper's V, d = 17.5 mm, k = 80 N/m | 142.4 units/s",
+    "evidence/NUMBERS.md:50 — | width, k = 80 N/m | 3.38, Fig. 3C read | 3.19 | −0.19 | 1.3 (cell boundary 2.10 / 4.12) | PASS |",
+    "evidence/NUMBERS.md:56 — diode, both potentials, both interface springs | stops from soft side, passes from stiff side (Fig. 4) | same"
+   ]
+  },
+  "unresolved_difference": {
+   "code": "yes",
+   "what": "The front speed at d = 17.5 mm is 12.2 % below the paper's simulation (tolerance 9.72 %, cause not established); at 18.5 mm we obtain 181.7 units/s against about 365 read from the paper's simulation at 18.6 mm (about half); with the stated inputs the beam model's unit barrier is 2.33 to 2.58 times below Fig. 3A (closed only by a calibrated thickness).",
+   "evidence": [
+    "lead_content.py:160 — Two differences in speed are unexplained. At an end-to-end distance of 17.5 mm our front runs 12.2 % slower than",
+    "lead_content.py:161 — the one in the paper's simulation. At 18.5 mm we obtain 181.7 units per second, about half of what we read from the",
+    "evidence/NUMBERS.md:35 — Ratio paper/ours 2.33-2.58 in plane stress, 1.75-1.94 in plane strain (EX/README.md L96-99; REC L240-242)."
+   ]
+  },
+  "added_quantity": {
+   "code": "yes",
+   "what": "Stationary states of the whole chain with Hessian indices: no barrier for a running front at the paper's springs (pinned fronts only below k_c of about 14.6 N/m), barriers to start a front at a free end (0.416 mJ at 80 N/m, 2.16 mJ at 2100 N/m), the frozen front and the junction transition state of the diode (barrier 1.44 mJ, reverse barrier 4.30 mJ), and the energy above the frozen front on arrival as a function of damping.",
+   "evidence": [
+    "evidence/PAPER.md:190 — Computed by us, not in the paper: the chain's static energy",
+    "evidence/PAPER.md:191 — states and Hessian indices, k_c of pinned fronts, start, junction and reverse barriers, the energy H − E_frozen brought to",
+    "evidence/PAPER.md:84 — It argues; it computes no stationary state of the chain, no transition state and no path."
+   ]
+  },
+  "central_result_rebuilt": {
+   "code": "partly",
+   "what": "The paper's central result is the stable, constant-speed propagation of transition fronts fed by stored elastic energy, demonstrated in a mechanical diode and logic gates. We rebuilt the shape of the unit potential and the one-way behaviour of the diode; our front runs 12.2 % slower than in the paper's simulation, the speed at 18.6 mm is about half, and the logic gates were not built.",
+   "evidence": [
+    "lead_content.py:196 — the paper's unit potential, the stop of the front from the soft end and its passage from the stiff end.",
+    "evidence/TIMELINE.md:311 — Change of direction: no further work on the speed gap, the 18.6 mm gap or the gates (the last were \"only if time\")."
+   ]
+  }
+ },
+ "coder_notes": "Equations coded stated: Eq. 3 and the beam model are given, although the potential's coefficients are not printed and the two texts differ on the material law (partly was the alternative). Authors' code or data coded none: the potential of Fig. 3A was digitized from the published figure, which I did not count as authors' data. Continuation coded yes on the example's README (the beam moved across under displacement control with a stability check at every step); no record names it continuation, and no continuation of chain states exists, so this is the code I am least sure of. Release check yes rests on the reviewer's own downhill runs; the builder's own release from the saddles is not recorded. Example review yes with own code: one reviewer at default effort; the records stress that no GPT or Gemini review of the example was made. Agreement partly because the one like-for-like speed check fails. Central result partly rather than yes: the diode is rebuilt, the speeds and the gates are not. Decisions: following the codebook rule that a shared decision lists every actor named, I listed every actor named in the whose text, including those named as proposing or finding (rows 1, 12, 13); the page's own tally counts row 1 as the researcher's and rows 12 and 13 as the lead's. Gemini, which proposed the study in its review of the figure plan and found the manuscript sentence, is coded reviewer. Question coded lead agent: no message of the researcher names the signal chain, and the researcher's decisions were general. Interventions: the lead's own task wording asked for the kinetic-energy comparison that the review corrected (MISTAKES D1); I did not count that as an intervention."
+}

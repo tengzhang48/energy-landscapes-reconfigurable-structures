@@ -1,0 +1,90 @@
+{
+  "tag": "local0p5",
+  "local_size_mm": 0.5,
+  "coarse_size_mm": 2.0,
+  "seed_amplitude_mm": -2.0,
+  "nodes": 4126,
+  "triangles": 7148,
+  "n_free": 7841,
+  "initial_min_area_mm2": 0.0007692269288971082,
+  "max_reflection_error_mm": 6.255804213506075e-14,
+  "states": [
+    {
+      "ua": 4.0,
+      "F_a_N": 3.9079409148719924,
+      "shear_mm": -2.5782401134663026e-14,
+      "energy_Nmm": 11.535623555532858,
+      "min_deformed_area_mm2": 0.0007629180837511281,
+      "grad_max_N": 8.420981221363144e-10,
+      "newton_converged": true,
+      "newton_iterations": 1,
+      "seconds": 36.64462852478027
+    }
+  ],
+  "continuation": {
+    "kind": "compression",
+    "output": "compression_local0p5.npz",
+    "message": "stop condition met",
+    "continuation_converged": true,
+    "points": 41,
+    "n_residual": 158,
+    "n_jacobian": 158,
+    "newton_iterations": [
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "max_grad": 7.056922754489214e-11,
+    "energy_range": [
+      1.355201125362515e-14,
+      11.933090346558409
+    ],
+    "reaction_range": [
+      -6.316239529969036e-11,
+      3.915739114005425
+    ],
+    "shear_range": [
+      -6.041136959258011e-14,
+      6.248224277487155e-15
+    ],
+    "seconds": 35.23167061805725
+  },
+  "seconds": 36.64933156967163
+}

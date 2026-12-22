@@ -1,0 +1,29 @@
+{
+ "y": "free",
+ "lbfgs": {
+  "message": "converged: largest gradient component below gtol",
+  "iterations": 7041,
+  "grad_max": 8.755426429729596e-05,
+  "seconds": 18.218669891357422
+ },
+ "max_node_displacement": 0.2114570211877549,
+ "peak_height_mm_before": 2.400925711485948,
+ "peak_height_mm_after": 2.4217101350123427,
+ "segment_angles_before": [
+  60.289056904598134,
+  -3.851308903003122e-12,
+  -60.28905690459041
+ ],
+ "segment_angles_after": [
+  60.08047376535994,
+  4.203663024326055e-06,
+  -60.08047321657091
+ ],
+ "ribbon_elastic_before": 5238.716261363527,
+ "ribbon_elastic_after": 4879.763598992251,
+ "ribbon_I1_change_before": 4114.0812923709655,
+ "ribbon_I1_change_after": 3894.152939333729,
+ "springs_per_atom_after": 224.9546256594431,
+ "log_relax_end": 224.95455,
+ "width_spread_z_after": 0.13875301493645154
+}

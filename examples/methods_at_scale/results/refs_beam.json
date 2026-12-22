@@ -1,0 +1,76 @@
+{
+ "name": "beam",
+ "n": 980,
+ "points": {
+  "S1": {
+   "energy": 0.011286689350366821,
+   "grad_max": 6.879783201463319e-14,
+   "index": 0,
+   "lowest_eigenvalue": 1.23962648417162e-05,
+   "lambda_max": 45.71908082550994,
+   "lambda_max_matvecs": 191
+  },
+  "S2": {
+   "energy": 0.011286689350367115,
+   "grad_max": 5.348933102000686e-14,
+   "index": 0,
+   "lowest_eigenvalue": 1.2396264841623283e-05,
+   "lambda_max": 45.71908082531691,
+   "lambda_max_matvecs": 191
+  },
+  "T": {
+   "energy": 0.020428940992708488,
+   "grad_max": 1.8158456509265175e-12,
+   "index": 1,
+   "lowest_eigenvalue": -3.7136839421726483e-06,
+   "descends_to": [
+    "S2",
+    "S1"
+   ],
+   "descent_end_distances": [
+    1.0916895548831793e-12,
+    7.177201472545074e-13
+   ]
+  },
+  "T_mirror": {
+   "energy": 0.02056079508181394,
+   "grad_max": 5.503843908405415e-14,
+   "index": 1,
+   "lowest_eigenvalue": -3.7501724783232324e-06,
+   "descends_to": [
+    "S1",
+    "S2"
+   ],
+   "descent_end_distances": [
+    7.760373531408947e-13,
+    3.0463288656920273e-13
+   ]
+  },
+  "Sigma": {
+   "energy": 0.030708763264225506,
+   "grad_max": 5.2156629709587676e-14,
+   "index": 2,
+   "lowest_eigenvalue": -2.5107717531171437e-05
+  }
+ },
+ "gtol_newton": 1e-11,
+ "D": 155.3502190489219,
+ "G0_2norm": 1.1474562614560169,
+ "G0_inf": 0.13353420102149002,
+ "straight_line_max_energy": 0.17019129600473748,
+ "straight_line_argmax_t": 0.5,
+ "barriers": {
+  "T": {
+   "from_A": 0.009142251642341667,
+   "from_B": 0.009142251642341373
+  },
+  "T_mirror": {
+   "from_A": 0.00927410573144712,
+   "from_B": 0.009274105731446826
+  }
+ },
+ "seconds_per_gradient": 7.417615968734026e-05,
+ "seconds_per_batch13": 0.0006910229101777076,
+ "device": "cpu",
+ "seconds_total": 11.802246332168579
+}

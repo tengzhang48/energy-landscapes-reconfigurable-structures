@@ -1,0 +1,76 @@
+{
+ "structure": "beam",
+ "n": 980,
+ "method": "climbx",
+ "setting": "0.01",
+ "start": "+soft",
+ "cap": 20000,
+ "probe": true,
+ "scales": {
+  "D": 155.3502190489219,
+  "F": 5.884929997724917e-05,
+  "eps": 5.884929997724917e-08,
+  "lam_max": 45.71908082550994,
+  "E_A": 0.011286689350366821,
+  "E_B": 0.011286689350367115,
+  "E_T": 0.020428940992708488,
+  "T": "T",
+  "G0": 1.1474562614560169,
+  "E_max": 0.9255118535845335
+ },
+ "device": "cpu",
+ "method_seconds": 8.94123363494873,
+ "converged": false,
+ "message": "budget cap reached (Hessian-vector products)",
+ "counts": {
+  "grad": 1112,
+  "energy": 0,
+  "hvp": 20016,
+  "hessians": 1112,
+  "factorisations": 2235
+ },
+ "steps": 1111,
+ "lowest_eigenvalue": -2.7241404922300578e-06,
+ "curvature_history": [
+  1.256997809224473e-05,
+  -2.5000516280697327e-06,
+  -2.6918711838656763e-06,
+  -2.698388090025988e-06,
+  -2.702049186506774e-06,
+  -2.7054866215285154e-06,
+  -2.7087904996105775e-06,
+  -2.711985243205884e-06,
+  -2.7150820501156314e-06,
+  -2.7180868281511907e-06,
+  -2.7210032830023882e-06,
+  -2.723834206868997e-06
+ ],
+ "energy": 0.019050939345265763,
+ "grad_max": 4.5188599570521095e-05,
+ "judge": {
+  "raw_energy": 0.019050939345265763,
+  "newton": {
+   "converged": false,
+   "gmax": NaN,
+   "steps": 80,
+   "hessians": 80,
+   "message": "damped Newton did not reach gtol = 1e-11 in 80 steps (|g|max 4.98e-05)",
+   "seconds": 1.5747430324554443
+  },
+  "index": null,
+  "reached": null,
+  "ends": null,
+  "success": false,
+  "raw_gmax": 4.5188599570521095e-05,
+  "raw_nearest": null,
+  "raw_distance": {
+   "S1": 58.13886352428985,
+   "S2": 111.70767981569627,
+   "T": 73.31469064795884,
+   "T_mirror": 29.637405073289077,
+   "Sigma": 55.17281905335489
+  }
+ },
+ "success": false,
+ "total_seconds": 11.071994543075562
+}

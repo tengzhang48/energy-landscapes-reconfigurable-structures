@@ -1,0 +1,179 @@
+{
+ "configs": {
+  "C1": {
+   "plate_overlap_m2": {
+    "AB": 0.08397931205039821,
+    "AC": 0.0,
+    "BC": 0.0
+   },
+   "plate_overlap_with_P_m2": {
+    "AB": 0.08397931205039821,
+    "AC": 0.0,
+    "BC": 0.0
+   },
+   "bars": {
+    "over_a_plate_it_is_not_pinned_to": {
+     "bar3-plateA": 0.434,
+     "bar6-plateB": 0.524
+    },
+    "over_its_own_plate": {
+     "bar5-plateA": 0.195
+    }
+   }
+  },
+  "C2": {
+   "plate_overlap_m2": {
+    "AB": 0.0,
+    "AC": 0.07755772315899767,
+    "BC": 0.0
+   },
+   "plate_overlap_with_P_m2": {
+    "AB": 0.0,
+    "AC": 0.07755772315899767,
+    "BC": 0.0
+   },
+   "bars": {
+    "over_a_plate_it_is_not_pinned_to": {
+     "bar2-plateC": 0.128
+    },
+    "over_its_own_plate": {
+     "bar1-plateA": 0.58,
+     "bar2-plateB": 0.458,
+     "bar3-plateC": 0.709,
+     "bar4-plateB": 0.224,
+     "bar5-plateC": 2.542,
+     "bar6-plateA": 1.149
+    }
+   }
+  },
+  "C3": {
+   "plate_overlap_m2": {
+    "AB": 0.0,
+    "AC": 0.0,
+    "BC": 0.05299259115773758
+   },
+   "plate_overlap_with_P_m2": {
+    "AB": 0.0,
+    "AC": 0.0,
+    "BC": 0.05299259115773758
+   },
+   "bars": {
+    "over_a_plate_it_is_not_pinned_to": {
+     "bar1-plateC": 1.031
+    },
+    "over_its_own_plate": {
+     "bar4-plateC": 2.647,
+     "bar6-plateC": 1.256
+    }
+   }
+  },
+  "paper_valley_frame": {
+   "plate_overlap_m2": {
+    "AB": 0.0,
+    "AC": 0.0,
+    "BC": 0.06882820306095283
+   },
+   "plate_overlap_with_P_m2": {
+    "AB": 0.0,
+    "AC": 0.0,
+    "BC": 0.06882820306095283
+   },
+   "bars": {
+    "over_a_plate_it_is_not_pinned_to": {
+     "bar2-plateC": 1.304
+    },
+    "over_its_own_plate": {
+     "bar1-plateA": 0.556,
+     "bar2-plateB": 0.461,
+     "bar3-plateC": 2.603,
+     "bar4-plateB": 2.736,
+     "bar5-plateC": 0.957
+    }
+   }
+  },
+  "A1": {
+   "plate_overlap_m2": {
+    "AB": 0.0,
+    "AC": 0.0,
+    "BC": 0.023973848797032904
+   },
+   "plate_overlap_with_P_m2": {
+    "AB": 0.0,
+    "AC": 0.0,
+    "BC": 0.023973848797032904
+   },
+   "bars": {
+    "over_a_plate_it_is_not_pinned_to": {
+     "bar2-plateC": 1.29
+    },
+    "over_its_own_plate": {
+     "bar1-plateA": 0.57,
+     "bar2-plateB": 0.453,
+     "bar3-plateC": 2.345,
+     "bar4-plateB": 2.647,
+     "bar5-plateC": 1.06
+    }
+   }
+  }
+ },
+ "plate_area_m2": {
+  "A": 1.1134366028017864,
+  "B": 0.9051763458079662,
+  "C": 2.6043252917995794
+ },
+ "descent": {
+  "end_dist_to_A1_m": 2.3167669225733116e-08,
+  "arc_length_m": 2.159590212018094,
+  "energy_monotone": true,
+  "max_overlap_m2": {
+   "AB": 0.0,
+   "AC": 0.0,
+   "BC": 0.0826727335618962
+  },
+  "start_overlap_m2": {
+   "AB": 0.0,
+   "AC": 0.0,
+   "BC": 0.06882820306095283
+  },
+  "end_overlap_m2": {
+   "AB": 0.0,
+   "AC": 0.0,
+   "BC": 0.023973849550986248
+  },
+  "max_overlap_with_P_m2": {
+   "AB": 0.0,
+   "AC": 0.0,
+   "BC": 0.0826727335618962
+  },
+  "new_bar_crossings": [],
+  "bar_crossings_at_start": [
+   "bar2-plateC"
+  ]
+ },
+ "authors_path_1-2": {
+  "max_overlap_m2": {
+   "AB": 0.08397931205039824,
+   "AC": 0.07755772315899767,
+   "BC": 0.12059390158484007
+  },
+  "frames_with_overlap": {
+   "AB": 6,
+   "AC": 11,
+   "BC": 14
+  },
+  "frames": 52
+ },
+ "authors_path_2-3": {
+  "max_overlap_m2": {
+   "AB": 0.03157274504522256,
+   "AC": 0.08027743723408509,
+   "BC": 0.1087719728111865
+  },
+  "frames_with_overlap": {
+   "AB": 3,
+   "AC": 5,
+   "BC": 13
+  },
+  "frames": 52
+ }
+}

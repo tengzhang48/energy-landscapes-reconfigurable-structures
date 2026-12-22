@@ -1,0 +1,85 @@
+# Values this example must reproduce, from the authors' code and its outputs
+# for the same mesh (A0 = 3, 100 nodes around, 110 rings, control ratio 2.5e5)
+# and the same compression (end rings at y = +-149.8500019, see run.py).
+#
+# The code prints 100 E_r (its constant CM1 = 100); the values below are
+# divided by 100. Tolerances: 1e-7 in E_r, well above the convergence
+# precision of both codes (gradient below 1e-8) and the ten-digit rounding
+# of the stored files, and well below every energy difference that matters
+# (between neighbouring single-dimple minima, 6e-4; see below for transition states).
+
+# Neighbouring transition states: the climb starts from the string's highest image,
+# which varies slightly from run to run (GPU rounding). Most runs reach the authors'
+# transition state; one run of 1 Nov 2026 reached another index-1 saddle between the
+# same two states, 4.7e-6 higher (E_r 11.1199227569, eigenvalue -0.00457065). The
+# checks below accept such a neighbour within neighbour_tol and say so.
+
+[source]
+paper = "J. R. Panter, J. Chen, T. Zhang, H. Kusumaatmaja, Commun. Phys. 2, 151 (2019)"
+doi = "10.1038/s42005-019-0251-4"
+code = "the authors' code, not public (NewGMIN, NewString)"
+case = "the code's example: A0 = 3, lambda = 0.999 (the system of the paper's Fig. 3c)"
+
+[expected.E_unbuckled]
+value = 11.0951542237
+tol = 1e-7
+meaning = "unbuckled state"
+from = "output of the authors' code: last row of the stored path (1109.5154223749)"
+
+[expected.E_dimple]
+value = 10.925638695
+tol = 1e-7
+meaning = "single-dimple minimum reached from a dimple pushed in at the centre"
+from = "stored single-dimple state of the authors' example, evaluated with their energy routine (1092.5638695)"
+
+[expected.E_ts]
+value = 11.1199180986
+tol = 1e-7
+neighbour_tol = 1e-5
+meaning = "transition state between the unbuckled and single-dimple states"
+from = "output of the authors' code: energy of the climbing image (1111.9918098560)"
+
+[expected.barrier]
+value = 0.0247638748
+tol = 2e-7
+neighbour_tol = 1e-5
+meaning = "energy barrier from the unbuckled state, E_ts - E_unbuckled"
+from = "difference of the two values above"
+
+[expected.eig_ts]
+value = -0.0045755661
+tol = 1e-6
+neighbour_tol = 1e-5
+meaning = "negative Hessian eigenvalue at the transition state (E_r per mesh unit squared)"
+from = "output of the authors' code (-0.45755661); the code estimates it by finite differences 0.01 away from the saddle, so it agrees with the exact value to about 1e-7"
+
+[expected.E_end_b]
+value = 10.925638695
+tol = 1e-7
+cluster_width = 1e-2
+meaning = "single-dimple minimum reached by sliding downhill from the transition state; any member of the single-dimple cluster (within cluster_width) is accepted, and run.py names it"
+from = "value: as E_dimple; others: see note"
+note = """From this transition state a memory-1 descent ends in one of several
+neighbouring single-dimple minima, 6.5-6.7 mesh units apart, each with no
+negative eigenvalue: the paper's cluster of minima. The authors' downhill routine
+itself reaches two of them: its first (memory-10) descent ends in the state of
+step 2, its second (memory-1) one, recorded in the stored path, in 10.9262776746
+(replayed unchanged from the stored climbing image, it reproduces that path to all
+printed digits). This example's descent (memory 1, continuous) ended in the state
+of step 2 in most repeats, in the authors' end state (to 1e-11) once in six, and in
+10.9220515309 once (1 Nov 2026)."""
+
+[expected.E_end_b.others]
+"the authors' end state" = 10.9262776746
+"a lower single-dimple minimum (seen 1 Nov 2026)" = 10.9220515309
+
+# The authors' mesh for this case (input data of their example):
+# lattice.make_cylinder() must rebuild it exactly.
+[mesh]
+n_nodes = 11000
+n_fixed = 200
+n_bonds = 32800
+n_dihedrals = 32600
+r0 = [3.1410759078128301, 3.1689616770704614]
+phi0_deg = [2.0724454249945428, -2.0724454249945428, -1.0271887953800232]
+from = "input data of the authors' example"

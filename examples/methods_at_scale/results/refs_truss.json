@@ -1,0 +1,52 @@
+{
+ "name": "truss h=3.5",
+ "n": 2,
+ "points": {
+  "S1": {
+   "energy": 4.1908235589866257e-32,
+   "grad_max": 9.327739141271675e-17,
+   "index": 0,
+   "lowest_eigenvalue": 0.09942382289408493,
+   "lambda_max": 0.21334128314833212,
+   "lambda_max_matvecs": 0
+  },
+  "S2": {
+   "energy": 0.14780333519802105,
+   "grad_max": 1.2003749364189748e-13,
+   "index": 0,
+   "lowest_eigenvalue": 0.04644384930247903,
+   "lambda_max": 0.18820933150650748,
+   "lambda_max_matvecs": 0
+  },
+  "T": {
+   "energy": 0.17332862264268978,
+   "grad_max": 2.2259214289584862e-17,
+   "index": 1,
+   "lowest_eigenvalue": -0.026176562586420173,
+   "descends_to": [
+    "S2",
+    "S1"
+   ],
+   "descent_end_distances": [
+    2.5790088650254354e-12,
+    8.476954445161857e-14
+   ]
+  }
+ },
+ "gtol_newton": 1e-12,
+ "D": 6.32314932930764,
+ "G0_2norm": 0.08212983126074255,
+ "G0_inf": 0.06965499787317883,
+ "straight_line_max_energy": 0.1794878802051949,
+ "straight_line_argmax_t": 0.34,
+ "barriers": {
+  "T": {
+   "from_A": 0.025525287444668726,
+   "from_B": 0.17332862264268978
+  }
+ },
+ "seconds_per_gradient": 7.310379296541214e-06,
+ "seconds_per_batch13": 2.014100318774581e-05,
+ "device": "cpu",
+ "seconds_total": 2.964921474456787
+}

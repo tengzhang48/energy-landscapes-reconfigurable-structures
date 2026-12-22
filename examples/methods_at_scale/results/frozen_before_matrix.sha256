@@ -1,0 +1,12 @@
+192333cd1ee9363b4219bd31eb93846cc0b92a1429fc602ecfb8eb3f1ba87ffc  SETUP_CARD.md
+6087c2f6c671f279ce732363193157e9bc484b169b3640c74869ba09c9f3c549  methods.py
+1390a1614c122bae5d9a610c84d501737c920df1c5058eb1356ad6d4f44c80bd  run.py
+910dcf7f309de5e8ab63caa912f4c60058024ddcac6b0bd5a8ebf4c157b1ded8  structures.py
+84f520e41eab514963726faf4defd0a3f7ee06b94488a3eb926a8ae3aa4fcaf6  matrix.py
+33319909425d63902f24d234ee74e57cb2d942b625f4c9d7ab4795349935c53b  structures.py
+(structures.py changed after the first cylinder runs: the cylinder descent finishes with L-BFGS; judging only)
+e9543482b5c4765fa15bd152b0ad333b117bdf1389f4906f54802da26ae9c30d  methods.py
+(methods.py changed during the matrix: the L-BFGS climb also records (steps, E, max|g|, curvature) at each refresh; no effect on the runs; tests re-run and pass)
+2fbce2448930889a37721e81f52b05f85664f4f464742bda0adc33a32ede0880  structures.py
+f5d0489ab77296f7f15f5148e8108d34f134604cce62cdb6bcebcb4c178ee592  methods.py
+(structures.py and methods.py changed during the matrix: guard against reconfig.jax.SparseHessian.lowest_mode returning an unnormalised random vector; every climb and explicit-climb run is re-run with the guard)

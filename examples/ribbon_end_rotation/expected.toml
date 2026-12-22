@@ -1,0 +1,101 @@
+# Values this example compares with: Huang, Yu, Vella, Hsia and Liu, J. Mech. Phys. Solids 190, 105721 (2024),
+# for the clamped ribbon with dL/L = 0.40 and dW/L = 0.37 (the paper's Fig. 4) unless stated.
+#
+# The paper prints the analytic fold of the beam (Eq. 37) and gives everything else as figures. Values marked
+# "read" were taken from the vector paths of the published PDF figures, calibrated on the axis tick marks
+# (calibration residuals below 3e-4 in data units), so the reading itself is exact to about 1e-4. The model here is
+# the paper's discrete elastic rod with the paper's N = 200. The tolerances (2 % for fold angles and heights, 3 % for
+# heights at a fold, 5 % for curvatures) are those set before the runs; two first-fold angles of Fig. 5D miss 2 %
+# (README, section 1), for a cause not established. Values marked "computed here" have no published counterpart;
+# they guard against changes in the code.
+#
+# basis: the reason for the tolerance ("chosen here; no reason recorded" where none was recorded).
+
+[source]
+paper = "W. Huang, T. Yu, D. Vella, K. J. Hsia, M. Liu, J. Mech. Phys. Solids 190, 105721 (2024)"
+doi = "10.1016/j.jmps.2024.105721"
+case = "L = 1 m, W = 0.2 m, h = 0.01 m, E = 100 MPa, EI1/EI2 = 400, GJ/EI2 = 1.4562, N = 200; dL/L = 0.40, dW/L = 0.37"
+
+[expected.alpha_c1]
+value = 0.0684
+rtol = 0.02
+meaning = "end rotation at which U+S+ disappears (first fold, path 2), rad"
+from = "Fig. 5B and Fig. 5D, discrete-simulation symbol at dL/L = 0.40, dW/L = 0.37 (read); AUTO line 0.0660"
+basis = "chosen here before the runs; no reason recorded (the vector reading is exact to about 1e-4)"
+
+[expected.alpha_c2]
+value = 0.5648
+rtol = 0.02
+meaning = "end rotation at which U+S- disappears (second fold, path 1), rad"
+from = "Fig. 5B and Fig. 5D, discrete-simulation symbol (read); AUTO line 0.5691"
+basis = "chosen here before the runs; no reason recorded (the vector reading is exact to about 1e-4)"
+
+[expected.z_mid_alpha0]
+value = 0.2545
+rtol = 0.02
+meaning = "midpoint height z(1/2)/L of U+S- (and of all four shapes) at alpha = 0"
+from = "Fig. 4B, discrete-simulation square at alpha = 0 (read); AUTO 0.2543"
+basis = "chosen here before the runs; no reason recorded (the vector reading is exact to about 1e-4)"
+
+[expected.z_mid_fold_c1]
+value = 0.2771
+rtol = 0.03
+meaning = "z(1/2)/L at the first fold"
+from = "Fig. 4B, fold dot (read)"
+basis = "chosen here before the runs; no reason recorded (the vector reading is exact to about 1e-4)"
+
+[expected.z_mid_fold_c2]
+value = 0.1091
+rtol = 0.03
+meaning = "z(1/2)/L at the second fold"
+from = "Fig. 4A and 4B, fold dot (read)"
+basis = "chosen here before the runs; no reason recorded (the vector reading is exact to about 1e-4)"
+
+[expected.kappa2_l_max_UpSp]
+value = 0.0416
+rtol = 0.05
+meaning = "largest out-of-plane turning angle per node (kappa2 times L/(N-1)) of U+S+ at alpha = 0"
+from = "Fig. A.15A, blue curve (read)"
+basis = "chosen here before the runs; no reason recorded (the vector reading is exact to about 1e-4)"
+
+[expected.kappa2_l_min_UpSp]
+value = -0.0341
+rtol = 0.05
+meaning = "smallest out-of-plane turning angle per node of U+S+ at alpha = 0"
+from = "Fig. A.15A, blue curve (read)"
+basis = "chosen here before the runs; no reason recorded (the vector reading is exact to about 1e-4)"
+
+[expected.tau_l_absmax_UpSp]
+value = 0.0382
+rtol = 0.05
+meaning = "largest |twist angle per node| of U+S+ at alpha = 0 (the paper's twist has the opposite sign)"
+from = "Fig. A.15A, red curve (read)"
+basis = "chosen here before the runs; no reason recorded (the vector reading is exact to about 1e-4)"
+
+[expected.mu_fold_beam_dL020]
+value = 1.7818
+rtol = 0.01
+meaning = "fold of the planar beam (dW = 0) in the rescaled rotation mu = alpha (dL/L)^(-1/2), at dL/L = 0.20"
+from = "Eq. (37), the small-slope theory, which the paper compares with the nonlinear beam in Fig. 3"
+basis = "chosen here; no reason recorded (Eq. 37 is the small-slope limit dL/L -> 0, printed to five digits; here the discrete rod at dL/L = 0.20, N = 200)"
+
+[expected.alpha_fold_beam_dL040]
+value = 1.1269
+rtol = 0.02
+meaning = "fold angle of the planar beam at dL/L = 0.40, rad; a guard on the code, not a check against the paper: Eq. (37) is the small-slope theory, whose error the paper says grows with dL/L"
+from = "Eq. (37): 1.7818 x 0.40^(1/2); Fig. 6A shows the static fold near 1.13"
+basis = "chosen here; no reason recorded (a guard on the code; Eq. 37 is the small-slope limit, whose error grows with dL/L)"
+
+[expected.barrier_SS_alpha0]
+value = 0.394989
+rtol = 1e-3
+meaning = "barrier from U+S+ to U+S- at alpha = 0 (saddle: the symmetric U+ shape), J"
+from = "computed here (no published value)"
+basis = "regression value computed here; no published value"
+
+[expected.barrier_UU_alpha0]
+value = 5.381309
+rtol = 1e-3
+meaning = "barrier from U+S- to U-S- at alpha = 0 (saddle with z(1/2) = 0), J"
+from = "computed here (no published value)"
+basis = "regression value computed here; no published value"

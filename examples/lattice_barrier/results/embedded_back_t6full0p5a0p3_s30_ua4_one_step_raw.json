@@ -1,0 +1,37 @@
+{
+  "kind": "actuated",
+  "output": "embedded_back_t6full0p5a0p3_s30_ua4.npz",
+  "controls": [
+    2.140811574950507,
+    2.1399811414684504
+  ],
+  "message": "stopped after 1 steps",
+  "continuation_converged": true,
+  "points": 2,
+  "n_residual": 4,
+  "n_jacobian": 4,
+  "newton_iterations": [
+    2
+  ],
+  "max_grad": 1.7616698030908928e-12,
+  "energy_range": [
+    13.52601686344265,
+    13.526628514073867
+  ],
+  "reaction_range": [
+    0.7360632703708965,
+    0.7370235878430573
+  ],
+  "shear_range": [
+    2.3798272859296787,
+    2.402152918663624
+  ],
+  "seconds": 38.825010776519775,
+  "requested_stop_control": 2.0909115749505074,
+  "terminal_stop_reached": false,
+  "stop_reason": "stopped after 1 steps",
+  "control_stop_reached": false,
+  "force_zero_reached": false,
+  "time_limit_seconds": 850.0,
+  "time_limit_reached": false
+}

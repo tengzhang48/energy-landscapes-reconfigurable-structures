@@ -1,0 +1,82 @@
+{
+  "local_size_mm": 0.5,
+  "source": "actuated_t6full0p5a0p3_s30_ua4_branched_verified.npz",
+  "n_released": 29997,
+  "hessian_equality": {
+    "max_abs_difference": 7.105427357601002e-15,
+    "max_abs_entry": 643.3126776984209,
+    "seconds_new_first": 11.792288019903935,
+    "seconds_new": 8.862458616960794,
+    "seconds_old": 10.707723852014169
+  },
+  "saddle": {
+    "q_sha256": "77d5c6c4b4acd01d63b614b54aebb043b51873b36c7ee16625c9fb12213c58a8",
+    "energy_Nmm": 13.602017795793559,
+    "max_full_gradient_N": 1.882903555294746e-12
+  },
+  "A": {
+    "q_sha256": "b79995518bc079addecea5cf1fc95a80d6e8c0f952d56eff45759979a66abf8a",
+    "energy_Nmm": 12.628821674071462,
+    "separation_mm": 0.0,
+    "shear_mm": 3.8087270745811224e-14,
+    "minimum_quadrature_J": 0.9351866015040494,
+    "census": {
+      "n_free_q": 29996,
+      "n_free_after_releasing_control": 29997,
+      "control_mm": 0.0,
+      "reaction_N": -1.957683376260175e-11,
+      "maximum_unforced_gradient_N": 8.785001823219396e-10,
+      "Hessian_dtype": "float64",
+      "Hessian_nnz": 654221,
+      "tolerance_N_per_mm": 1e-09,
+      "shifts_N_per_mm": [
+        -1e-09,
+        0.0,
+        1e-09
+      ],
+      "negatives_below_shift": [
+        0,
+        0,
+        0
+      ],
+      "whole_negative_index_at_zero_shift": 0,
+      "eigenvalues_unresolved_inside_minus_plus_tolerance": 0,
+      "nearest_zero_eigenvalues_N_per_mm": [
+        6.749566379450789e-06,
+        0.0001229651814342538,
+        0.0003833781817413586,
+        0.0004272098747891215
+      ],
+      "eigen_method": "eigsh(coupled K, k=4, sigma=0, which='LM', ncv=40, tol=1e-10); paired whole inertia counts govern classification",
+      "released_classification": "released_local_minimum_at_Hessian_tolerance",
+      "classification_resolved": true,
+      "interpretation": "Actuation is released: the scalar un is a free unknown stationary at _F=0. The counts apply to the whole reduced, unforced space, including shared-top-X and lower-load-Y coupling; positive local definiteness is not a global-minimum or NEB-endpoint certificate."
+    },
+    "seconds": 13.11057516396977
+  },
+  "energy_identity": {
+    "pair_work_to_first_zero_Nmm": 0.9731713631188038,
+    "energy_difference_stored_Nmm": 0.973196121722097,
+    "energy_difference_fresh_Nmm": 0.973196121722097,
+    "relative_difference_percent": 0.0025441154797096383,
+    "tolerance_percent": 0.01,
+    "within_tolerance": true,
+    "single_bar_area_to_first_zero_Nmm": 0.4865856815594019
+  },
+  "force_limit": {
+    "index": 38,
+    "separation_mm": 2.090811574950507,
+    "un_mm": 1.0454057874752536,
+    "force_N": 0.7873912751176406,
+    "energy_Nmm": 13.48849208908802,
+    "pair_work_to_force_limit_Nmm": 0.8596424797823911,
+    "single_bar_area_to_force_limit_Nmm": 0.42982123989119553
+  },
+  "displacement_limit": {
+    "index": 112,
+    "separation_mm": 2.262953352829076,
+    "force_N": 0.3670584379762102,
+    "energy_Nmm": 13.603576406470113,
+    "pair_work_Nmm": 0.9747176770252631
+  }
+}

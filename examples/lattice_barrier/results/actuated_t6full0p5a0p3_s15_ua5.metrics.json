@@ -1,0 +1,80 @@
+{
+  "tag": "t6full0p5a0p3",
+  "output_tag": "t6full0p5a0p3_s15",
+  "resume_tag": null,
+  "full_output": null,
+  "ua": 5.0,
+  "amplitude": -0.3,
+  "mesh": 2.0,
+  "local_size": 0.5,
+  "element": "T6",
+  "seed_interpolation": "linear",
+  "minimum_preload_jacobian_2xarea_for_T3": 0.9102561633784463,
+  "top_mode": "shared",
+  "continuation": {
+    "kind": "actuated",
+    "output": "actuated_t6full0p5a0p3_s15_ua5.npz",
+    "message": "stop condition met",
+    "continuation_converged": true,
+    "points": 28,
+    "n_residual": 81,
+    "n_jacobian": 81,
+    "max_grad": 4.085915251972327e-09,
+    "energy_range": [
+      16.29714543054549,
+      16.835768843710948
+    ],
+    "reaction_range": [
+      1.1568965783290713e-13,
+      0.6893283869728404
+    ],
+    "shear_range": [
+      -3.937598859508455e-14,
+      1.2805375807902378e-13
+    ],
+    "seconds": 838.7373847961426,
+    "requested_stop_control": 1.5,
+    "terminal_stop_reached": true,
+    "stop_reason": "stop_control",
+    "control_stop_reached": true,
+    "force_zero_reached": false,
+    "time_limit_seconds": null,
+    "time_limit_reached": false
+  },
+  "curve": {
+    "points": 28,
+    "un_range": [
+      0.0,
+      1.5295201588440552
+    ],
+    "force_range": [
+      1.1568965783290713e-13,
+      0.6893283869728404
+    ],
+    "energy_range": [
+      16.29714543054549,
+      16.835768843710948
+    ],
+    "shear_range": [
+      -3.937598859508455e-14,
+      1.2805375807902378e-13
+    ],
+    "max_grad": 4.085915251972327e-09,
+    "force_limit": {
+      "index": 27,
+      "un": 1.5295201588440552,
+      "force": 0.6893283869728404,
+      "kind": "endpoint_sample_maximum_only",
+      "parabolic_refined": null
+    },
+    "interior_peaks": [],
+    "initial_stiffness_10pct_N_per_mm": 0.47698420973604233,
+    "area_to_force_limit_Nmm": 0.538606541516796,
+    "area_whole_stored_curve_Nmm": 0.538606541516796,
+    "displacement_limit": null,
+    "area_to_displacement_limit_Nmm": null,
+    "descending_zero": null,
+    "area_to_descending_zero_Nmm": null,
+    "ascending_zero_after_descending": null
+  }
+}

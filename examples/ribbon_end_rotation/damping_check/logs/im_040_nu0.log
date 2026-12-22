@@ -1,0 +1,21 @@
+t 0.500  E-Emin 2.8527  xi -0.1614  wall 28 s
+t 1.000  E-Emin 2.8527  xi -0.0623  wall 59 s
+t 1.500  E-Emin 2.8527  xi -0.1211  wall 95 s
+t 2.000  E-Emin 2.8527  xi -0.1973  wall 130 s
+t 2.500  E-Emin 2.8527  xi -0.1486  wall 164 s
+t 3.000  E-Emin 2.8527  xi -0.1065  wall 217 s
+t 3.500  E-Emin 2.8527  xi -0.1925  wall 271 s
+t 4.000  E-Emin 2.8528  xi -0.0684  wall 328 s
+t 4.500  E-Emin 2.8529  xi -0.1301  wall 410 s
+t 5.000  E-Emin 2.8529  xi -0.2200  wall 501 s
+t 5.500  E-Emin 2.8531  xi -0.0903  wall 596 s
+t 6.000  E-Emin 2.8533  xi -0.2031  wall 696 s
+t 6.500  E-Emin 2.8538  xi -0.0990  wall 800 s
+t 7.000  E-Emin 2.8543  xi -0.2016  wall 911 s
+t 7.500  E-Emin 2.8556  xi -0.1479  wall 1023 s
+t 8.000  E-Emin 2.8568  xi -0.1978  wall 1135 s
+t 8.500  E-Emin 2.8588  xi -0.1036  wall 1258 s
+t 9.000  E-Emin 2.8608  xi -0.1805  wall 1355 s
+t 9.500  E-Emin 2.8634  xi -0.0994  wall 1423 s
+t 10.000  E-Emin 2.8660  xi -0.1567  wall 1471 s
+done {"tag": "im_040_nu0", "dL": 0.4, "nu": 0.0, "scheme": "im", "h": 0.0001, "t_end": 10.0, "inertia": 1.0, "alpha": 0.165881005994682, "dW": 0.4, "E_min": 36.864249822148494, "E_s2": 38.5567177083281, "E_min_c1": 36.8665945769918, "E_s2_c1": 38.56742997226799, "E_fold": 39.70396102949797, "saddle_eig": [-228.46220512501247, 1384.600569960579], "n_halvings": 0, "wall": 1470.648027896881}

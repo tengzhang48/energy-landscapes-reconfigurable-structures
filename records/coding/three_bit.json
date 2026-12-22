@@ -1,0 +1,359 @@
+{
+ "study": "Wu and Pasini (2026)",
+ "key": "three_bit",
+ "in_table1": true,
+ "case_folder": "three_bit_switch_lead_2026-11-27",
+ "manuscript_section": "6",
+ "start": {
+  "equations": {
+   "code": "stated",
+   "note": "The paper prints the energy of its 15-unknown rigid-panel model (Eqs. 1-13, with hinge-stretching and contact penalties), the equilibrium equations and its continuation algorithm; the reviewer found the example a faithful transcription. The paper defines its model barrier only as 'the necessary energy input' and does not restate the normalization of U* in Fig. 10 (coded under inputs_we_chose).",
+   "evidence": [
+    "evidence/PAPER.md:67 — Energy, Eq. (8): U = U_coupler + U_bit + U_interact + U_hinge + U_contact + U_constraint, with",
+    "lead_content.py:59 — Holds. The energy is a faithful transcription of Eqs. 1-13. The published results come out as the builder reports them",
+    "evidence/OPEN.md:42 — definition is only \"the necessary energy input\", Fig. 10 caption), and \"The paper's figure normalisation of U* in Fig. 10"
+   ]
+  },
+  "parameters": {
+   "code": "stated",
+   "note": "All model inputs are printed: the geometry in millimetres, the hinge stiffnesses measured in pendulum and compression tests, the penalties (eta = 10^6 N/m, zeta = 10^2), E0 and t0 of the normalization; nothing was fitted. The inputs are rounded, two printed length ratios differ from the millimetre values, and whether the contact stiffness scales with the stiffness factor lambda is not stated (it enters the stiffness bounds only).",
+   "evidence": [
+    "evidence/NUMBERS.md:7 — ## 1. Inputs (all printed; nothing fitted)",
+    "evidence/PAPER.md:180 — No input was estimated or fitted (SETUP L100-128; \"nothing is tuned\", SETUP L127).",
+    "evidence/PAPER.md:131 — whether ζ k_bit scales with λ \"is not stated. Both limits are run\" (SETUP L119-120)"
+   ]
+  },
+  "authors_code_or_data": {
+   "code": "none",
+   "note": "The paper makes data available on request and has no code statement; no request was made. Comparison values are the paper's printed numbers and readings of its figures.",
+   "evidence": [
+    "lead_content.py:151 — code or data files of the authors were used, and no figure of the paper is reproduced.",
+    "evidence/PAPER.md:152 — \"Data availability: Data will be made available on request.\" (p. 12). No code statement.",
+    "evidence/PAPER.md:154 — No request to the authors is recorded (see DECISIONS D9)."
+   ]
+  },
+  "inputs_we_chose": {
+   "code": "some",
+   "list": [
+    "the stop rule of the paper's Algorithm 1 (a push ends at u* = 2.3 or a force of 5000 N), where the paper says 'sufficiently large'",
+    "the model's barrier taken as the work along the loading branch between the first two zeros of the force (the experiment's definition)",
+    "the normalization of U* in Fig. 10 taken from the caption of Fig. 6",
+    "the millimetre geometry, where two printed length ratios differ from it",
+    "the contact stiffness scaled with lambda or held fixed (both run)",
+    "the lengths and angles held fixed in the maps of Fig. 7 and Fig. C.1"
+   ],
+   "evidence": [
+    "evidence/PAPER.md:169 — The stop rule of Algorithm 1 (u*_i = 2.3 or 5000 N), after an earlier rule that stopped a push too early",
+    "evidence/PAPER.md:170 — The barrier definition for the model taken from the experiment's (SETUP L97-98), and the Fig. 6 normalisation for",
+    "evidence/PAPER.md:172 — Open choices run both ways or fixed and stated: Fig. 6 C3-symmetric vs as built; α_A, α_B held in Fig. 7; l_A, l_B"
+   ]
+  }
+ },
+ "task": {
+  "question_set_by": {
+   "code": "lead agent",
+   "question": "Rebuild the paper's model from its equations and printed inputs, reproduce its results, and compute the actual stable shapes and transition states, how the controlling bit changes their number, and the two loading orders as two routes on one landscape.",
+   "evidence": [
+    "lead_content.py:34 — the researcher asked for more papers without a landscape calculation. Which papers, and the description of this one, were the lead’s.",
+    "evidence/TIMELINE.md:64 — picture ... The actual stable shapes and transition states; how the controlling bit changes their number; the two",
+    "lead_content.py:23 — The task was to rebuild the paper's model from its equations and printed inputs, reproduce its results, and"
+   ]
+  }
+ },
+ "agent_work": {
+  "continuation": {
+   "code": "yes",
+   "note": "Pseudo-arclength continuation along the paper's loading routes under displacement control, as the paper does; continuation of minima and transition states in the stiffness factor lambda.",
+   "evidence": [
+    "lead_content.py:38 — derivatives, and followed the loading routes by continuation as the paper does.",
+    "evidence/PAPER.md:176 — over (u*_A, u*_B), the loaded landscape, λ continuation of minima and transition states, survey methods side by"
+   ]
+  },
+  "saddle_search": {
+   "code": "yes",
+   "note": "Binary-image searches refined by Newton's method with the Hessian index; the zeros of force along the load paths refined by Newton; elastic band unscaled (failed) and in Hessian-scaled coordinates (converged); random-start surveys for the minima.",
+   "evidence": [
+    "examples/three_bit_toggle/README.md:204 — binary-image search and refined by Newton's method; each has exactly one negative Hessian eigenvalue, and the",
+    "evidence/NUMBERS.md:95 — same | elastic band in Hessian-scaled coordinates, relative tolerances | 3/3, Newton 3/3 | 46k, 19k, 49k"
+   ]
+  },
+  "dynamics": {
+   "code": "not recorded",
+   "note": "The records describe only static calculations (continuation, minimization, saddle searches, descents); no record mentions a dynamic simulation of the switch.",
+   "evidence": [
+    "evidence/PAPER.md:175 — random-start surveys, binary-image searches with Newton refinement, Hessian index, descent paths, the relaxed maps"
+   ]
+  },
+  "release_check": {
+   "code": "yes",
+   "note": "For each of the nine transition states the two steepest-descent paths end in the two shapes it connects (builder; the reviewer confirmed the transition states with its own load paths).",
+   "evidence": [
+    "examples/three_bit_toggle/README.md:205 — two steepest-descent paths from it end in its two shapes.",
+    "lead_content.py:52 — Stars: transition states. Red: descent paths from them."
+   ]
+  },
+  "failed_attempt": {
+   "code": "yes",
+   "note": "The elastic band with default settings and the binary-image search with a large shrinking factor did not reach the saddles (failures of the settings, by the review); two runs varying the hinge penalty at zeta = 10^6 did not converge; the band check of the summed barriers was withdrawn after the review.",
+   "evidence": [
+    "evidence/NUMBERS.md:93 — same | elastic band, unscaled, default step | 0/3; climbing image never on | 180k",
+    "evidence/DECISIONS.md:24 — Do not pursue the η dependence at ζ = 10⁶ | η/10 and 10 η tried once each | two numerical failures"
+   ]
+  }
+ },
+ "verification": {
+  "example_review": {
+   "code": "yes",
+   "note": "Reviewer C, a Claude Opus 5.5 subagent of the lead, reviewed the example on 11 Nov 17:39-18:05 with its own NumPy transcription of Eqs. 1-13 and its own driver on the example's energy; five statements did not hold. No GPT or Gemini review of the example is on record (both reviewed the manuscript's text).",
+   "own_code": "yes",
+   "evidence": [
+    "records/REVIEW_C_THREE_BIT.md:13 — My own driver on `model.py`'s energy reproduces all of these.",
+    "records/REVIEW_C_THREE_BIT.md:32 — Own NumPy transcription (`myenergy.py`) from the PDF.",
+    "lead_content.py:131 — No review of the example by GPT or Gemini is on record; both reviewed the manuscript's text about it."
+   ]
+  },
+  "rerun": {
+   "code": "yes",
+   "note": "The reviewer ran a copy of run.py (41 PASS, 1 FAIL); agent Q regenerated the data on copies of the example's code (md5 equal), checks within 1e-6; the lead reran zeta = 10^4, equal to the committed file.",
+   "evidence": [
+    "records/REVIEW_C_THREE_BIT.md:55 — run.py exits 1 with reported FAILs | Copy of run.py, outputs in my folder | one FAIL (not two) | 41 PASS, 1 FAIL",
+    "evidence/TIMELINE.md:284 — Agent Q regenerated the three-bit data at 14:11 \"on copies of model.py, run.py, landscape.py (md5 equal)\"",
+    "evidence/TIMELINE.md:275 — ζ = 10⁴ rerun equal to the committed file."
+   ]
+  },
+  "source_check": {
+   "code": "yes",
+   "note": "The reviewer decided from the PDF what is printed where, measured the design markers of Figs. 7(c) and C.1 (consistent with the millimetre values) and re-read Fig. 8(b) (-0.21, not -0.25); the lead also checked the PDF; the primary check re-read pp. 5, 9 and 10.",
+   "evidence": [
+    "lead_content.py:60 — the reviewer measured the design markers in two of the paper's figures and found them consistent with the millimeter values.",
+    "evidence/MISTAKES.md:32 — \"The figure gives -0.21; use about -0.21 with tolerance 0.02 and the check passes (-0.199)\" (RV L176-177)",
+    "evidence/TIMELINE.md:153 — decide. 1. Geometry. I checked the PDF myself ... the millimetre geometry is the one geometry;"
+   ]
+  },
+  "independent_calculation": {
+   "code": "yes",
+   "note": "The reviewer's own transcription of Eqs. 1-13 matched model.py to 6.3e-16, and its own driver (displacement control with Newton, no arc length) recomputed the final states, the summed barriers (3.1583e-3 and 2.2112e-3), the stiffness bounds, the seven minima from its own seeds and the nine transition states. The hard-contact runs of 22 Nov (zeta up to 10^6) used the example's code only.",
+   "evidence": [
+    "records/REVIEW_C_THREE_BIT.md:32 — Every term equal. Total 24691.8840 mJ in both. Largest relative difference 6.3e-16",
+    "records/REVIEW_C_THREE_BIT.md:36 — Own driver (`mydriver.py`): displacement control of u_i with Newton on the other 14 unknowns, no arc length;",
+    "records/REVIEW_C_THREE_BIT.md:38 — Summed barriers with C closed: 3.16e-3 and 2.21e-3 (paper 3.4e-3, 2.4e-3) | Same driver | confirmed (7.1 % and 7.9 % below the paper)"
+   ]
+  },
+  "convergence_or_sensitivity": {
+   "code": "yes",
+   "note": "The contact penalty zeta from 10 to 10^6 (the second transitions and the sums converge only at 10^5-10^6), the hinge penalty eta/10 and 10 eta at the paper's zeta, the rounding of l_A (plus or minus 0.05 mm moves the sums 1.5 and 1.0 %), and the contact scaled or fixed with lambda; the eta runs at zeta = 10^6 failed.",
+   "evidence": [
+    "evidence/NUMBERS.md:53 — ## 4. Contact penalty ζ and hinge penalty η (run.py --set; 11 Nov in three-bit-toggle, 22 Nov in three-bit-hard-contact)",
+    "evidence/NUMBERS.md:30 — rounding of l_A moves the sums 1.5 % and 1.0 %; slope 0.95e-3 per mm"
+   ]
+  },
+  "scripted_comparisons": {
+   "code": "yes",
+   "note": "run.py, scans.py and landscape.py check against expected.toml (value, tolerance, source and basis per entry, most figure-read tolerances 'chosen here; no reason recorded'): run.py 42 checks, all PASS after 12 Nov; scans.py 14 PASS and 4 FAIL; landscape.py 70 PASS and 4 FAIL on replay (the stiffness bounds). The two summed barriers are printed as differences without PASS or FAIL since 12 Nov.",
+   "evidence": [
+    "evidence/TIMELINE.md:192 — run.py 42 checks, 42 PASS; scans.py 14 PASS + 4 FAIL,",
+    "examples/three_bit_toggle/expected.toml:9 — # like_for_like = false: run.py reports the comparison as a difference, without PASS or FAIL; differs says",
+    "examples/three_bit_toggle/expected.toml:8 — # basis: the reason for the tolerance (\"chosen here; no reason recorded\" where none was recorded)."
+   ]
+  },
+  "text_reviews": {
+   "code": "A, P, C, S, N",
+   "note": "GPT 6.2 Astra, the primary check by Claude Opus 5.5, Gemini 4 Carbon, GPT 6.1 Sol and Gemini 4 Neon (library index)."
+  }
+ },
+ "decisions": [
+  {
+   "when": "11 Nov 14:26 to 14:31",
+   "decision": "This paper is reproduced, among papers without a landscape calculation",
+   "whose_raw": "The researcher (the request); the lead (the paper)",
+   "actors": [
+    "researcher",
+    "lead agent"
+   ]
+  },
+  {
+   "when": "14:59 to 15:09",
+   "decision": "The millimeter geometry; the printed sums checked against a band of three readings",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "16:36",
+   "decision": "The runs are stopped and started again on the processor, one thread each",
+   "whose_raw": "The lead, on its reading of a message of the researcher",
+   "actors": [
+    "lead agent",
+    "researcher"
+   ]
+  },
+  {
+   "when": "17:39",
+   "decision": "An independent review before anything is reported as reproduced",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "18:29",
+   "decision": "All findings of the review are applied; the band is removed",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "17:39 to 18:53",
+   "decision": "The contact penalty is a model assumption whose condition is not met for the second transitions, not an error",
+   "whose_raw": "The lead, in the reviewer’s formulation",
+   "actors": [
+    "lead agent",
+    "reviewer"
+   ]
+  },
+  {
+   "when": "18:54 to 12 Nov",
+   "decision": "Whether to ask the authors for their inputs",
+   "whose_raw": "Not decided for this paper",
+   "actors": []
+  },
+  {
+   "when": "12 Nov 01:17",
+   "decision": "Every check states its tolerance",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "12 Nov 01:32",
+   "decision": "The two sums are reported as differences; the stiffness bounds stay failing",
+   "whose_raw": "The lead, on its reading of the researcher’s remark",
+   "actors": [
+    "lead agent",
+    "researcher"
+   ]
+  },
+  {
+   "when": "13 Nov 17:34",
+   "decision": "The example is committed",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "13 Nov 22:48 to 22:53",
+   "decision": "After the researcher restricted the allowance: the sums and bounds fall under the allowance of about 10 % for guessed inputs",
+   "whose_raw": "The lead, on its reading of the researcher’s two messages on 10 %",
+   "actors": [
+    "lead agent",
+    "researcher"
+   ]
+  },
+  {
+   "when": "20 to 21 Nov",
+   "decision": "A representative study of its section, after the paper’s own figure",
+   "whose_raw": "The lead; the order of figures is the researcher’s rule",
+   "actors": [
+    "lead agent",
+    "researcher"
+   ]
+  },
+  {
+   "when": "22 Nov 13:41",
+   "decision": "The contact penalty is taken to its stiff limit, in a second working copy",
+   "whose_raw": "The lead, under the researcher’s general approval",
+   "actors": [
+    "lead agent",
+    "researcher"
+   ]
+  },
+  {
+   "when": "22 Nov 13:44",
+   "decision": "The hinge penalty is not pursued after two failed runs",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "22 to 24 Nov",
+   "decision": "The manuscript says that the printed barriers belong to the paper’s penalty",
+   "whose_raw": "The lead, after findings of another agent, GPT and Gemini",
+   "actors": [
+    "lead agent",
+    "other",
+    "reviewer"
+   ]
+  }
+ ],
+ "consequential_interventions": [
+  {
+   "who": "reviewer",
+   "changed": "comparison",
+   "what": "Reviewer C found that the band of three geometry readings, against which the printed sums of barriers passed, was a check built to pass; the band was removed and the two sums became failing checks, 7.1 and 7.9 % below the printed values.",
+   "evidence": [
+    "evidence/TIMELINE.md:91 — Caught by the reviewer at 18:05 (T13, RV L15-16): \"a check built to pass\"; named by the builder \"MISTAKE 9 (mine)\"",
+    "lead_content.py:68 — The band was removed, and the two sums became failing checks."
+   ]
+  },
+  {
+   "who": "lead agent",
+   "changed": "acceptance",
+   "what": "On its reading of the researcher's remark that differences may be acceptable with different methods, the lead turned the two summed barriers from failing checks into reported differences without a verdict, while the stiffness bounds, in the same situation, stayed failing.",
+   "evidence": [
+    "lead_content.py:82 — the researcher's second message, the two sums became reported differences, −7.1 % and −7.9 %, without a verdict, and the",
+    "lead_content.py:115 — The two sums are reported as differences; the stiffness bounds stay failing"
+   ]
+  },
+  {
+   "who": "lead agent",
+   "changed": "interpretation",
+   "what": "The lead took the contact penalty to its stiff limit in a second working copy: the second-transition barriers rise 9.8 and 13.1 times and their sums 9.3 and 9.8 times, so in the rebuilt model the printed barriers belong to the paper's penalty rather than to hard contact.",
+   "evidence": [
+    "lead_content.py:148 — From that value to a penalty ten thousand times stiffer, our second-transition barriers rise 9.8 and 13.1 times",
+    "lead_content.py:121 — The manuscript says that the printed barriers belong to the paper’s penalty"
+   ]
+  }
+ ],
+ "outcome": {
+  "agreement_selected": {
+   "code": "partly",
+   "what": "The final states for both orders with C open and closed, the number of stable shapes and their zero modes, the ratio of the two summed barriers (1.428 against 1.417, tolerance 3.5 %), the hysteresis ratios of Fig. 7 and the readings of Figs. 8 and C.1 agree within their tolerances; the summed barriers lie 7.1 and 7.9 % below the printed values (no verdict) and the stiffness bounds 5 and 4 % below (outside their tolerance).",
+   "evidence": [
+    "evidence/NUMBERS.md:22 — final state, C open, A then B / B then A | 01 / 11 | 01 (010) / 11 (110) | same",
+    "evidence/NUMBERS.md:26 — ratio of the two sums | 3.4/2.4 = 1.417 | 1.428 | +0.8 %; tolerance 0.05 (3.5 %), rounding of the printed values; within",
+    "lead_content.py:128 — the two sums of barriers lie 7.1 % and 7.9 % below the printed values"
+   ]
+  },
+  "unresolved_difference": {
+   "code": "yes",
+   "what": "The summed barriers are 7.1 and 7.9 % below the printed 3.4e-3 and 2.4e-3, the coupler maxima of Fig. 8 4.5 and 6.0 % below and the stiffness bounds 5 and 4 % below; of the possible causes only the rounding of one length was tested.",
+   "evidence": [
+    "lead_content.py:128 — The cause of the differences from the paper is not known: the two sums of barriers lie 7.1 % and 7.9 % below",
+    "lead_content.py:128 — Of the possible causes only the rounding of one length was tested."
+   ]
+  },
+  "added_quantity": {
+   "code": "yes",
+   "what": "Nine transition states, which in the rebuilt model coincide with the maxima along the paper's loading routes; the network of stable shapes and transition states and the map of the energy over the two bit displacements; the folds at which shapes and transition states merge as the hinge stiffness changes; the contact share of the second-transition barriers (77 and 86 %) and their dependence on the contact penalty.",
+   "evidence": [
+    "lead_content.py:147 — We add the transition states, which in our rebuilt model coincide with the maxima along the paper's loading routes,",
+    "lead_content.py:21 — or minimum energy paths, and it does not say whether the maximum along a loading route is a saddle point."
+   ]
+  },
+  "central_result_rebuilt": {
+   "code": "yes",
+   "what": "The paper's central result, that closing the controlling bit C toggles the response from dependent on the loading order to independent of it by changing the number of stable states, was rebuilt in the paper's own model: with C open, A then B ends in 01 and B then A in 11; with C closed both orders end in 11; three and four stable shapes.",
+   "evidence": [
+    "evidence/PAPER.md:26 — toggled to become commutative by altering the number and distribution of local energy minima in their state space,",
+    "lead_content.py:146 — Its main result is reproduced: with C open the final state depends on the",
+    "evidence/NUMBERS.md:23 — final state, C closed, both orders | 11, 11 | 11, 11 (111) | same"
+   ]
+  }
+ },
+ "coder_notes": "Times without a date in the decisions are of 11 November, as on the page. Choices between two codes: (1) dynamics 'not recorded' rather than 'no': every recorded calculation is static and no record mentions a dynamic simulation, but no record says that none was run. (2) scripted_comparisons 'yes' rather than 'partly': every comparison is checked against a stated tolerance and source, except the two summed barriers, printed as differences without a verdict since the lead's decision of 12 Nov. (3) parameters 'stated' rather than 'partly': the model's inputs are all printed and none was fitted; the unstated convention for the contact stiffness under lambda affects only the stiffness bounds, and the stop rule and the barrier definition are listed under inputs_we_chose. (4) central_result_rebuilt 'yes': the order effect and its toggling are rebuilt; the summed barriers differ by 7-8 %, and the prototype and the six-bit switch are experiments that no model here addresses. (5) independent_calculation 'yes': the reviewer's own transcription and driver recomputed the compared and the added quantities; the hard-contact numbers that the manuscript cites were computed only by the lead with the example's code. (6) agreement_selected 'partly': states and order effect agree, sums and bounds differ by 4-8 %. Decisions: row 18:54 'Not decided for this paper' has no actor; rows in which the lead acted on its reading of a short message of the researcher, under his general approval, or under his rule list both the lead and the researcher (the page counts them as the lead's); in row '22 to 24 Nov' 'another agent' is agent Q, which drew the figure (coded 'other'), and GPT and Gemini reviewed the manuscript (coded 'reviewer'); row '17:39 to 18:53' lists the reviewer, whose formulation the lead adopted. Interventions not selected: the corrections of the lead's 'do not change', 'stay the same' and 'about nine times' by agent Q, GPT and Gemini, which concerned wording. All mistakes described are our agents'; nothing here judges the paper."
+}

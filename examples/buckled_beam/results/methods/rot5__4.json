@@ -1,0 +1,43 @@
+{
+ "method": "NEB, descent start (paper's pipeline)",
+ "params": {},
+ "rows": [
+  {
+   "bitss": {
+    "rounds": 59,
+    "inner_failures": 177,
+    "final_target": 7.176564094535658,
+    "final_distance": 11.366009283538002,
+    "E1": 0.017085568697870805,
+    "E2": 0.017085568698203192
+   },
+   "iterations": 200000,
+   "converged": false,
+   "message": "stopped at max_iter before convergence",
+   "max_force": 2.5390865161412494e-05,
+   "climb_started": -1,
+   "highest": 0.018406378346481945,
+   "raw_energy": 0.018406378346481945,
+   "raw_distance_to_T": 13.683175235751097,
+   "newton": "failed",
+   "reached": "Newton failed",
+   "detail": "damped Newton did not reach gtol = 1e-11 in 80 steps (|g|max 3.99e-05)",
+   "seed": 0,
+   "gradient_evaluations": 3200353,
+   "wall_seconds": 929.4898965358734
+  }
+ ],
+ "summary": {
+  "success": "0/1",
+  "reached_otherwise": [
+   "Newton failed"
+  ],
+  "evaluations_median": 3200353.0,
+  "evaluations_range": [
+   3200353,
+   3200353
+  ],
+  "wall_seconds_median": 929.4898965358734
+ },
+ "device": "cpu"
+}

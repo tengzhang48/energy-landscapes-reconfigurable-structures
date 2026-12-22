@@ -1,0 +1,24 @@
+units lj
+dimension 3
+boundary f f f
+atom_style bpm/sphere
+special_bonds lj 0.0 1.0 1.0 coul 1.0 1.0 1.0
+newton on off
+neighbor 2.0 bin
+comm_modify mode single cutoff 5 vel yes
+read_data rod.lam
+change_box all x final -500 500 y final -500 500 z final -500 500
+bond_style bpm/rotational smooth no break no
+bond_coeff 1 7 11 1.3 2.8999999999999999 1e30 1e30 1e30 1e30 0.0 0.0 0.0 0.0
+timestep 0.01
+dump 1 all custom 1 reference.dump id fx fy fz tqx tqy tqz
+dump_modify 1 sort id format float %.17g
+run 0
+undump 1
+set atom 1 x -0.060031358988128461 y -0.055188245917084822 z 0.18733836127039524
+set atom 2 x 0.9330752905636277 y 0.11608376540528526 z 0.12753217655531826
+set atom 1 quat 0.2994816516363511 -0.9232785085647699 -0.24055672086968855 53.539812956196187
+set atom 2 quat 0.72820825346245999 -0.29706715214749857 0.61762759548463242 80.065500147182547
+dump 2 all custom 1 deformed.dump id fx fy fz tqx tqy tqz
+dump_modify 2 sort id format float %.17g
+run 0

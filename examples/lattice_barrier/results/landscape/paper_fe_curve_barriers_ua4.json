@@ -1,0 +1,36 @@
+{
+  "source": "verification/holey_lattice/reference_data/Fig3_NudgeTestExpFECompare_Pre4.npz",
+  "points": 514,
+  "convention": "single-bar area, integral of F_n du_n in path order (Table 2 convention); pair work is twice",
+  "force_limit": {
+    "index": 53,
+    "u_n_mm": 0.9755400000000005,
+    "F_N": 0.7874087,
+    "shear_mm": 1.26505,
+    "area_Nmm": 0.4168756091574101
+  },
+  "displacement_limit": {
+    "index": 190,
+    "u_n_mm": 1.0502700000000003,
+    "F_N": 0.518427,
+    "shear_mm": 5.07861,
+    "area_Nmm": 0.47190349196991
+  },
+  "descending_zero": {
+    "index": 296,
+    "fraction": 0.43158671586715863,
+    "u_n_mm": 1.0168501092250928,
+    "shear_mm": 7.921408619926199
+  },
+  "ascending_zero": {
+    "index": 354,
+    "fraction": 0.1279485774676139,
+    "u_n_mm": 1.8216409028881768,
+    "shear_mm": 9.103276290099007
+  },
+  "barrier_A_to_B_single_bar_Nmm": 0.4628261344039975,
+  "barrier_B_to_A_single_bar_Nmm": 0.0795956595808725,
+  "E_B_minus_E_A_single_bar_Nmm": 0.383230474823125,
+  "barrier_over_force_limit_area": 1.110225986450641,
+  "note": "The paper's FE path contains its own descending zero (unloaded saddle) and ascending zero (stable sheared state, ES1); their areas are the paper-model barriers in its convention."
+}

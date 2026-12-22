@@ -1,0 +1,368 @@
+{
+ "study": "Panter et al. (2019)",
+ "key": "cylinder",
+ "in_table1": true,
+ "case_folder": "cylinder_lead_2026-11-27",
+ "manuscript_section": [
+  "4",
+  "5"
+ ],
+ "start": {
+  "equations": {
+   "code": "stated",
+   "note": "The paper gives the lattice-spring energy (its Eq. 2), the reduced energy, the control ratio and the path coordinate (Eq. 1); the shared Fortran code gives the same energy as potential.f90 and the mesh generator, both reproduced in the port.",
+   "evidence": [
+    "evidence/PAPER.md:191 — What our example took from the paper: Eq. 1 (path coordinate), Eq. 2 (energy form), the definitions of A0, λ, the",
+    "evidence/PAPER.md:178 — builds it, and the energy is that of their `potential.f90`\"; L155-156: \"The model (mesh, energy, compression, dimple)",
+    "evidence/NUMBERS.md:25 — Model check at the source (PR L41-47, 1 Nov 00:47): coordinates equal to 7e-15; bond and hinge lists identical; energy"
+   ]
+  },
+  "parameters": {
+   "code": "partly",
+   "note": "The shared code gives every input of its example (A0 = 3, 100 x 110 nodes, spring constants, compression 0.999, string settings). The paper states the control ratio, A0, the compression and its string protocol, but not the node count or run settings behind its Fig. 3c, the figure our barrier is compared with.",
+   "evidence": [
+    "evidence/TIMELINE.md:245 — that both give somewhat higher energies than the paper's Fig. 3c, and the paper doesn't say which mesh or settings",
+    "evidence/PAPER.md:68 — Control ratio (main p. 2): \"We also choose kstretch, kbend, and R0 to maintain a constant dimensionless elastic",
+    "evidence/PAPER.md:170 — The shipped example is the case A0 = 3, λ = 0.999 (`data.f90`: `squash_factor = 0.999`, `CM1 = 100`), mesh from"
+   ]
+  },
+  "authors_code_or_data": {
+   "code": "code and data used",
+   "note": "The Fortran code of the paper's landscape methods, shared by an author of the paper (uploaded 25 Oct 2026; the paper's code was available on request): its mesh generator and energy routine were reproduced and the energy routine compiled as a reference; its stored states and outputs serve as the reference values of the example and as inputs of a replay of its descent routine; its pipeline was copied step by step in JAX for the speed comparison.",
+   "evidence": [
+    "lead_content.py:33 — The agent read the paper, its supplement and the Fortran sources, and it compiled the authors' energy routine as a",
+    "evidence/PAPER.md:188 — stored states and outputs (`lowest_0.999_0dimp`, `lowest_0.999_1dimp`, `mep.data`, `climb_energy.out`, ...) | reference values in expected.toml; replay inputs",
+    "evidence/PAPER.md:39 — \"Code availability. The lattice-spring energy landscape methods used in the current study are available from the"
+   ]
+  },
+  "inputs_we_chose": {
+   "code": "some",
+   "list": [
+    "the end compression lambda = 149.8500019/150, the single-precision value carried by the authors' stored run, where their input reads 0.999 (builder)",
+    "the depth (10) of the dimple pushed in to reach the single-dimple state; the shipped input has BUCKDEPTH = 0.0, and depths 5, 10 and 15 give the same state (builder)",
+    "the mesh for the comparison with the paper's Fig. 3c, whose node count the paper does not state: the shared example's 100 x 110 lattice, with one run at 150 x 165 (builder)"
+   ],
+   "evidence": [
+    "evidence/PAPER.md:198 — λ = 149.8500019/150 to match the stored run (the authors' input reads 0.999);",
+    "evidence/PAPER.md:186 — `add_dimple`; depth 10 chosen by the agent (depths 5, 10, 15 give the stored state; shipped `BUCKDEPTH=0.0`)",
+    "evidence/PAPER.md:200 — the finer mesh 150 × 165 (73,350 unknowns) as a resolution test (PR L110-113);"
+   ]
+  }
+ },
+ "task": {
+  "question_set_by": {
+   "code": "researcher",
+   "question": "Port the shared Fortran code of the 2019 paper to JAX as an example of the review's companion code, checked against the shared example's stored results (the comparison with the paper's own barrier arose from the port agent's report and the researcher's questions).",
+   "evidence": [
+    "lead_content.py:32 — [message of the researcher, wording not published]",
+    "lead_content.py:25 — The task was a port of the shared Fortran code to JAX, so that the cylinder could serve as an example in the",
+    "evidence/DECISIONS.md:18 — [message of the researcher, wording not published]"
+   ]
+  }
+ },
+ "agent_work": {
+  "continuation": {
+   "code": "not recorded",
+   "note": "All calculations recorded are at one compression of one shell (A0 = 3, about 0.1 % shortening); no continuation in a load or parameter is mentioned.",
+   "evidence": [
+    "lead_content.py:24 — What was simulated: the cylinder of the shared example at 0.1 % axial shortening, its lattice of springs and hinges,"
+   ]
+  },
+  "saddle_search": {
+   "code": "yes",
+   "note": "String method with the authors' settings, a climb along the softest mode followed by Newton steps with an exact count of negative eigenvalues, a step-by-step JAX copy of the authors' fixed-tangent climb (10 of 14 runs converged), and on 22 Nov five methods under one protocol (2 of 36 runs met the success test within 200,000 gradient evaluations).",
+   "evidence": [
+    "lead_content.py:39 — understood the authors' routine, diverged. The agent replaced it with a climb along the softest mode followed by",
+    "evidence/TIMELINE.md:145 — Minimum-mode climb from the highest string image. Output (L507, 01:17:41): \"climb: E = 11.1199180987 converged ...",
+    "evidence/TIMELINE.md:474 — Cylinder outcome (AP L265-L278, 14:49:34): 36 protocol runs, 2 successes, both L-BFGS minimum-mode climbs with step"
+   ]
+  },
+  "dynamics": {
+   "code": "not recorded",
+   "note": "No dynamic simulation is mentioned; the methods were minimizers, string, climbs, Newton steps and descents.",
+   "evidence": [
+    "evidence/PAPER.md:201 — the methods of the port (minimum-mode climb, Newton, exact index, Armijo L-BFGS)."
+   ]
+  },
+  "release_check": {
+   "code": "yes",
+   "note": "Descents from the computed saddle on both sides reach the unbuckled state and a single-dimple minimum; which single-dimple minimum is reached varies (the paper's clusters of minima), and the authors' own descent routine, replayed, reaches two of them.",
+   "evidence": [
+    "lead_content.py:66 — The curve is the energy recorded along the descent on either side of it,",
+    "evidence/NUMBERS.md:20 — dimple side of the path ends at | 10.925638694013 (the step-2 state; distance 1.0e-4) | 10.9262776746 (`mep.data`, second, memory-1 descent)",
+    "evidence/NUMBERS.md:99 — (authors −0.45755661); quench ends 1109.5154224 and 1092.5638694 (`authors_method_jax.json`)."
+   ]
+  },
+  "failed_attempt": {
+   "code": "yes",
+   "note": "The agent's first fixed-tangent climb diverged (energy about 1.9e5); an iterative eigensolver hung and another returned the wrong mode; Newton from a loose start landed on an index-3 saddle; the descent's end at first did not match the authors' stored path (seven variants tried); in the 22 Nov comparison the example's own route ended in a diverging Newton run.",
+   "evidence": [
+    "evidence/TIMELINE.md:124 — then ARPACK for the lowest eigenvalues. Result (S-port L429, 01:03:29): \"climb: E_TS = 191469.4874518908 diverged:",
+    "evidence/TIMELINE.md:150 — Output (L513): \"(a) Newton from top image: E = 11.1199875950, index 3, steps 9, 64.1s\". PR L156 (E5), caught by the",
+    "lead_content.py:45 — 10.92564, where the authors' stored path ends at 10.92628, and seven variants of the descent all ended at the"
+   ]
+  }
+ },
+ "verification": {
+  "example_review": {
+   "code": "yes",
+   "note": "Reviewer: GPT 6.1 Sol (Codex, effort high, without write access), twice on 1 Nov: a performance review at 13:38 (code read, existing timing logs used; it warned that one divergent implementation does not show the authors' algorithm fails) and a pre-commit review at 23:19 with four findings, one blocking (the eigenvalue routine could certify the wrong mode), all fixed before the push. Neither review computed the energies or the barrier.",
+   "own_code": "no",
+   "evidence": [
+    "lead_content.py:26 — companion code of the review. One agent did the work, Claude Opus 5.5 in the researcher's main session. A second model, GPT",
+    "evidence/TIMELINE.md:39 — \"Codex\" (1 Nov) = `gpt-6.1-sol`, reasoning effort high, read-only (CR1 and CR2 log headers).",
+    "external/cylinder_jax_port_20261101/codex_review2/REVIEW.md:1 — Reproduced using the extracted methods with NumPy/SciPy adapters; JAX was unavailable here."
+   ]
+  },
+  "rerun": {
+   "code": "yes",
+   "note": "On 22 Nov agent P ran the example's own route on the GPU (it stopped at a diverging Newton step) and recomputed the reference states, which matched expected.toml to 1e-10; on 15 Nov a figure agent of the lead rebuilt the mesh and rechecked the energies of the stored states.",
+   "evidence": [
+    "evidence/TIMELINE.md:467 — AP L88-L93 (14:01:14): \"cylinder, first attempt (GPU): run.py's own route stopped: string highest image 2 at",
+    "evidence/NUMBERS.md:118 — authors' stored climbing image, |g| 2.1e-11, E 11.1199180987, index 1, eigenvalue −0.004575; difference from",
+    "evidence/TIMELINE.md:439 — rebuilding the mesh and rechecking the energies (`make_figures.py` docstring). Copied into the co-author report at"
+   ]
+  },
+  "source_check": {
+   "code": "yes",
+   "note": "The primary check of the page (Claude Opus 5.5, 27 Nov) read the paper and supplement in full, re-read Fig. 3c at 400 dpi (barrier 0.0097) and found that Supplementary Table 2 is captioned for another compression (about 0.007 if read at 0.999); the evidence agent read Fig. 3c independently at 600 dpi (about 0.0098) and the paper's string protocol.",
+   "evidence": [
+    "evidence/PRIMARY_CHECK_2026-11-27.md:13 — My reading at 400 dpi: branch 0 from 11.0865 to the junction at 11.0962, barrier 0.0097.",
+    "evidence/PAPER.md:141 — y = 75 px at its right end, where it joins the tree (Er ≈ 11.0964). Barrier read this way ≈ 0.0098. The agent of",
+    "evidence/PRIMARY_CHECK_2026-11-27.md:15 — **Protocol (scene 4): OK.** Main p. 8: \"An initial string of 30 images\", \"300 L-BFGS steps\","
+   ]
+  },
+  "independent_calculation": {
+   "code": "yes",
+   "note": "The port's energies and saddle were computed again by separate implementations: the authors' Fortran (stored outputs, the compiled energy routine, and a replay of its descent routine that reproduces the stored path) and a step-by-step JAX copy of the authors' pipeline (saddle 1111.9918098653 against 1111.9918098560 in the code's units). The paper's surveyed barrier (about 0.010) was not recomputed by any route.",
+   "evidence": [
+    "evidence/TIMELINE.md:309 — 18.9 s, \"about 18×\". Energy calls 91,747 vs 98,852. Saddle 1111.99180987 vs 1111.99180986.",
+    "evidence/TIMELINE.md:232 — Replay of `DOWNHILL_MEP` unchanged \"reproduces their mep.data to all printed digits\"; its first",
+    "evidence/NUMBERS.md:17 — transition state | 11.119918098653 (index 1) | 11.1199180986 (`climb_energy.out` 1111.9918098560) | 5e-11 | 1e-7 (neighbour_tol 1e-5) | pass"
+   ]
+  },
+  "convergence_or_sensitivity": {
+   "code": "yes",
+   "note": "One run on a finer mesh (150 x 165, 73,350 unknowns) raised the barrier by 15 % (0.0285 against 0.0248), away from the paper's value; the exact compression 0.999 instead of the stored single-precision value shifts the unbuckled energy by 2.8e-4; dimple depths 2 to 25 lead to different single-dimple minima.",
+   "evidence": [
+    "evidence/NUMBERS.md:64 — 150 × 165 | 73,350 | 11.0366 (−0.5 %) | 11.0650 | 0.0285 (+15 %) | −0.00160 | 226 s",
+    "evidence/NUMBERS.md:73 — exactly the unbuckled energy is 11.0954351 (+2.8e-4)."
+   ]
+  },
+  "scripted_comparisons": {
+   "code": "partly",
+   "note": "run.py checks the port against the shared code's stored outputs with tolerances (1e-7 for energies, a neighbour tolerance for transition states, a cluster width for end minima) and names the source file of every value: 14 checks at the first commit, 13 since 1 Nov 23:23. The comparison with the paper's Fig. 3c and Supplementary Table 2 is in the README text only, not in a check.",
+   "evidence": [
+    "examples/cylinder_buckling/expected.toml:1 — # Values this example must reproduce, from the authors' code and its outputs",
+    "evidence/NUMBERS.md:29 — Number of checks: 14 at aab9c03 and d657d6f (1 Nov 02:14-02:16); 13 at 9497b8c (23:23), where the separate path-end",
+    "examples/cylinder_buckling/README.md:106 — **The paper's figure gives lower energies.** The paper's Fig. 3c (this"
+   ]
+  },
+  "text_reviews": {
+   "code": "A, P, C",
+   "note": "Library index row of the cylinder page: A (GPT 6.2 Astra), P (check against the paper, the shared code and the primary records, Claude Opus 5.5), C (Gemini 4 Carbon). No second round (S, N) for the first six pages."
+  }
+ },
+ "decisions": [
+  {
+   "when": "1 Nov 00:35",
+   "decision": "Port the shared Fortran code to JAX",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "1 Nov 00:43",
+   "decision": "Check the port against the compiled Fortran, not against itself",
+   "whose_raw": "The agent",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "1 Nov before 01:34",
+   "decision": "Use the end positions of the authors’ stored run",
+   "whose_raw": "The agent",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "1 Nov 01:03 to 01:59",
+   "decision": "Replace the authors’ climb with a softest-mode climb, Newton steps and an exact index",
+   "whose_raw": "The agent",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "1 Nov 02:04",
+   "decision": "Keep the agent’s own path end as expected value; record the authors’ as open",
+   "whose_raw": "The agent",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "1 Nov 02:09",
+   "decision": "Test with one run whether a finer mesh explains the paper’s lower barrier",
+   "whose_raw": "The agent",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "1 Nov 11:52",
+   "decision": "Neutral wording and a side-by-side figure",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "1 Nov 12:55",
+   "decision": "More of the work on the GPU",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "1 Nov 13:35",
+   "decision": "A fair comparison before any change of method",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "1 Nov 14:11",
+   "decision": "Explain the fragility of the climb",
+   "whose_raw": "The researcher (the question); the agent (the tests)",
+   "actors": [
+    "researcher",
+    "builder"
+   ]
+  },
+  {
+   "when": "1 Nov 18:30",
+   "decision": "Review, then commit; the comparison of methods stays a question",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "1 Nov 23:14",
+   "decision": "Checks accept members of a group of states and name them",
+   "whose_raw": "The agent",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "1 Nov 23:55",
+   "decision": "No reproduction of the paper’s own numbers that night",
+   "whose_raw": "The agent’s reading of “It is ok”",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "2 Nov",
+   "decision": "The port is merged, and the lattice becomes a shared model",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "20 to 22 Nov",
+   "decision": "The cylinder joins the comparison of methods on larger systems",
+   "whose_raw": "The lead, after a question of the researcher",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "24 Nov",
+   "decision": "Wording on credit and on the fairness of comparisons",
+   "whose_raw": "The lead, after a co-author’s concern and a writing agent’s question",
+   "actors": [
+    "lead agent"
+   ]
+  }
+ ],
+ "consequential_interventions": [
+  {
+   "who": "researcher",
+   "changed": "interpretation",
+   "what": "The researcher's objection to 'too strong words' and his request for a plot turned the agent's report that the barrier 'doesn't match the paper' into a question about two possibly different quantities: the paper's lowest junction out of the unbuckled state among all surveyed states, and one string between two particular states.",
+   "evidence": [
+    "lead_content.py:56 — [message of the researcher, wording not published]",
+    "lead_content.py:60 — It also said why the two numbers need not be the same quantity.",
+    "evidence/DECISIONS.md:73 — separated two possible quantities: the paper's lowest junction among surveyed states and one string between two"
+   ]
+  },
+  {
+   "who": "researcher",
+   "changed": "comparison",
+   "what": "The researcher asked for a fair comparison before any change of method; with the same algorithm on both sides the speed factor changed from about 2.5 to about 18, and the faithful copy of the authors' climb, which the agent had replaced after one divergent run of its own version, converged in 10 of 14 runs.",
+   "evidence": [
+    "lead_content.py:78 — [message of the researcher, wording not published]",
+    "lead_content.py:176 — the factor changed from about 2.5 to about 18 (scene 3).",
+    "lead_content.py:177 — The agent replaced the authors' climb after one run of its own version and wrote down a cause that it did not test."
+   ]
+  },
+  {
+   "who": "lead agent",
+   "changed": "scope",
+   "what": "The lead's reproduction plan of 11 Nov put the paper's survey of many minima 'Not in this round', and the researcher approved it; together with the port agent's reading of the researcher's 'It is ok' on 1 Nov, after it had said that the code but not yet the paper was reproduced, this left the paper's own numbers unreproduced.",
+   "evidence": [
+    "lead_content.py:116 — On 11 November the plan of the lead agent ... left the paper’s survey of many minima out of the round, and the researcher approved it.",
+    "evidence/TIMELINE.md:413 — [message of the researcher, wording not published]",
+    "evidence/TIMELINE.md:372 — L3129 (23:46:15): \"We reproduce a co-author's code, but not yet the paper."
+   ]
+  }
+ ],
+ "outcome": {
+  "agreement_selected": {
+   "code": "partly",
+   "what": "Against the shared code: the unbuckled state, the single-dimple state, the transition state and the barrier (0.0247638748) agree with the stored outputs to about 1e-10 (tolerance 1e-7), and the negative eigenvalue to 1.8e-7 (tolerance 1e-6). Against the paper: the transition state's dent is 1.71 % of the radius deep where the colour bar of Supplementary Fig. 8a reaches 1.8 % (by eye); the barrier does not agree (see unresolved_difference).",
+   "evidence": [
+    "evidence/NUMBERS.md:18 — barrier, E_TS − E_unbuckled | 0.0247638748 | 0.0247638748 | <1e-10 | 2e-7 | pass",
+    "lead_content.py:157 — The port reproduces the shared code. Against the paper we have one comparison by eye: the computed saddle has a local",
+    "evidence/NUMBERS.md:56 — deepest point of the TS | colour bar of Suppl. Fig. 8a reaches −1.8 % of R0 | −1.71 % of R0"
+   ]
+  },
+  "unresolved_difference": {
+   "code": "yes",
+   "what": "Barrier out of the unbuckled state: 0.0248 in the shared example and the port against about 0.010 read from the paper's Fig. 3c (a factor of about 2.5; about 0.007 if Supplementary Table 2 is read at the same compression); a finer mesh raises ours to 0.0285. Whether the two values refer to the same saddle, and the mesh and settings behind Fig. 3c, are not settled.",
+   "evidence": [
+    "lead_content.py:159 — the barrier of about 0.010 that we read from its Fig. 3c, against 0.025 in the shared example,",
+    "evidence/NUMBERS.md:55 — barrier | ≈ 0.010 (Fig. 3c: 0.0098 to 0.0100); ≈ 0.007 if Table 2's 11.09301 is used | 0.0248 | factor 2.5 (Fig. 3c)",
+    "evidence/OPEN.md:66 — **O15. The barrier is not mesh-converged** at the authors' mesh (+15 % from 100 to 150 nodes around), while the"
+   ]
+  },
+  "added_quantity": {
+   "code": "yes",
+   "what": "The exact Hessian index of the transition state (one negative eigenvalue, -0.004575), a saddle with three unstable directions only 7e-5 above it, a neighbouring index-1 saddle 4.7e-6 above it, several single-dimple minima reached from the same saddle, and the 15 % rise of the barrier on a finer mesh. The paper computes transition states, paths and barriers itself but reports no Hessian index.",
+   "evidence": [
+    "evidence/PAPER.md:111 — No Hessian or stability index of any transition state is reported. Our port added the exact index check.",
+    "evidence/NUMBERS.md:37 — saddle reached by Newton from a loose start | 11.119987595 (6.95e-5 above the TS) | 3",
+    "evidence/NUMBERS.md:38 — neighbouring transition state | 11.1199227569 (4.7e-6 above) | 1 | eigenvalue −0.00457065;"
+   ]
+  },
+  "central_result_rebuilt": {
+   "code": "no",
+   "what": "The paper's central results are its survey of the buckling landscape (on the order of a thousand minima, disconnectivity graphs, the phase diagram of the global minimum) and the control of buckling by local thickening ('for a 1% increase in mass, a 20% increase in buckling resistance'). The shared example's single string was reproduced; the survey, the probe comparisons and the biasing were not attempted.",
+   "evidence": [
+    "evidence/PAPER.md:203 — The paper's survey (Fig. 1f, Fig. 3, the ~10³ minima), the probe comparisons (Fig. 2, Suppl. Tables 1-2) and the",
+    "evidence/PAPER.md:204 — biasing (Figs. 4-5) were not attempted (S-port L3129: \"Everything else hasn't been attempted\"; R/planning/",
+    "lead_content.py:16 — It then uses the landscape to control buckling by local thickening: “for a 1% increase in mass, a 20% increase in buckling resistance is achieved”."
+   ]
+  }
+ },
+ "coder_notes": "Table 1's row for Panter et al. (2019) also lists a shallow spherical cap under a probe (the spherical_cap example after the paper's Supplementary Note 9; manuscript Section 4 and Figure S4). The cylinder page and its evidence do not cover the cap, apart from noting that the researcher asked about it on 1 Nov 23:56, so this file codes the cylinder only; the cap would need its own records. Choices between codes: (1) parameters partly: the shared code specifies its example fully, but the paper does not state the node count or run settings behind Fig. 3c, the value our barrier is compared with; stated would apply if only the shared example counted. (2) question_set_by researcher: the researcher asked for the port; the comparison with the paper came from the port agent's report, and the researcher's questions then shaped it. (3) The port agent (Claude Opus 5.5 in the researcher's session of 1-2 Nov) wrote the example and is coded builder; the page distinguishes it from the lead agent of 11-27 Nov. (4) own_code no: both GPT 6.1 Sol reviews were without write access; the second ran small tests of the eigenvalue routine with NumPy/SciPy adapters and states that JAX was unavailable, and neither computed the energies or the barrier; 'not recorded' would be the code if the review files were not counted as complete records of what the reviewer did. (5) independent_calculation yes rests on the authors' own Fortran and a JAX copy of their pipeline, which reproduce the port's saddle; no route recomputed the paper's surveyed barrier, so partly would be defensible if the paper's value is taken as the main compared quantity. (6) agreement_selected partly: agreement with the shared code to about 1e-10, disagreement with the paper's barrier. (7) scripted_comparisons partly: the checks cover the shared code's outputs, not the paper. (8) continuation and dynamics not recorded. (9) Interventions left out of the three: a co-author's concern on fairness, relayed by the researcher on 24 Nov (co-author), which changed how the manuscript states the failures of search methods; the writing agent's flag that replaced 'published code' with 'shared' (credit); GPT 6.1 Sol's remark that one divergent implementation does not show that the authors' algorithm fails, which arrived while the faithful copy was being written. (10) Decision rows 'The lead, after a question of the researcher' and 'The lead, after a co-author’s concern and a writing agent’s question' are coded with the lead only, and 'The agent’s reading of “It is ok”' with the builder only, as the page's tally counts them. (11) Dates were added to the 'when' fields from the page's note that times without a date are of 1 November."
+}

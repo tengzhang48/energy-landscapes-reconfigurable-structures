@@ -1,0 +1,92 @@
+# Published values this example must reproduce, each with its tolerance and where it is printed.
+#
+# Printed numbers: tolerance half a unit in the last printed digit.
+# Values read from figures (no number printed): tolerance 3 pixels of the embedded image.
+# See SETUP.md for how the figures were read.
+
+[source]
+paper = "D. Ilssar, D. M. Kochmann, J. Mech. Phys. Solids 217, 106818 (2026)"
+doi = "10.1016/j.jmps.2026.106818"
+where = "Section 2 (Eq. 1), Section 3.1 (p. 6), Fig. 3 (p. 9), Appendix A and Fig. A.8 (pp. 15-16)"
+
+[expected.gamma_paper]
+value = 0.398
+tol = 0.0005
+basis = "rounding of the printed value"     # printed as "approximately 0.398", three decimals (p. 6)
+where = "p. 6 and Fig. A.8"
+meaning = "gamma = beta/(alpha zetabar^2) of the printed frustum (r = 11.1, R = 14.65, h = 0.508, zetabar = -2.28 mm)"
+
+[expected.gamma_c1]
+value = 0.551
+tol = 0.0005
+basis = "rounding of the printed value"     # printed as "0 < gamma <~ 0.551", three decimals (p. 3, p. 16)
+where = "p. 3 and p. 16"
+meaning = "above this gamma the bent states no longer exist (multistable -> bistable)"
+
+# The paper prints this threshold as an exact bound, "0.551 <~ gamma < 1" and "1 < gamma" (p. 3, p. 16), not as a
+# rounded number, so half a unit of its last digit does not apply; the value here is the closed form, exactly 1.
+[expected.gamma_c2]
+value = 1.0
+tol = 0.0005
+basis = "chosen here; no reason recorded"
+where = "p. 3 and p. 16 ('when 1 < gamma the frustum becomes monostable')"
+meaning = "above this gamma only the stress-free state exists (bistable -> monostable)"
+
+[expected.gamma_crossover]
+value = 0.292
+tol = 0.0005
+basis = "rounding of the printed value"     # printed as "0 < gamma <~ 0.292", three decimals (p. 16)
+where = "p. 16 and Fig. A.8"
+meaning = "below this gamma the inverted state has a lower energy than the bent states, above it a higher one"
+
+# Number of minima, index-1 saddles and maxima in each range (p. 16):
+# "four local minima ... five unstable equilibria: two saddle points ... two additional saddle points
+#  ... and a single local maximum"; "only the local maximum and the two saddle points that formerly
+#  separated the inverted and bent configurations persist"; "monostable with only the stress-free
+#  equilibrium configuration".
+[counts]
+multistable = [4, 4, 1]
+bistable = [2, 2, 1]
+monostable = [1, 0, 0]
+
+# Fig. 3 (p. 9): positions of the nine equilibria of the printed frustum, read from the dot centres in
+# the embedded image (1 pixel = 0.0053 mm in zeta, 0.030 degrees in phi; axes calibrated from the tick
+# labels). Tolerance 3 pixels. "+"/"-" is the sign of the normalised ph = r phi / zetabar; with
+# zetabar < 0 the sign of phi is the opposite.
+[figure3]
+tol_zeta_mm = 0.016
+tol_phi_deg = 0.09
+basis = "reading of the dot centres in the image of Fig. 3, 3 pixels (1 pixel = 0.0053 mm in zeta, 0.030 deg in phi)"
+"stress-free" = { zeta_mm = -2.2749, phi_deg = 0.023 }
+inverted = { zeta_mm = 2.0263, phi_deg = 0.023 }
+"bent+" = { zeta_mm = -0.2691, phi_deg = -12.569 }
+"bent-" = { zeta_mm = -0.2691, phi_deg = 12.616 }
+"saddle S-B+" = { zeta_mm = -0.7967, phi_deg = -9.869 }
+"saddle S-B-" = { zeta_mm = -0.7968, phi_deg = 9.916 }
+"saddle I-B+" = { zeta_mm = 1.0766, phi_deg = -6.559 }
+"saddle I-B-" = { zeta_mm = 1.0764, phi_deg = 6.589 }
+maximum = { zeta_mm = 0.2570, phi_deg = 0.025 }
+
+# Fig. A.8 (p. 16): U/(alpha zetabar^4) of each stationary point, read at the image column x = 718,
+# gamma = 0.40299 (a column clear of the labels next to "Used value"). 1 pixel = 0.0061; tolerance
+# 3 pixels, rounded up to 0.02. The stress-free line, zero by definition, reads 0.0099 in the same column.
+[figureA8]
+gamma = 0.40299
+tol = 0.02
+basis = "reading of the lines in the image of Fig. A.8, 3 pixels (1 pixel = 0.0061), rounded up"
+energies = { inverted = 1.5305, "bent+" = 1.2867, "saddle S-B+" = 1.3446, "saddle I-B+" = 2.018, maximum = 2.4538 }
+
+# Section 3.1 and Example I: the graded six-cell straw (E_j = 0.92 [1 + 0.01 (j - 1)] GPa), unfolding cell 5
+# of (F, D, F, D, F, D) by uniaxial actuation (straw_uniaxial.py). The work is compared with a tolerance of
+# 1 % (2.2 mJ), set before the comparison was run: the paper computes it with its damped forward model, whose
+# actuation increments are not printed, and this example with quasi-static minimisation.
+[straw_uniaxial]
+intermediate = 8
+where_intermediate = "p. 6 ('passing through eight undesired intermediate configurations'), p. 10, Fig. 2(c)"
+work_mJ = 217.81
+tol_work_mJ = 2.2
+# basis of tol_work_mJ; the rounding of the printed 217.81 alone would be 0.005 mJ
+basis = "1 %, set before the comparison: the paper's damped forward model (actuation increments not printed) against quasi-static minimisation here"
+where_work = "p. 10 and Fig. 4(e): W_uniaxial = integral of F_X dX = 217.81 mJ"
+work_planar_mJ = 20.0
+where_planar = "p. 10 and Fig. 4(e): W_multiaxial = 15.36 + 17.28 - 12.64 = 20 mJ"

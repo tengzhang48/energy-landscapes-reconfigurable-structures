@@ -1,0 +1,72 @@
+{
+ "structure": "beam",
+ "n": 980,
+ "method": "neb",
+ "setting": "7",
+ "start": "0",
+ "cap": 200000,
+ "probe": false,
+ "scales": {
+  "D": 155.3502190489219,
+  "F": 5.884929997724917e-05,
+  "eps": 5.884929997724917e-08,
+  "lam_max": 45.71908082550994,
+  "E_A": 0.011286689350366821,
+  "E_B": 0.011286689350367115,
+  "E_T": 0.020428940992708488,
+  "T": "T",
+  "G0": 1.1474562614560169,
+  "E_max": 0.9255118535845335
+ },
+ "device": "cpu",
+ "method_seconds": 9.110744714736938,
+ "converged": false,
+ "message": "stopped at max_iter before convergence",
+ "counts": {
+  "grad": 200000,
+  "energy": 2,
+  "hvp": 0
+ },
+ "iterations": 39999,
+ "max_force": 3.2587703292884885e-05,
+ "climb_started": -1,
+ "climbing": -1,
+ "energies": [
+  0.011286689350366821,
+  0.017470576795696042,
+  0.02772682532093532,
+  0.03237341932008325,
+  0.02772682269040565,
+  0.01747057860475212,
+  0.011286689350367115
+ ],
+ "judge": {
+  "raw_energy": 0.03237341932008325,
+  "newton": {
+   "converged": true,
+   "gmax": 6.57810246466157e-14,
+   "steps": 15,
+   "hessians": 15,
+   "message": "",
+   "seconds": 0.6729905605316162
+  },
+  "index": 3,
+  "reached": null,
+  "ends": null,
+  "success": false,
+  "raw_gmax": 1.605278504996926e-06,
+  "raw_nearest": null,
+  "raw_distance": {
+   "S1": 77.68204685099968,
+   "S2": 77.68205595658397,
+   "T": 35.112711261308164,
+   "T_mirror": 35.34735865987174,
+   "Sigma": 20.786842663098923
+  },
+  "lowest_eigenvalue": -4.4133978736911415e-05,
+  "energy": 0.032371108655193326,
+  "reached_distance": 20.7881974501224
+ },
+ "success": false,
+ "total_seconds": 10.35953426361084
+}

@@ -1,0 +1,254 @@
+{
+  "support_comparison": [
+    {
+      "tag": "perfect_shared",
+      "top_mode": "shared",
+      "compared_points": 81,
+      "ua_range": [
+        0.0,
+        5.718928566357646
+      ],
+      "monotonic_ua": true,
+      "rmse_axial_force_N": 5.237084116325701,
+      "rmse_shear_mm": 3.028987149040425,
+      "final_model": {
+        "ua": 5.718928566357646,
+        "Fa": 11.344027917311257,
+        "us": 11.8086388253062
+      },
+      "max_paper_shear_mm": 12.842936,
+      "max_paper_axial_N": 4.9579,
+      "stations": [
+        {
+          "ua": 0.0,
+          "Fa_model": 3.392662031484519e-13,
+          "Fa_paper": 0.0,
+          "us_model": 0.0,
+          "us_paper": 0.0
+        },
+        {
+          "ua": 1.0520959390261158,
+          "Fa_model": 3.212570585595894,
+          "Fa_paper": 2.4843932060613962,
+          "us_model": 0.043233862735782225,
+          "us_paper": 0.0001370672402685436
+        },
+        {
+          "ua": 2.0392565091703916,
+          "Fa_model": 6.456691630984313,
+          "Fa_paper": 4.844055930459596,
+          "us_model": 0.11585477145091971,
+          "us_paper": 0.0011231511570711649
+        },
+        {
+          "ua": 3.0159028740012923,
+          "Fa_model": 9.8647523687767,
+          "Fa_paper": 4.957258037942145,
+          "us_model": 0.4137013924558701,
+          "us_paper": 5.978388232890672
+        },
+        {
+          "ua": 4.005387114886253,
+          "Fa_model": 11.481247256244258,
+          "Fa_paper": 4.950861471925407,
+          "us_model": 5.879620419907954,
+          "us_paper": 9.02300995539455
+        },
+        {
+          "ua": 5.02216647435839,
+          "Fa_model": 11.460418427465939,
+          "Fa_paper": 4.9268902207115755,
+          "us_model": 9.860334323667086,
+          "us_paper": 11.130825470826974
+        }
+      ]
+    },
+    {
+      "tag": "perfect_free",
+      "top_mode": "free",
+      "compared_points": 82,
+      "ua_range": [
+        0.0,
+        5.74282310374629
+      ],
+      "monotonic_ua": true,
+      "rmse_axial_force_N": 5.230338529932835,
+      "rmse_shear_mm": 3.4644785714997877,
+      "final_model": {
+        "ua": 5.74282310374629,
+        "Fa": 11.397326647537023,
+        "us": 11.435704162294071
+      },
+      "max_paper_shear_mm": 12.842936,
+      "max_paper_axial_N": 4.9579,
+      "stations": [
+        {
+          "ua": 0.0,
+          "Fa_model": 3.4065252837154113e-13,
+          "Fa_paper": 0.0,
+          "us_model": -8.074349270001139e-17,
+          "us_paper": 0.0
+        },
+        {
+          "ua": 0.9486934020456377,
+          "Fa_model": 2.737876231771866,
+          "Fa_paper": 2.2317780625349948,
+          "us_model": 0.03493721075833211,
+          "us_paper": 0.00011428085679468515
+        },
+        {
+          "ua": 2.053305614346459,
+          "Fa_model": 6.162382403675461,
+          "Fa_paper": 4.856181451598227,
+          "us_model": 0.10536207602981908,
+          "us_paper": 0.001181803375706797
+        },
+        {
+          "ua": 3.041667841411634,
+          "Fa_model": 9.439498792760503,
+          "Fa_paper": 4.95747,
+          "us_model": 0.32583909133964806,
+          "us_paper": 6.081608487612532
+        },
+        {
+          "ua": 4.009950915766387,
+          "Fa_model": 11.497977289254418,
+          "Fa_paper": 4.950811358687959,
+          "us_model": 4.893975071446248,
+          "us_paper": 9.034083042425197
+        },
+        {
+          "ua": 5.0231042042465415,
+          "Fa_model": 11.523989369763104,
+          "Fa_paper": 4.926857149245355,
+          "us_model": 9.294933861786582,
+          "us_paper": 11.13249566243933
+        }
+      ]
+    }
+  ],
+  "critical_modes": [
+    {
+      "tag": "perfect_shared",
+      "control": 3.545238765180581,
+      "index": 40,
+      "modes": [
+        {
+          "eigenvalue": 0.00022007087273821782,
+          "reflection_parity": -0.9591912942708314,
+          "reflection_relative_error": 1.9696039838025325,
+          "central_node_displacement": [
+            0.05205288840119504,
+            0.001761825887842683
+          ]
+        },
+        {
+          "eigenvalue": 0.006439758831106849,
+          "reflection_parity": -0.9320872026073783,
+          "reflection_relative_error": 1.9544731835912363,
+          "central_node_displacement": [
+            0.050241675481975,
+            -0.01034099217448059
+          ]
+        },
+        {
+          "eigenvalue": 0.02596616159689532,
+          "reflection_parity": 0.6515121735091662,
+          "reflection_relative_error": 0.7865834316311798,
+          "central_node_displacement": [
+            0.04482600801235925,
+            -0.017152667840893088
+          ]
+        },
+        {
+          "eigenvalue": 0.03380511707873184,
+          "reflection_parity": -0.8298561676284917,
+          "reflection_relative_error": 1.9024444947637886,
+          "central_node_displacement": [
+            -0.03345457285415332,
+            -0.00433930070801658
+          ]
+        },
+        {
+          "eigenvalue": 0.04876265200716186,
+          "reflection_parity": -0.6431032053984572,
+          "reflection_relative_error": 1.8041887137444788,
+          "central_node_displacement": [
+            0.07029269176039055,
+            -0.027567898348632713
+          ]
+        },
+        {
+          "eigenvalue": 0.053136062622639285,
+          "reflection_parity": 0.8752649363717666,
+          "reflection_relative_error": 0.45385332527820954,
+          "central_node_displacement": [
+            -0.09454220023968851,
+            0.034533852760411765
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "perfect_free",
+      "control": 3.676850522281451,
+      "index": 40,
+      "modes": [
+        {
+          "eigenvalue": 0.00015758036243145469,
+          "reflection_parity": -0.9595666040490568,
+          "reflection_relative_error": 1.9698452585149846,
+          "central_node_displacement": [
+            -0.04905083831066648,
+            -0.0017355524446283077
+          ]
+        },
+        {
+          "eigenvalue": 0.005866331475163661,
+          "reflection_parity": -0.9267207092830252,
+          "reflection_relative_error": 1.950898647314765,
+          "central_node_displacement": [
+            0.053191071264018674,
+            -0.009619195644509304
+          ]
+        },
+        {
+          "eigenvalue": 0.023953143624959344,
+          "reflection_parity": 0.6565694692815148,
+          "reflection_relative_error": 0.7794573499578654,
+          "central_node_displacement": [
+            0.037667834586229354,
+            -0.01190987576899527
+          ]
+        },
+        {
+          "eigenvalue": 0.03208241932665161,
+          "reflection_parity": -0.8573349337957717,
+          "reflection_relative_error": 1.9160918626908146,
+          "central_node_displacement": [
+            -0.038851221655305856,
+            -0.0007143573680785664
+          ]
+        },
+        {
+          "eigenvalue": 0.04746064868262826,
+          "reflection_parity": -0.6261145767572939,
+          "reflection_relative_error": 1.7946838383912018,
+          "central_node_displacement": [
+            0.06411190139344036,
+            -0.014764615856073693
+          ]
+        },
+        {
+          "eigenvalue": 0.050280292325263896,
+          "reflection_parity": 0.8928699847811769,
+          "reflection_relative_error": 0.4235539254587735,
+          "central_node_displacement": [
+            -0.08202155637895103,
+            0.06018531034012442
+          ]
+        }
+      ]
+    }
+  ]
+}

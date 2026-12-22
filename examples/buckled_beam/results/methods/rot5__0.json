@@ -1,0 +1,78 @@
+{
+ "method": "BITSS",
+ "params": {
+  "f": 0.05,
+  "alpha": 10.0,
+  "eb": "max"
+ },
+ "rows": [
+  {
+   "rounds": 59,
+   "inner_failures": 177,
+   "final_target": 7.176564094535658,
+   "final_distance": 11.366009283538002,
+   "E1": 0.017085568697870805,
+   "E2": 0.017085568698203192,
+   "raw_energy": 0.017069946979658468,
+   "raw_distance_to_T": 10.383009771793162,
+   "newton_steps": 11,
+   "energy": 0.017116155042724672,
+   "index": 1,
+   "y_c": -0.802436239713071,
+   "reached": "T",
+   "distance_to_reached": 1.0070147553611348e-10,
+   "seed": 0,
+   "gradient_evaluations": 98328,
+   "wall_seconds": 36.0378143787384
+  },
+  {
+   "rounds": 59,
+   "inner_failures": 177,
+   "final_target": 7.180397037990361,
+   "final_distance": 10.956339807735837,
+   "E1": 0.017126727151454843,
+   "E2": 0.01712672715578372,
+   "raw_energy": 0.017099604803809797,
+   "raw_distance_to_T": 9.980990937174305,
+   "newton_steps": 6,
+   "energy": 0.017116155042724727,
+   "index": 1,
+   "y_c": -0.8024362397320123,
+   "reached": "T",
+   "distance_to_reached": 1.5975565834278963e-10,
+   "seed": 1,
+   "gradient_evaluations": 100182,
+   "wall_seconds": 36.671881675720215
+  },
+  {
+   "rounds": 59,
+   "inner_failures": 177,
+   "final_target": 7.15849767896683,
+   "final_distance": 11.952724983517042,
+   "E1": 0.017090091125539945,
+   "E2": 0.017090091125635566,
+   "raw_energy": 0.017077266318125117,
+   "raw_distance_to_T": 10.355614694395838,
+   "newton_steps": 7,
+   "energy": 0.017116155042724585,
+   "index": 1,
+   "y_c": -0.8024362397802134,
+   "reached": "T",
+   "distance_to_reached": 8.284114168192755e-10,
+   "seed": 2,
+   "gradient_evaluations": 96644,
+   "wall_seconds": 36.11525535583496
+  }
+ ],
+ "summary": {
+  "success": "3/3",
+  "reached_otherwise": [],
+  "evaluations_median": 98328.0,
+  "evaluations_range": [
+   96644,
+   100182
+  ],
+  "wall_seconds_median": 36.11525535583496
+ },
+ "device": "cpu"
+}

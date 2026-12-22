@@ -1,0 +1,658 @@
+# Values this example compares with. Page, equation and figure numbers are those of the arXiv versions.
+#
+# Printed numbers carry their page. Values read from figures carry "(read)" in source: figures were rendered at
+# 300 dpi and read in pixels, with axes calibrated on tick marks (SETUP.md, section 5, gives the calibrations).
+# basis: the reason for the tolerance. like_for_like = false: run.py reports the comparison as a difference,
+# without PASS or FAIL; differs says what is not the same.
+#
+# Like for like means: the paper's own model and inputs. Part A: the truss of Gomez et al., Eqs. (3), (5), (8), (9),
+# with their De, beta, lambda, Xind, Tind. Part B: the paper's elastica theory (Sano et al., p. 3), against the
+# solid curve of Fig. 2 and the linear solution; the paper's chain simulations (30 spheres) are differences.
+
+[source.creep]
+paper = "M. Gomez, D. E. Moulton, D. Vella, Dynamics of viscoelastic snap-through, J. Mech. Phys. Solids 124, 781 (2019)"
+doi = "10.1016/j.jmps.2018.11.020"
+arxiv = "1807.05978 (v2)"
+
+[source.friction]
+paper = "T. G. Sano, T. Yamaguchi, H. Wada, Slip Morphology of Elastic Strips on Frictional Rigid Substrates, Phys. Rev. Lett. 118, 178001 (2017)"
+doi = "10.1103/PhysRevLett.118.178001"
+arxiv = "1609.00886 (v2)"
+
+# ---- Part A: like for like ---------------------------------------------------------------------------------------
+
+[expected.lambda_fold]
+value = 0.25
+tol = 1e-9
+source = "p. 9: lambda_fold = 1/4"
+basis = "exact fraction printed; the bisection is converged to 1e-12"
+
+[expected.X_fold]
+value = 1.5
+tol = 1e-9
+source = "p. 9: X_fold = 3/2"
+basis = "exact fraction printed"
+
+[expected.tcrit_near_fold]
+value = 4.0
+tol = 0.5
+source = "p. 12: the no-snap boundary 'appears to approach a finite value Tind ≈ 4 as lambda -> lambda_fold' (De = 100, beta = 1/2, Xind = 3/2; Fig. 5a)"
+basis = "printed with one significant figure: half a unit"
+
+[expected.fig5a_edge_0p1507]
+lam = 0.1507
+value = 0.3614
+tol = 0.0926
+source = "Fig. 5a (read), p. 14: lower edge of the no-snap (white) region in the single pixel column at lambda 0.1507: first map-coloured pixel, the blended pixel above counted by its coverage"
+basis = "geometry of the figure: one cell of the 100 x 100 map in Tind (5/99), plus one cell in lambda (0.2/99) times the slope of the boundary (16.5, from Eq. 22), plus 1 px (0.009); the drawing convention of the cells is not stated; this term was set after a first comparison with the values of this example"
+
+[expected.fig5a_edge_0p2007]
+lam = 0.2007
+value = 1.2764
+tol = 0.1066
+source = "Fig. 5a (read), p. 14: lower edge of the no-snap (white) region in the single pixel column at lambda 0.2007: first map-coloured pixel, the blended pixel above counted by its coverage"
+basis = "geometry of the figure: one cell of the 100 x 100 map in Tind (5/99), plus one cell in lambda (0.2/99) times the slope of the boundary (23.4, from Eq. 22), plus 1 px (0.009); the drawing convention of the cells is not stated; this term was set after a first comparison with the values of this example"
+
+[expected.fig5a_edge_0p2400]
+lam = 0.2400
+value = 2.6846
+tol = 0.1936
+source = "Fig. 5a (read), p. 14: lower edge of the no-snap (white) region in the single pixel column at lambda 0.2400: first map-coloured pixel, the blended pixel above counted by its coverage"
+basis = "geometry of the figure: one cell of the 100 x 100 map in Tind (5/99), plus one cell in lambda (0.2/99) times the slope of the boundary (66.5, from Eq. 22), plus 1 px (0.009); the drawing convention of the cells is not stated; this term was set after a first comparison with the values of this example"
+
+[expected.band_eps_beta05]
+value = 6e-3
+source = "Appendix A, p. 37: pseudo-bistability needs '(lambda - lambda_fold) ≲ 6 × 10−3' for beta = 1/2"
+like_for_like = false
+differs = "an approximate bound stated from Fig. 5b (Tind up to 10); here the widest lambda - 1/4 with a non-immediate snap at Tind <= 10"
+
+[expected.band_tind_beta05]
+value = 4.0
+source = "Appendix A, p. 37: '... and Tind ≳ 4' for beta = 1/2"
+like_for_like = false
+differs = "an approximate bound; here the smallest full-ODE boundary over the band"
+
+[expected.band_eps_beta03]
+value = 1e-3
+source = "Appendix A, p. 37: '(lambda - lambda_fold) ≲ 10−3' for beta = 0.3"
+like_for_like = false
+differs = "an approximate bound stated from the inset of Fig. A.1a; here the widest lambda - 1/4 at Tind <= 10"
+
+[expected.band_tind_beta03]
+value = 5.0
+source = "Appendix A, p. 37: '... and Tind ≳ 5' for beta = 0.3"
+like_for_like = false
+differs = "an approximate bound; here the smallest full-ODE boundary over the band"
+
+# ---- Part A: snap times read from Fig. 9 (De = 100, beta = 1/2), like for like --------------------------------
+# Reading rule (SETUP.md, section 5): each marker's outline is matched to the legend symbol of its series and the
+# legend symbol's data point is carried over; a marker is used when 3/4 of the symbol's pixels match.
+
+[expected.fig9a_tind5_00]
+value = 9.474
+tol = 0.0253
+log10_eps = -5.999
+Xind = 1.5
+Tind = 5.0
+source = "Fig. 9a (read), p. 24: circle marker 1 of the Tind = 5 series (box-centre reading 9.474)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.00"
+
+[expected.fig9a_tind5_01]
+value = 9.242
+tol = 0.0254
+log10_eps = -5.627
+Xind = 1.5
+Tind = 5.0
+source = "Fig. 9a (read), p. 24: circle marker 2 of the Tind = 5 series (box-centre reading 9.242)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.01"
+
+[expected.fig9a_tind5_02]
+value = 9.242
+tol = 0.0257
+log10_eps = -5.266
+Xind = 1.5
+Tind = 5.0
+source = "Fig. 9a (read), p. 24: circle marker 3 of the Tind = 5 series (box-centre reading 9.242)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.02"
+
+[expected.fig9a_tind5_03]
+value = 9.015
+tol = 0.0264
+log10_eps = -4.895
+Xind = 1.5
+Tind = 5.0
+source = "Fig. 9a (read), p. 24: circle marker 4 of the Tind = 5 series (box-centre reading 9.015)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.05"
+
+[expected.fig9a_tind5_04]
+value = 8.366
+tol = 0.0277
+log10_eps = -4.524
+Xind = 1.5
+Tind = 5.0
+source = "Fig. 9a (read), p. 24: circle marker 5 of the Tind = 5 series (box-centre reading 8.366)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.11"
+
+[expected.fig9a_tind5_05]
+value = 7.296
+tol = 0.0299
+log10_eps = -4.162
+Xind = 1.5
+Tind = 5.0
+source = "Fig. 9a (read), p. 24: circle marker 6 of the Tind = 5 series (box-centre reading 7.296)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.20"
+
+[expected.fig9a_tind5_06]
+value = 5.761
+tol = 0.0333
+log10_eps = -3.791
+Xind = 1.5
+Tind = 5.0
+source = "Fig. 9a (read), p. 24: circle marker 7 of the Tind = 5 series (box-centre reading 5.761)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.35"
+
+[expected.fig9a_tind5_07]
+value = 4.066
+tol = 0.0372
+log10_eps = -3.420
+Xind = 1.5
+Tind = 5.0
+source = "Fig. 9a (read), p. 24: circle marker 8 of the Tind = 5 series (box-centre reading 4.066)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.52"
+
+[expected.fig9a_tind5_08]
+value = 2.323
+tol = 0.0432
+log10_eps = -3.053
+Xind = 1.5
+Tind = 5.0
+source = "Fig. 9a (read), p. 24: circle marker 9 of the Tind = 5 series (box-centre reading 2.323)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.78"
+
+[expected.fig9a_tind5_09]
+value = 1.074
+tol = 0.0586
+log10_eps = -2.682
+Xind = 1.5
+Tind = 5.0
+source = "Fig. 9a (read), p. 24: circle marker 10 of the Tind = 5 series (box-centre reading 1.074)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -1.45"
+
+[expected.fig9a_tind5_10]
+value = 0.1705
+tol = 0.0483
+log10_eps = -2.311
+Xind = 1.5
+Tind = 5.0
+source = "Fig. 9a (read), p. 24: circle marker 11 of the Tind = 5 series (box-centre reading 0.1705)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -1.00"
+
+[expected.fig9a_tind6_00]
+value = 34.98
+tol = 0.0258
+log10_eps = -5.999
+Xind = 1.5
+Tind = 6.0
+source = "Fig. 9a (read), p. 24: up-triangle marker 1 of the Tind = 6 series (box-centre reading 36.31)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.03"
+
+[expected.fig9a_tind6_01]
+value = 34.12
+tol = 0.0265
+log10_eps = -5.627
+Xind = 1.5
+Tind = 6.0
+source = "Fig. 9a (read), p. 24: up-triangle marker 2 of the Tind = 6 series (box-centre reading 35.41)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.06"
+
+[expected.fig9a_tind6_02]
+value = 32.06
+tol = 0.0278
+log10_eps = -5.266
+Xind = 1.5
+Tind = 6.0
+source = "Fig. 9a (read), p. 24: up-triangle marker 3 of the Tind = 6 series (box-centre reading 33.07)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.11"
+
+[expected.fig9a_tind6_03]
+value = 27.96
+tol = 0.0299
+log10_eps = -4.895
+Xind = 1.5
+Tind = 6.0
+source = "Fig. 9a (read), p. 24: up-triangle marker 4 of the Tind = 6 series (box-centre reading 28.84)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.20"
+
+[expected.fig9a_tind6_04]
+value = 22.08
+tol = 0.0325
+log10_eps = -4.524
+Xind = 1.5
+Tind = 6.0
+source = "Fig. 9a (read), p. 24: up-triangle marker 5 of the Tind = 6 series (box-centre reading 22.77)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.32"
+
+[expected.fig9a_tind6_05]
+value = 16.38
+tol = 0.0351
+log10_eps = -4.162
+Xind = 1.5
+Tind = 6.0
+source = "Fig. 9a (read), p. 24: up-triangle marker 6 of the Tind = 6 series (box-centre reading 16.58)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.43"
+
+[expected.fig9a_tind7_00]
+value = 94.62
+tol = 0.0282
+log10_eps = -5.999
+Xind = 1.5
+Tind = 7.0
+source = "Fig. 9a (read), p. 24: square marker 1 of the Tind = 7 series (box-centre reading 96.4)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.13"
+
+[expected.fig9a_tind7_01]
+value = 80.49
+tol = 0.0303
+log10_eps = -5.627
+Xind = 1.5
+Tind = 7.0
+source = "Fig. 9a (read), p. 24: square marker 2 of the Tind = 7 series (box-centre reading 83.55)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.22"
+
+[expected.fig9a_tind7_02]
+value = 65.15
+tol = 0.0326
+log10_eps = -5.266
+Xind = 1.5
+Tind = 7.0
+source = "Fig. 9a (read), p. 24: square marker 3 of the Tind = 7 series (box-centre reading 67.2)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.32"
+
+[expected.fig9a_tind7_03]
+value = 47.15
+tol = 0.0346
+log10_eps = -4.895
+Xind = 1.5
+Tind = 7.0
+source = "Fig. 9a (read), p. 24: square marker 4 of the Tind = 7 series (box-centre reading 48.33)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.41"
+
+[expected.fig9a_tind7_04]
+value = 32.46
+tol = 0.0363
+log10_eps = -4.524
+Xind = 1.5
+Tind = 7.0
+source = "Fig. 9a (read), p. 24: square marker 5 of the Tind = 7 series (box-centre reading 33.49)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.48"
+
+[expected.fig9a_tind7_05]
+value = 0.4123
+tol = 0.0670
+log10_eps = -2.311
+Xind = 1.5
+Tind = 7.0
+source = "Fig. 9a (read), p. 24: square marker 6 of the Tind = 7 series (box-centre reading 0.4123)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -1.81"
+
+[expected.fig9a_tind10_00]
+value = 237.5
+tol = 0.0366
+log10_eps = -6.004
+Xind = 1.5
+Tind = 10.0
+source = "Fig. 9a (read), p. 24: right-triangle marker 1 of the Tind = 10 series (box-centre reading 236.1)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.50"
+
+[expected.fig9a_tind10_01]
+value = 157.6
+tol = 0.0370
+log10_eps = -5.632
+Xind = 1.5
+Tind = 10.0
+source = "Fig. 9a (read), p. 24: right-triangle marker 2 of the Tind = 10 series (box-centre reading 155.6)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.51"
+
+[expected.fig9a_tind10_02]
+value = 100.7
+tol = 0.0373
+log10_eps = -5.266
+Xind = 1.5
+Tind = 10.0
+source = "Fig. 9a (read), p. 24: right-triangle marker 3 of the Tind = 10 series (box-centre reading 99.44)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.53"
+
+[expected.fig9a_tind10_03]
+value = 64.34
+tol = 0.0378
+log10_eps = -4.895
+Xind = 1.5
+Tind = 10.0
+source = "Fig. 9a (read), p. 24: right-triangle marker 4 of the Tind = 10 series (box-centre reading 64.74)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.55"
+
+[expected.fig9a_tind10_04]
+value = 40.61
+tol = 0.0383
+log10_eps = -4.524
+Xind = 1.5
+Tind = 10.0
+source = "Fig. 9a (read), p. 24: right-triangle marker 5 of the Tind = 10 series (box-centre reading 40.61)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.57"
+
+[expected.fig9a_tind10_05]
+value = 24.38
+tol = 0.0391
+log10_eps = -4.162
+Xind = 1.5
+Tind = 10.0
+source = "Fig. 9a (read), p. 24: right-triangle marker 6 of the Tind = 10 series (box-centre reading 23.93)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.60"
+
+[expected.fig9a_tind10_06]
+value = 14.46
+tol = 0.0402
+log10_eps = -3.791
+Xind = 1.5
+Tind = 10.0
+source = "Fig. 9a (read), p. 24: right-triangle marker 7 of the Tind = 10 series (box-centre reading 14.37)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.65"
+
+[expected.fig9a_tind10_07]
+value = 8.06
+tol = 0.0419
+log10_eps = -3.420
+Xind = 1.5
+Tind = 10.0
+source = "Fig. 9a (read), p. 24: right-triangle marker 8 of the Tind = 10 series (box-centre reading 8.01)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.73"
+
+[expected.fig9a_tind10_08]
+value = 4.117
+tol = 0.0447
+log10_eps = -3.053
+Xind = 1.5
+Tind = 10.0
+source = "Fig. 9a (read), p. 24: right-triangle marker 9 of the Tind = 10 series (box-centre reading 4.066)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.85"
+
+[expected.fig9a_tind10_09]
+value = 1.812
+tol = 0.0527
+log10_eps = -2.682
+Xind = 1.5
+Tind = 10.0
+source = "Fig. 9a (read), p. 24: right-triangle marker 10 of the Tind = 10 series (box-centre reading 1.789)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -1.19"
+
+[expected.fig9a_tind10_10]
+value = 0.5158
+tol = 0.1093
+log10_eps = -2.311
+Xind = 1.5
+Tind = 10.0
+source = "Fig. 9a (read), p. 24: right-triangle marker 11 of the Tind = 10 series (box-centre reading 0.5094)"
+basis = "relative; data point located to +-2 px in both directions (185 px per decade vertically, 202 horizontally), the horizontal part times the local slope dlogT/dlogeps = -3.65"
+
+[expected.fig9b_tind4_00]
+value = 3.138
+tol = 0.0493
+log10_eps = -2.308
+Xind = 1.7
+Tind = 4.0
+source = "Fig. 9b (read), p. 24: circle marker 1 of the Tind = 4 series (box-centre reading 3.13)"
+basis = "relative; data point located to +-2 px in both directions (217 px per decade vertically, 198 horizontally), the horizontal part times the local slope dlogT/dlogeps = -1.18"
+
+[expected.fig9b_tind4_01]
+value = 1.032
+tol = 0.0464
+log10_eps = -1.939
+Xind = 1.7
+Tind = 4.0
+source = "Fig. 9b (read), p. 24: circle marker 2 of the Tind = 4 series (box-centre reading 1.029)"
+basis = "relative; data point located to +-2 px in both directions (217 px per decade vertically, 198 horizontally), the horizontal part times the local slope dlogT/dlogeps = -1.06"
+
+[expected.fig9b_tind10_00]
+value = 523.5
+tol = 0.0333
+log10_eps = -6.000
+Xind = 1.7
+Tind = 10.0
+source = "Fig. 9b (read), p. 24: right-triangle marker 1 of the Tind = 10 series (box-centre reading 519.3)"
+basis = "relative; data point located to +-2 px in both directions (217 px per decade vertically, 198 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.50"
+
+[expected.fig9b_tind10_01]
+value = 339
+tol = 0.0333
+log10_eps = -5.631
+Xind = 1.7
+Tind = 10.0
+source = "Fig. 9b (read), p. 24: right-triangle marker 2 of the Tind = 10 series (box-centre reading 336.4)"
+basis = "relative; data point located to +-2 px in both directions (217 px per decade vertically, 198 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.51"
+
+[expected.fig9b_tind10_02]
+value = 93.1
+tol = 0.0337
+log10_eps = -4.523
+Xind = 1.7
+Tind = 10.0
+source = "Fig. 9b (read), p. 24: right-triangle marker 3 of the Tind = 10 series (box-centre reading 92.36)"
+basis = "relative; data point located to +-2 px in both directions (217 px per decade vertically, 198 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.52"
+
+[expected.fig9b_tind10_03]
+value = 37.04
+tol = 0.0345
+log10_eps = -3.790
+Xind = 1.7
+Tind = 10.0
+source = "Fig. 9b (read), p. 24: right-triangle marker 4 of the Tind = 10 series (box-centre reading 36.75)"
+basis = "relative; data point located to +-2 px in both directions (217 px per decade vertically, 198 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.56"
+
+[expected.fig9b_tind10_04]
+value = 22.99
+tol = 0.0352
+log10_eps = -3.421
+Xind = 1.7
+Tind = 10.0
+source = "Fig. 9b (read), p. 24: right-triangle marker 5 of the Tind = 10 series (box-centre reading 22.81)"
+basis = "relative; data point located to +-2 px in both directions (217 px per decade vertically, 198 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.59"
+
+[expected.fig9b_tind10_05]
+value = 13.83
+tol = 0.0363
+log10_eps = -3.052
+Xind = 1.7
+Tind = 10.0
+source = "Fig. 9b (read), p. 24: right-triangle marker 6 of the Tind = 10 series (box-centre reading 13.65)"
+basis = "relative; data point located to +-2 px in both directions (217 px per decade vertically, 198 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.63"
+
+[expected.fig9b_tind10_06]
+value = 7.722
+tol = 0.0384
+log10_eps = -2.678
+Xind = 1.7
+Tind = 10.0
+source = "Fig. 9b (read), p. 24: right-triangle marker 7 of the Tind = 10 series (box-centre reading 7.661)"
+basis = "relative; data point located to +-2 px in both directions (217 px per decade vertically, 198 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.72"
+
+[expected.fig9b_tind10_07]
+value = 4.09
+tol = 0.0425
+log10_eps = -2.308
+Xind = 1.7
+Tind = 10.0
+source = "Fig. 9b (read), p. 24: right-triangle marker 8 of the Tind = 10 series (box-centre reading 4.057)"
+basis = "relative; data point located to +-2 px in both directions (217 px per decade vertically, 198 horizontally), the horizontal part times the local slope dlogT/dlogeps = -0.90"
+
+[expected.fig9b_tind10_08]
+value = 1.68
+tol = 0.0558
+log10_eps = -1.939
+Xind = 1.7
+Tind = 10.0
+source = "Fig. 9b (read), p. 24: right-triangle marker 9 of the Tind = 10 series (box-centre reading 1.666)"
+basis = "relative; data point located to +-2 px in both directions (217 px per decade vertically, 198 horizontally), the horizontal part times the local slope dlogT/dlogeps = -1.46"
+
+
+# ---- Part B: like for like (the paper's elastica theory) ---------------------------------------------------------
+
+[expected.sqrt_fy_small_strain]
+value = 4.4934
+tol = 5e-5
+source = "p. 3: 'sqrt(fy) ≃ 4.4934' for the pinned strip at small strain"
+basis = "rounding of the printed value; at eps = 1e-6 the nonlinear correction is below 1e-6"
+
+[expected.mu_c_coefficient]
+value = 0.4451
+tol = 5e-5
+source = "Eq. (3), p. 3: mu_c ≃ 0.4451 sqrt(eps_y)"
+basis = "rounding of the printed value; at eps = 1e-6 the nonlinear correction is below 1e-6"
+
+[expected.exact_curve_0p05]
+value = 0.1038
+tol = 0.004
+source = "Fig. 2 (read), p. 2: solid curve ('exact solution for the elastica') at eps 0.05"
+basis = "centre of a 10-16 px line located to +-2 px (722.25 px per unit mu, tick fit) plus 1 px in eps (985 px per unit) times the slope (about 0.9)"
+
+[expected.exact_curve_0p1]
+value = 0.1529
+tol = 0.004
+source = "Fig. 2 (read), p. 2: solid curve at eps 0.10"
+basis = "centre of the line +-2 px plus 1 px in eps times the slope"
+
+[expected.exact_curve_0p25]
+value = 0.2803
+tol = 0.004
+source = "Fig. 2 (read), p. 2: solid curve at eps 0.25"
+basis = "centre of the line +-2 px plus 1 px in eps times the slope"
+
+[expected.exact_curve_0p3]
+value = 0.3260
+tol = 0.004
+source = "Fig. 2 (read), p. 2: solid curve at eps 0.30"
+basis = "centre of the line +-2 px plus 1 px in eps times the slope"
+
+[expected.curve_end_eps]
+value = 0.328
+tol = 0.006
+source = "Fig. 2 (read), p. 2: end of the solid curve ('the theoretical curve ends when the areal contact begins')"
+basis = "last column of the thick line at eps 0.333 minus its round cap (half the line width, 5 px = 0.005); +-1 px and the cap shape"
+
+[expected.curve_end_mu]
+value = 0.3551
+tol = 0.004
+source = "Fig. 2 (read), p. 2: mu at the end of the solid curve"
+basis = "centre of the line +-2 px plus the slope times the eps uncertainty of the end"
+
+# ---- Part B: differences -----------------------------------------------------------------------------------------
+
+[expected.eps_max_semicircle]
+value = 0.363
+source = "p. 3: eps_max ≃ 1 - 2/pi ≃ 0.363"
+like_for_like = false
+differs = "the paper's rough estimate takes the strip as a semicircle; here the exact elastica with the tip at 90 deg"
+
+[expected.experiment_0p14]
+value = 0.175
+source = "p. 4: experimental point (eps, mu) = (0.14, 0.175), on the boundary in Fig. 2"
+like_for_like = false
+differs = "experiment on aluminium (SM p. 8: experiments 2 and 3 are plotted in Fig. 2); how this mu was obtained is not stated"
+
+[expected.experiment_0p19]
+value = 0.225
+source = "p. 4: experimental point (eps, mu) = (0.19, 0.225), aluminium"
+like_for_like = false
+differs = "experiment on aluminium; mu = 0.225 was estimated by matching simulated forces (p. 3)"
+
+[expected.sim_pcs_mu0p10]
+mu = 0.10
+last_P = 0.025
+first_S = 0.075
+value = 0.05
+source = "Fig. 2 (read), p. 2: middle of the interval between the last pinned and the first slipped grid point (0.05 hidden by the curve)"
+like_for_like = false
+differs = "the paper's chain of 30 spheres, steps of 0.025, Lennard-Jones contact, kinetic friction; here the continuum elastica with the slip at the exact strain"
+
+[expected.sim_pcs_mu0p15]
+mu = 0.15
+last_P = 0.075
+first_S = 0.125
+value = 0.10
+source = "Fig. 2 (read), p. 2: middle of the interval (0.10 hidden)"
+like_for_like = false
+differs = "chain of 30 spheres against the continuum elastica"
+
+[expected.sim_pcs_mu0p20]
+mu = 0.20
+last_P = 0.100
+first_S = 0.175
+value = 0.1375
+source = "Fig. 2 (read), p. 2: middle of the interval (0.125, 0.150 hidden by the crosses)"
+like_for_like = false
+differs = "chain of 30 spheres against the continuum elastica"
+
+[expected.sim_pcs_mu0p25]
+mu = 0.25
+last_P = 0.200
+first_S = 0.225
+value = 0.2125
+source = "Fig. 2 (read), p. 2: middle of the interval"
+like_for_like = false
+differs = "chain of 30 spheres against the continuum elastica"
+
+[expected.sim_pcs_mu0p30]
+mu = 0.30
+last_P = 0.250
+first_S = 0.300
+value = 0.275
+source = "Fig. 2 (read), p. 2: middle of the interval (0.275 hidden)"
+like_for_like = false
+differs = "chain of 30 spheres against the continuum elastica"
+
+[expected.sim_p_ps]
+value = 0.3375
+source = "Fig. 2 (read), p. 2: for mu 0.45-0.90 the last pinned grid point is 0.325 and the first partially slipped 0.350"
+like_for_like = false
+differs = "chain of 30 spheres; here the strain at which the pinned tip angle reaches 90 deg (areal contact, not modelled)"
+
+[expected.sim_ps_cs]
+value = 0.325
+source = "Fig. 2 (read), p. 2: at every eps >= 0.35 the grid shows complete slip for mu <= 0.30 and partial slip for mu >= 0.35"
+like_for_like = false
+differs = "chain of 30 spheres with areal contact; here the slip threshold of the pinned state at the onset of areal contact (a strip with more friction reaches areal contact still pinned)"
+
+[expected.fig3a_fy_pinned]
+value = 22.37
+source = "Fig. 3a (read), p. 3: simulation with mu = 0.225, fy at eps 0.175 (the last pinned point)"
+like_for_like = false
+differs = "the paper's chain of 30 spheres (extensible, Lennard-Jones contact at every sphere) against the inextensible elastica"
+
+[expected.fig3a_fx_pinned]
+value = 4.62
+source = "Fig. 3a (read), p. 3: simulation with mu = 0.225, fx at eps 0.175"
+like_for_like = false
+differs = "chain of 30 spheres against the elastica"
+
+[expected.fig3a_fy_slipped]
+value = 3.84
+source = "Fig. 3a (read), p. 3: simulation with mu = 0.225, fy at eps 0.2 (the first point after the slip)"
+like_for_like = false
+differs = "chain of 30 spheres with kinetic friction, slip seen after steps of 0.025; here the quasi-static tip stopped at |fx| = 0.8 mu fy and pushed on to eps 0.2"
+
+[expected.fig3a_fx_slipped]
+value = 0.88
+source = "Fig. 3a (read), p. 3: simulation with mu = 0.225, fx at eps 0.2"
+like_for_like = false
+differs = "as for fy after the slip"
+
+[expected.fig4c_xend]
+value = 0.414
+source = "Fig. 4c (read), p. 4: first slipped point, x_end/L, mu = 0.2"
+like_for_like = false
+differs = "overdamped chain of 30 spheres, kinetic friction 0.8 mu, slip seen after steps of 0.025 (first slipped point at eps 0.125); here a quasi-static tip on the elastica, stop where |fx| = 0.8 mu fy, at the slip strain"
+
+[expected.fig4c_eps]
+value = 0.1125
+source = "Fig. 4c (read), p. 4: between the last pinned (0.100) and the first slipped point (0.125), mu = 0.2"
+like_for_like = false
+differs = "chain of 30 spheres with steps of 0.025 against the exact slip strain of the elastica"

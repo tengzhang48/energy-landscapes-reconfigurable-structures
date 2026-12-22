@@ -1,0 +1,19 @@
+{
+  "A_to_S_0p8": {
+    "energy_change": 0.9415937185452279,
+    "trapezoid": 0.9415648392241621,
+    "spline": 0.9415932843940912,
+    "trapezoid_minus_energy_percent": -0.0030670681523221706,
+    "spline_minus_energy_percent": -4.6108117350084815e-05
+  },
+  "S_to_B_0p8": {
+    "energy_change": -0.18290867238619413,
+    "trapezoid": -0.1827409218260407,
+    "spline": -0.18290885820775693,
+    "trapezoid_minus_energy_percent": 0.09171274273929926,
+    "spline_minus_energy_percent": -0.00010159253816643699,
+    "separation_monotone": true,
+    "largest_separation_step_mm": 0.05951138794820299,
+    "note": "last node is B itself (F = 0 there); B lies on the branch"
+  }
+}

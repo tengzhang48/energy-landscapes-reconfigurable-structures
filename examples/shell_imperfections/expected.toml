@@ -1,0 +1,52 @@
+# Values printed about this example, checked by run.py on the recomputed results. The values of
+# Lee et al. themselves are read from their figures and stored in results/lee_data.npz; the
+# tolerances of those comparisons are in compare.py.
+#
+# "review" is the companion review: its Table 1 (dimpled shells) and Supplementary Table S1.
+
+[source]
+paper = "A. Lee, F. López Jiménez, J. Marthelot, J. W. Hutchinson, P. M. Reis, J. Appl. Mech. 83, 111005 (2016)"
+doi = "10.1115/1.4034431"
+
+[expected.read_points]
+value = 92
+source = "review, Supplementary Table S1"
+
+[expected.gauss_largest_percent]
+value = 2.3
+tol = 0.05
+source = "review, Table 1 and Supplementary Table S1"
+
+[expected.plateau_largest_percent]
+value = 0.9
+source = "review, Supplementary Table S1 ('less than 0.9 % from the plateau')"
+
+[expected.thin_mold_low_percent]
+value = -2.2
+tol = 0.05
+source = "review, Table 1"
+
+[expected.thin_mold_high_percent]
+value = 8.4
+tol = 0.05
+source = "review, Table 1"
+
+[expected.rms_mold_585]
+value = 0.068
+tol = 0.0005
+source = "README"
+
+[expected.rms_mold_975]
+value = 0.071
+tol = 0.0005
+source = "README"
+
+[expected.rms_mold_1170]
+value = 0.037
+tol = 0.0005
+source = "README"
+
+[expected.branch_largest_percent]
+value = 1.71
+tol = 0.005
+source = "README"

@@ -1,0 +1,292 @@
+{
+ "study": "Ilssar and Kochmann (2026)",
+ "key": "straw",
+ "in_table1": true,
+ "case_folder": "beam_and_straw_lead_2026-11-27",
+ "manuscript_section": "4",
+ "start": {
+  "equations": {
+   "code": "stated",
+   "note": "The paper gives the force and moment of one elastic frustum (Eq. 1) and the dimensionless energy (Eq. A.3). The builder integrated Eq. (1) and checked by sympy that the result equals Eq. (A.3).",
+   "evidence": [
+    "evidence/PAPER.md:69 — Dimensionless energy, Appendix A, Eq. (A.3) (p. 15), zero at the stress-free configuration.",
+    "evidence/PAPER.md:147 — An energy U(ζ, φ) derived by integrating Eq. (1), checked by sympy to equal (A.3) (AGENT_A_RECORD L43-46)."
+   ]
+  },
+  "parameters": {
+   "code": "stated",
+   "note": "Geometry of the printed frustum (r, R, h, zetabar, chi) and the graded Young's moduli of the six cells are printed on p. 6. The actuation increments of the paper's damped forward model are not printed (see inputs_we_chose).",
+   "evidence": [
+    "evidence/PAPER.md:159 — No input was estimated; every parameter is printed in the paper.",
+    "examples/straw_frustum/expected.toml:17 — meaning = \"gamma = beta/(alpha zetabar^2) of the printed frustum (r = 11.1, R = 14.65, h = 0.508, zetabar = -2.28 mm)\""
+   ]
+  },
+  "authors_code_or_data": {
+   "code": "none",
+   "note": "The paper states that no data were used and has no code statement; no code of the authors was obtained. Values were read from the paper's Figs. 3 and A.8 by pixel calibration (figure readings, not authors' data).",
+   "evidence": [
+    "evidence/PAPER.md:135 — p. 15: \"Data availability: No data was used for the research described in the article.\" No code statement",
+    "evidence/PAPER.md:136 — The forward model uses MATLAB ode15s (p. 5); no code was obtained."
+   ]
+  },
+  "inputs_we_chose": {
+   "code": "some",
+   "list": [
+    "the actuator step of the quasi-static uniaxial straw (0.05 mm, checked at 0.02 mm), since the paper's damped forward model does not print its actuation increments (builder)",
+    "whether the uniaxial actuation ends with unloading to zero force after the last snap, which the paper does not say (builder; 217.91 mJ with it, 219.12 mJ without)"
+   ],
+   "evidence": [
+    "examples/straw_frustum/README.md:162 — Stopping right after the last snap instead of unloading to zero force gives 219.12 mJ. The paper does not say",
+    "examples/straw_frustum/expected.toml:89 — basis = \"1 %, set before the comparison: the paper's damped forward model (actuation increments not printed) against quasi-static minimisation here\"",
+    "evidence/PAPER.md:151 — Quasi-static minimisation in place of the paper's damped forward model for the uniaxial straw; steps 0.05 and"
+   ]
+  }
+ },
+ "task": {
+  "question_set_by": {
+   "code": "shared",
+   "question": "Reproduce the paper's own landscape of one straw segment (stationary points, thresholds, routes) and its uniaxial work, state what the reproduction adds, and use the segment as one of two small landscapes for comparing search methods.",
+   "evidence": [
+    "lead_content.py:31 — contain a landscape calculation, so the task was to reproduce it, state what the reproduction adds, and use the",
+    "lead_content.py:44 — the researcher asked for the programme and for more papers without a landscape calculation. The choice of these two papers and the tasks were the lead’s.",
+    "evidence/TIMELINE.md:64 — [message of the researcher, wording not published]"
+   ]
+  }
+ },
+ "agent_work": {
+  "continuation": {
+   "code": "yes",
+   "note": "All stationary points and their Hessian eigenvalues were followed in the geometry parameter gamma through both thresholds (fold at 0.55123; four points merging at gamma = 1); a minimum was also followed in gamma with descent steps. Continuation in a geometry parameter, not in a load.",
+   "evidence": [
+    "examples/straw_frustum/README.md:35 — transition. Then all of this against γ, through both thresholds, with the Hessian eigenvalues of the points",
+    "examples/straw_frustum/README.md:31 — thresholds, from the closed forms and, independently, by following a minimum in γ with descent steps only;"
+   ]
+  },
+  "saddle_search": {
+   "code": "yes",
+   "note": "Closed forms and Newton iterations from random starts for the nine stationary points; eight search methods compared on the segment and the two-bar truss: BITSS, nudged elastic band, string method, min-mode climb, gentlest ascent dynamics, high-index saddle dynamics (HiSD), random starts, basin hopping.",
+   "evidence": [
+    "evidence/TIMELINE.md:130 — Eight methods (BITSS, NEB, string, min-mode climb, GAD, HiSD, random starts, basin hopping) on the truss",
+    "examples/straw_frustum/README.md:30 — γ, from the closed forms and, independently, from Newton iterations at random starts (three seeds); the two"
+   ]
+  },
+  "dynamics": {
+   "code": "no",
+   "note": "The paper's damped forward model (gradient-descent dynamics with artificial damping, ode15s) was not built; the uniaxial straw used quasi-static minimisation. Gentlest ascent and HiSD in the methods survey are search dynamics and are not counted here.",
+   "evidence": [
+    "evidence/PAPER.md:157 — Not built: the paper's NEB on the total potential energy, the forward model, Examples I-IV as computed in the paper,",
+    "evidence/PAPER.md:40 — the \"forward model\": gradient-descent dynamics with artificial damping, Eq. (3), holonomic actuation constraints,"
+   ]
+  },
+  "release_check": {
+   "code": "yes",
+   "note": "For each saddle a walk downhill on both sides found the two stable shapes it connects, and the barriers were taken in both directions from these walks.",
+   "evidence": [
+    "examples/straw_frustum/README.md:33 — 2. **The landscape.** For each saddle, a walk downhill on both sides finds the two stable shapes it connects; the",
+    "examples/straw_frustum/README.md:80 — Barriers, from the walks downhill out of each saddle:"
+   ]
+  },
+  "failed_attempt": {
+   "code": "yes",
+   "note": "In the methods survey, NEB, string and BITSS started on the straight line from folded to deployed ended at the index-2 maximum, BITSS between the bent states succeeded 0 of 6 times, and the min-mode climb never reached the I-B saddle; all recorded as outcomes. The downward search, coded for the next lower index only, missed the stress-free state until the lead's correction.",
+   "evidence": [
+    "evidence/TIMELINE.md:136 — the straight start, NEB, string and BITSS all end at the index-2 maximum\"; BITSS between the bent states 0/6",
+    "lead_content.py:56 — paper that defines it. The example's text said that a downward search from the maximum, following the published"
+   ]
+  }
+ },
+ "verification": {
+  "example_review": {
+   "code": "yes",
+   "note": "Reviewer: the lead itself (Claude Fable 5.2), in about ten minutes on 11 Nov (15:32 to 15:42 UTC): it reran the tests and the three scripts, derived the energy and both thresholds by hand, and read the code of the HiSD search against the method paper. No independent reviewer was started for the straw; Gemini's project note of 13 Nov covered the working copy's library code, not the example's results.",
+   "own_code": "no",
+   "evidence": [
+    "lead_content.py:54 — No reviewer was started for the straw. The lead checked the example itself in ten minutes: it reran the tests",
+    "evidence/TIMELINE.md:157 — The lead (Fable 5.2) checked it itself between 15:32:52 (S1 L3763) and 15:42:36 (S1 L3979): re-ran the tests (53",
+    "evidence/OPEN.md:9 — why. **There is no independent review of the straw example.** What exists: the lead's check (re-runs, a hand"
+   ]
+  },
+  "rerun": {
+   "code": "yes",
+   "note": "The lead reran the tests (53 passed), run.py, straw_uniaxial.py and methods_side_by_side/run.py on 11 Nov (methods.json identical apart from timings); a pilot agent reran the methods comparison on 20 Nov (all 87 success counts reproduced); agent Q regenerated the straw values from copies of the example's code on 22 Nov.",
+   "evidence": [
+    "evidence/TIMELINE.md:158 — passed), run.py, straw_uniaxial.py and methods_side_by_side/run.py (\"methods.json identical to yours apart from",
+    "evidence/TIMELINE.md:428 — scratch script) reproduced all 87 success counts of that table\" (PILOT_NOTES L158-160).",
+    "evidence/TIMELINE.md:444 — Agent Q (QREC L67-79, 14:01:31): straw regenerated from copies of the example's code, \"all nine stationary-point"
+   ]
+  },
+  "source_check": {
+   "code": "yes",
+   "note": "The primary check of the page (Claude Opus 5.5, 27 Nov) re-read from the paper the total potential energy (p. 3), 217.81 mJ and about 20 mJ (p. 10), the nine points and their classes (Fig. 3, p. 16) and the route (p. 9); the evidence agent's PAPER.md, written from a full reading of the paper, tabulates each compared quantity with its page. The figure readings of Figs. 3 and A.8 were not re-checked.",
+   "evidence": [
+    "evidence/PRIMARY_CHECK_2026-11-27.md:7 — **Straw, scene 0: OK.** Total potential energy (p. 3); \"≈ 217.81 mJ\", \"≈ 20 mJ\" (p. 10); nine points and MEPs (Fig. 3; p. 16)",
+    "evidence/PRIMARY_CHECK_2026-11-27.md:90 — Not checked: the straw figure readings, the setup figures' own checks, and channels other than messages.json.",
+    "evidence/PAPER.md:4 — the lead. Both PDFs were read in full as text (`pdftotext`, split at the form feeds;"
+   ]
+  },
+  "independent_calculation": {
+   "code": "partly",
+   "note": "The counts of stationary points and the two thresholds were obtained by two methods inside the example (closed forms; Newton from random starts and a minimum followed in gamma), and the lead derived the energy and both thresholds by hand (recorded only in the lead's own words). The uniaxial work (217.91 mJ) and the added barrier values were computed by one implementation only.",
+   "evidence": [
+    "examples/straw_frustum/README.md:30 — γ, from the closed forms and, independently, from Newton iterations at random starts (three seeds); the two",
+    "evidence/TIMELINE.md:159 — timings\"); derived the energy and both thresholds by hand (\"(4-gamma)^3 = 135 gamma^2\"); read hisd.py; looked up the",
+    "evidence/PRIMARY_CHECK_2026-11-27.md:25 — OK; hand derivation only in the lead's word (L3979)"
+   ]
+  },
+  "convergence_or_sensitivity": {
+   "code": "yes",
+   "note": "The uniaxial work was computed with actuator steps of 0.05 and 0.02 mm (217.91 and 217.93 mJ) and without the final unloading (219.12 mJ), the input the paper does not give. The segment's landscape is in closed form, so no discretization applies.",
+   "evidence": [
+    "evidence/NUMBERS.md:18 — 217.91 mJ (0.05 mm steps); 217.93 (0.02 mm); 219.12 without the final unloading",
+    "examples/straw_frustum/README.md:161 — **Step size.** With actuator steps of 0.02 mm the work is 217.93 mJ;"
+   ]
+  },
+  "scripted_comparisons": {
+   "code": "yes",
+   "note": "expected.toml gives each published value with its tolerance, basis and page; run.py (47 checks), straw_uniaxial.py (6) and methods_side_by_side/run.py (18) make 71 checks, all PASS before and after the tolerance pass of 12 Nov. The records flag two tolerances: the second threshold's 'no reason recorded', and the figure-reading tolerances that could have been set after seeing the result.",
+   "evidence": [
+    "evidence/NUMBERS.md:51 — run.py 47 + straw_uniaxial.py 6 + methods_side_by_side 18 = 71, all PASS before and after the tolerance pass",
+    "examples/straw_frustum/expected.toml:1 — # Published values this example must reproduce, each with its tolerance and where it is printed.",
+    "evidence/TIMELINE.md:331 — changed)\" (RECA L321); tolerances open to question (RECA L347-361): γ_c2 tolerance \"no reason recorded\"; the Fig. 3"
+   ]
+  },
+  "text_reviews": {
+   "code": "P, C, S, N",
+   "note": "Library index row of the beam-and-straw page: P (check against the paper and primary records, Claude Opus 5.5), C (Gemini 4 Carbon), S (GPT 6.1 Sol), N (Gemini 4 Neon). No GPT 6.2 Astra review (usage limit until 30 Nov)."
+  }
+ },
+ "decisions": [
+  {
+   "when": "11 Nov 14:02",
+   "decision": "Representative work is reproduced from the point of view of the landscape, and methods are compared",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "11 Nov 14:03 to 14:08",
+   "decision": "The straw and the beam first; one builder each",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "11 Nov 14:26",
+   "decision": "More papers without a landscape calculation",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "11 Nov 15:32 to 15:42",
+   "decision": "The straw is checked by the lead itself; the search rule is corrected",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "11 Nov 16:35",
+   "decision": "The paper’s planar path of the straw waits",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "12 Nov 01:17",
+   "decision": "Every check states its tolerance",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "13 Nov",
+   "decision": "Both examples are committed",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "20 to 22 Nov",
+   "decision": "Larger structures for the comparison of methods",
+   "whose_raw": "The researcher (the question); the lead (the structures)",
+   "actors": [
+    "researcher",
+    "lead agent"
+   ]
+  }
+ ],
+ "consequential_interventions": [
+  {
+   "who": "lead agent",
+   "changed": "calculation",
+   "what": "The lead's own run of the downward search with every lower index found the stress-free state that the example said the published rule misses; the code was corrected (7 of 9 points downward, 9 of 9 with the upward search) and the example's sentence was removed.",
+   "evidence": [
+    "lead_content.py:57 — The code searched only the next lower index, whereas the published rule allows every lower index, including a plain descent from the maximum.",
+    "evidence/TIMELINE.md:179 — New result (RECA L253-258): downward from the maximum 7 of 9 for every push choice (15 runs); downward + upward 9 of"
+   ]
+  },
+  {
+   "who": "lead agent",
+   "changed": "scope",
+   "what": "The lead proposed to the researcher that the paper's main result, the planar path with the work of the actuation (about 20 mJ), wait, and with no answer decided so at 16:35 on 11 Nov; it was never built.",
+   "evidence": [
+    "lead_content.py:53 — At 15:43 the lead proposed to the researcher that the planar path ... the paper’s main result, wait; with no answer, it decided so at 16:35.",
+    "evidence/DECISIONS.md:81 — Decision: S1 L4517 (16:35:42): \"Two earlier questions I have now decided myself, both recorded in the plan: Planar"
+   ]
+  },
+  {
+   "who": "researcher",
+   "changed": "scope",
+   "what": "The researcher asked whether the two-unknown examples (the straw segment and the truss) were too simple to tell search methods apart; the lead then had the methods run under one protocol on three larger structures beside the truss.",
+   "evidence": [
+    "lead_content.py:138 — [message of the researcher, wording not published]",
+    "lead_content.py:139 — The truss and the straw segment have two unknowns each."
+   ]
+  }
+ ],
+ "outcome": {
+  "agreement_selected": {
+   "code": "yes",
+   "what": "gamma 0.39765 against about 0.398, first threshold 0.55123 against about 0.551, second threshold 1 against 1, crossover 0.29165 against about 0.292 (all within 0.0005, the rounding); counts of minima, saddles and maxima at five values of gamma and both routes the same; nine positions of Fig. 3 within 0.0051 mm and 0.033 degrees (tolerance 3 px); uniaxial work 217.91 against 217.81 mJ (+0.047 %, tolerance 1 % set before the comparison); the same eight intermediate configurations.",
+   "evidence": [
+    "evidence/NUMBERS.md:12 — γ of the printed frustum | ≈ 0.398 (p. 6) | 0.39765 | −0.00035 (−0.087 %) | 0.0005, rounding | within",
+    "evidence/NUMBERS.md:16 — minima / saddles / maxima | 4/4/1, 2/2/1, 1/0/0 (p. 16) | the same at γ = 0.2, 0.398, 0.5; 0.75; 1.1",
+    "evidence/NUMBERS.md:18 — +0.10 mJ (+0.047 %) | 2.2 mJ (1 %), \"set before the comparison\" (rounding alone 0.005 mJ) | within"
+   ]
+  },
+  "unresolved_difference": {
+   "code": "no",
+   "what": "No compared quantity lies outside its tolerance. The five energies read from Fig. A.8 lie 0.0046 to 0.0113 (in units of alpha zetabar^4) above the model, about the offset of the figure's own zero line (0.0099), within the 0.02 tolerance.",
+   "evidence": [
+    "evidence/NUMBERS.md:26 — Fig. A.8 at γ = 0.40299 | read values 0.0046 to 0.0113 above; zero line reads +0.0099 | 0.02 (3 px, rounded up)",
+    "evidence/NUMBERS.md:25 — 9 positions, Fig. 3 | within 0.0051 mm and 0.033° | 3 px (0.016 mm, 0.09°) | within; tolerance possibly set after the comparison"
+   ]
+  },
+  "added_quantity": {
+   "code": "yes",
+   "what": "Barrier values in both directions (0.53 and 12.08 mJ over the saddles between the stress-free and bent states; 6.61 and 4.46 mJ over those between the inverted and bent states), the Hessian eigenvalues of all nine points, and the type of the two thresholds (a fold at 0.55123; four points merging at gamma = 1). The paper classes each point and plots the energies but prints no barrier or eigenvalue.",
+   "evidence": [
+    "lead_content.py:188 — Our example adds the barrier values, the eigenvalues of the Hessian and the type of the two thresholds, and checks positions against the paper's figure.",
+    "evidence/PAPER.md:148 — Hessian indices, barriers in both directions (0.53 and 12.08 mJ for S-B; 6.61 and 4.46 mJ for I-B), the eigenvalue",
+    "evidence/PAPER.md:98 — barrier values; Hessian eigenvalues or indices beyond the words \"saddle points\" and \"local maximum\"; the type of"
+   ]
+  },
+  "central_result_rebuilt": {
+   "code": "no",
+   "what": "The paper's central result is minimally actuated reconfiguration found by a nudged elastic band on the total potential energy, with a planar actuation of about 20 mJ against 217.81 mJ for the uniaxial one. The uniaxial work was rebuilt; the planar path and the NEB on the total potential energy were not built.",
+   "evidence": [
+    "lead_content.py:189 — paper's central result on minimal actuation was not reproduced.",
+    "lead_content.py:166 — For the straw, the paper's main result, the planar path with the work of the actuation at about 20 mJ, has not been built.",
+    "evidence/PAPER.md:158 — so the paper's central results (20 mJ; the actuation paths) were not reproduced (README L172-178)."
+   ]
+  }
+ },
+ "coder_notes": "The beam-and-straw page holds two studies. DECISIONS rows 1, 2, 3, 12, 13 and 15 concern both studies and are copied to straw.json and wan.json; rows 5 and 6 concern the straw only; the other rows are in wan.json. Dates were added to the 'when' fields from the page's note that times without a date are of 11 November. Choices between codes: (1) example_review is coded yes because a second agent, the lead (Claude Fable 5.2), checked the model, code and results on 11 Nov; no independent reviewer was ever started for the straw, so a coding that requires an independent reviewer would give no. (2) own_code is coded no: the lead derived the energy and the thresholds by hand and ran its own test of the downward-search rule, but no record shows it computing the main compared quantities with code of its own; yes would also be defensible. (3) inputs_we_chose is coded some although PAPER.md says that every parameter is printed: the uniaxial work needed an actuator step and a choice of final unloading that the paper does not give; both are protocol inputs, not physical parameters. (4) dynamics is coded no, not 'not recorded', because the records state that the paper's damped forward model was not built. (5) continuation is coded yes for following the stationary points in the geometry parameter gamma; there is no load continuation. (6) central_result_rebuilt is coded no because the page and the manuscript name the minimally actuated planar path as the central result and say it was not rebuilt; the uniaxial work, which the paper also reports, was rebuilt, so partly would be the code under a broader reading of 'central result'. (7) The comparison of eight search methods on the straw segment and the two-bar truss is coded in both straw.json and wan.json. (8) Two flagged tolerances (second threshold; figure readings) do not change scripted_comparisons from yes. (9) The 13 Nov note of Gemini found a real defect in the straw copy's string_method.py (fixed the same day); it concerned shared library code and is not coded as an example review."
+}

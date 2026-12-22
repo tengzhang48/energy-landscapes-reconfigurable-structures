@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/
+.ipynb_checkpoints/
+*.pdf
+!figures/**/*.pdf
+examples/*/results*.json
+examples/*/path_*.png
+examples/*/runs/
+# data of other authors, downloaded by the user
+verification/holey_lattice/reference_data/

@@ -1,0 +1,502 @@
+{
+  "ua": 5.0,
+  "tag": "t6full0p8a0p3",
+  "element": "T6",
+  "local_size_mm": 0.8,
+  "seed_amplitude_mm": -0.3,
+  "top_mode": "shared",
+  "commands": [
+    "examples/lattice_barrier/branch_switch.py",
+    "--ua",
+    "5",
+    "--tag",
+    "t6full0p8a0p3",
+    "--top-mode",
+    "shared",
+    "--amplitude",
+    "-0.3",
+    "--mesh",
+    "2.0",
+    "--local-size",
+    "0.8",
+    "--element",
+    "T6",
+    "--bisections",
+    "14",
+    "--launch-offset",
+    "0.05",
+    "--launch-amplitude",
+    "0.05",
+    "--stop",
+    "6",
+    "--back-tolerance",
+    "1e-4",
+    "--resume-forward",
+    "--max-seconds",
+    "1450"
+  ],
+  "pitch": {
+    "ua": 5.0,
+    "un": 2.326741790330493,
+    "element": "T6",
+    "local_size_mm": 0.8,
+    "seed_amplitude_mm": -0.3,
+    "units": "mm, N, MPa, N mm",
+    "commands": [
+      "examples/lattice_barrier/branch_switch.py",
+      "--ua",
+      "5",
+      "--tag",
+      "t6full0p8a0p3",
+      "--top-mode",
+      "shared",
+      "--amplitude",
+      "-0.3",
+      "--mesh",
+      "2.0",
+      "--local-size",
+      "0.8",
+      "--element",
+      "T6",
+      "--bisections",
+      "14",
+      "--launch-offset",
+      "0.05",
+      "--launch-amplitude",
+      "0.05",
+      "--stop",
+      "6",
+      "--back-tolerance",
+      "1e-4"
+    ],
+    "eigenvalues_N_per_mm": [
+      9.191279413798922e-12,
+      7.662283226530435e-05
+    ],
+    "parities": [
+      -0.9999999999999998,
+      -0.9999999999999993
+    ],
+    "force_N": 1.0374612195370074,
+    "grad_max_N": 9.829116687232187e-13,
+    "evaluations": [
+      {
+        "un": 2.2467156307156597,
+        "eigenvalue": 9.873264084762448e-07,
+        "grad_max": 1.2826302520085875e-12,
+        "eigenvalues": [
+          9.873264084762448e-07,
+          8.584046466719813e-05
+        ],
+        "parities": [
+          -1.0,
+          -0.9999999999999998
+        ]
+      },
+      {
+        "un": 2.4260670566276272,
+        "eigenvalue": -1.2939041928939588e-06,
+        "grad_max": 1.2758682998992299e-12,
+        "eigenvalues": [
+          -1.2939041928939588e-06,
+          6.508548774115463e-05
+        ],
+        "parities": [
+          -1.0,
+          -1.0
+        ]
+      },
+      {
+        "un": 2.3363913436716435,
+        "eigenvalue": -1.2216721947421215e-07,
+        "grad_max": 1.000310945187266e-12,
+        "eigenvalues": [
+          -1.2216721947421215e-07,
+          7.550639368497812e-05
+        ],
+        "parities": [
+          -1.0,
+          -1.0
+        ]
+      },
+      {
+        "un": 2.2915534871936516,
+        "eigenvalue": 4.396863554638533e-07,
+        "grad_max": 9.471104456260093e-13,
+        "eigenvalues": [
+          4.396863554638533e-07,
+          8.06852038484028e-05
+        ],
+        "parities": [
+          -1.0,
+          -1.0
+        ]
+      },
+      {
+        "un": 2.3139724154326475,
+        "eigenvalue": 1.606093460549828e-07,
+        "grad_max": 9.68447544380524e-13,
+        "eigenvalues": [
+          1.606093460549828e-07,
+          7.809864240238642e-05
+        ],
+        "parities": [
+          -1.0,
+          -1.0
+        ]
+      },
+      {
+        "un": 2.3251818795521455,
+        "eigenvalue": 1.9693483834695755e-08,
+        "grad_max": 9.60303017660813e-13,
+        "eigenvalues": [
+          1.9693483834695755e-08,
+          7.680321528313423e-05
+        ],
+        "parities": [
+          -1.0,
+          -1.0
+        ]
+      },
+      {
+        "un": 2.3307866116118943,
+        "eigenvalue": -5.111745754976973e-08,
+        "grad_max": 1.8998664655378583e-09,
+        "eigenvalues": [
+          -5.111745754976973e-08,
+          7.615497701286868e-05
+        ],
+        "parities": [
+          -1.0,
+          -1.0
+        ]
+      },
+      {
+        "un": 2.32798424558202,
+        "eigenvalue": -1.5682300327649854e-08,
+        "grad_max": 1.0687423168675991e-12,
+        "eigenvalues": [
+          -1.5682300327649854e-08,
+          7.64791395019775e-05
+        ],
+        "parities": [
+          -1.0,
+          -1.0000000000000002
+        ]
+      },
+      {
+        "un": 2.3265830625670825,
+        "eigenvalue": 2.012992503621567e-09,
+        "grad_max": 9.602874051495291e-13,
+        "eigenvalues": [
+          2.012992503621567e-09,
+          7.664118826064323e-05
+        ],
+        "parities": [
+          -1.0,
+          -1.0
+        ]
+      },
+      {
+        "un": 2.3272836540745514,
+        "eigenvalue": -6.8328006306698644e-09,
+        "grad_max": 8.963368242076442e-13,
+        "eigenvalues": [
+          -6.8328006306698644e-09,
+          7.65601665951651e-05
+        ],
+        "parities": [
+          -1.0000000000000002,
+          -0.9999999999999998
+        ]
+      },
+      {
+        "un": 2.326933358320817,
+        "eigenvalue": -2.409441050778788e-09,
+        "grad_max": 9.406850298709912e-13,
+        "eigenvalues": [
+          -2.409441050778788e-09,
+          7.66006781069366e-05
+        ],
+        "parities": [
+          -1.0,
+          -1.0000000000000002
+        ]
+      },
+      {
+        "un": 2.3267582104439497,
+        "eigenvalue": -1.9810835146220695e-10,
+        "grad_max": 9.330453076827894e-13,
+        "eigenvalues": [
+          -1.9810835146220695e-10,
+          7.662093335348857e-05
+        ],
+        "parities": [
+          -0.9999999999999998,
+          -1.0
+        ]
+      },
+      {
+        "un": 2.326670636505516,
+        "eigenvalue": 9.074710959604628e-10,
+        "grad_max": 8.991418720682987e-13,
+        "eigenvalues": [
+          9.074710959604628e-10,
+          7.663106085001232e-05
+        ],
+        "parities": [
+          -1.0,
+          -1.0000000000000002
+        ]
+      },
+      {
+        "un": 2.3267144234747326,
+        "eigenvalue": 3.5468923566094357e-10,
+        "grad_max": 8.96720198095835e-13,
+        "eigenvalues": [
+          3.5468923566094357e-10,
+          7.662599711240156e-05
+        ],
+        "parities": [
+          -1.0000000000000002,
+          -0.9999999999999998
+        ]
+      },
+      {
+        "un": 2.326736316959341,
+        "eigenvalue": 7.829241087596032e-11,
+        "grad_max": 9.502940968852958e-13,
+        "eigenvalues": [
+          7.829241087596032e-11,
+          7.662346523583236e-05
+        ],
+        "parities": [
+          -1.0,
+          -1.0
+        ]
+      },
+      {
+        "un": 2.3267472637016455,
+        "eigenvalue": -5.990812461470834e-11,
+        "grad_max": 9.200799844233387e-13,
+        "eigenvalues": [
+          -5.990812461470834e-11,
+          7.662219929518325e-05
+        ],
+        "parities": [
+          -0.9999999999999998,
+          -1.0
+        ]
+      },
+      {
+        "un": 2.326741790330493,
+        "eigenvalue": 9.191279413798922e-12,
+        "grad_max": 9.829116687232187e-13,
+        "eigenvalues": [
+          9.191279413798922e-12,
+          7.662283226530435e-05
+        ],
+        "parities": [
+          -0.9999999999999998,
+          -0.9999999999999993
+        ]
+      }
+    ]
+  },
+  "resume": {
+    "source": "embedded_forward_t6full0p8a0p3_ua5_checkpoint.npz",
+    "source_coordinate_precision": "float32",
+    "source_points": 80,
+    "polish": {
+      "converged": true,
+      "iterations": 2,
+      "grad_max": 1.2036552310412674e-12,
+      "history": [
+        0.00042977436121682117,
+        3.658329586395385e-09,
+        1.2036552310412674e-12
+      ]
+    },
+    "segment_output": "embedded_forward_t6full0p8a0p3_ua5_seg1.npz",
+    "stored_history_note": "Original scalar metrics were computed before the old float32 checkpoint cast; resumed/refined equilibria are double precision."
+  },
+  "back": {
+    "kind": "actuated",
+    "output": "embedded_back_t6full0p8a0p3_ua5.npz",
+    "message": "stop condition met",
+    "continuation_converged": true,
+    "points": 14,
+    "n_residual": 54,
+    "n_jacobian": 54,
+    "max_grad": 5.274631426077647e-12,
+    "energy_range": [
+      17.971441611523854,
+      18.023522521417913
+    ],
+    "reaction_range": [
+      1.037463548168085,
+      1.046001786176037
+    ],
+    "shear_range": [
+      0.011257428370466394,
+      0.7906679341070844
+    ],
+    "seconds": 189.06874203681946
+  },
+  "forward": {
+    "kind": "actuated",
+    "output": "embedded_forward_t6full0p8a0p3_ua5_seg1.npz",
+    "message": "stop condition met",
+    "continuation_converged": true,
+    "points": 6,
+    "n_residual": 23,
+    "n_jacobian": 23,
+    "max_grad": 1.7081301650900826e-12,
+    "energy_range": [
+      18.688811415175927,
+      18.691441702772263
+    ],
+    "reaction_range": [
+      -0.02211315771155542,
+      0.08508136619216018
+    ],
+    "shear_range": [
+      10.50155391837796,
+      10.883845534659855
+    ],
+    "seconds": 80.96597075462341,
+    "requested_stop_control": 6.0,
+    "terminal_stop_reached": true,
+    "stop_reason": "reaction_zero",
+    "control_stop_reached": false,
+    "force_zero_reached": true,
+    "time_limit_seconds": 1450.0,
+    "time_limit_reached": false
+  },
+  "forward_total_points": 85,
+  "refinement": {
+    "control": 2.715388201909748,
+    "force": -3.091971123581061e-14,
+    "grad_max": 1.4558302480205398e-12,
+    "evaluations": [
+      29,
+      30
+    ]
+  },
+  "curve": {
+    "points": 140,
+    "un_range": [
+      0.0,
+      3.1788950708538017
+    ],
+    "force_range": [
+      -3.091971123581061e-14,
+      1.0646709097933729
+    ],
+    "energy_range": [
+      16.71924602667702,
+      18.847179927618036
+    ],
+    "shear_range": [
+      -1.5497210277111062e-07,
+      10.80868692209468
+    ],
+    "max_grad": 5.274631426077647e-12,
+    "force_limit": {
+      "index": 68,
+      "un": 2.617209688864483,
+      "force": 1.0646709097933729,
+      "parabolic_refined": {
+        "ua": 2.615046801789339,
+        "force": 1.0646724965468388
+      }
+    },
+    "initial_stiffness_10pct_N_per_mm": 0.4897480332011055,
+    "area_to_force_limit_Nmm": 1.558770116810024,
+    "area_whole_stored_curve_Nmm": 1.9694377605156603,
+    "displacement_limit": {
+      "index": 103,
+      "un": 3.1788950708538017,
+      "force": 0.7980551576875794
+    },
+    "area_to_displacement_limit_Nmm": 2.1278578820325196,
+    "descending_zero": {
+      "index": 138,
+      "fraction": 0.9999999999962895,
+      "control": 2.715388201909771,
+      "force_before": 0.008333162776805125,
+      "force_after": -3.091971123581061e-14
+    },
+    "area_to_descending_zero_Nmm": 1.9694377605156603,
+    "ascending_zero_after_descending": null
+  },
+  "wedge_frame": {
+    "convention": {
+      "separation_control": "change of the two loading points' Y separation",
+      "paper_displacement": "half of the separation change: each wedge/frame Y displacement per the 90-degree rig",
+      "paper_force": "one bar force; equal to dE/d(separation) when the total point force is zero",
+      "pair_work": "twice the area under one-bar force versus per-point displacement"
+    },
+    "pitch": {
+      "separation_un_mm": 2.326741790330493,
+      "per_point_un_mm": 1.1633708951652466,
+      "force_N": 1.0374612195370074,
+      "pair_work_to_pitch_Nmm": 1.2521545602263568,
+      "single_bar_area_to_pitch_Nmm": 0.6260772801131784
+    },
+    "curve": {
+      "points": 140,
+      "un_range": [
+        0.0,
+        1.5894475354269009
+      ],
+      "force_range": [
+        -3.091971123581061e-14,
+        1.0646709097933729
+      ],
+      "energy_range": [
+        16.71924602667702,
+        18.847179927618036
+      ],
+      "shear_range": [
+        -1.5497210277111062e-07,
+        10.80868692209468
+      ],
+      "max_grad": 5.274631426077647e-12,
+      "force_limit": {
+        "index": 68,
+        "un": 1.3086048444322416,
+        "force": 1.0646709097933729,
+        "parabolic_refined": {
+          "ua": 1.3075234008946695,
+          "force": 1.0646724965468388
+        }
+      },
+      "initial_stiffness_10pct_N_per_mm": 0.979496066402211,
+      "area_to_force_limit_Nmm": 0.779385058405012,
+      "area_whole_stored_curve_Nmm": 0.9847188802578302,
+      "displacement_limit": {
+        "index": 103,
+        "un": 1.5894475354269009,
+        "force": 0.7980551576875794
+      },
+      "area_to_displacement_limit_Nmm": 1.0639289410162598,
+      "descending_zero": {
+        "index": 138,
+        "fraction": 0.9999999999962895,
+        "control": 1.3576941009548855,
+        "force_before": 0.008333162776805125,
+        "force_after": -3.091971123581061e-14
+      },
+      "area_to_descending_zero_Nmm": 0.9847188802578302,
+      "ascending_zero_after_descending": null
+    }
+  },
+  "stability_verification": "Pending independent smallest-algebraic Hessian checks on both sides of the pitch/force limit and at the zero-force state.",
+  "stitch_counts": [
+    41,
+    1,
+    14,
+    84
+  ]
+}

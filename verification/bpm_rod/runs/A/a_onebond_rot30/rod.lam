@@ -1,0 +1,20 @@
+BPM rod reference state (written by reconfig.models.bpm_rod)
+
+2 atoms
+1 bonds
+
+1 atom types
+1 bond types
+
+-1 2 xlo xhi
+-1 1 ylo yhi
+-1 1 zlo zhi
+
+Atoms
+
+1 1 1 1 1 0 0 0
+2 1 1 1 1 1 0 0
+
+Bonds
+
+1 1 1 2

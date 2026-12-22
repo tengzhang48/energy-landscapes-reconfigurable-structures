@@ -1,0 +1,4 @@
+# cap: 227 nodes, 402 elements, 681 unknowns; E = 1000.0, nu = 0.3, t = 0.05
+# the shell energy is rigid-motion invariant, so H has 6 zero modes at rounding level; the inertia is compared at a shift below the noise, where it is exact and unambiguous
+mild perturbation      max|H_sparse - H_dense|/max|H| = 1.35e-16, inertia(< shift) 53 vs dense 53, null modes 3  PASS
+strong perturbation    max|H_sparse - H_dense|/max|H| = 1.71e-16, inertia(< shift) 10 vs dense 10, null modes 3  PASS

@@ -1,0 +1,46 @@
+{
+ "kind": "kinks",
+ "N": 8,
+ "angle_deg": 80.0,
+ "stable_source": "kink_branch_N8_one_turn_mode2.npz",
+ "ts_source": "kink_branch_N8_one_turn_mode0.npz",
+ "A": {
+  "E": 16.516754439723435,
+  "index": 0,
+  "converged": true,
+  "grad_max": 1.980626507247507e-07,
+  "saddle_angle": [
+   157.50000001281254,
+   0.06477030609240514
+  ]
+ },
+ "TS": {
+  "E": 16.547629622583198,
+  "index": 1,
+  "converged": true,
+  "grad_max": 1.4192823982739355e-07,
+  "copy": 5,
+  "saddle_angle": [
+   179.9999999999799,
+   0.06495081443023096
+  ]
+ },
+ "B": {
+  "E": 16.51675443972341,
+  "index": 0,
+  "converged": true,
+  "grad_max": 6.672771633020602e-07,
+  "shift": 1,
+  "saddle_angle": [
+   22.500000012812496,
+   0.06477030609240515
+  ]
+ },
+ "barrier": 0.030875182859762873,
+ "distances": {
+  "AB": 2.8371890873341874,
+  "ATS": 2.2471372219453833,
+  "BTS": 2.2471372245936476
+ },
+ "seconds": 19.444769620895386
+}

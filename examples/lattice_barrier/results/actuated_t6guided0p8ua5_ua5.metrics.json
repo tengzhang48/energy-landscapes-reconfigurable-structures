@@ -1,0 +1,68 @@
+{
+  "tag": "t6guided0p8ua5",
+  "ua": 5.0,
+  "amplitude": -2.0,
+  "mesh": 2.0,
+  "local_size": 0.8,
+  "element": "T6",
+  "seed_interpolation": "linear",
+  "minimum_preload_jacobian_2xarea_for_T3": 0.9309184670498818,
+  "top_mode": "shared",
+  "continuation": {
+    "kind": "actuated",
+    "output": "actuated_t6guided0p8ua5_ua5.npz",
+    "message": "stop condition met",
+    "continuation_converged": true,
+    "points": 103,
+    "n_residual": 307,
+    "n_jacobian": 307,
+    "max_grad": 9.956425961465953e-11,
+    "energy_range": [
+      11.69026992260454,
+      18.610973878426545
+    ],
+    "reaction_range": [
+      1.4540452175637597e-14,
+      2.113239587596465
+    ],
+    "shear_range": [
+      -3.588331837893513e-12,
+      2.2876496158440097e-12
+    ],
+    "seconds": 1103.2581074237823
+  },
+  "curve": {
+    "points": 103,
+    "un_range": [
+      0.0,
+      6.0187659616301685
+    ],
+    "force_range": [
+      1.4540452175637597e-14,
+      2.113239587596465
+    ],
+    "energy_range": [
+      11.69026992260454,
+      18.610973878426545
+    ],
+    "shear_range": [
+      -3.588331837893513e-12,
+      2.2876496158440097e-12
+    ],
+    "max_grad": 9.956425961465953e-11,
+    "force_limit": {
+      "index": 102,
+      "un": 6.0187659616301685,
+      "force": 2.113239587596465,
+      "parabolic_refined": null
+    },
+    "initial_stiffness_10pct_N_per_mm": 0.4230168875232502,
+    "area_to_force_limit_Nmm": 6.920649905835561,
+    "area_whole_stored_curve_Nmm": 6.920649905835561,
+    "displacement_limit": null,
+    "area_to_displacement_limit_Nmm": null,
+    "descending_zero": null,
+    "area_to_descending_zero_Nmm": null,
+    "ascending_zero_after_descending": null
+  }
+}

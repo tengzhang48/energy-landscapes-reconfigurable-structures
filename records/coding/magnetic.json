@@ -1,0 +1,357 @@
+{
+ "study": "Z. Wang et al. (2026)",
+ "key": "magnetic",
+ "in_table1": true,
+ "case_folder": "magnetic_ribbon_lead_2026-11-27",
+ "manuscript_section": "6",
+ "start": {
+  "equations": {
+   "code": "stated",
+   "note": "The paper gives the strain energy density of the hard-magnetic soft material and describes its lattice model (springs, a volumetric term, nodal magnetic forces), citing the group's lattice model; the authors' deposit supplies the lattice generator (MATLAB) and the volumetric term (C++), which the builder transcribed and ported.",
+   "evidence": [
+    "evidence/PAPER.md:73 — the following form: U = G/2 (I1 - 3) + K/2 (ln J)^2 - G ln J - (1/mu0) F B~r . B^a\".",
+    "evidence/PAPER.md:197 — The lattice construction of the MATLAB generator (28 zero-rest-length springs per hexahedron from 2x2x2 Gauss",
+    "evidence/PAPER.md:200 — The volumetric term of `improper_octa.cpp` (exact trilinear volume; v0 (-G ln J + K/2 (ln J)^2)); the reviewer"
+   ]
+  },
+  "parameters": {
+   "code": "stated",
+   "note": "The paper gives G, K = 10 G, the density, the mesh size, the time step, adhesion values and a field strength of 0.02; the deposited inputs give every value of the runs, including damping, gravity and the protocol. Text and deposit differ in the field strength (0.01 in the deposit), the adhesion parameters (one tenth in the deposit) and the start state; damping and gravity are stated only in the deposit.",
+   "evidence": [
+    "evidence/PAPER.md:87 — parameters were set to G = 0.72 MPa, K = 10 G, and ρ = 2.0 g/cm3. The time step is 50 ns.\"",
+    "evidence/PAPER.md:170 — `variable bmax equal 0.01` with the comment \"# dimensionless B^aB^r/G/mu0 gradually increases to 0.01\"",
+    "evidence/PAPER.md:97 — Not stated in the paper: gravity, damping (or any thermostat), the rotation direction in degrees, the pause, the"
+   ]
+  },
+  "authors_code_or_data": {
+   "code": "code and data used",
+   "note": "From the authors' Zenodo deposit (deposited by the researcher): the Abaqus mesh, the MATLAB lattice generator (transcribed to NumPy and ported to JAX), the C++ volumetric term (ported, and compiled by the reviewer), the magnetization table, the loading protocol with its parameters, the data and force files as check references, and the three LAMMPS logs as reference data for every compared switching angle. The deposited input itself was not run, since no LAMMPS build here had its force term.",
+   "evidence": [
+    "evidence/PAPER.md:193 — From the authors' deposited code and data (Zenodo 10.5281/zenodo.16934736, deposited by the researcher); the lattice model",
+    "lead_content.py:232 — simulation logs as reference data for every switching angle that we compare.",
+    "evidence/OPEN.md:26 — The deposited LAMMPS input itself was never run: no build on the machine has `improper_style octa`"
+   ]
+  },
+  "inputs_we_chose": {
+   "code": "some",
+   "list": [
+    "the deposit's field strength of 0.01 for every comparison with the authors' logs, where the methods text gives 0.02 (0.02 run quasi-statically only)",
+    "the deposit's adhesion parameters, one tenth of the values printed in the paper",
+    "the protocol of the flat-magnetized run, for which no input was deposited (the left-magnetized protocol was used)"
+   ],
+   "evidence": [
+    "evidence/PAPER.md:223 — b = 0.01 for every comparison with the logs; b = 0.02 quasi-statically only.",
+    "evidence/DECISIONS.md:30 — ## D2. The authors' deposited code is the reference; comparisons use its b = 0.01 and its adhesion values (11 Nov, 14:30-16:01)",
+    "evidence/PAPER.md:222 — The flat-magnetised run with the left-magnetised protocol (no deposited input)."
+   ]
+  }
+ },
+ "task": {
+  "question_set_by": {
+   "code": "lead agent",
+   "question": "Why does a ribbon magnetized in the left shape switch between two shapes, one magnetized in the center shape reach all three, and one magnetized flat not switch: for each way of magnetizing, which shapes exist at each field angle and where does each cease to exist?",
+   "evidence": [
+    "lead_content.py:45 — The paper and its question were the coordinator’s choice.",
+    "lead_content.py:42 — It also wrote the question the example was to answer: why a ribbon magnetized in",
+    "evidence/DECISIONS.md:24 — the flat one none\", PLAN L62) was also the coordinator's, written from the reading notes before the paper was read"
+   ]
+  }
+ },
+ "agent_work": {
+  "continuation": {
+   "code": "yes",
+   "note": "Quasi-static following of each equilibrium in the field angle (natural-parameter continuation with a tangent predictor, branches followed by continuity) to the folds where it ceases to exist; quasi-static buckling along the authors' route.",
+   "evidence": [
+    "evidence/DECISIONS.md:73 — ## D6. States are followed by continuity; folds by continuation with a tangent predictor (11 Nov, 16:14-18:35)",
+    "lead_content.py:79 — It also followed each shape quasi-statically, from one small step of the field angle to the next, to the"
+   ]
+  },
+  "saddle_search": {
+   "code": "yes",
+   "note": "Transition states located next to each fold along the softest mode by Newton and followed away from the fold; a string with a climb and a climb alone, with settings carried over from other examples, did not reach the transition state, and a checked climb with exact modes also stayed in its start basin; the reviewer used its own partitioned-RFO search.",
+   "evidence": [
+    "evidence/DECISIONS.md:91 — \"at a fold the old state merges with a transition state, so the saddle is found",
+    "evidence/NUMBERS.md:157 — left, b = 0.01, 60°, L <-> R | 0 of 3; ... 0 of 3; ... 1 of 1; 117.9 nJ from L"
+   ]
+  },
+  "dynamics": {
+   "code": "yes",
+   "note": "The authors' full protocol with an own damped-dynamics integrator at 200 ns (the authors: 50 ns), run on the GPU in two pieces (the second resumed at rest with a new noise seed); short CPU windows; one window at 100 ns and one with doubled damping.",
+   "evidence": [
+    "lead_content.py:140 — The dynamic run was resumed from the saved positions, at rest and with a new",
+    "evidence/TIMELINE.md:393 — GPU: resumed after the pause at 20:17:52 with zero velocities and seed 1, \"not an exact restart\""
+   ]
+  },
+  "release_check": {
+   "code": "yes",
+   "note": "From the zero-field transition state between the center and a side shape, the reviewer's descents ended in both minima (barriers 13.8 and 155.1 nJ). No two-sided release from the transition states under field is recorded.",
+   "evidence": [
+    "records/REVIEW_E_MAGNETIC.md:43 — `saddle_ends.py`: descents | confirmed (reduced model)",
+    "records/REVIEW_E_MAGNETIC.md:43 — descents end in C (5e-11) and R (2e-13). Builder 137.715 / 1550.950"
+   ]
+  },
+  "failed_attempt": {
+   "code": "yes",
+   "note": "A guessed arch folded through itself and the first relaxed center shape collapsed sideways, which led to the width reduction; the string and the climb carried over from other examples did not reach the transition state; the first GPU run was stopped early on a wrong estimate of its remaining time.",
+   "evidence": [
+    "evidence/TIMELINE.md:145 — Tried: quasi-static buckling along the authors' path, then relaxation without the indenter: \"again ended in a",
+    "lead_content.py:99 — from earlier examples. Here the string stayed close to its straight starting path and the climb diverged."
+   ]
+  }
+ },
+ "verification": {
+  "example_review": {
+   "code": "yes",
+   "note": "A Claude Opus 5.5 subagent of the coordinator (default effort) reviewed the example on 11 Nov 19:40-20:12, told not to take the builder's report or tests as evidence: its own checks of the port against the authors' data and C++ source, its own saddle search, a full-width check; five claims did not stand as written.",
+   "own_code": "yes",
+   "evidence": [
+    "evidence/TIMELINE.md:19 — reviewer's transcript ... (\"Review magnetic ribbon example\", model opus, default effort; `claude-opus-5-5`; 19:40:45 to 20:12:24)",
+    "lead_content.py:126 — the term that the builder could not run, and it recomputed the three shapes without a field, one transition state",
+    "records/REVIEW_E_MAGNETIC.md:36 — `scripts/own_model_checks.py`: sum K r^2 over the 761,894 bonds of the authors' data file"
+   ]
+  },
+  "rerun": {
+   "code": "yes",
+   "note": "The reviewer reran run.py --check-only from its copy (20 PASS, 4 FAIL reproduced); the coordinator reran the tests and run.py --check-only from a copy after the corrections; agent Q regenerated the zero-field transition state on 22 Nov, equal within 1e-6 relative.",
+   "evidence": [
+    "records/REVIEW_E_MAGNETIC.md:13 — 20 PASS / 4 FAIL is reproduced.",
+    "evidence/TIMELINE.md:403 — Tests and `run.py --check-only` re-run from a copy (S-coord L5619).",
+    "evidence/NUMBERS.md:37 — same, regenerated 22 Nov | saddle energy 10,623,594.54 code units, equal to methods_zero.json within 1e-6 relative"
+   ]
+  },
+  "source_check": {
+   "code": "yes",
+   "note": "The reviewer checked the builder's statements about the paper and the deposit against both (field strength 0.01 against 0.02 with their common normalization, adhesion values, the sentence of p. 3 against Fig. 2A and the deposited snapshot); the primary check re-read pp. 2-4 and 12 and the deposited inputs and logs.",
+   "evidence": [
+    "records/REVIEW_E_MAGNETIC.md:14 — (2a-2c) rest on direct evidence.",
+    "evidence/PRIMARY_CHECK_2026-11-27.md:15 — **0.01 against 0.02.** Inputs L107-108: \"# dimensionless B^aB^r/G/mu0 gradually increases to 0.01\"",
+    "evidence/PRIMARY_CHECK_2026-11-27.md:7 — p. 2: \"three distinct stable states: right peak, center peak, and left peak.\""
+   ]
+  },
+  "independent_calculation": {
+   "code": "partly",
+   "note": "The reviewer's own scripts recomputed the springs' reference energy and the magnetic forces from the authors' files, executed the authors' C++ volumetric term, found the zero-field transition state by its own search (barriers 13.8 and 155.1 nJ), checked the fold at 16.7 degrees with its own eigenvalues and the width reduction at full width for the zero-field minima. The dynamic switching angles, the windows under field and their barriers were not recomputed by a separate method.",
+   "evidence": [
+    "records/REVIEW_E_MAGNETIC.md:43 — my own partitioned-RFO search on the dense Hessian from R along its softest mode;",
+    "records/REVIEW_E_MAGNETIC.md:47 — L followed from the stored dynamic state at 180 deg in 1.5 deg steps (example's Newton), dense eigenvalues mine | confirmed, smooth fold",
+    "evidence/OPEN.md:80 — The reduced width under field: \"Saddles and folds under field were not tested in full width, so every fold angle and"
+   ]
+  },
+  "convergence_or_sensitivity": {
+   "code": "partly",
+   "note": "One switch compared at 100 ns against 200 ns (same peak); doubled damping moves one peak from 310.8 to 316.2 degrees; the reduction to one element across the width checked at full width for the zero-field minima only (0.8 %); bending of the authors' mesh against closed forms with refinement; the paper's field strength 0.02 run quasi-statically.",
+   "evidence": [
+    "evidence/NUMBERS.md:63 — centre rotation-2 window at 100 ns: peak 310.8° as at 200 ns (REC L825).",
+    "evidence/NUMBERS.md:66 — Damping doubled (0.5 instead of 1 time unit): centre rotation-2 window peak 310.8 -> 316.2°",
+    "lead_content.py:189 — confirmed for the shapes without a field and not for transition states and folds under field."
+   ]
+  },
+  "scripted_comparisons": {
+   "code": "yes",
+   "note": "run.py checks against expected.toml: the stage-end sequences of Figs. 2 and S3, this model's dynamic peak angles against the authors' logs within 15 degrees (0.0015 in field strength; no reason recorded for the size), and the order of fold and peak; 37 checks, 36 PASS, 0 FAIL, 1 NOT DECIDED. Checks A-G compare the port with the authors' code and data.",
+   "evidence": [
+    "evidence/NUMBERS.md:170 — 12 Nov 01:26-02:07 | 36 PASS, 0 FAIL, 1 NOT DECIDED (tolerance agent; coordinator's rerun)",
+    "examples/magnetic_ribbon/expected.toml:9 — each rotation (in both logs a smaller event can precede or follow it). The tolerance (15 deg; 0.0015",
+    "evidence/NUMBERS.md:11 — spring pairs | authors' data file 761,894 | 761,894 | equal; PASS"
+   ]
+  },
+  "text_reviews": {
+   "code": "A, P, C",
+   "note": "GPT 6.2 Astra, the primary check by Claude Opus 5.5, Gemini 4 Carbon (library index); the second round (S, N) was not made for this page."
+  }
+ },
+ "decisions": [
+  {
+   "when": "11 Nov 14:29",
+   "decision": "The paper enters the study, with the question the example is to answer",
+   "whose_raw": "The coordinator, after the researcher asked for more papers",
+   "actors": [
+    "lead agent",
+    "researcher"
+   ]
+  },
+  {
+   "when": "14:30 to 16:01",
+   "decision": "The authors’ deposited files are the reference; comparisons at the input’s field strength of 0.01",
+   "whose_raw": "The coordinator (reference); the builder (0.01)",
+   "actors": [
+    "lead agent",
+    "builder"
+   ]
+  },
+  {
+   "when": "15:21",
+   "decision": "The center shape is found along the authors’ own buckling route",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "15:29 and 15:46",
+   "decision": "Symmetric buckling, and uniform motion across the width under field",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "16:30 to 16:39",
+   "decision": "The machine’s load is limited; the full dynamic run leaves the GPU",
+   "whose_raw": "The researcher (the limit); the coordinator’s reading (the GPU); the builder (the stop)",
+   "actors": [
+    "researcher",
+    "lead agent",
+    "builder"
+   ]
+  },
+  {
+   "when": "16:14 to 18:35",
+   "decision": "Branches are followed by continuity, and folds by continuation",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "17:50",
+   "decision": "Checks compare folds and dynamic peaks with the authors’ peaks, within 15 degrees",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "18:45",
+   "decision": "Transition states are located near the folds, not by path searches",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "19:40",
+   "decision": "An independent review before anything is reported as reproduced",
+   "whose_raw": "The coordinator",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "20:12 and 20:14",
+   "decision": "All findings applied; the full protocol run on the GPU",
+   "whose_raw": "The coordinator; the researcher (the GPU time)",
+   "actors": [
+    "lead agent",
+    "researcher"
+   ]
+  },
+  {
+   "when": "12 Nov 01:17",
+   "decision": "Every check states its tolerance and its reason",
+   "whose_raw": "The researcher (the request); the coordinator (the rule)",
+   "actors": [
+    "researcher",
+    "lead agent"
+   ]
+  },
+  {
+   "when": "13 Nov",
+   "decision": "The example is committed",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "15 Nov",
+   "decision": "Setup and snapshot figures",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "22 to 24 Nov",
+   "decision": "The strip enters the manuscript as part of Figure 7",
+   "whose_raw": "not established from the records",
+   "actors": []
+  },
+  {
+   "when": "23 Nov",
+   "decision": "An overstatement in the example’s text is corrected in the consolidated code",
+   "whose_raw": "The review’s lead agent",
+   "actors": [
+    "lead agent"
+   ]
+  }
+ ],
+ "consequential_interventions": [
+  {
+   "who": "builder",
+   "changed": "calculation",
+   "what": "After the relaxed center shape collapsed sideways, the builder reduced the model to one element across the width, with symmetric buckling and uniform motion under field; the reduction gave the published shapes, and its justification was later corrected by the reviewer, who confirmed it at full width for the zero-field minima only.",
+   "evidence": [
+    "lead_content.py:68 — With one element across the width and y free, the model can twist and shift sideways; the collapse is an out-of-plane escape.",
+    "lead_content.py:75 — Symmetric motion across the width in the buckling stage, and uniform motion across it under field."
+   ]
+  },
+  {
+   "who": "builder",
+   "changed": "calculation",
+   "what": "When the string and the climb carried over from other examples failed on this ribbon, the builder located each transition state next to a fold and followed it away, the route from which every transition state and barrier of the example comes.",
+   "evidence": [
+    "lead_content.py:102 — My barrier paths had relied on them without a test on this problem first (mistake: method chosen from the other examples).",
+    "evidence/DECISIONS.md:94 — every transition state and barrier of the example comes from route (c)."
+   ]
+  },
+  {
+   "who": "reviewer",
+   "changed": "comparison",
+   "what": "The reviewer found that the four failing checks compared a quasi-static fold with a dynamic peak, two different quantities; they were removed and replaced by checks of the order of fold and peak and a table of delays.",
+   "evidence": [
+    "lead_content.py:129 — compare two different quantities, so their PASS/FAIL means nothing",
+    "evidence/MISTAKES.md:40 — the four checks removed; order checks (fold before peak) and a delay table"
+   ]
+  }
+ ],
+ "outcome": {
+  "agreement_selected": {
+   "code": "yes",
+   "what": "The port matches the authors' data and code to round-off (761,894 springs, the reference spring energy, the nodal forces); the full dynamic run ends each stage in the shapes of Figs. 2 and S3 for all four ways of magnetizing; the main switching angles lie within 0.5 to 3.5 degrees of the authors' logs (tolerance 15 degrees). One small event differs by 7.7 degrees (not a check), and the first switch of the left-magnetized ribbon could not be compared.",
+   "evidence": [
+    "lead_content.py:223 — each stage in the shapes of the paper's Fig. 2 and Fig. S3 for all four ways of magnetizing.",
+    "lead_content.py:224 — main switches lie within 0.5 to 3.5 degrees of the authors' logs, one small event differs by 7.7 degrees, and the first",
+    "evidence/NUMBERS.md:13 — reference spring energy | log line 1: 238.76287 per atom | 238.762872 (16,125,089.357 total) = 3/2 G V | to the log's printing; PASS"
+   ]
+  },
+  "unresolved_difference": {
+   "code": "yes",
+   "what": "The left-magnetized ribbon's first switch falls in the pause after the field stopped, at least 93 time units after the authors' run, cause not examined; which field strength (0.01 of the deposit or 0.02 of the text) and which adhesion values produced the paper's figure is unanswered, and at 0.02 that switch moves from 16.7 to 63.0 degrees in our model.",
+   "evidence": [
+    "evidence/OPEN.md:87 — Left rotation 1: this model switches in the pause, the authors during the rotation (6.7°, 4.1°);",
+    "evidence/OPEN.md:88 — least 93 time units later than the authors' run\" (RV L224). Cause not examined.",
+    "lead_content.py:185 — The coordinator asked the researcher which field strength was used for Fig. 2 and how the printed adhesion values relate to"
+   ]
+  },
+  "added_quantity": {
+   "code": "yes",
+   "what": "For each way of magnetizing, the field-angle windows in which each shape exists and the folds where it ceases to exist (the left peak at 16.7 degrees); transition states and barriers near the folds (out of the left peak 15.6 nJ at 32.7 degrees, vanishing at 16.7); zero-field barriers of 14 nJ out of a side peak and 155 nJ out of the center peak. The paper prints no switching angle and no energy.",
+   "evidence": [
+    "lead_content.py:227 — What we add is the following of each equilibrium to its fold, the transition states and the barriers near the",
+    "evidence/OPEN.md:111 — \"the barrier out of the left peak is 14 nJ, whereas the barrier out of the centre peak is 155 nJ (Figure 7j)\"",
+    "evidence/PAPER.md:63 — The paper prints no field angle, field strength or time at which any switch happens, and no energy of any state."
+   ]
+  },
+  "central_result_rebuilt": {
+   "code": "partly",
+   "what": "The paper's central result is magnetically reconfigurable ribbon arrays for liquid manipulation, resting on ribbons whose reachable stable shapes depend on how they were magnetized. The switching of one ribbon (left- or right-magnetized: two shapes; center-magnetized: three; flat: none) was rebuilt in the reduced model for all four ways of magnetizing; the liquid parts (flow, droplets, mixing) were not modelled.",
+   "evidence": [
+    "evidence/PAPER.md:29 — Fig. S3, the methods \"Computational modeling\") concerns our example; the liquid parts (Figs. 3-7, S6-S14) do not.",
+    "evidence/NUMBERS.md:93 — L-R-L, R-L-R, R-C-L, C-C-C as Fig. 2 and",
+    "evidence/PAPER.md:58 — The experiments demonstrate that ribbons magnetized in the left- or right-peak states can only transition"
+   ]
+  }
+ },
+ "coder_notes": "Times without a date in the decisions are of 11 November, as on the page. The page calls the Claude lead session of 11-13 Nov (Fable 5.2) 'the coordinator'; it is coded 'lead agent', and so is 'the review's lead agent' of 23 Nov. Three of the review's authors are authors of the paper, and its simulation files were deposited by one of them; the coding treats them as the published material, as the page does. Choices between two codes: (1) parameters 'stated' rather than 'partly': the paper and the deposit together give every value the model needed, but they disagree on the field strength, the adhesion parameters and the start state, and damping and gravity appear only in the deposit. (2) agreement_selected 'yes' rather than 'partly': every checked comparison agrees within its tolerance; one switch is not decided and one small event differs by 7.7 degrees outside any check. (3) release_check 'yes' rests on the reviewer's descents from the single zero-field transition state; none is recorded under field. (4) independent_calculation 'partly': the zero-field barriers and one fold were recomputed by the reviewer's own code, the switching angles and the barriers under field were not. (5) convergence_or_sensitivity 'partly': single checks of the time step and the damping, and the width reduction tested only for the zero-field minima. (6) central_result_rebuilt 'partly' because the liquid manipulation is outside the example, although the single-ribbon switching is rebuilt. (7) inputs_we_chose counts only inputs that the paper and the deposit did not specify or specified in two ways; the departures from specified inputs (one element across the width instead of 27, a quasi-static buckling stage, a time step of 200 ns instead of 50 ns, the restart with zero velocities) are model choices recorded on the page and not counted. Decisions: row 14:29 lists the researcher because the researcher's request is named; row '22 to 24 Nov' has no actor (not established). Interventions not selected: the researcher's 'sure, gpu is fine', which let the full run confirm the left-right-left sequence, and the catch by GPT and Gemini of the sentence that b = 0.02 gives 'the same switches'. All mistakes described are our agents'; nothing here judges the paper."
+}

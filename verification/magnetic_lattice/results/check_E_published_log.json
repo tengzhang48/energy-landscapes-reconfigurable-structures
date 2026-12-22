@@ -1,0 +1,16 @@
+{
+ "per_atom_springs": 224.95788210166256,
+ "per_atom_springs_gravity": 224.9616864663475,
+ "log_relax_end": 224.95455,
+ "log_ramp_start": 224.95835,
+ "log_relax_spread": [
+  224.95439,
+  224.95498
+ ],
+ "reference_per_atom": 238.762872,
+ "n_atoms": 67536,
+ "state": "states.npz",
+ "diff_springs_total": 225.03681788202493,
+ "diff_with_gravity_total": 225.33159124417216,
+ "deformation_part_log_total": -932558.8345919984
+}

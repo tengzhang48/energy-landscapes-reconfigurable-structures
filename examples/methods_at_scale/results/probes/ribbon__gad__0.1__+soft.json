@@ -1,0 +1,68 @@
+{
+ "structure": "ribbon",
+ "n": 3160,
+ "method": "gad",
+ "setting": "0.1",
+ "start": "+soft",
+ "cap": 20000,
+ "probe": true,
+ "scales": {
+  "D": 416.82205537496566,
+  "F": 0.330393795935096,
+  "eps": 0.000330393795935096,
+  "lam_max": 2709240.765058821,
+  "E_A": 10622043.590617662,
+  "E_B": 10623456.825117603,
+  "E_T": 10623594.540538708,
+  "T": "TS",
+  "G0": 996126.8643367506,
+  "E_max": 10777138.582722208
+ },
+ "device": "cpu",
+ "method_seconds": 62.734910011291504,
+ "converged": false,
+ "message": "budget cap reached",
+ "counts": {
+  "grad": 20000,
+  "energy": 0,
+  "hvp": 20000
+ },
+ "steps": 19999,
+ "history": [
+  {
+   "steps": 19999,
+   "E": 10622043.656902248,
+   "grad_max": 0.016851240165010495,
+   "curvature": 0.03135349248663016
+  }
+ ],
+ "energy": 10622043.656902248,
+ "grad_max": 0.016851240165010495,
+ "judge": {
+  "raw_energy": 10622043.656902248,
+  "newton": {
+   "converged": true,
+   "gmax": 6.223672244232148e-09,
+   "steps": 4,
+   "hessians": 4,
+   "message": "",
+   "seconds": 1.4863533973693848
+  },
+  "index": 0,
+  "reached": "C",
+  "ends": null,
+  "success": false,
+  "raw_gmax": 0.016851240165010495,
+  "raw_nearest": null,
+  "raw_distance": {
+   "C": 2.08415754288655,
+   "L": 418.1045723711205,
+   "TS": 366.47332807549685
+  },
+  "lowest_eigenvalue": 0.03036153158571331,
+  "energy": 10622043.590617673,
+  "reached_distance": 4.223314814984953e-11
+ },
+ "success": false,
+ "total_seconds": 66.42520785331726
+}

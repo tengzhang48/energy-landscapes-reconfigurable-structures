@@ -1,0 +1,115 @@
+control 0.4 0.1 True xi_max [-0.0587, -0.0587] ('U+S-', 'U+S-') maxdiff 1.4e-04
+control 0.4 10.0 True xi_max [-0.1355, -0.1355] ('U+S-', 'U+S-') maxdiff 2.2e-13
+control 0.39 0.5 True xi_max [-0.0201, -0.0201] ('U+S-', 'U+S-') maxdiff 7.9e-10
+control 0.38 0.5 True xi_max [0.2447, 0.2447] ('U-S-', 'U-S-') maxdiff 5.5e-05
+control 0.35 0.3 True xi_max [0.2471, 0.2471] ('U-S-', 'U-S-') maxdiff 4.1e-05
+be_035_nu0.3 outcome=U-S- | t_first_crossing=0.915 | t_E_below_barrier=2.065 | t_xi_max_2p5s=1.06 | xi_max_2p5s=0.247 | E_minus_barrier1=4.256 | lost_physical1=0.252 | lost_numerical1=0.077 | share_T_unstable1=0.509 | T_mode11=0.418 | T_mode21=0.476 | E_minus_barrier_at_end=-0.651
+      avg 0.6-2.5 s: {'share_T_unstable': 0.326, 'share_T_to_saddle': 0.288, 'mode1': 0.244, 'mode2': 0.207, 'm1_3': 0.541, 'm1_10': 0.706, 'PR': 8.409}
+be_035_nu0.3_hhalf outcome=U-S- | t_first_crossing=0.915 | t_E_below_barrier=2.252 | t_xi_max_2p5s=1.06 | xi_max_2p5s=0.247 | E_minus_barrier1=4.293 | lost_physical1=0.253 | lost_numerical1=0.04 | share_T_unstable1=0.507 | T_mode11=0.416 | T_mode21=0.475 | E_minus_barrier_at_end=-0.342
+      avg 0.6-2.5 s: {'share_T_unstable': 0.301, 'share_T_to_saddle': 0.267, 'mode1': 0.227, 'mode2': 0.202, 'm1_3': 0.519, 'm1_10': 0.697, 'PR': 9.162}
+be_038_nu0.5 outcome=U-S- | t_first_crossing=0.977 | t_E_below_barrier=1.724 | t_xi_max_2p5s=1.805 | xi_max_2p5s=0.245 | E_minus_barrier1=2.1 | lost_physical1=0.357 | lost_numerical1=0.05 | share_T_unstable1=0.26 | T_mode11=0.096 | T_mode21=0.73 | E_minus_barrier_at_end=-1.499
+      avg 0.6-2.5 s: {'share_T_unstable': 0.337, 'share_T_to_saddle': 0.262, 'mode1': 0.18, 'mode2': 0.192, 'm1_3': 0.446, 'm1_10': 0.659, 'PR': 11.074}
+be_038_nu0.5_hhalf outcome=U-S- | t_first_crossing=0.977 | t_E_below_barrier=1.827 | t_xi_max_2p5s=1.805 | xi_max_2p5s=0.244 | E_minus_barrier1=2.124 | lost_physical1=0.358 | lost_numerical1=0.026 | share_T_unstable1=0.258 | T_mode11=0.095 | T_mode21=0.73 | E_minus_barrier_at_end=-1.252
+      avg 0.6-2.5 s: {'share_T_unstable': 0.323, 'share_T_to_saddle': 0.251, 'mode1': 0.173, 'mode2': 0.187, 'm1_3': 0.434, 'm1_10': 0.65, 'PR': 11.632}
+be_039_nu0.5 outcome=U+S- | t_first_crossing=None | t_E_below_barrier=2.268 | t_xi_max_2p5s=1.055 | xi_max_2p5s=-0.02 | E_minus_barrier1=1.458 | lost_physical1=0.327 | lost_numerical1=0.043 | share_T_unstable1=0.152 | T_mode11=0.02 | T_mode21=0.812 | E_minus_barrier_at_end=-1.071
+      avg 0.6-2.5 s: {'share_T_unstable': 0.239, 'share_T_to_saddle': 0.288, 'mode1': 0.311, 'mode2': 0.582, 'm1_3': 0.928, 'm1_10': 0.97, 'PR': 2.285}
+be_039_nu0.5_hhalf outcome=U+S- | t_first_crossing=None | t_E_below_barrier=2.331 | t_xi_max_2p5s=1.055 | xi_max_2p5s=-0.02 | E_minus_barrier1=1.478 | lost_physical1=0.328 | lost_numerical1=0.022 | share_T_unstable1=0.151 | T_mode11=0.02 | T_mode21=0.809 | E_minus_barrier_at_end=-1.019
+      avg 0.6-2.5 s: {'share_T_unstable': 0.192, 'share_T_to_saddle': 0.229, 'mode1': 0.241, 'mode2': 0.649, 'm1_3': 0.924, 'm1_10': 0.972, 'PR': 2.076}
+be_040_nu0.05 outcome=U-S- | t_first_crossing=2.065 | t_E_below_barrier=2.917 | t_xi_max_2p5s=2.285 | xi_max_2p5s=0.253 | E_minus_barrier1=1.09 | lost_physical1=0.031 | lost_numerical1=0.039 | share_T_unstable1=0.067 | T_mode11=0.0 | T_mode21=0.883 | E_minus_barrier_at_end=-2.444
+      avg 0.6-2.5 s: {'share_T_unstable': 0.293, 'share_T_to_saddle': 0.31, 'mode1': 0.342, 'mode2': 0.322, 'm1_3': 0.727, 'm1_10': 0.859, 'PR': 4.349}
+be_040_nu0.099 outcome=U+S- | t_first_crossing=None | t_E_below_barrier=3.476 | t_xi_max_2p5s=0.975 | xi_max_2p5s=-0.059 | E_minus_barrier1=1.061 | lost_physical1=0.06 | lost_numerical1=0.039 | share_T_unstable1=0.066 | T_mode11=0.0 | T_mode21=0.89 | E_minus_barrier_at_end=-0.635
+      avg 0.6-2.5 s: {'share_T_unstable': 0.247, 'share_T_to_saddle': 0.306, 'mode1': 0.384, 'mode2': 0.475, 'm1_3': 0.909, 'm1_10': 0.959, 'PR': 2.661}
+be_040_nu0.1 outcome=U+S- | t_first_crossing=None | t_E_below_barrier=3.44 | t_xi_max_2p5s=0.975 | xi_max_2p5s=-0.059 | E_minus_barrier1=1.061 | lost_physical1=0.061 | lost_numerical1=0.039 | share_T_unstable1=0.066 | T_mode11=0.0 | T_mode21=0.89 | E_minus_barrier_at_end=-1.239
+      avg 0.6-2.5 s: {'share_T_unstable': 0.247, 'share_T_to_saddle': 0.306, 'mode1': 0.381, 'mode2': 0.475, 'm1_3': 0.908, 'm1_10': 0.959, 'PR': 2.67}
+be_040_nu0.101 outcome=U+S- | t_first_crossing=None | t_E_below_barrier=3.632 | t_xi_max_2p5s=0.975 | xi_max_2p5s=-0.059 | E_minus_barrier1=1.06 | lost_physical1=0.061 | lost_numerical1=0.039 | share_T_unstable1=0.066 | T_mode11=0.0 | T_mode21=0.891 | E_minus_barrier_at_end=-0.68
+      avg 0.6-2.5 s: {'share_T_unstable': 0.247, 'share_T_to_saddle': 0.305, 'mode1': 0.379, 'mode2': 0.475, 'm1_3': 0.907, 'm1_10': 0.96, 'PR': 2.679}
+be_040_nu0.1_Ix0.5 outcome=U+S- | t_first_crossing=None | t_E_below_barrier=3.009 | t_xi_max_2p5s=0.935 | xi_max_2p5s=-0.059 | E_minus_barrier1=1.06 | lost_physical1=0.06 | lost_numerical1=0.041 | share_T_unstable1=0.067 | T_mode11=0.0 | T_mode21=0.877 | E_minus_barrier_at_end=-1.345
+      avg 0.6-2.5 s: {'share_T_unstable': 0.181, 'share_T_to_saddle': 0.221, 'mode1': 0.24, 'mode2': 0.63, 'm1_3': 0.919, 'm1_10': 0.971, 'PR': 2.18}
+be_040_nu0.1_Ix2 outcome=U+S- | t_first_crossing=None | t_E_below_barrier=3.249 | t_xi_max_2p5s=1.04 | xi_max_2p5s=-0.058 | E_minus_barrier1=1.062 | lost_physical1=0.063 | lost_numerical1=0.035 | share_T_unstable1=0.062 | T_mode11=0.01 | T_mode21=0.911 | E_minus_barrier_at_end=-1.33
+      avg 0.6-2.5 s: {'share_T_unstable': 0.205, 'share_T_to_saddle': 0.251, 'mode1': 0.287, 'mode2': 0.56, 'm1_3': 0.892, 'm1_10': 0.962, 'PR': 2.499}
+be_040_nu0.1_hhalf outcome=U-S- | t_first_crossing=2.044 | t_E_below_barrier=2.668 | t_xi_max_2p5s=2.26 | xi_max_2p5s=0.253 | E_minus_barrier1=1.079 | lost_physical1=0.061 | lost_numerical1=0.02 | share_T_unstable1=0.066 | T_mode11=0.0 | T_mode21=0.889 | E_minus_barrier_at_end=-3.207
+      avg 0.6-2.5 s: {'share_T_unstable': 0.299, 'share_T_to_saddle': 0.306, 'mode1': 0.314, 'mode2': 0.326, 'm1_3': 0.71, 'm1_10': 0.837, 'PR': 4.665}
+be_040_nu0.1_hhalf_Ix0.5 outcome=U+S- | t_first_crossing=None | t_E_below_barrier=3.546 | t_xi_max_2p5s=0.935 | xi_max_2p5s=-0.059 | E_minus_barrier1=1.079 | lost_physical1=0.06 | lost_numerical1=0.021 | share_T_unstable1=0.067 | T_mode11=0.0 | T_mode21=0.875 | E_minus_barrier_at_end=-0.408
+      avg 0.6-2.5 s: {'share_T_unstable': 0.248, 'share_T_to_saddle': 0.303, 'mode1': 0.347, 'mode2': 0.498, 'm1_3': 0.897, 'm1_10': 0.966, 'PR': 2.686}
+be_040_nu0.1_hhalf_Ix2 outcome=U+S- | t_first_crossing=None | t_E_below_barrier=3.825 | t_xi_max_2p5s=1.04 | xi_max_2p5s=-0.058 | E_minus_barrier1=1.079 | lost_physical1=0.063 | lost_numerical1=0.018 | share_T_unstable1=0.063 | T_mode11=0.01 | T_mode21=0.911 | E_minus_barrier_at_end=-0.346
+      avg 0.6-2.5 s: {'share_T_unstable': 0.232, 'share_T_to_saddle': 0.287, 'mode1': 0.345, 'mode2': 0.481, 'm1_3': 0.874, 'm1_10': 0.959, 'PR': 2.815}
+be_040_nu0.1_hquarter outcome=U-S- | t_first_crossing=2.019 | t_E_below_barrier=3.056 | t_xi_max_2p5s=2.2 | xi_max_2p5s=0.251 | E_minus_barrier1=1.089 | lost_physical1=0.061 | lost_numerical1=0.011 | share_T_unstable1=0.066 | T_mode11=0.0 | T_mode21=0.888 | E_minus_barrier_at_end=-1.487
+      avg 0.6-2.5 s: {'share_T_unstable': 0.335, 'share_T_to_saddle': 0.327, 'mode1': 0.318, 'mode2': 0.295, 'm1_3': 0.677, 'm1_10': 0.82, 'PR': 5.029}
+be_040_nu0.2 outcome=U+S- | t_first_crossing=None | t_E_below_barrier=2.528 | t_xi_max_2p5s=0.975 | xi_max_2p5s=-0.061 | E_minus_barrier1=1.001 | lost_physical1=0.121 | lost_numerical1=0.038 | share_T_unstable1=0.061 | T_mode11=0.0 | T_mode21=0.886 | E_minus_barrier_at_end=-1.087
+      avg 0.6-2.5 s: {'share_T_unstable': 0.211, 'share_T_to_saddle': 0.261, 'mode1': 0.294, 'mode2': 0.588, 'm1_3': 0.923, 'm1_10': 0.969, 'PR': 2.302}
+be_040_nu10 outcome=U+S- | t_first_crossing=None | t_E_below_barrier=1.515 | t_xi_max_2p5s=1.64 | xi_max_2p5s=-0.136 | E_minus_barrier1=-1.302 | lost_physical1=2.454 | lost_numerical1=0.009 | share_T_unstable1=0.001 | T_mode11=0.088 | T_mode21=0.908 | E_minus_barrier_at_end=-1.692
+      avg 0.6-2.5 s: {'share_T_unstable': 0.221, 'share_T_to_saddle': 0.299, 'mode1': 0.483, 'mode2': 0.281, 'm1_3': 0.833, 'm1_10': 0.916, 'PR': 3.128}
+be_040_nu10_hhalf outcome=U+S- | t_first_crossing=None | t_E_below_barrier=1.516 | t_xi_max_2p5s=1.64 | xi_max_2p5s=-0.135 | E_minus_barrier1=-1.3 | lost_physical1=2.456 | lost_numerical1=0.005 | share_T_unstable1=0.001 | T_mode11=0.086 | T_mode21=0.909 | E_minus_barrier_at_end=-1.692
+      avg 0.6-2.5 s: {'share_T_unstable': 0.221, 'share_T_to_saddle': 0.299, 'mode1': 0.483, 'mode2': 0.282, 'm1_3': 0.833, 'm1_10': 0.916, 'PR': 3.127}
+im_035_nu0.3 outcome=U-S- | t_first_crossing=0.915 | t_E_below_barrier=None | t_xi_max_2p5s=1.06 | xi_max_2p5s=0.247 | E_minus_barrier1=4.332 | lost_physical1=0.253 | lost_numerical1=-0.0 | share_T_unstable1=0.505 | T_mode11=0.415 | T_mode21=0.473 | E_minus_barrier_at_end=1.935
+      avg 0.6-2.5 s: {'share_T_unstable': 0.223, 'share_T_to_saddle': 0.199, 'mode1': 0.17, 'mode2': 0.157, 'm1_3': 0.401, 'm1_10': 0.577, 'PR': 14.784}
+im_038_nu0.5 outcome=U-S- | t_first_crossing=0.977 | t_E_below_barrier=2.106 | t_xi_max_2p5s=2.125 | xi_max_2p5s=0.244 | E_minus_barrier1=2.149 | lost_physical1=0.359 | lost_numerical1=0.0 | share_T_unstable1=0.256 | T_mode11=0.095 | T_mode21=0.73 | E_minus_barrier_at_end=-0.526
+      avg 0.6-2.5 s: {'share_T_unstable': 0.298, 'share_T_to_saddle': 0.232, 'mode1': 0.16, 'mode2': 0.175, 'm1_3': 0.404, 'm1_10': 0.628, 'PR': 13.016}
+im_039_nu0.5 outcome=U+S- | t_first_crossing=None | t_E_below_barrier=2.537 | t_xi_max_2p5s=1.055 | xi_max_2p5s=-0.019 | E_minus_barrier1=1.5 | lost_physical1=0.328 | lost_numerical1=0.0 | share_T_unstable1=0.15 | T_mode11=0.02 | T_mode21=0.807 | E_minus_barrier_at_end=-0.937
+      avg 0.6-2.5 s: {'share_T_unstable': 0.153, 'share_T_to_saddle': 0.177, 'mode1': 0.168, 'mode2': 0.711, 'm1_3': 0.913, 'm1_10': 0.973, 'PR': 1.869}
+im_040_nu0 outcome=U+S- | t_first_crossing=None | t_E_below_barrier=None | t_xi_max_2p5s=1.605 | xi_max_2p5s=-0.051 | E_minus_barrier1=1.16 | lost_physical1=0.0 | lost_numerical1=0.0 | share_T_unstable1=0.071 | T_mode11=0.0 | T_mode21=0.883 | E_minus_barrier_at_end=1.174
+      avg 0.6-2.5 s: {'share_T_unstable': 0.25, 'share_T_to_saddle': 0.309, 'mode1': 0.396, 'mode2': 0.369, 'm1_3': 0.852, 'm1_10': 0.95, 'PR': 3.298}
+im_040_nu0.099 outcome=U-S- | t_first_crossing=2.061 | t_E_below_barrier=4.402 | t_xi_max_2p5s=2.265 | xi_max_2p5s=0.251 | E_minus_barrier1=1.1 | lost_physical1=0.061 | lost_numerical1=0.0 | share_T_unstable1=0.066 | T_mode11=0.0 | T_mode21=0.887 | E_minus_barrier_at_end=-0.515
+      avg 0.6-2.5 s: {'share_T_unstable': 0.291, 'share_T_to_saddle': 0.302, 'mode1': 0.329, 'mode2': 0.311, 'm1_3': 0.708, 'm1_10': 0.849, 'PR': 4.638}
+im_040_nu0.1 outcome=U-S- | t_first_crossing=2.052 | t_E_below_barrier=4.28 | t_xi_max_2p5s=2.255 | xi_max_2p5s=0.252 | E_minus_barrier1=1.099 | lost_physical1=0.061 | lost_numerical1=0.0 | share_T_unstable1=0.065 | T_mode11=0.0 | T_mode21=0.878 | E_minus_barrier_at_end=-1.459
+      avg 0.6-2.5 s: {'share_T_unstable': 0.313, 'share_T_to_saddle': 0.314, 'mode1': 0.327, 'mode2': 0.29, 'm1_3': 0.686, 'm1_10': 0.827, 'PR': 4.964}
+im_040_nu0.101 outcome=U-S- | t_first_crossing=2.046 | t_E_below_barrier=4.342 | t_xi_max_2p5s=2.245 | xi_max_2p5s=0.252 | E_minus_barrier1=1.098 | lost_physical1=0.062 | lost_numerical1=0.0 | share_T_unstable1=0.065 | T_mode11=0.0 | T_mode21=0.879 | E_minus_barrier_at_end=-0.545
+      avg 0.6-2.5 s: {'share_T_unstable': 0.338, 'share_T_to_saddle': 0.334, 'mode1': 0.337, 'mode2': 0.287, 'm1_3': 0.689, 'm1_10': 0.828, 'PR': 4.842}
+im_040_nu0.1_Ix0.5 outcome=U+S- | t_first_crossing=None | t_E_below_barrier=None | t_xi_max_2p5s=0.94 | xi_max_2p5s=-0.059 | E_minus_barrier1=1.1 | lost_physical1=0.06 | lost_numerical1=0.0 | share_T_unstable1=0.067 | T_mode11=0.0 | T_mode21=0.873 | E_minus_barrier_at_end=0.024
+      avg 0.6-2.5 s: {'share_T_unstable': 0.242, 'share_T_to_saddle': 0.298, 'mode1': 0.357, 'mode2': 0.456, 'm1_3': 0.878, 'm1_10': 0.959, 'PR': 2.934}
+im_040_nu0.1_Ix2 outcome=U+S- | t_first_crossing=None | t_E_below_barrier=None | t_xi_max_2p5s=2.16 | xi_max_2p5s=-0.04 | E_minus_barrier1=1.096 | lost_physical1=0.064 | lost_numerical1=0.0 | share_T_unstable1=0.061 | T_mode11=0.011 | T_mode21=0.904 | E_minus_barrier_at_end=0.054
+      avg 0.6-2.5 s: {'share_T_unstable': 0.264, 'share_T_to_saddle': 0.327, 'mode1': 0.377, 'mode2': 0.409, 'm1_3': 0.847, 'm1_10': 0.949, 'PR': 3.163}
+im_040_nu0.1_hhalf outcome=U-S- | t_first_crossing=2.052 | t_E_below_barrier=4.293 | t_xi_max_2p5s=2.255 | xi_max_2p5s=0.252 | E_minus_barrier1=1.099 | lost_physical1=0.061 | lost_numerical1=0.0 | share_T_unstable1=0.065 | T_mode11=0.0 | T_mode21=0.879 | E_minus_barrier_at_end=-0.552
+      avg 0.6-2.5 s: {'share_T_unstable': 0.314, 'share_T_to_saddle': 0.314, 'mode1': 0.327, 'mode2': 0.29, 'm1_3': 0.686, 'm1_10': 0.827, 'PR': 4.965}
+im_040_nu0.2 outcome=U+S- | t_first_crossing=None | t_E_below_barrier=3.658 | t_xi_max_2p5s=0.98 | xi_max_2p5s=-0.06 | E_minus_barrier1=1.039 | lost_physical1=0.121 | lost_numerical1=0.0 | share_T_unstable1=0.061 | T_mode11=0.0 | T_mode21=0.883 | E_minus_barrier_at_end=-0.115
+      avg 0.6-2.5 s: {'share_T_unstable': 0.202, 'share_T_to_saddle': 0.252, 'mode1': 0.292, 'mode2': 0.569, 'm1_3': 0.905, 'm1_10': 0.967, 'PR': 2.427}
+im_040_nu0.3 outcome=U+S- | t_first_crossing=None | t_E_below_barrier=2.682 | t_xi_max_2p5s=0.98 | xi_max_2p5s=-0.062 | E_minus_barrier1=0.981 | lost_physical1=0.179 | lost_numerical1=0.0 | share_T_unstable1=0.057 | T_mode11=0.0 | T_mode21=0.888 | E_minus_barrier_at_end=-0.539
+      avg 0.6-2.5 s: {'share_T_unstable': 0.273, 'share_T_to_saddle': 0.34, 'mode1': 0.418, 'mode2': 0.439, 'm1_3': 0.909, 'm1_10': 0.962, 'PR': 2.691}
+im_040_nu0.5 outcome=U+S- | t_first_crossing=None | t_E_below_barrier=1.958 | t_xi_max_2p5s=1.515 | xi_max_2p5s=-0.04 | E_minus_barrier1=0.867 | lost_physical1=0.293 | lost_numerical1=0.0 | share_T_unstable1=0.049 | T_mode11=0.0 | T_mode21=0.89 | E_minus_barrier_at_end=-1.068
+      avg 0.6-2.5 s: {'share_T_unstable': 0.359, 'share_T_to_saddle': 0.459, 'mode1': 0.546, 'mode2': 0.32, 'm1_3': 0.915, 'm1_10': 0.963, 'PR': 2.479}
+im_040_nu10 outcome=U+S- | t_first_crossing=None | t_E_below_barrier=1.516 | t_xi_max_2p5s=1.64 | xi_max_2p5s=-0.135 | E_minus_barrier1=-1.298 | lost_physical1=2.458 | lost_numerical1=0.0 | share_T_unstable1=0.001 | T_mode11=0.085 | T_mode21=0.91 | E_minus_barrier_at_end=-1.692
+      avg 0.6-2.5 s: {'share_T_unstable': 0.221, 'share_T_to_saddle': 0.298, 'mode1': 0.482, 'mode2': 0.282, 'm1_3': 0.831, 'm1_10': 0.914, 'PR': 3.14}
+{
+ "turn_be_040_nu0.1": {
+  "tag": "turn_be_040_nu0.1",
+  "dL": 0.4,
+  "nu": 0.1,
+  "scheme": "be",
+  "h": 0.0001,
+  "t_end": 6.0,
+  "rate": 0.01,
+  "before": 0.002,
+  "first_z_negative": null,
+  "ends": "U+S-",
+  "alpha_end": 0.22288100599467556,
+  "wall": 436.60266518592834
+ },
+ "turn_be_040_nu0.1_hhalf": {
+  "tag": "turn_be_040_nu0.1_hhalf",
+  "dL": 0.4,
+  "nu": 0.1,
+  "scheme": "be",
+  "h": 5e-05,
+  "t_end": 6.0,
+  "rate": 0.01,
+  "before": 0.002,
+  "first_z_negative": 3.195999999999221,
+  "ends": "U-S-",
+  "alpha_end": 0.22288150599460885,
+  "wall": 636.8090443611145
+ },
+ "turn_im_040_nu0.1": {
+  "tag": "turn_im_040_nu0.1",
+  "dL": 0.4,
+  "nu": 0.1,
+  "scheme": "im",
+  "h": 0.0001,
+  "t_end": 6.0,
+  "rate": 0.01,
+  "before": 0.002,
+  "first_z_negative": null,
+  "ends": "U+S-",
+  "alpha_end": 0.22288100599467556,
+  "wall": 511.54824137687683
+ }
+}

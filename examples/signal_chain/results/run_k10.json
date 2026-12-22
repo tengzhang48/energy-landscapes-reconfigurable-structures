@@ -1,0 +1,26 @@
+{
+ "overrides": {
+  "k": 10.0
+ },
+ "notes": [],
+ "front": {
+  "propagates": false,
+  "switched": 1
+ },
+ "potential": {
+  "x_s1": 0.0,
+  "x_b": 3.4183765373,
+  "x_s0": 6.0953471919,
+  "V_b": 0.1722980995,
+  "V_s0": 0.0848964906,
+  "barrier_from_s0": 0.0874016089,
+  "dV": 0.0848964906,
+  "k_s1": 0.3487047934,
+  "k_s0": 0.1361508768
+ },
+ "source": "Fig. 3A, d = 17.5 mm",
+ "k": 0.01,
+ "pinned": true,
+ "diode": null,
+ "seconds": 3.9646399021
+}

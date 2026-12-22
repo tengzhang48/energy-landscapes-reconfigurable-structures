@@ -1,0 +1,339 @@
+{
+ "study": "Gorissen et al. (2020)",
+ "key": "jumper",
+ "in_table1": true,
+ "case_folder": "inflatable_jumper_lead_2026-11-25",
+ "manuscript_section": "5",
+ "start": {
+  "equations": {
+   "code": "stated",
+   "note": "The paper states the Gent law (J_m = 24), its axisymmetric finite element procedure (CAX4H with at least four elements through the thickness, modified Riks), the geometry of the caps in equations, the supports and the definition of the released energy. It does not define its clamped base or the closure of the cavity, which are modelling conditions rather than equations.",
+   "evidence": [
+    "records/REVIEW_G_JUMPER.md:204 — Gent with J_m = 24 (S4, Eq. 11); CAX4H with at least 4 elements through the thickness (S4.B); the horizontal base cut (Eqs. 1f, 1h)",
+    "examples/snapping_jumper/README.md:55 — The paper does not give its mesh (only \"at least four elements through thickness\"), does not define its clamped"
+   ]
+  },
+  "parameters": {
+   "code": "partly",
+   "note": "The geometry of designs A to D is given in equations and the moduli and J_m are stated (fitted by the authors on design C). Not given: the mesh, the meaning of the clamp, the point of the pole followed, how the outer cap's base is attached to the ring, and the masses and impact height of the jump model. The paper's renderings later showed a rim different from the one its equations give.",
+   "evidence": [
+    "build_page.py:64 — The paper gives the geometry of four designs, A to D, in equations.",
+    "evidence/NUMBERS.md:12 — Gent, J_m = 24; μ = 0.35 MPa (Elite Double 32) and 0.06 MPa (Elite Double 8)",
+    "evidence/TIMELINE.md:89 — \"What the text does not say: how the outer cap's base is attached to the ring in the model\""
+   ]
+  },
+  "authors_code_or_data": {
+   "code": "none",
+   "note": "All compared values were read from the paper's text and figures, first from pixels and from 14 Nov 17:41 from the PDF's vector paths; the records name no data file or code of the authors, and the authors were not contacted.",
+   "evidence": [
+    "evidence/FIGURES.md:169 — simulated curves as vector polylines: C5/exact_curves.json keys paper_simulation_A/B/C_Fig2A",
+    "build_page.py:158 — Fable then found a mistake of its own: the paper's figures are vector drawings, and the targets it",
+    "evidence/DECISIONS.md:33 — No record shows the authors being contacted."
+   ]
+  },
+  "inputs_we_chose": {
+   "code": "some",
+   "list": [
+    "Single caps: the ring of the prototypes (R/30 by R/10) carried by the single caps, 'clamped' as the ring's bottom face fixed, the roller at the outer base corner, pressure on the convex face only, and the pole read at its outer face (builder G).",
+    "Two-cap actuators on the stated geometry: the outer cap's base bonded to the ring (joint J1) (builder G).",
+    "Candidate rim rebuilt from the renderings of Fig. S12: ring end near 28.2 mm, ring top 13.8 mm above the inner-cap centre, design A's outer cap on B and C, a bonded band of 4.1 mm (B, C) and 1.3 mm (A); the bond assumed and C's outer cap taken as B's (the lead session, Fable 5.2).",
+    "Jump model: masses from the stated geometry with a rubber density of 1.00 to 1.15 g/cm³ and the impact height read from Fig. S19 (builder G, at the researcher's request to estimate)."
+   ],
+   "evidence": [
+    "examples/snapping_jumper/expected.toml:12 — Choices of this model that the paper does not state (SETUP.md): the single caps carry the ring of the prototypes",
+    "build_page.py:216 — It did assume that the overlapping band is bonded, it could not read the overlap of design A or",
+    "examples/snapping_jumper/README.md:176 — Estimated from the paper itself (SETUP.md, section 6: masses from the stated geometry and a density of 1.00 to"
+   ]
+  }
+ },
+ "task": {
+  "question_set_by": {
+   "code": "shared",
+   "question": "Reproduce the snap of the cap and of the two-cap actuators and compute the energy landscape the paper does not report (the two stable shapes, the transition state, the barrier); after the researcher reopened the case, find why the two-cap model misses the paper's Fig. 2A curves.",
+   "evidence": [
+    "build_page.py:67 — On 12 November a coordinating Claude session proposed this paper as one of three application examples for our review",
+    "build_page.py:60 — We wanted to reproduce the snap and then compute its energy",
+    "build_page.py:128 — [message of the researcher, wording not published]"
+   ]
+  }
+ },
+ "agent_work": {
+  "continuation": {
+   "code": "yes",
+   "note": "Pseudo-arc-length continuation of the pressure–volume path of the single caps and of the two-cap actuators through their folds, with the indices under volume and under pressure control.",
+   "evidence": [
+    "examples/snapping_jumper/README.md:50 — pressure) is followed by pseudo-arc-length continuation (`reconfig.arclength`), and the indices under each control",
+    "evidence/TIMELINE.md:52 — new axisymmetric solid model, arc-length and volume-control modules"
+   ]
+  },
+  "saddle_search": {
+   "code": "yes",
+   "note": "Single thick cap with a roller support: the transition state at fixed volume taken from the crossings of the continued path and refined by Newton's method on the bordered system; Part 3 of the example compared NEB, string, BITSS, climbing and bordered Newton on that transition state. No transition state was computed for the two-cap actuators.",
+   "evidence": [
+    "examples/snapping_jumper/README.md:215 — **2. Two stable shapes, the transition state and the barriers at fixed volume.** Every stationary point at fixed",
+    "examples/snapping_jumper/README.md:307 — The question: given only the two stable shapes A and B at a fixed volume, does a general method find the",
+    "build_page.py:280 — The two-cap actuators have no computed landscape yet,"
+   ]
+  },
+  "dynamics": {
+   "code": "no",
+   "note": "The example computes static equilibria only (no dynamics, no speed of the snap); the jump is estimated with the paper's own mass-spring model and estimated inputs.",
+   "evidence": [
+    "examples/snapping_jumper/README.md:12 — no dynamics, no speed of the snap and no jump of our own actuator model; the jump is estimated with the paper's",
+    "records/REVIEW_G_JUMPER.md:109 — No calculation in the example has time in it."
+   ]
+  },
+  "release_check": {
+   "code": "yes",
+   "note": "Reviewer G pushed the single cap's transition state along both signs of its negative mode (saddle-free Newton at fixed volume): one side ended at the upright shape A and the other at the inverted shape B. This is the only transition state of the study; the two-cap actuators have none.",
+   "evidence": [
+    "records/REVIEW_G_JUMPER.md:196 — Pushed by ±1e-3 or ±1e-2 along the negative tangent mode, the + side ends at A ... and the − side ends at B",
+    "records/REVIEW_G_JUMPER.md:230 — S connects A and B by downhill runs on both sides."
+   ]
+  },
+  "failed_attempt": {
+   "code": "yes",
+   "note": "The two-cap model of the stated geometry did not match Fig. 2A and was closed on 12 Nov as 'attempted, not reproduced'; the one-change runs of 13 Nov, Gemini's 27 candidates and 6 modulus pairs and the modulus refit found no cause; the general transition-state methods failed on the single cap at κ/μ = 1e4.",
+   "evidence": [
+    "build_page.py:98 — closed the example with the note “Attempted, not reproduced: the two-cap actuators … The cause is not established.”",
+    "build_page.py:156 — Gemini's result: “Zero physical, geometric, support, or two-modulus candidates pass the ~10% all-four-designs",
+    "examples/snapping_jumper/README.md:416 — At kappa/mu = 1e4 none of the general methods tried found S."
+   ]
+  }
+ },
+ "verification": {
+  "example_review": {
+   "code": "yes",
+   "note": "Reviewer G (Claude Opus 5.5, 12 Nov) reviewed the example itself (model, code, results) with its own scripts, reran run.py and the tests, and found the load error of the clamped caps; reviewer G2 (Claude Opus 5.5) checked the estimates and the actuator readings. On 13–15 Nov Gemini 4 Carbon and GPT-6.1 Sol (Codex) checked the lead session's notes on the two-cap actuator and ran their own tests. Own code: reviewer G computed the indices, the downhill connections and the barrier exponent of the single cap with its own scripts, while its finer-mesh ΔE runs drove the example's model code; Gemini computed the linear start of the two-cap model with its own solvers.",
+   "own_code": "yes",
+   "evidence": [
+    "build_page.py:81 — A reviewer agent then read the paper and the results independently,",
+    "records/REVIEW_G_JUMPER.md:189 — **Independent model checks** (`scripts/model_checks.py`, `model_checks.json`), not run by the builder:",
+    "build_page.py:73 — Gemini 4 Carbon and GPT-6.1 (through Codex) checked"
+   ]
+  },
+  "rerun": {
+   "code": "yes",
+   "note": "Reviewer G reran run.py on a copy (15 PASS / 0 FAIL, every printed number equal to the README) and the 73 tests; the coordinator reran the example on copies on 12 Nov; GPT reran design B on the rebuilt rim and reproduced the saved result.",
+   "evidence": [
+    "records/REVIEW_G_JUMPER.md:188 — It gave 15 PASS / 0 FAIL, and every number in the printed lines equals the README",
+    "evidence/TIMELINE.md:74 — Coordinator re-ran the example on copies (check, 07:38; check2, 08:09)",
+    "evidence/TIMELINE.md:315 — fresh B run reproduces the saved result"
+   ]
+  },
+  "source_check": {
+   "code": "yes",
+   "note": "Reviewer G made its own list of setup items from the paper and its own figure readings (agreeing within ±3 px); reviewer G2 traced the printed energies to axisymmetric runs; Gemini audited the paper's schematic drawings against its equations; GPT extracted the Fig. 2A paths itself. There is no primary check of this page.",
+   "evidence": [
+    "records/REVIEW_G_JUMPER.md:200 — **The builder's figure readings agree with mine** within ±3 px.",
+    "build_page.py:93 — the second reviewer traced the printed energies to axisymmetric runs, so both explanations fell.",
+    "evidence/TIMELINE.md:218 — drawing audit: \"pixel measurements of Fig. S4, Fig. S13A, and Fig. S13B state 1 match Eqs. 1a–6c within < 0.35%\""
+   ]
+  },
+  "independent_calculation": {
+   "code": "partly",
+   "note": "Separate implementations recomputed parts: Gemini's four independent linear solutions (Lamé, membrane, own shell, own Q2/P1 solver) of the initial compliance of the two-cap model, within 0.35 %; the lead session's shell-theory model of the joint, within 9 % of the finite elements in 16 cases; reviewer G's own index computation, downhill runs and barrier exponent for the single cap (1.497 to 1.499); reviewer G2's recomputation of the jump model. The nonlinear pressure–volume curves and released energies of the two-cap model were computed only with the example's model code.",
+   "evidence": [
+    "build_page.py:153 — Gemini first confirmed the linear model with four independent solutions, all within 0.35 %.",
+    "build_page.py:170 — The joint in our mesh matched the paper's schematic within 0.01 mm, and a shell-theory model agreed with the finite",
+    "records/REVIEW_G_JUMPER.md:171 — **Evidence (mine, `landscape/landscape_checks.json`).** Least-squares exponent of the barrier against δ: 1.499 over δ = 2.5e-4 to 2.5e-3 (4 points)"
+   ]
+  },
+  "convergence_or_sensitivity": {
+   "code": "yes",
+   "note": "Thick roller cap: refinement through the thickness and along the arc (ΔE 7.957e-4 to 8.130e-4 μR³ on the finest meshes, a spread of about 2 %); stated two-cap model: mesh below 1 % for B and C; rebuilt rim: ring-top heights 13.6, 13.8 and 14.0 mm (B's energy stays 16 to 27 % above the paper's loop) and a mesh of six elements.",
+   "evidence": [
+    "examples/snapping_jumper/README.md:69 — 8.00e-4 (p. 2) | 7.957e-4 (nt 16, aspect 1); 8.130e-4 (nt 8, aspect 0.5); 7.981e-4 (nt 16, aspect 0.5) | -0.5 % to +1.6 %",
+    "build_page.py:241 — 13.6 mm and compared them with the existing ones at 13.8 and 14.0 mm, the range the renderings allow.",
+    "examples/snapping_jumper/README.md:166 — the mesh (below 1 % for B and C)"
+   ]
+  },
+  "scripted_comparisons": {
+   "code": "partly",
+   "note": "expected.toml lists every compared value of the single caps with its tolerance, basis and source: 15 values from the paper (six printed values, eight readings of Fig. 1, one of Fig. 3A), which run.py reports as differences without a verdict (like_for_like = false), and 6 regression values of the code with PASS/FAIL; run.py also checks the 3/2 exponent (tolerance 0.02). Reviewer G's rerun gave 15 PASS, 0 FAIL. The two-cap comparisons of 13–15 Nov were made in separate check folders and notes, not scripted against stated tolerances; the actuator results had been removed from the example.",
+   "evidence": [
+    "examples/snapping_jumper/expected.toml:4 — basis: the reason for the tolerance. like_for_like = false: run.py reports the comparison as a difference,",
+    "examples/snapping_jumper/README.md:234 — against the 3/2 of a fold (run.py check, tolerance 0.02)",
+    "evidence/DECISIONS.md:19 — \"remove the actuator and jump tables from the results and keep a short 'attempted, not reproduced' note"
+   ]
+  },
+  "text_reviews": {
+   "code": "A, C",
+   "note": "Library index: GPT 6.2 Astra and Gemini 4 Carbon. No primary check and no second round (S, N) for this page."
+  }
+ },
+ "decisions": [
+  {
+   "when": "12 Nov 06:50",
+   "decision": "Remove the actuator results from the example",
+   "whose_raw": "coordinator",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "12 Nov 11:29",
+   "decision": "Estimate the missing inputs",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "12 Nov 12:45",
+   "decision": "Demonstrations, not a full reproduction; close the example",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "13 Nov 22:53",
+   "decision": "Reopen the jumper",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "14 Nov 05:10–13:08",
+   "decision": "Accept the stiffness sweep; test the prototypes and the main figure",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "14 Nov 13:25",
+   "decision": "Narrow the question to the initial stiffness; hand it to Gemini",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "14 Nov 17:41",
+   "decision": "Read the paper’s curves from vector drawings, not pixels",
+   "whose_raw": "Fable",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "14 Nov 18:21",
+   "decision": "Check the joint; build an analytical model",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "14 Nov 18:32–18:42",
+   "decision": "Away from our model, back to the paper",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "14 Nov 19:15",
+   "decision": "Measure the renderings and build a second rim from them",
+   "whose_raw": "Fable",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "14 Nov 23:58",
+   "decision": "Judge the whole curve, with about 20 % accepted",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "15 Nov 00:33",
+   "decision": "Narrow the claim to a candidate reconstruction",
+   "whose_raw": "GPT and Opus",
+   "actors": [
+    "reviewer",
+    "lead agent"
+   ]
+  },
+  {
+   "when": "15 Nov 01:00",
+   "decision": "Report the newest result first",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  }
+ ],
+ "consequential_interventions": [
+  {
+   "who": "researcher",
+   "changed": "scope",
+   "what": "The researcher's seven messages of 14 Nov 18:32–18:42, the last of them asking for another check of the paper, moved the search from calculations on the stated geometry back to the paper.",
+   "evidence": [
+    "build_page.py:190 — Away from our own model and back to the paper. All the agreement so far had been among calculations of the same stated geometry.",
+    "evidence/DECISIONS.md:104 — ## D9. Away from our own model, back to the paper (14 Nov 18:32 to 18:42) — the main redirection"
+   ]
+  },
+  {
+   "who": "lead agent",
+   "changed": "input",
+   "what": "The lead session (Fable 5.2) measured the paper's renderings and built a second rim from them; with the paper's moduli and nothing fitted, design A's snap and design B's peak pressure then matched the paper's simulated curves.",
+   "evidence": [
+    "build_page.py:225 — To measure the paper’s renderings and build a second rim from them, where every earlier attempt had adjusted a parameter of the stated geometry.",
+    "build_page.py:218 — at 3.559 mL and 1.058 kPa, against 3.550 mL and 1.061 kPa on the paper's curve. Design B peaked at 6.359 kPa against"
+   ]
+  },
+  {
+   "who": "reviewer",
+   "changed": "interpretation",
+   "what": "GPT's review compared the released energy that the report had left out (rebuilt B 8.16 mJ against the printed 5.67 mJ) and judged 'the cause is found' premature; GPT recommended, and Opus accepted, narrowing the claim to a candidate reconstruction from the paper's images.",
+   "evidence": [
+    "evidence/TIMELINE.md:315 — \"the rebuilt model matches B's peak pressure, but its saved released energy is 8.16 mJ, versus the paper's 5.67 mJ—about 44% high.",
+    "build_page.py:256 — GPT recommended, and Opus accepted, narrowing the claim to a “candidate reconstruction from the paper’s images”"
+   ]
+  }
+ ],
+ "outcome": {
+  "agreement_selected": {
+   "code": "partly",
+   "what": "Stated geometry: the Fig. S22 sweep, 13 runs within 0.5 %; the released energy of the thick roller cap −0.5 % to +1.6 % of the printed 8.00e-4 μR³ on the finest meshes; design D within about 4 % in energy. Candidate rebuilt rim: design A snaps at 3.559 against 3.550 mL, design B peaks at 6.359 against 6.362 kPa, and the whole curves of A and B pass the researcher's bar of about 20 %. Not agreeing: the stated two-cap model against Fig. 2A for A, B and C, and B's released energy.",
+   "evidence": [
+    "build_page.py:123 — by 05:38 all thirteen points lay within 0.5 % of the paper's curve.",
+    "examples/snapping_jumper/README.md:126 — Roller cap: on the finest meshes Delta E lies between -0.5 % and +1.6 % of the printed value",
+    "build_page.py:218 — at 3.559 mL and 1.058 kPa, against 3.550 mL and 1.061 kPa on the paper's curve. Design B peaked at 6.359 kPa against"
+   ]
+  },
+  "unresolved_difference": {
+   "code": "yes",
+   "what": "The rebuilt design B releases 8.16 mJ, 44 % above the printed 5.67 mJ and 21.7 % above the area of the paper's Fig. 2A loop (16 to 27 % over the ring-top band); C snaps at 35.14 against 31.97 mL; the prototypes of A, B and C snap earlier than both simulations (A at 2.04 against 3.559 mL). For the single caps the roller's pole travel is 6.9 to 7.3 % and the thin clamped cap's ΔE 10 % above the printed values.",
+   "evidence": [
+    "build_page.py:234 — Our rebuilt B releases 8.16 mJ. That is 44 % above the 5.67 mJ printed in the paper and 21.7 % above the 6.71 mJ",
+    "build_page.py:279 — energy than the loop of the paper's simulated curve. For A, B and C the prototypes turn earlier than both simulations."
+   ]
+  },
+  "added_quantity": {
+   "code": "yes",
+   "what": "For the single thick cap with a roller support: which states are stable under volume and under pressure control, the two stable shapes and the transition state at fixed volume, the barriers both ways, and the barrier vanishing at the limit volume with exponent 1.497 against the 3/2 of a fold; also a comparison of transition-state methods. No landscape was computed for the two-cap actuators.",
+   "evidence": [
+    "examples/snapping_jumper/README.md:9 — example reproduces the path of the single caps and adds what the paper does not compute: which states are stable",
+    "examples/snapping_jumper/README.md:233 — against log(V_L - V) gives the exponent 1.497 for V_L - V from 2.5e-4 to 1.2e-2",
+    "build_page.py:281 — which was the reason for choosing the paper; in Opus's words of 15 November, “so far only reproduction (pressure–volume"
+   ]
+  },
+  "central_result_rebuilt": {
+   "code": "partly",
+   "what": "The paper's central result is a soft jumper whose cap snaps at constant volume and releases elastic energy, with the response of its two-cap designs computed and measured. We rebuilt the snap and released energy of the single cap and the paper's Fig. S22 sweep; the two-cap curves of Fig. 2A only on a candidate rim with an assumed bond (A and B close, C less close, B's energy 22 to 44 % high); the jump only with the paper's own model and estimated inputs; the prototypes not.",
+   "evidence": [
+    "build_page.py:304 — stated geometry, and its plotted curves do not. A rim that we rebuilt from its renderings follows those curves closely",
+    "build_page.py:305 — for designs A and B, but it is a candidate with an assumed bond, and we do not know which geometry the authors used.",
+    "examples/snapping_jumper/README.md:178 — (`studies/jump_model.py`; this is the paper's model, not this example's finite elements):"
+   ]
+  }
+ },
+ "coder_notes": "Scope: the page tells the story of the two-cap actuators (12–15 Nov); the thick single cap of the paper's Fig. 1C, named in Table 1 and in manuscript Section 5 (exponent 1.50, ΔE 7.96 to 8.13e-4 μR³), is the example's own Part 1 and 2 and reviewer G's subject. Both are coded. No PAPER.md and no PRIMARY_CHECK exist for this page, so the source_check rests on the reviewers of 12–15 Nov. Actors: 'lead agent' covers the coordinating Claude session (Fable 5.2) of 12 Nov and the researcher's main Claude session (Fable 5.2, then Opus 5.5 from 14 Nov 23:35), which from 13 Nov ran the calculations itself; 'builder' is builder G (Opus 5.5); GPT-6.1 Sol and Gemini 4 Carbon checked the lead session's work and are coded 'reviewer'. Decision row 1 ('coordinator') is coded 'lead agent'; row 12 ('GPT and Opus') as reviewer and lead agent. question_set_by: chose 'shared' over 'lead agent' because the coordinator proposed the paper and the landscape question (the researcher approved), and the researcher then reopened the case and set the comparisons of scenes 3 to 8. authors_code_or_data 'none': no record mentions a data file or code of the authors (the paper says its data are in the paper and supplement); values came from figure readings. own_code 'yes' with the caveat that reviewer G's finer-mesh ΔE used the example's model code and Gemini's own solvers covered only the linear start. independent_calculation 'partly' because no separate implementation recomputed the nonlinear two-cap curves or energies. release_check rests on reviewer G's downhill runs, not on the example's own check. scripted_comparisons 'partly': the single caps are fully scripted (with paper comparisons as differences), the two-cap work is not."
+}

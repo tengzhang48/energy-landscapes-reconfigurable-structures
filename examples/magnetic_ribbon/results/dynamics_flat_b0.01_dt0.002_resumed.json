@@ -1,0 +1,26 @@
+{
+ "case": "flat",
+ "b": 0.01,
+ "dt": 0.002,
+ "seconds": 860.5708479881287,
+ "replicas": 4,
+ "complete": true,
+ "stages": {
+  "rotate2": {
+   "end_phi": -180.0,
+   "state": "C",
+   "peak_x_mm": 0.15217521595705683,
+   "peak_height_mm": 2.3771137279067465,
+   "max_kinetic": 0.21178408548289043,
+   "snaps": []
+  },
+  "final": {
+   "end_phi": -180.0,
+   "state": "C",
+   "peak_x_mm": 0.023673186297509814,
+   "peak_height_mm": 2.3772595151379394,
+   "max_kinetic": 0.1921049292070322,
+   "snaps": []
+  }
+ }
+}

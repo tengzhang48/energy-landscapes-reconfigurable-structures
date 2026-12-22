@@ -1,0 +1,3 @@
+# buckling_pressure of probing_spherical_shell rerun on Abbasi's case (reuse check)
+N=200 p_max/p_c=0.416278 stored=0.4163 diff=-2.20e-05 wall=6.7s
+N=400 p_max/p_c=0.416836 stored=0.41684 diff=-4.30e-06 wall=7.8s

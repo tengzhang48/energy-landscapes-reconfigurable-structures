@@ -1,0 +1,340 @@
+{
+ "study": "Gomez, Moulton and Vella (2019)",
+ "key": "creep",
+ "in_table1": true,
+ "case_folder": "creeping_truss_lead_2026-11-27",
+ "manuscript_section": "7",
+ "start": {
+  "equations": {
+   "code": "stated",
+   "note": "The paper's dimensionless equations (constitutive law Eq. 3, motion Eq. 5, loading and release Eqs. 7 to 9), the slow equation (Eq. 20) with its initial value (Eq. 19), the regime boundaries (Eqs. 21 and 22) and the delay formula (Eq. 27) are printed. The example rewrote the standard linear solid with an internal variable and a frozen energy; the reviewer checked that this reproduces Eqs. 3 and 5.",
+   "evidence": [
+    "evidence/PAPER.md:153 — Taken from the paper (README L59-69; SETUP L8-22): Eqs. (1)-(9); λfold = 1/4 and Xfold = 3/2;",
+    "evidence/PAPER.md:162 — paper's Eqs. (3) and (5); the reviewer checked that \"−∂U/∂X equals the right-hand side of Eq. (5)\" and that the"
+   ]
+  },
+  "parameters": {
+   "code": "stated",
+   "note": "The model is dimensionless and every input (beta, lambda, De, the indentation depth and the hold time) is given in the paper.",
+   "evidence": [
+    "evidence/PAPER.md:169 — No input was estimated: \"None. Both models are dimensionless and every input is stated in the papers\" (README L345-347)."
+   ]
+  },
+  "authors_code_or_data": {
+   "code": "none",
+   "note": "No data or code availability statement and no data files; the comparison values were read from Figs. 5a, 9a and 9b in pixels or taken from the paper's equations and printed statements.",
+   "evidence": [
+    "evidence/PAPER.md:142 — No data or code availability statement in either version",
+    "evidence/PAPER.md:148 — All comparison values were read from the paper's figures in pixels (Figs. 5a, 9a, 9b) or taken from its equations"
+   ]
+  },
+  "inputs_we_chose": {
+   "code": "some",
+   "list": [
+    "the test for an immediate snap: a crossing of X = 0 during the first fast excursion after release (the paper distinguishes the regimes but gives no trajectory test; a first test, a crossing before T = 0.5, counted short delayed snaps as immediate)"
+   ],
+   "evidence": [
+    "evidence/PAPER.md:166 — The definition of \"immediate\" snap (first fast excursion) and the drawn case λ = 0.2502, Tind = 6 (SETUP_CARD L16).",
+    "evidence/DECISIONS.md:60 — excursion), the paper's distinction\" (REC L171-172); stated as a choice the paper leaves open (SETUP L31-35)."
+   ]
+  }
+ },
+ "task": {
+  "question_set_by": {
+   "code": "lead agent",
+   "question": "What decides between snapping back at once and staying inverted after release, what sets the delay, and what the picture of a landscape that changes slowly in time explains about creep and what it does not (whether the frozen-variable landscape alone gets the regime right).",
+   "evidence": [
+    "lead_content.py:45 — Which papers, and one example with two parts, were the lead’s choice.",
+    "evidence/TIMELINE.md:109 — (they are questions, not answers to assume)\"; \"What decides between snapping at once and staying, and what sets the",
+    "lead_content.py:32 — to test what the picture of a landscape that changes slowly in time explains about creep, and what it does not."
+   ]
+  }
+ },
+ "agent_work": {
+  "continuation": {
+   "code": "no",
+   "note": "The truss has one degree of freedom: the stationary points of the frozen energy were classified by the sign of U'' (roots of a cubic), and the internal variable at which the inverted well appears or vanishes and the critical holds were found by bisection or in closed form. No numerical continuation is recorded.",
+   "evidence": [
+    "examples/friction_and_creep/README.md:154 — Hessian index (one unknown: the sign of U''; classified with `reconfig.classify`):",
+    "examples/friction_and_creep/README.md:83 — (bisection on V; tolerance 1e-8):",
+    "evidence/OPEN.md:49 — | stationary points and fold of the drawn case | reviewer | roots of its own cubic (RV L265-270) | yes |"
+   ]
+  },
+  "saddle_search": {
+   "code": "no",
+   "note": "The transition state of the one-dimensional frozen energy is a root of a cubic, computed directly with its index; no search method was used. The saddle and the barrier were computed (see added_quantity).",
+   "evidence": [
+    "examples/friction_and_creep/README.md:154 — Hessian index (one unknown: the sign of U''; classified with `reconfig.classify`):",
+    "evidence/PAPER.md:164 — The stationary points of U with their index, the barrier out of the inverted well, the fold of the frozen landscape"
+   ]
+  },
+  "dynamics": {
+   "code": "yes",
+   "note": "The paper's equations of motion were integrated with DOP853 (tolerance 1e-10) and a vectorised RK4 for the maps, at De = 10, 100 and 1000, for the snap times and the regime boundary; the reviewer integrated the paper's own form with its own LSODA code.",
+   "evidence": [
+    "evidence/NUMBERS.md:17 — | solvers | DOP853 rtol = atol = 1e-10; vectorised RK4 step 0.02/De for maps | SETUP L21 |",
+    "evidence/TIMELINE.md:230 — own scripts `gomez_check.py` (13:31:27, LSODA on the paper's (X, X', Σ) form),"
+   ]
+  },
+  "release_check": {
+   "code": "not recorded",
+   "note": "No downhill release from the transition state of the frozen energy is recorded; the truss is released from its indented position in the full dynamics, and staying is judged by the energy at release against the saddle.",
+   "evidence": [
+    "examples/friction_and_creep/README.md:162 — At release the truss sits at Xind = 1.5 with U = 0.42210, below the saddle (0.42329): it stays."
+   ]
+  },
+  "failed_attempt": {
+   "code": "yes",
+   "note": "The first test for an immediate snap (a crossing before T = 0.5) counted short delayed snaps as immediate and was replaced; a strict energy comparison failed by round-off; the first reading rule for the markers gave two failing squares, which the review traced to reading defects.",
+   "evidence": [
+    "evidence/DECISIONS.md:56 — \"near the end of the pseudo-bistable band the creep lasts only about 0.4, so genuine delayed snaps were counted",
+    "evidence/TIMELINE.md:174 — MISTAKE 5: the strict test U(Xind) < U(saddle) compares two numbers that differ by O(distance^2) near"
+   ]
+  }
+ },
+ "verification": {
+  "example_review": {
+   "code": "yes",
+   "note": "Reviewer I, Claude Opus 5.5 at default effort, 29 minutes on 13 Nov, recomputed the model with its own LSODA code in the paper's variables (snap times to 1e-8 relative; the energy criterion against Eqs. 21 and 22 to 1e-13), read Fig. 5a and the Fig. 9a markers itself, and found that the delay credited to the example is the paper's own Eq. 20 (finding F1). Only the builder read Fig. 9b. A Gemini review of 13 Nov that included the example was interrupted.",
+   "own_code": "yes",
+   "evidence": [
+    "lead_content.py:74 — In 29 minutes the reviewer recomputed the model with its own code, in the paper's own",
+    "evidence/TIMELINE.md:234 — Verdict (RV L23-39): \"Both models are the papers' own, and every number I recomputed with my own code agrees: snap",
+    "lead_content.py:148 — review of 13 November that included the example was interrupted, and no completed review of the example by GPT or"
+   ]
+  },
+  "rerun": {
+   "code": "yes",
+   "note": "The lead reran the corrected example's scripts on a copy on 13 Nov 14:23 to 14:28 (94 PASS lines and the two named FAIL lines, seven single settings, 82 tests) and regenerated the figures at 18:01; agent Q recomputed the creep values from copies of the example's code on 22 Nov, equal to the stored results.",
+   "evidence": [
+    "evidence/TIMELINE.md:320 — C1/run.log 94 lines \"[PASS]\" and the two named \"[FAIL]\"",
+    "evidence/TIMELINE.md:321 — lines. This re-runs the builder's code; it is not an independent calculation.",
+    "evidence/TIMELINE.md:418 — fold, creep-to-fold times for Tind 5 and 10 at eps 1e-6: all equal to results/run.json (within)\"."
+   ]
+  },
+  "source_check": {
+   "code": "yes",
+   "note": "The reviewer read the paper (pp. 18 and 23: the slow solutions plotted in Fig. 4c, and the correction to Eq. 27 that the paper does not compute) and made its own readings of five columns of Fig. 5a and of the Fig. 9a markers. The primary check of 27 Nov re-read the paper's statements on the conserved energy, the saddle and Eqs. 20 to 22 and 27.",
+   "evidence": [
+    "evidence/MISTAKES.md:24 — Reviewer read p. 18 (Fig. 4c \"black dotted curves\") and p. 23 and integrated Eq. (20) from (19) in its own code:",
+    "evidence/OPEN.md:51 — | Fig. 9a readings | reviewer | ten circles to ≤ 0.1 %; triangles; squares by edges (RV L300-303, L92-99) |",
+    "evidence/OPEN.md:52 — | Fig. 5a readings | reviewer | five columns of its own (RV L115-127) | yes |"
+   ]
+  },
+  "independent_calculation": {
+   "code": "yes",
+   "note": "The reviewer's own code recomputed the snap times (to 1e-8 relative), the energy criterion against Eqs. 21 and 22 (to 1e-13), the stationary points, fold and barrier of the drawn case (roots of its own cubic: barrier 0.00119, fold at V = 1.456757) and the creep-to-fold times.",
+   "evidence": [
+    "evidence/NUMBERS.md:35 — Reviewer's own code (LSODA, rtol 1e-11): snap times 9.449246 (λ 0.2502, Xind 1.5, Tind 6) vs example 9.449;",
+    "evidence/NUMBERS.md:51 — release minima 0.1905 and 1.4949, saddle 1.3146, fold at V = 1.456757, X+ = 1.4081, barrier 0.00119 (RV L265-270)."
+   ]
+  },
+  "convergence_or_sensitivity": {
+   "code": "yes",
+   "note": "RK4 against DOP853 (at most 4.6e-7 relative in the snap time); the computed no-snap boundary does not change with a halved RK4 step or a longer integration; the boundary at De = 10, 100 and 1000.",
+   "evidence": [
+    "evidence/NUMBERS.md:29 — | RK4 against DOP853, 3 cases | DOP853 | | ≤ 4.6e-7 relative | 1e-5 | EX/README L80 |",
+    "examples/friction_and_creep/README.md:110 — The computed boundary does not change with a halved RK4 step or a longer"
+   ]
+  },
+  "scripted_comparisons": {
+   "code": "yes",
+   "note": "run.py checks expected.toml, with a source for each value and a tolerance with its basis for each like-for-like line (Eqs. 7, 21 and 22 and the fold to round-off, the hold time 'Tind ≈ 4', Fig. 5a edges, Fig. 9a and 9b markers; approximate bounds printed as differences). The shared example ends with 94 of 96 check lines passing; the two failures are creep markers of Fig. 9b (-10.0 % against 4.6 %, -8.5 % against 5.6 %). Two tolerance terms were set after a first comparison and disclosed.",
+   "evidence": [
+    "evidence/NUMBERS.md:87 — build: 88 of 90 pass (13:20); after corrections 94 of 96 (14:19, 14:24, 18:00)",
+    "examples/friction_and_creep/expected.toml:47 — this term was set after a first comparison with the values of this example"
+   ]
+  },
+  "text_reviews": {
+   "code": "A, P, C, S, N",
+   "note": "Reviews of the case page (A: GPT 6.2 Astra; P: primary check by Claude Opus 5.5; C: Gemini 4 Carbon; S: GPT 6.1 Sol; N: Gemini 4 Neon), not of the example."
+  }
+ },
+ "decisions": [
+  {
+   "when": "13 Nov 12:05",
+   "decision": "An example for the section on contact, friction and creep",
+   "whose_raw": "The researcher, on the lead’s question after Gemini’s note",
+   "actors": [
+    "researcher",
+    "lead agent",
+    "reviewer"
+   ]
+  },
+  {
+   "when": "13 Nov 12:06 to 12:10",
+   "decision": "Which papers, and one example with two parts",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "13 Nov, by 12:27",
+   "decision": "The truss is written with a frozen landscape",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "13 Nov 13:06 to 13:10",
+   "decision": "What counts as an immediate snap",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "13 Nov 12:31 to 13:21",
+   "decision": "Tolerances set after a first comparison, disclosed; two failing lines kept",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "13 Nov 13:23",
+   "decision": "One independent reviewer, with a question on the wording about the paper",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "13 Nov 13:53",
+   "decision": "All findings in one round; the builder’s questions answered by the lead; no contact with the authors",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "13 Nov 14:05 to 14:24",
+   "decision": "The two new failing lines are left as failures",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "13 Nov 14:28",
+   "decision": "The example is closed after the lead’s rerun",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "13 Nov 17:30",
+   "decision": "Setup figure and snapshots; the commit",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "13 Nov 22:50",
+   "decision": "About 10 % applies only where inputs were guessed, so not here",
+   "whose_raw": "The researcher (the rule); the lead (its application)",
+   "actors": [
+    "researcher",
+    "lead agent"
+   ]
+  },
+  {
+   "when": "20 to 22 Nov",
+   "decision": "Creep is a study for the review’s analysis figure",
+   "whose_raw": "The lead, on Gemini’s proposal and GPT’s correction",
+   "actors": [
+    "lead agent",
+    "reviewer"
+   ]
+  },
+  {
+   "when": "23 Nov",
+   "decision": "The caption is corrected",
+   "whose_raw": "The lead, after findings of Gemini and GPT",
+   "actors": [
+    "lead agent",
+    "reviewer"
+   ]
+  },
+  {
+   "when": "24 Nov",
+   "decision": "The wording of the creep paragraph in the shortened manuscript",
+   "whose_raw": "The lead, after the researcher’s remark on style",
+   "actors": [
+    "lead agent",
+    "researcher"
+   ]
+  }
+ ],
+ "consequential_interventions": [
+  {
+   "who": "reviewer",
+   "changed": "interpretation",
+   "what": "Reviewer I found that the delay the example called a correction the paper did not compute is the paper's own Eq. 20 integrated from its Eq. 19; the example now credits the paper for the delay, with no number changed.",
+   "evidence": [
+    "lead_content.py:81 — A reader is led to think the landscape view gives a better delay theory than the paper;",
+    "lead_content.py:82 — One sentence gave us credit that belongs to the paper."
+   ]
+  },
+  {
+   "who": "reviewer",
+   "changed": "comparison",
+   "what": "The reviewer judged the triangle-marker tolerance a widening on both sides and the two failed squares reading defects; with one reading rule for all markers fixed before the new comparison, the squares pass and two Fig. 9b markers at the shortest delay fail and were kept as failures.",
+   "evidence": [
+    "lead_content.py:83 — The term for the triangle markers had widened the tolerance on both",
+    "lead_content.py:90 — two squares pass, at −0.1 % and +0.3 %. Two markers of Fig. 9b at the shortest delay now fail,"
+   ]
+  },
+  {
+   "who": "reviewer",
+   "changed": "comparison",
+   "what": "Gemini found on 23 Nov that the range of -5 to +11 % over twelve cases had been attached to a panel that plots eight cases (-5.1 to +2.4 %); the caption was corrected.",
+   "evidence": [
+    "lead_content.py:115 — The eight plotted cases have a range of −5.1 to +2.4 %, and the value of +10.8 % belongs to one of the",
+    "lead_content.py:116 — four cases that are not plotted. Gemini found this on 23 November."
+   ]
+  }
+ ],
+ "outcome": {
+  "agreement_selected": {
+   "code": "partly",
+   "what": "The energy criterion equals the paper's Eqs. 22 and 21 to at most 3e-13 (tolerance 1e-8); the hold time near the fold is 3.824 against the paper's 'Tind ≈ 4' (tolerance 0.5); the boundary is within one map cell of Fig. 5a at the three checked columns; all Fig. 9a markers are within their reading tolerances. Two of the eleven Fig. 9b markers fail (-10.0 % against 4.6 %, -8.5 % against 5.6 %), and our boundary lies above the drawn edge of Fig. 5a in all 13 columns read.",
+   "evidence": [
+    "evidence/NUMBERS.md:30 — | energy criterion on U(X; V0) against Eq. (22), Xind 1.5, ... | equal | ≤ 3e-13 | 1e-8 | EX/README L85-88 |",
+    "evidence/NUMBERS.md:74 — hold time to stay as λ → 1/4 | \"Tind ≈ 4\" (p. 12) | 3.824 (λ 0.25) | −0.176 | 0.5, one significant figure",
+    "evidence/NUMBERS.md:85 — Fig. 9b circles, Xind 1.7, Tind 4 ... | 3.138; 1.032 | 3.209; 0.929 | +2.3 %; −10.0 % | 4.9 %; 4.6 %"
+   ]
+  },
+  "unresolved_difference": {
+   "code": "yes",
+   "what": "Our boundary between an immediate snap and staying inverted lies above the paper's drawn Fig. 5a edge in all 13 columns read (0.012 to 0.077 of hold time in eleven, 0.19 and 0.06 in two), cause not established; two Fig. 9b markers fail (-10.0 % against 4.6 %, -8.5 % against 5.6 %), explained only by the builder's own scan (steps of one elastic period).",
+   "evidence": [
+    "lead_content.py:144 — 13 columns read, by 0.012 to 0.077 of hold time in eleven of them and by 0.19 and 0.06 in the two nearest",
+    "lead_content.py:145 — the range, and the cause is not established. Two markers of the paper's Fig. 9b at the shortest delay fail their",
+    "lead_content.py:146 — The explanation by steps of one elastic period rests on the builder’s own scan and was not checked independently,"
+   ]
+  },
+  "added_quantity": {
+   "code": "yes",
+   "what": "The frozen energy at each value of the internal variable with its stationary points and indices, the barrier out of the inverted well at release (0.00119 for the drawn case), the fold where the inverted well vanishes (V = 1.4568), twelve tabulated delays compared with the full dynamics (-5.1 to +10.8 %), and the boundary at De = 1000.",
+   "evidence": [
+    "lead_content.py:172 — the energy at each value of the internal variable, the barrier at release and twelve tabulated delays compared with",
+    "evidence/PAPER.md:96 — It computes no barrier value and does not use the word."
+   ]
+  },
+  "central_result_rebuilt": {
+   "code": "yes",
+   "what": "The paper's central result for the truss: after a hold the truss either snaps back at once or creeps and snaps later (pseudo-bistability), this happens only in a narrow range near the loss of bistability, and the elastic motion just after release decides which (Eq. 22). We rebuilt the truss and reproduced Eq. 22 to 1e-13, the hold time near the fold, the Fig. 9a snap times and the band of pseudo-bistability; the paper's viscoelastic arch and its re-analysis of published snap times were not rebuilt.",
+   "evidence": [
+    "lead_content.py:183 — The reproduction ran without a change of direction, and the paper's criterion for staying inverted after release came",
+    "evidence/PAPER.md:47 — Reported, in its own words: \"pseudo-bistability occurs only in a narrow parameter range, near the threshold at which",
+    "lead_content.py:147 — The paper's viscoelastic arch was not rebuilt."
+   ]
+  }
+ },
+ "coder_notes": "Continuation and saddle search coded no: in this one-degree-of-freedom truss the stationary points, the saddle and the fold of the frozen energy come from roots of a cubic and bisection, not from a continuation or search method; yes was the alternative if following the frozen landscape over the internal variable to its fold is read as continuation, and saddle search is one of my two least sure codes. Release check not recorded: no release from the saddle is mentioned. Agreement coded partly because two like-for-like lines fail and the Fig. 5a offset is systematic, although the paper's criterion came out to ten digits; yes was the alternative, and this is my other least sure code. Inputs we chose coded some for the immediate-snap test, which the records call a choice the paper leaves open, although they also state that no input was estimated; De = 1000 and the drawn case were added by the example and not counted as inputs. Question coded lead agent: the researcher's only message naming the example is his agreement to add one; his September lesson on friction and creep reached the brief through the outline, but the page credits the papers and questions to the lead. Central result coded yes for the truss, which is the study of Table 1; the arch was not rebuilt. Decisions: I listed every actor named in the whose text (row 1 also the lead and Gemini, rows 12 and 13 Gemini and GPT as reviewers, row 14 the researcher); the page's tally counts row 1 as the researcher's and rows 12 to 14 as the lead's. Interventions: all three are reviewers' (two by reviewer I, one by Gemini); GPT 6.2 Astra's correction that creep had been reproduced, which made it a study of the analysis figure, was the alternative."
+}

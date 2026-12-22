@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Two-Bar Truss Landscape</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<style>
+:root {
+  --bg: #f6f5f1; --panel: #ffffff; --ink: #1c2330; --ink2: #475264; --muted: #78818f;
+  --rule: #dad7ce; --accent: #c4502f; --accent-soft: #f6e3dc; --hold: #23795c;
+  --ramp0: #15385a; --ramp1: #2a6390; --ramp2: #5f97c2; --ramp3: #a9cbe4; --ramp4: #eef4f8;
+  --line-dark: rgba(16, 32, 52, 0.30); --line-light: rgba(255, 255, 255, 0.34);
+  --marker: #ffffff; --ok: #23795c;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11151b; --panel: #181e27; --ink: #e6e9ee; --ink2: #b3bcc8; --muted: #8590a0;
+    --rule: #2b3440; --accent: #f08261; --accent-soft: #3a2620; --hold: #4cc093;
+    --ramp0: #0b1e31; --ramp1: #1c4a70; --ramp2: #3f7aa8; --ramp3: #85afd0; --ramp4: #d3e2ee;
+    --line-dark: rgba(8, 18, 30, 0.38); --line-light: rgba(255, 255, 255, 0.26);
+    --marker: #f4f6f8; --ok: #4cc093;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11151b; --panel: #181e27; --ink: #e6e9ee; --ink2: #b3bcc8; --muted: #8590a0;
+  --rule: #2b3440; --accent: #f08261; --accent-soft: #3a2620; --hold: #4cc093;
+  --ramp0: #0b1e31; --ramp1: #1c4a70; --ramp2: #3f7aa8; --ramp3: #85afd0; --ramp4: #d3e2ee;
+  --line-dark: rgba(8, 18, 30, 0.38); --line-light: rgba(255, 255, 255, 0.26);
+  --marker: #f4f6f8; --ok: #4cc093;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: 20px; padding-block: 28px 64px; }
+header { max-width: 760px; }
+.eyebrow { font: 500 12px/1.4 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 600 clamp(26px, 4vw, 36px)/1.15 "Source Serif 4", Georgia, serif; margin: 6px 0 10px; text-wrap: balance; }
+h2 { font: 600 22px/1.25 "Source Serif 4", Georgia, serif; margin: 0 0 10px; text-wrap: balance; }
+.lede { color: var(--ink2); margin: 0; max-width: 68ch; }
+.bench { margin-top: 24px; background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 16px; display: grid; gap: 14px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: flex-end; }
+.ctl { display: grid; gap: 2px; min-width: 150px; flex: 1 1 150px; }
+.ctl label { font-size: 13px; color: var(--ink2); display: flex; justify-content: space-between; gap: 8px; }
+.ctl output { font: 500 13px "IBM Plex Mono", ui-monospace, monospace; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ctl input[type=range] { width: 100%; accent-color: var(--accent); }
+.ctl[hidden] { display: none !important; }
+.group-label { font: 500 11px/1 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); flex-basis: 100%; margin-top: 4px; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 7px; overflow: hidden; }
+.seg button { font: 500 13px "IBM Plex Sans", system-ui, sans-serif; padding: 6px 12px; border: 0; background: transparent; color: var(--ink2); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
+.btn { font: 500 13px "IBM Plex Sans", system-ui, sans-serif; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 7px; background: transparent; color: var(--ink); cursor: pointer; }
+.btn:hover, .seg button:hover { border-color: var(--ink2); }
+.figs { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: 14px; }
+.figs2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+figure { margin: 0; min-width: 0; }
+figcaption { font-size: 13px; color: var(--ink2); margin-top: 4px; }
+figcaption b { color: var(--ink); font-weight: 600; }
+canvas { display: block; width: 100%; touch-action: none; }
+#cv-struct, #cv-map { height: 440px; }
+#cv-route, #cv-force { height: 250px; }
+#cv-map { cursor: crosshair; }
+#cv-struct { cursor: grab; }
+.status { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline; font-size: 14px; padding: 10px 12px; border-radius: 8px; background: var(--accent-soft); }
+.status strong { font-weight: 600; }
+.status .event { color: var(--accent); font-weight: 600; }
+.readout { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 16px; margin: 0; }
+.readout div { border-top: 1px solid var(--rule); padding-top: 6px; }
+.readout dt { font-size: 12px; color: var(--muted); }
+.readout dd { margin: 0; font: 500 17px "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+.check { font-size: 13px; color: var(--ink2); }
+.check .ok { color: var(--ok); font-weight: 600; }
+.text { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; margin-top: 36px; }
+.text section { min-width: 0; }
+.text p, .text li { color: var(--ink2); max-width: 68ch; }
+.text ol, .text ul { padding-left: 20px; margin: 0; display: grid; gap: 8px; }
+.text b { color: var(--ink); }
+.eq { font: 14px/1.6 "IBM Plex Mono", ui-monospace, monospace; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; overflow-x: auto; color: var(--ink); white-space: pre; }
+.foot { margin-top: 32px; font-size: 13px; color: var(--muted); max-width: 80ch; }
+a { color: var(--accent); }
+@media (max-width: 760px) {
+  .figs, .figs2 { grid-template-columns: minmax(0, 1fr); }
+  .readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #cv-struct { height: 300px; }
+  #cv-map { height: 420px; }
+  .wrap { padding-inline: 16px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Demo 1 · Mapping and navigating energy landscapes</div>
+  <h1>The energy landscape of a two-bar truss</h1>
+  <p class="lede">The smallest structure with everything a landscape has: two stable shapes, the pass between them and the minimum energy path through it. Change the design or the load and the landscape changes with it. Drag the hinge and let it go to see which valley it falls into.</p>
+</header>
+
+<div class="bench">
+  <div class="controls" id="controls">
+    <span class="group-label">Design</span>
+    <div class="ctl"><label for="in-h">Rise of the hinge, h <output id="out-h"></output></label><input id="in-h" type="range" min="2.2" max="4.6" step="0.01"></div>
+    <div class="ctl"><label for="in-kt">Torsion springs, × published <output id="out-kt"></output></label><input id="in-kt" type="range" min="0" max="2.5" step="0.01"></div>
+    <span class="group-label">Loading</span>
+    <div class="ctl" style="flex:0 0 auto;min-width:0">
+      <span style="font-size:13px;color:var(--ink2)">What is held</span>
+      <div class="seg" role="group" aria-label="What is held">
+        <button type="button" id="mode-force" aria-pressed="true">Force</button>
+        <button type="button" id="mode-disp" aria-pressed="false">Displacement</button>
+      </div>
+    </div>
+    <div class="ctl" id="ctl-P"><label for="in-P">Downward force on the hinge, P <output id="out-P"></output></label><input id="in-P" type="range" min="-0.03" max="0.08" step="0.0005"></div>
+    <div class="ctl" id="ctl-y" hidden><label for="in-y">Height held, y <output id="out-y"></output></label><input id="in-y" type="range" min="-3.5" max="3.5" step="0.01"></div>
+    <div class="ctl"><label for="in-c">Damping when released <output id="out-c"></output></label><input id="in-c" type="range" min="0" max="100" step="1"></div>
+    <div class="ctl" style="flex:0 0 auto;min-width:0"><button class="btn" id="btn-ridge" type="button">Drop it above the pass</button></div>
+    <div class="ctl" style="flex:0 0 auto;min-width:0"><button class="btn" id="btn-reset" type="button">Published settings</button></div>
+  </div>
+
+  <div class="figs">
+    <figure>
+      <canvas id="cv-struct" aria-label="Drawing of the two-bar truss in its current shape"></canvas>
+      <figcaption><b>The structure.</b> Two rigid bars meet at hinge A. Their feet slide against linear springs and turn against torsion springs. Faint outline: the shape as built. Drag the hinge.</figcaption>
+    </figure>
+    <figure>
+      <canvas id="cv-map" aria-label="Energy landscape over the position of hinge A"></canvas>
+      <figcaption><b>Its landscape.</b> Energy for every position of A, darker is lower. Same height scale as the drawing. Orange: the minimum energy path. Dashed: a straight push.</figcaption>
+    </figure>
+  </div>
+
+  <div class="status" id="status" aria-live="polite"></div>
+
+  <div class="figs2">
+    <figure>
+      <canvas id="cv-route" aria-label="Energy along the minimum energy path and along a straight push"></canvas>
+      <figcaption><b>Energy along the way.</b> The minimum energy path crosses the pass at the transition state T. A straight push climbs higher.</figcaption>
+    </figure>
+    <figure>
+      <canvas id="cv-force" aria-label="Force needed to hold the hinge at each deflection"></canvas>
+      <figcaption><b>Force to hold the hinge</b> at each deflection. Holding a force P keeps only the crossings of the line P; holding the displacement follows the whole curve.</figcaption>
+    </figure>
+  </div>
+
+  <dl class="readout" id="readout"></dl>
+  <div class="check" id="check"></div>
+</div>
+
+<div class="text">
+  <section>
+    <h2>What you are looking at</h2>
+    <ul>
+      <li><b>Valleys are stable shapes.</b> S1 is the truss as built, with no stored energy. S2 is the inverted truss, held there by the energy stored in its springs.</li>
+      <li><b>The pass is the transition state.</b> T is the lowest point on the ridge between the valleys, a saddle of the landscape.</li>
+      <li><b>The minimum energy path</b> runs from valley to valley through T. Along it, the slope of the landscape points along the path, with no component across it. Two valleys can be joined by several minimum energy paths, each through its own saddle.</li>
+      <li><b>The barrier</b> is the climb from a valley to T. A straight push from S2 towards S1, as an indenter would apply, climbs higher than the barrier.</li>
+      <li><b>A load reshapes the landscape.</b> A force P on the hinge tilts it. Push hard enough and the valley you sit in disappears, so the truss snaps.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Try this</h2>
+    <ol>
+      <li><b>Snap it.</b> With the force held, raise P slowly. Near P = 0.065, valley S1 disappears and the truss snaps to S2. Set P back to 0: it stays in S2. To snap it back, pull up past about P = −0.019.</li>
+      <li><b>Hold the displacement instead.</b> Switch to <i>Displacement</i> and sweep the height. The truss now passes smoothly through shapes that were unstable under a held force, including the falling part of the force curve.</li>
+      <li><b>Design out the second shape.</b> Lower the rise below about h = 2.86, or stiffen the torsion springs past about 1.54 times. Valley S2 vanishes and the truss is no longer bistable.</li>
+      <li><b>Let it fall.</b> At the published settings, press <i>Drop it above the pass</i>. The hinge starts on the S2 side, and with the default damping it slides into S2. Set the damping to about 0.01–0.02 and drop it again: it swings back over the pass and settles in S1. With even lighter damping it crosses the pass back and forth many times, and the final shape becomes sensitive to tiny differences. How the structure moves, not only where it starts, decides the shape it ends in.</li>
+    </ol>
+  </section>
+  <section>
+    <h2>How it is computed</h2>
+    <p>The unknowns are the coordinates (x, y) of hinge A. With bar angles θᵢ = arcsin(y/lᵢ), the energy is</p>
+    <div class="eq">Π(x, y) = ½k₁s₁² + ½k₂s₂²
+        + ½kθ₁(θ₁ − θ₁⁰)²
+        + ½kθ₂(θ₂ − θ₂⁰)²
+        + P (y − h)
+s₁ =  x − l₁cos θ₁ + l₁cos θ₁⁰
+s₂ = −x − l₂cos θ₂ + l₂cos θ₂⁰</div>
+    <ul style="margin-top:12px">
+      <li><b>Stable shapes:</b> descent with Newton steps from several starting points; kept where the gradient vanishes and both eigenvalues of the Hessian are positive.</li>
+      <li><b>Minimum energy path:</b> the simplified string method (E, Ren and Vanden-Eijnden 2007). A chain of 41 shapes is moved downhill and redistributed at equal spacing until it stops changing.</li>
+      <li><b>Transition state:</b> Newton’s method on ∇Π = 0 from the highest point of the chain, accepted when the Hessian has exactly one negative eigenvalue.</li>
+      <li><b>Displacement held:</b> y is fixed and x minimizes Π; the force needed is −∂Π/∂y.</li>
+      <li><b>Release:</b> a unit mass at A obeys m a = −∇Π − c v.</li>
+    </ul>
+  </section>
+</div>
+
+<p class="foot">Model and published values: G. Wan, S. J. Avis, Z. Wang, X. Wang, H. Kusumaatmaja and T. Zhang, <i>J. Mech. Phys. Solids</i> 183, 105503 (2024), Section 2 and Fig. 1, with l₁ = 5, l₂ = 7, h = 3.5, k₁ = 0.1, k₂ = 0.08, kθ₁ = 0.1, kθ₂ = 0.08. Energies are in the paper’s units. The Python example in this folder (<code>run.py</code>) computes the same shapes with a two-image saddle search and a nudged elastic band and checks them against the paper. This page runs entirely in your browser.</p>
+</div>
+
+<script>
+"use strict";
+// ---------- Model: Wan et al. (2024), Section 2 ----------
+const PUB = { l1: 5, l2: 7, h: 3.5, k1: 0.1, k2: 0.08, kt1: 0.1, kt2: 0.08 };
+const PUBLISHED = { E_S2: 0.148, E_T: 0.173, barrier: 0.025, straight: 0.032 };
+const VIEW = { x0: -0.8, x1: 1.4, y0: -4.75, y1: 4.75 };
+
+function makeModel(h, kts, P) {
+  const { l1, l2, k1, k2 } = PUB, kt1 = PUB.kt1 * kts, kt2 = PUB.kt2 * kts;
+  const t1r = Math.asin(h / l1), t2r = Math.asin(h / l2), ymax = Math.min(l1, l2);
+  const c1r = l1 * Math.cos(t1r), c2r = l2 * Math.cos(t2r);
+  function E(x, y) {
+    if (!(Math.abs(y) < ymax)) return Infinity;
+    const t1 = Math.asin(y / l1), t2 = Math.asin(y / l2);
+    const s1 = x - l1 * Math.cos(t1) + c1r, s2 = -x - l2 * Math.cos(t2) + c2r;
+    return 0.5 * k1 * s1 * s1 + 0.5 * k2 * s2 * s2 + 0.5 * kt1 * (t1 - t1r) ** 2 + 0.5 * kt2 * (t2 - t2r) ** 2 + P * (y - h);
+  }
+  function G(x, y) {
+    if (!(Math.abs(y) < ymax)) return [NaN, NaN];
+    const t1 = Math.asin(y / l1), t2 = Math.asin(y / l2);
+    const c1 = Math.sqrt(l1 * l1 - y * y), c2 = Math.sqrt(l2 * l2 - y * y);
+    const s1 = x - l1 * Math.cos(t1) + c1r, s2 = -x - l2 * Math.cos(t2) + c2r;
+    return [k1 * s1 - k2 * s2,
+            k1 * s1 * y / c1 + k2 * s2 * y / c2 + kt1 * (t1 - t1r) / c1 + kt2 * (t2 - t2r) / c2 + P];
+  }
+  function H(x, y) {          // symmetric 2x2 Hessian [a, b, d] by central differences of G
+    const e = 1e-6, gx1 = G(x + e, y), gx0 = G(x - e, y), gy1 = G(x, y + e), gy0 = G(x, y - e);
+    return [(gx1[0] - gx0[0]) / (2 * e), ((gx1[1] - gx0[1]) + (gy1[0] - gy0[0])) / (4 * e), (gy1[1] - gy0[1]) / (2 * e)];
+  }
+  // geometry for drawing: feet on the x axis
+  function feet(x, y) {
+    return [x - l1 * Math.cos(Math.asin(y / l1)), x + l2 * Math.cos(Math.asin(y / l2))];
+  }
+  return { E, G, H, feet, h, P, ymax, l1, l2, rest: [-c1r, c2r] };
+}
+
+// ---------- Generic landscape tools ----------
+const eig2 = ([a, b, d]) => { const m = (a + d) / 2, r = Math.hypot((a - d) / 2, b); return [m - r, m + r]; };
+const norm = (v) => Math.hypot(v[0], v[1]);
+
+function descend(m, p) {          // Newton with line search, steepest descent where the Hessian is not positive
+  let [x, y] = p, E0 = m.E(x, y);
+  if (!isFinite(E0)) return null;
+  for (let it = 0; it < 400; it++) {
+    const g = m.G(x, y); if (norm(g) < 1e-13) break;
+    const [a, b, d] = m.H(x, y), det = a * d - b * b;
+    let dx, dy;
+    if (a > 0 && det > 0) { dx = -(d * g[0] - b * g[1]) / det; dy = -(-b * g[0] + a * g[1]) / det; }
+    else { const s = 1 / (Math.abs(a) + Math.abs(d) + 1e-9); dx = -g[0] * s; dy = -g[1] * s; }
+    const L = Math.hypot(dx, dy); if (L > 0.25) { dx *= 0.25 / L; dy *= 0.25 / L; }
+    const gd = g[0] * dx + g[1] * dy;
+    let t = 1, moved = false;
+    for (let k = 0; k < 50; k++, t /= 2) {
+      const En = m.E(x + t * dx, y + t * dy);
+      if (En <= E0 + 1e-4 * t * gd) { x += t * dx; y += t * dy; E0 = En; moved = true; break; }
+    }
+    if (!moved) break;
+  }
+  const g = m.G(x, y), ev = eig2(m.H(x, y));
+  return (norm(g) < 1e-8 && ev[0] > 0) ? [x, y] : null;
+}
+
+function findMinima(m) {
+  const h = m.h, ym = m.ymax, seeds = [[0, h], [0, -h], [0, 0.9 * ym], [0, -0.9 * ym], [0.3, 0], [0, h / 2], [0, -h / 2], [0.3, -0.6 * h]];
+  const out = [];
+  for (const s of seeds) {
+    const q = descend(m, s);
+    if (q && !out.some((o) => Math.hypot(o[0] - q[0], o[1] - q[1]) < 1e-5)) out.push(q);
+  }
+  return out.sort((p, q) => q[1] - p[1]);   // highest hinge first
+}
+
+function reparam(P) {            // equal arc-length spacing, ends fixed
+  const n = P.length, s = [0];
+  for (let i = 1; i < n; i++) s.push(s[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+  const out = [P[0]], L = s[n - 1]; let j = 1;
+  for (let i = 1; i < n - 1; i++) {
+    const target = L * i / (n - 1);
+    while (s[j] < target && j < n - 1) j++;
+    const f = (target - s[j - 1]) / ((s[j] - s[j - 1]) || 1);
+    out.push([P[j - 1][0] + f * (P[j][0] - P[j - 1][0]), P[j - 1][1] + f * (P[j][1] - P[j - 1][1])]);
+  }
+  out.push(P[n - 1]);
+  return out;
+}
+
+function stringMethod(m, A, B, n = 41) {   // simplified string method (E, Ren, Vanden-Eijnden 2007)
+  let P = Array.from({ length: n }, (_, i) => [A[0] + (B[0] - A[0]) * i / (n - 1), A[1] + (B[1] - A[1]) * i / (n - 1)]);
+  const dt = 3;
+  for (let it = 0; it < 8000; it++) {
+    const Q = P.map((p, i) => {
+      if (i === 0 || i === n - 1) return p;
+      const g = m.G(p[0], p[1]); let dx = -dt * g[0], dy = -dt * g[1];
+      const L = Math.hypot(dx, dy); if (L > 0.05) { dx *= 0.05 / L; dy *= 0.05 / L; }
+      return [p[0] + dx, p[1] + dy];
+    });
+    const R = reparam(Q);
+    let change = 0;
+    for (let i = 0; i < n; i++) change = Math.max(change, Math.hypot(R[i][0] - P[i][0], R[i][1] - P[i][1]));
+    P = R;
+    if (change < 1e-11) break;
+  }
+  return P;
+}
+
+function newtonSaddle(m, p) {
+  let [x, y] = p;
+  for (let it = 0; it < 60; it++) {
+    const g = m.G(x, y); if (norm(g) < 1e-13) break;
+    const [a, b, d] = m.H(x, y), det = a * d - b * b; if (Math.abs(det) < 1e-16) return null;
+    let dx = -(d * g[0] - b * g[1]) / det, dy = -(-b * g[0] + a * g[1]) / det;
+    const L = Math.hypot(dx, dy); if (L > 0.1) { dx *= 0.1 / L; dy *= 0.1 / L; }
+    x += dx; y += dy;
+  }
+  const ev = eig2(m.H(x, y));
+  return (norm(m.G(x, y)) < 1e-9 && ev[0] < 0 && ev[1] > 0) ? [x, y] : null;
+}
+
+function relaxX(m, x, y) {       // Π is quadratic in x, so Newton converges at once
+  for (let k = 0; k < 20; k++) { const g = m.G(x, y)[0], a = m.H(x, y)[0]; const dx = -g / a; x += dx; if (Math.abs(dx) < 1e-14) break; }
+  return x;
+}
+
+// ---------- State ----------
+const S = {
+  h: PUB.h, kts: 1, P: 0, mode: "force", yHold: PUB.h, cIdx: 63,
+  A: [0, PUB.h], V: [0, 0], moving: false, drag: false, trail: [], settled: "S1", event: "", hover: null,
+};
+let M = null;      // results for the current design and load
+const damping = () => 0.002 * Math.pow(500, S.cIdx / 100);   // 0.002 .. 1
+
+function compute() {
+  const load = S.mode === "force" ? S.P : 0;
+  const m = makeModel(S.h, S.kts, load), m0 = makeModel(S.h, S.kts, 0);
+  const mins = findMinima(m);
+  const label = (q) => (mins.length === 2 ? (q === mins[0] ? "S1" : "S2") : (q[1] > 0 ? "S1" : "S2"));
+  const states = mins.map((q) => ({ name: label(q), p: q, E: m.E(q[0], q[1]) }));
+  let route = null, T = null, straight = null;
+  if (states.length === 2) {
+    const [s1, s2] = states;
+    const P = stringMethod(m, s1.p, s2.p);
+    const Es = P.map((p) => m.E(p[0], p[1]));
+    let imax = 0; Es.forEach((e, i) => { if (e > Es[imax]) imax = i; });
+    const t = newtonSaddle(m, P[imax]);
+    T = t ? { p: t, E: m.E(t[0], t[1]), exact: true } : { p: P[imax], E: Es[imax], exact: false };
+    const s = [0]; for (let i = 1; i < P.length; i++) s.push(s[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+    route = { P, Es, s: s.map((v) => v / s[s.length - 1]) };
+    const N = 201, line = [];
+    for (let i = 0; i < N; i++) { const f = i / (N - 1); const x = s1.p[0] + f * (s2.p[0] - s1.p[0]), y = s1.p[1] + f * (s2.p[1] - s1.p[1]); line.push(m.E(x, y)); }
+    straight = { Es: line, max: Math.max(...line) };
+  }
+  // force needed to hold the hinge at each height (no applied load)
+  const yLow = -Math.min(S.h, 0.9 * m0.ymax), curve = [];
+  let x = 0;
+  for (let i = 0; i < 281; i++) {
+    const y = S.h + (yLow - S.h) * i / 280; x = relaxX(m0, x, y);
+    curve.push({ d: S.h - y, y, x, F: -m0.G(x, y)[1] });
+  }
+  M = { m, m0, states, route, T, straight, curve, grid: null };
+  buildGrid();
+}
+
+function stateByName(n) { return M.states.find((s) => s.name === n); }
+
+// ---------- Landscape image ----------
+const GX = 150, GY = 260;
+function buildGrid() {
+  const m = M.m, Z = new Float64Array(GX * GY);
+  let zmin = Infinity;
+  for (let j = 0; j < GY; j++) {
+    const y = VIEW.y1 - (VIEW.y1 - VIEW.y0) * j / (GY - 1);
+    for (let i = 0; i < GX; i++) {
+      const x = VIEW.x0 + (VIEW.x1 - VIEW.x0) * i / (GX - 1);
+      const e = m.E(x, y); Z[j * GX + i] = e; if (e < zmin) zmin = e;
+    }
+  }
+  M.grid = { Z, zmin, span: 0.40, step: 0.0125 };
+  mapLayer = null;
+}
+
+// ---------- Drawing helpers ----------
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function hexToRgb(h) { h = h.replace("#", ""); return [0, 2, 4].map((k) => parseInt(h.slice(k, k + 2), 16)); }
+function rampColor(t, ramp) {
+  t = Math.min(1, Math.max(0, t)); const n = ramp.length - 1, k = Math.min(n - 1, Math.floor(t * n)), f = t * n - k;
+  return ramp[k].map((c, i) => Math.round(c + f * (ramp[k + 1][i] - c)));
+}
+function setupCanvas(cv) {
+  const dpr = window.devicePixelRatio || 1, r = cv.getBoundingClientRect();
+  const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, W: r.width, H: r.height };
+}
+const FONT = '12px "IBM Plex Sans", system-ui, sans-serif', MONO = '11px "IBM Plex Mono", ui-monospace, monospace';
+
+// shared vertical frame for structure and map
+const PAD = { top: 14, bottom: 34 };
+function yToPx(y, H) { return PAD.top + (VIEW.y1 - y) / (VIEW.y1 - VIEW.y0) * (H - PAD.top - PAD.bottom); }
+function pxToY(py, H) { return VIEW.y1 - (py - PAD.top) / (H - PAD.top - PAD.bottom) * (VIEW.y1 - VIEW.y0); }
+
+// ---------- Map ----------
+const cvMap = document.getElementById("cv-map");
+let mapLayer = null, mapGeom = null;
+function mapFrame(W, H) {
+  const left = 40, right = 10;
+  return { left, w: W - left - right, H, xs: (x) => left + (x - VIEW.x0) / (VIEW.x1 - VIEW.x0) * (W - left - right), ys: (y) => yToPx(y, H),
+    xinv: (px) => VIEW.x0 + (px - left) / (W - left - right) * (VIEW.x1 - VIEW.x0), yinv: (py) => pxToY(py, H) };
+}
+function buildMapLayer(W, H) {
+  const dpr = window.devicePixelRatio || 1, f = mapFrame(W, H);
+  const layer = document.createElement("canvas"); layer.width = Math.round(W * dpr); layer.height = Math.round(H * dpr);
+  const c = layer.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const ramp = ["--ramp0", "--ramp1", "--ramp2", "--ramp3", "--ramp4"].map((n) => hexToRgb(css(n)));
+  const { Z, zmin, span, step } = M.grid;
+  const img = new ImageData(GX, GY);
+  for (let k = 0; k < GX * GY; k++) {
+    const t = Math.sqrt(Math.max(0, (Z[k] - zmin) / span)); const col = rampColor(isFinite(Z[k]) ? t : 1, ramp);
+    img.data[4 * k] = col[0]; img.data[4 * k + 1] = col[1]; img.data[4 * k + 2] = col[2]; img.data[4 * k + 3] = 255;
+  }
+  const tmp = document.createElement("canvas"); tmp.width = GX; tmp.height = GY; tmp.getContext("2d").putImageData(img, 0, 0);
+  const top = f.ys(VIEW.y1), bot = f.ys(VIEW.y0);
+  c.imageSmoothingEnabled = true; c.drawImage(tmp, f.left, top, f.w, bot - top);
+  // contour lines by marching squares
+  const cx = (i) => f.left + i / (GX - 1) * f.w, cy = (j) => top + j / (GY - 1) * (bot - top);
+  c.lineWidth = 0.8;
+  for (let lev = zmin + step, n = 1; lev < zmin + span; lev += step, n++) {
+    c.strokeStyle = Math.sqrt((lev - zmin) / span) < 0.5 ? css("--line-light") : css("--line-dark");
+    c.beginPath();
+    for (let j = 0; j < GY - 1; j++) for (let i = 0; i < GX - 1; i++) {
+      const a = Z[j * GX + i], b = Z[j * GX + i + 1], d = Z[(j + 1) * GX + i], e = Z[(j + 1) * GX + i + 1];
+      const pts = [];
+      const edge = (v1, v2, x1, y1, x2, y2) => { if ((v1 < lev) !== (v2 < lev) && isFinite(v1) && isFinite(v2)) { const t = (lev - v1) / (v2 - v1); pts.push([x1 + t * (x2 - x1), y1 + t * (y2 - y1)]); } };
+      edge(a, b, cx(i), cy(j), cx(i + 1), cy(j)); edge(b, e, cx(i + 1), cy(j), cx(i + 1), cy(j + 1));
+      edge(e, d, cx(i + 1), cy(j + 1), cx(i), cy(j + 1)); edge(d, a, cx(i), cy(j + 1), cx(i), cy(j));
+      for (let k = 0; k + 1 < pts.length; k += 2) { c.moveTo(pts[k][0], pts[k][1]); c.lineTo(pts[k + 1][0], pts[k + 1][1]); }
+    }
+    c.stroke();
+  }
+  // axes
+  c.fillStyle = css("--ink2"); c.font = MONO; c.textAlign = "right"; c.textBaseline = "middle";
+  for (const y of [-4, -2, 0, 2, 4]) { c.fillText(String(y), f.left - 6, f.ys(y)); }
+  c.textAlign = "center"; c.textBaseline = "top";
+  for (const x of [-0.5, 0, 0.5, 1]) c.fillText(String(x), f.xs(x), bot + 4);
+  c.font = FONT; c.fillText("sideways shift of A, x", f.left + f.w / 2, bot + 18);
+  c.save(); c.translate(11, (top + bot) / 2); c.rotate(-Math.PI / 2); c.textBaseline = "middle"; c.fillText("height of A, y", 0, 0); c.restore();
+  // straight push and route
+  const s1 = stateByName("S1"), s2 = stateByName("S2");
+  if (M.route) {
+    c.setLineDash([5, 4]); c.strokeStyle = css("--ink2"); c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(f.xs(s1.p[0]), f.ys(s1.p[1])); c.lineTo(f.xs(s2.p[0]), f.ys(s2.p[1])); c.stroke(); c.setLineDash([]);
+    c.strokeStyle = css("--accent"); c.lineWidth = 2.5; c.beginPath();
+    M.route.P.forEach((p, i) => (i ? c.lineTo(f.xs(p[0]), f.ys(p[1])) : c.moveTo(f.xs(p[0]), f.ys(p[1])))); c.stroke();
+  }
+  // markers
+  for (const s of M.states) marker(c, f.xs(s.p[0]), f.ys(s.p[1]), s.name, "circle");
+  if (M.T) marker(c, f.xs(M.T.p[0]), f.ys(M.T.p[1]), "T", "diamond");
+  return layer;
+}
+function marker(c, x, y, label, shape, pos = "right") {
+  c.lineWidth = 2; c.strokeStyle = "#0e1a26"; c.fillStyle = css("--marker");
+  c.beginPath();
+  if (shape === "diamond") { c.moveTo(x, y - 7); c.lineTo(x + 7, y); c.lineTo(x, y + 7); c.lineTo(x - 7, y); c.closePath(); c.fillStyle = css("--accent"); }
+  else c.arc(x, y, 5.5, 0, 2 * Math.PI);
+  c.fill(); c.stroke();
+  c.font = '600 12px "IBM Plex Sans", system-ui, sans-serif';
+  const [lx, ly, al] = pos === "above" ? [x, y - 16, "center"] : pos === "below" ? [x, y + 17, "center"] : pos === "left" ? [x - 10, y, "right"] : [x + 10, y, "left"];
+  c.textAlign = al; c.textBaseline = "middle";
+  c.lineWidth = 3; c.strokeStyle = "rgba(10,20,30,0.75)"; c.strokeText(label, lx, ly); c.fillStyle = "#ffffff"; c.fillText(label, lx, ly);
+}
+function drawMap() {
+  const { ctx, W, H } = setupCanvas(cvMap);
+  if (!mapLayer || mapLayer.width !== Math.round(W * (window.devicePixelRatio || 1)) || mapLayer.height !== Math.round(H * (window.devicePixelRatio || 1))) mapLayer = buildMapLayer(W, H);
+  ctx.clearRect(0, 0, W, H); ctx.drawImage(mapLayer, 0, 0, W, H);
+  const f = mapFrame(W, H); mapGeom = f;
+  ctx.save(); ctx.beginPath(); ctx.rect(f.left, f.ys(VIEW.y1), f.w, f.ys(VIEW.y0) - f.ys(VIEW.y1)); ctx.clip();
+  if (S.mode === "disp") {   // the constraint: the hinge must stay on this line
+    ctx.setLineDash([6, 4]); ctx.strokeStyle = css("--hold"); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(f.left, f.ys(S.yHold)); ctx.lineTo(f.left + f.w, f.ys(S.yHold)); ctx.stroke(); ctx.setLineDash([]);
+  }
+  if (S.trail.length > 1) {
+    ctx.strokeStyle = css("--marker"); ctx.globalAlpha = 0.85; ctx.lineWidth = 1.4; ctx.beginPath();
+    S.trail.forEach((p, i) => (i ? ctx.lineTo(f.xs(p[0]), f.ys(p[1])) : ctx.moveTo(f.xs(p[0]), f.ys(p[1])))); ctx.stroke(); ctx.globalAlpha = 1;
+  }
+  const ax = f.xs(S.A[0]), ay = f.ys(S.A[1]);
+  ctx.beginPath(); ctx.arc(ax, ay, 7, 0, 2 * Math.PI); ctx.fillStyle = css("--accent"); ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = css("--marker"); ctx.stroke();
+  if (S.hover) {
+    const [hx, hy] = S.hover, e = M.m.E(hx, hy);
+    const txt = isFinite(e) ? `Π = ${e.toFixed(4)}` : "outside the model";
+    ctx.font = MONO; const tw = ctx.measureText(txt).width + 12;
+    let bx = f.xs(hx) + 10, by = f.ys(hy) - 26; if (bx + tw > f.left + f.w) bx = f.xs(hx) - tw - 10; if (by < 4) by = f.ys(hy) + 10;
+    ctx.fillStyle = css("--panel"); ctx.globalAlpha = 0.92; ctx.fillRect(bx, by, tw, 20); ctx.globalAlpha = 1;
+    ctx.strokeStyle = css("--rule"); ctx.lineWidth = 1; ctx.strokeRect(bx, by, tw, 20);
+    ctx.fillStyle = css("--ink"); ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(txt, bx + 6, by + 10);
+  }
+  ctx.restore();
+}
+
+// ---------- Structure ----------
+const cvStr = document.getElementById("cv-struct");
+let strGeom = null;
+function strFrame(W, H) {
+  const m = M.m0, wallL = m.rest[0] - 2.0, wallR = m.rest[1] + 2.0;
+  const sy = (H - PAD.top - PAD.bottom) / (VIEW.y1 - VIEW.y0);
+  const scale = Math.min(sy, (W - 20) / (wallR - wallL + 0.8));
+  const cxp = W / 2 - scale * (wallL + wallR) / 2, y0px = yToPx(0, H);
+  return { scale, wallL, wallR, X: (x) => cxp + scale * x, Y: (y) => y0px - scale * y,
+    xinv: (px) => (px - cxp) / scale, yinv: (py) => (y0px - py) / scale };
+}
+function spring(c, x1, x2, y, coils, amp) {
+  const n = coils * 2, L = x2 - x1, lead = 0.12 * L;
+  c.beginPath(); c.moveTo(x1, y); c.lineTo(x1 + lead, y);
+  for (let i = 0; i < n; i++) c.lineTo(x1 + lead + (L - 2 * lead) * (i + 0.5) / n, y + (i % 2 ? amp : -amp));
+  c.lineTo(x2 - lead, y); c.lineTo(x2, y); c.stroke();
+}
+function drawStructure() {
+  const { ctx: c, W, H } = setupCanvas(cvStr);
+  c.clearRect(0, 0, W, H);
+  const f = strFrame(W, H); strGeom = f;
+  const m = M.m0, [x, y] = S.A, ink = css("--ink"), muted = css("--muted");
+  // rail and walls
+  c.strokeStyle = muted; c.lineWidth = 1; c.beginPath(); c.moveTo(f.X(f.wallL), f.Y(0)); c.lineTo(f.X(f.wallR), f.Y(0)); c.stroke();
+  for (const [wx, dir] of [[f.wallL, -1], [f.wallR, 1]]) {
+    c.lineWidth = 2; c.strokeStyle = ink; c.beginPath(); c.moveTo(f.X(wx), f.Y(0.7)); c.lineTo(f.X(wx), f.Y(-0.7)); c.stroke();
+    c.lineWidth = 1; c.strokeStyle = muted;
+    for (let k = -0.6; k <= 0.7; k += 0.25) { c.beginPath(); c.moveTo(f.X(wx), f.Y(k)); c.lineTo(f.X(wx + dir * 0.22), f.Y(k - 0.22)); c.stroke(); }
+  }
+  // as-built outline
+  const [r1, r2] = m.rest;
+  c.setLineDash([4, 4]); c.strokeStyle = muted; c.lineWidth = 1.5;
+  c.beginPath(); c.moveTo(f.X(r1), f.Y(0)); c.lineTo(f.X(0), f.Y(S.h)); c.lineTo(f.X(r2), f.Y(0)); c.stroke(); c.setLineDash([]);
+  // springs to the feet
+  const [fl, fr] = m.feet(x, y);
+  c.strokeStyle = css("--ink2"); c.lineWidth = 1.6;
+  spring(c, f.X(f.wallL), f.X(fl), f.Y(0), 6, 6); spring(c, f.X(fr), f.X(f.wallR), f.Y(0), 6, 6);
+  // bars
+  c.strokeStyle = ink; c.lineWidth = 5; c.lineCap = "round";
+  c.beginPath(); c.moveTo(f.X(fl), f.Y(0)); c.lineTo(f.X(x), f.Y(y)); c.lineTo(f.X(fr), f.Y(0)); c.stroke(); c.lineCap = "butt";
+  // feet: sliders with torsion springs
+  for (const fx of [fl, fr]) {
+    c.fillStyle = css("--panel"); c.strokeStyle = ink; c.lineWidth = 2;
+    c.beginPath(); c.arc(f.X(fx), f.Y(0), 6, 0, 2 * Math.PI); c.fill(); c.stroke();
+    c.strokeStyle = css("--ink2"); c.lineWidth = 1.3; c.beginPath(); c.arc(f.X(fx), f.Y(0), 11, 0.2 * Math.PI, 1.8 * Math.PI); c.stroke();
+  }
+  // load or holder at A
+  const ax = f.X(x), ay = f.Y(y);
+  if (S.mode === "force" && Math.abs(S.P) > 1e-6) {
+    const len = 70 * Math.min(1, Math.abs(S.P) / 0.08) + 14, dir = S.P > 0 ? 1 : -1;   // canvas y grows downward
+    const tail = ay - dir * (len + 10), tip = ay - dir * 10;
+    c.strokeStyle = css("--accent"); c.fillStyle = css("--accent"); c.lineWidth = 3;
+    c.beginPath(); c.moveTo(ax, tail); c.lineTo(ax, tip); c.stroke();
+    c.beginPath(); c.moveTo(ax, tip + dir * 2); c.lineTo(ax - 7, tip - dir * 10); c.lineTo(ax + 7, tip - dir * 10); c.closePath(); c.fill();
+    c.font = MONO; c.textAlign = "left"; c.textBaseline = "middle"; c.fillText(`P = ${S.P.toFixed(3)}`, ax + 10, (tail + tip) / 2);
+  }
+  if (S.mode === "disp") {
+    c.strokeStyle = css("--hold"); c.lineWidth = 3;
+    c.beginPath(); c.moveTo(ax - 16, ay - 12); c.lineTo(ax - 16, ay + 12); c.moveTo(ax + 16, ay - 12); c.lineTo(ax + 16, ay + 12); c.stroke();
+    c.fillStyle = css("--hold"); c.font = MONO; c.textAlign = "left"; c.textBaseline = "middle"; c.fillText("height held", ax + 22, ay);
+  }
+  c.fillStyle = css("--accent"); c.strokeStyle = css("--marker"); c.lineWidth = 2.5;
+  c.beginPath(); c.arc(ax, ay, 8, 0, 2 * Math.PI); c.fill(); c.stroke();
+  c.fillStyle = ink; c.font = '600 13px "IBM Plex Sans", system-ui, sans-serif'; c.textAlign = "right"; c.textBaseline = "bottom";
+  c.fillText("A", ax - 12, ay - 8);
+}
+
+// ---------- Line plots ----------
+function axes(c, W, H, xr, yr, xlabel, ylabel, xticks, yticks, R = 12) {
+  const L = 52, T = 12, B = 38, w = W - L - R, h = H - T - B;
+  const X = (v) => L + (v - xr[0]) / (xr[1] - xr[0]) * w, Y = (v) => T + (yr[1] - v) / (yr[1] - yr[0]) * h;
+  c.strokeStyle = css("--rule"); c.lineWidth = 1; c.fillStyle = css("--ink2"); c.font = MONO;
+  c.textAlign = "right"; c.textBaseline = "middle";
+  for (const v of yticks) { c.beginPath(); c.moveTo(L, Y(v)); c.lineTo(L + w, Y(v)); c.stroke(); c.fillText(fmt(v), L - 6, Y(v)); }
+  c.textAlign = "center"; c.textBaseline = "top";
+  for (const v of xticks) c.fillText(fmt(v), X(v), T + h + 4);
+  c.font = FONT; c.fillText(xlabel, L + w / 2, T + h + 20);
+  c.save(); c.translate(12, T + h / 2); c.rotate(-Math.PI / 2); c.textBaseline = "middle"; c.fillText(ylabel, 0, 0); c.restore();
+  return { X, Y, L, T, w, h };
+}
+const fmt = (v) => (Math.abs(v) < 1e-12 ? "0" : Math.abs(v) >= 1 ? v.toFixed(0) : v.toFixed(Math.abs(v) < 0.01 ? 3 : 2).replace(/0+$/, "").replace(/\.$/, ""));
+function niceTicks(a, b, n) {
+  const raw = (b - a) / n, mag = Math.pow(10, Math.floor(Math.log10(raw))), st = [1, 2, 2.5, 5, 10].map((k) => k * mag).find((k) => k >= raw);
+  const out = []; for (let v = Math.ceil(a / st) * st; v <= b + 1e-12; v += st) out.push(+v.toFixed(10)); return out;
+}
+
+const cvRoute = document.getElementById("cv-route"), cvForce = document.getElementById("cv-force");
+const plotHover = { route: null, force: null };
+function drawRoute() {
+  const { ctx: c, W, H } = setupCanvas(cvRoute); c.clearRect(0, 0, W, H);
+  if (!M.route) {
+    c.fillStyle = css("--ink2"); c.font = FONT; c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillText("Only one stable shape: there is no route to show.", W / 2, H / 2); return;
+  }
+  const s1 = stateByName("S1"), s2 = stateByName("S2"), all = M.route.Es.concat(M.straight.Es);
+  const lo = Math.min(...all), hi = Math.max(...all), pad = 0.08 * (hi - lo);
+  const yr = [lo - pad, hi + 2.5 * pad], A = axes(c, W, H, [-0.03, 1.03], yr, "position along the way, S1 → S2", "energy Π", [0, 0.25, 0.5, 0.75, 1], niceTicks(yr[0], yr[1], 4), 30);
+  c.setLineDash([5, 4]); c.strokeStyle = css("--ink2"); c.lineWidth = 1.5; c.beginPath();
+  M.straight.Es.forEach((e, i) => { const x = A.X(i / (M.straight.Es.length - 1)); i ? c.lineTo(x, A.Y(e)) : c.moveTo(x, A.Y(e)); }); c.stroke(); c.setLineDash([]);
+  c.strokeStyle = css("--accent"); c.lineWidth = 2.5; c.beginPath();
+  M.route.Es.forEach((e, i) => { const x = A.X(M.route.s[i]); i ? c.lineTo(x, A.Y(e)) : c.moveTo(x, A.Y(e)); }); c.stroke();
+  // barrier out of S2
+  const xb = A.X(1) + 14, yT = A.Y(M.T.E), y2 = A.Y(s2.E);
+  c.strokeStyle = css("--ink"); c.lineWidth = 1; c.setLineDash([2, 3]); c.beginPath(); c.moveTo(A.X(M.route.s[M.route.Es.indexOf(Math.max(...M.route.Es))]), yT); c.lineTo(xb, yT); c.stroke(); c.setLineDash([]);
+  c.beginPath(); c.moveTo(xb - 4, yT); c.lineTo(xb, yT); c.lineTo(xb, y2); c.lineTo(xb - 4, y2); c.stroke();
+  c.fillStyle = css("--ink"); c.font = MONO; c.textAlign = "right"; c.textBaseline = "middle";
+  const yb = y2 + 20 < A.T + A.h - 6 ? y2 + 20 : yT - 18;
+  c.fillText(`barrier out of S2: ${(M.T.E - s2.E).toFixed(4)}`, A.X(1), yb);
+  const iT = M.route.Es.indexOf(Math.max(...M.route.Es));
+  marker(c, A.X(M.route.s[iT]), yT, "T", "diamond", "above");
+  marker(c, A.X(0), A.Y(s1.E), "S1", "circle");
+  marker(c, A.X(1), A.Y(s2.E), "S2", "circle", "below");
+  c.font = FONT; c.textAlign = "left"; c.textBaseline = "top"; const lg = "— route   - - straight push";
+  c.fillStyle = css("--panel"); c.fillRect(A.L + 4, A.T + 1, c.measureText(lg).width + 8, 17);
+  c.fillStyle = css("--ink2"); c.fillText(lg, A.L + 8, A.T + 4);
+  const hv = plotHover.route;
+  if (hv !== null) {
+    const f = Math.min(1, Math.max(0, (hv - A.L) / A.w)); let k = 0;
+    M.route.s.forEach((s, i) => { if (Math.abs(s - f) < Math.abs(M.route.s[k] - f)) k = i; });
+    const x = A.X(M.route.s[k]), y = A.Y(M.route.Es[k]);
+    crosshair(c, A, x, y, `route Π = ${M.route.Es[k].toFixed(4)}`);
+  }
+}
+function crosshair(c, A, x, y, txt) {
+  c.strokeStyle = css("--muted"); c.lineWidth = 1; c.beginPath(); c.moveTo(x, A.T); c.lineTo(x, A.T + A.h); c.stroke();
+  c.fillStyle = css("--ink"); c.beginPath(); c.arc(x, y, 4, 0, 2 * Math.PI); c.fill();
+  c.font = MONO; const tw = c.measureText(txt).width + 12; let bx = x + 8; if (bx + tw > A.L + A.w) bx = x - tw - 8;
+  c.fillStyle = css("--panel"); c.fillRect(bx, A.T + 4, tw, 20); c.strokeStyle = css("--rule"); c.strokeRect(bx, A.T + 4, tw, 20);
+  c.fillStyle = css("--ink"); c.textAlign = "left"; c.textBaseline = "middle"; c.fillText(txt, bx + 6, A.T + 14);
+}
+function drawForce() {
+  const { ctx: c, W, H } = setupCanvas(cvForce); c.clearRect(0, 0, W, H);
+  const cu = M.curve, Fs = cu.map((p) => p.F);
+  const yr = [Math.max(-0.15, Math.min(-0.035, ...Fs) * 1.1), Math.min(0.2, Math.max(0.085, ...Fs) * 1.1)];
+  const dmax = cu[cu.length - 1].d;
+  const A = axes(c, W, H, [0, dmax], yr, "deflection of A, h − y", "force to hold, push down +", niceTicks(0, dmax, 5), niceTicks(yr[0], yr[1], 4));
+  c.strokeStyle = css("--muted"); c.lineWidth = 1; c.beginPath(); c.moveTo(A.L, A.Y(0)); c.lineTo(A.L + A.w, A.Y(0)); c.stroke();
+  c.strokeStyle = css("--ink"); c.lineWidth = 2; c.beginPath();
+  cu.forEach((p, i) => { const x = A.X(p.d), y = A.Y(Math.max(yr[0], Math.min(yr[1], p.F))); i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke();
+  if (S.mode === "force") {
+    c.setLineDash([6, 4]); c.strokeStyle = css("--accent"); c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(A.L, A.Y(S.P)); c.lineTo(A.L + A.w, A.Y(S.P)); c.stroke(); c.setLineDash([]);
+    c.font = MONO; c.textAlign = "right"; c.textBaseline = "middle"; const lt = `held force P = ${S.P.toFixed(3)}`, lw = c.measureText(lt).width;
+    c.fillStyle = css("--panel"); c.fillRect(A.L + A.w - lw - 40, A.T + 2, lw + 38, 18);
+    c.fillStyle = css("--accent"); c.fillText(lt, A.L + A.w - 4, A.T + 11);
+    c.setLineDash([6, 4]); c.beginPath(); c.moveTo(A.L + A.w - lw - 34, A.T + 11); c.lineTo(A.L + A.w - lw - 10, A.T + 11); c.stroke(); c.setLineDash([]);
+  }
+  // current state of the hinge
+  const d = S.h - S.A[1], Fnow = -M.m0.G(S.A[0], S.A[1])[1];
+  if (d >= 0 && d <= dmax && isFinite(Fnow)) {
+    c.fillStyle = S.mode === "disp" ? css("--hold") : css("--accent"); c.strokeStyle = css("--marker"); c.lineWidth = 2;
+    c.beginPath(); c.arc(A.X(d), A.Y(Math.max(yr[0], Math.min(yr[1], Fnow))), 6, 0, 2 * Math.PI); c.fill(); c.stroke();
+  }
+  const hv = plotHover.force;
+  if (hv !== null) {
+    const dd = Math.min(dmax, Math.max(0, (hv - A.L) / A.w * dmax)); let k = 0;
+    cu.forEach((p, i) => { if (Math.abs(p.d - dd) < Math.abs(cu[k].d - dd)) k = i; });
+    crosshair(c, A, A.X(cu[k].d), A.Y(Math.max(yr[0], Math.min(yr[1], cu[k].F))), `deflection ${cu[k].d.toFixed(2)}, force ${cu[k].F.toFixed(4)}`);
+  }
+}
+
+// ---------- Readouts ----------
+function updateText() {
+  const s1 = stateByName("S1"), s2 = stateByName("S2"), r = document.getElementById("readout");
+  const row = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+  const dash = "—";
+  r.innerHTML = row("Stable shapes", M.states.length) +
+    row("Energy of S1", s1 ? s1.E.toFixed(4) : dash) + row("Energy of S2", s2 ? s2.E.toFixed(4) : dash) +
+    row("Energy of T", M.T ? M.T.E.toFixed(4) : dash) +
+    row("Barrier out of S2", M.T && s2 ? (M.T.E - s2.E).toFixed(4) : dash) +
+    row("Barrier out of S1", M.T && s1 ? (M.T.E - s1.E).toFixed(4) : dash) +
+    row("Straight push out of S2", M.straight && s2 ? (M.straight.max - s2.E).toFixed(4) : dash) +
+    row("Energy now, with motion", (() => { const e = M.m.E(S.A[0], S.A[1]) + 0.5 * (S.V[0] ** 2 + S.V[1] ** 2) * (S.moving ? 1 : 0); return isFinite(e) ? e.toFixed(4) : dash; })());
+  const atPub = Math.abs(S.h - PUB.h) < 1e-9 && Math.abs(S.kts - 1) < 1e-9 && (S.mode === "disp" || Math.abs(S.P) < 1e-9);
+  const ck = document.getElementById("check");
+  if (atPub && M.T && s2) {
+    const got = { E_S2: s2.E, E_T: M.T.E, barrier: M.T.E - s2.E, straight: M.straight.max - s2.E };
+    const ok = Math.abs(got.E_S2 - PUBLISHED.E_S2) <= 5e-4 && Math.abs(got.E_T - PUBLISHED.E_T) <= 5e-4 &&
+      Math.abs(got.barrier - PUBLISHED.barrier) <= 1e-3 && Math.abs(got.straight - PUBLISHED.straight) <= 1e-3;
+    ck.innerHTML = `${ok ? '<span class="ok">✓ Matches Wan et al. 2024, Fig. 1:</span>' : "Differs from Wan et al. 2024:"} S2 ${PUBLISHED.E_S2}, T ${PUBLISHED.E_T}, barrier ${PUBLISHED.barrier}, straight push ${PUBLISHED.straight} (published, rounded).`;
+  } else ck.textContent = "Settings changed from the published ones; press Published settings to compare with the paper.";
+  const st = document.getElementById("status"), here = S.mode === "disp" ? "Hinge held at this height" :
+    S.drag ? "Held by your pointer" : S.moving ? "Moving…" : `Resting in ${S.settled}${S.settled === "S1" ? " (as built)" : " (inverted)"}`;
+  const land = M.states.length === 2 ? "Two stable shapes" : `One stable shape: ${M.states[0] ? (M.states[0].name === "S1" ? "S2" : "S1") : ""} has disappeared`;
+  st.innerHTML = `<span><strong>${land}.</strong></span><span>${here}.</span>${S.event ? `<span class="event">${S.event}</span>` : ""}`;
+}
+
+// ---------- Dynamics ----------
+function startRelease() { S.moving = true; S.trail = [S.A.slice()]; }
+function stepDynamics() {
+  if (!S.moving || S.drag || S.mode !== "force") return;
+  const m = M.m, c = damping(), dt = 0.2;
+  for (let k = 0; k < 14; k++) {
+    const g = m.G(S.A[0], S.A[1]);
+    S.V[0] += dt * (-g[0] - c * S.V[0]); S.V[1] += dt * (-g[1] - c * S.V[1]);
+    S.A[0] += dt * S.V[0]; S.A[1] += dt * S.V[1];
+    const lim = 0.97 * m.ymax; if (Math.abs(S.A[1]) > lim) { S.A[1] = Math.sign(S.A[1]) * lim; S.V[1] = 0; }
+  }
+  S.trail.push(S.A.slice()); if (S.trail.length > 900) S.trail.shift();
+  const g = m.G(S.A[0], S.A[1]);
+  if (norm(S.V) < 2e-5 && norm(g) < 2e-5) {
+    const q = descend(m, S.A);
+    if (q) {
+      const near = M.states.reduce((b, s) => (Math.hypot(s.p[0] - q[0], s.p[1] - q[1]) < Math.hypot(b.p[0] - q[0], b.p[1] - q[1]) ? s : b), M.states[0]);
+      const prev = S.settled; S.A = near.p.slice(); S.settled = near.name; S.V = [0, 0]; S.moving = false;
+      if (S.pendingSnap && prev !== near.name) S.event = `Snap: ${prev} disappeared and the truss jumped to ${near.name}.`;
+      S.pendingSnap = false;
+    }
+  }
+}
+
+// ---------- Wiring ----------
+const $ = (id) => document.getElementById(id);
+function syncInputs() {
+  $("in-h").value = S.h; $("out-h").textContent = S.h.toFixed(2);
+  $("in-kt").value = S.kts; $("out-kt").textContent = S.kts.toFixed(2);
+  $("in-P").value = S.P; $("out-P").textContent = S.P.toFixed(4);
+  $("in-y").min = (-Math.min(S.h, 0.9 * PUB.l1)).toFixed(2); $("in-y").max = S.h.toFixed(2);
+  $("in-y").value = S.yHold; $("out-y").textContent = S.yHold.toFixed(2);
+  $("in-c").value = S.cIdx; $("out-c").textContent = damping().toFixed(3);
+  $("mode-force").setAttribute("aria-pressed", S.mode === "force"); $("mode-disp").setAttribute("aria-pressed", S.mode === "disp");
+  $("ctl-P").hidden = S.mode !== "force"; $("ctl-y").hidden = S.mode !== "disp";
+  $("btn-ridge").disabled = S.mode !== "force";
+}
+let dirty = true, needModel = true;
+function changed(model) { if (model) needModel = true; dirty = true; }
+function afterModelChange() {
+  if (S.mode === "disp") { S.A = [relaxX(M.m0, S.A[0], S.yHold), S.yHold]; S.moving = false; }
+  else if (!S.drag) {
+    const still = M.states.some((s) => s.name === S.settled);
+    if (!still) { S.pendingSnap = true; S.V = [0, 0]; }
+    startRelease();
+  }
+}
+$("in-h").addEventListener("input", (e) => { S.h = +e.target.value; if (S.mode === "disp") S.yHold = Math.min(S.yHold, S.h); changed(true); });
+$("in-kt").addEventListener("input", (e) => { S.kts = +e.target.value; changed(true); });
+$("in-P").addEventListener("input", (e) => { S.P = +e.target.value; S.event = ""; changed(true); });
+$("in-y").addEventListener("input", (e) => { S.yHold = +e.target.value; S.A = [relaxX(M.m0, S.A[0], S.yHold), S.yHold]; changed(false); });
+$("in-c").addEventListener("input", (e) => { S.cIdx = +e.target.value; changed(false); });
+$("mode-force").addEventListener("click", () => { if (S.mode === "force") return; S.mode = "force"; S.event = ""; changed(true); });
+$("mode-disp").addEventListener("click", () => { if (S.mode === "disp") return; S.mode = "disp"; S.event = ""; S.yHold = Math.max(-Math.min(S.h, 0.9 * PUB.l1), Math.min(S.h, S.A[1])); S.trail = []; changed(true); });
+$("btn-reset").addEventListener("click", () => {
+  Object.assign(S, { h: PUB.h, kts: 1, P: 0, mode: "force", yHold: PUB.h, cIdx: 63, V: [0, 0], moving: false, trail: [], settled: "S1", event: "" });
+  S.A = [0, PUB.h]; needModel = true; dirty = true; S.resetPending = true;
+});
+$("btn-ridge").addEventListener("click", () => {
+  if (!M.T) { S.event = "There is no ridge: only one stable shape."; dirty = true; return; }
+  // At the published settings this is (1.2, -1.0): on the S2 side of the pass, 0.064 above it.
+  S.A = [M.T.p[0] + 0.836, M.T.p[1] - 0.258]; S.V = [0, 0]; S.event = ""; S.settled = "?"; startRelease(); dirty = true;
+});
+
+function pointerTo(cv, e) { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+function placeHinge(x, y) {
+  const lim = 0.97 * M.m.ymax; y = Math.max(-lim, Math.min(lim, y)); x = Math.max(VIEW.x0, Math.min(VIEW.x1, x));
+  if (S.mode === "disp") { S.yHold = Math.max(+$("in-y").min, Math.min(+$("in-y").max, y)); S.A = [relaxX(M.m0, x, S.yHold), S.yHold]; }
+  else { S.A = [x, y]; S.V = [0, 0]; S.trail = []; }
+  dirty = true;
+}
+function bindDrag(cv, toModel) {
+  cv.addEventListener("pointerdown", (e) => { cv.setPointerCapture(e.pointerId); S.drag = true; S.moving = false; S.event = ""; placeHinge(...toModel(pointerTo(cv, e))); });
+  cv.addEventListener("pointermove", (e) => {
+    const q = toModel(pointerTo(cv, e));
+    if (S.drag) placeHinge(...q);
+    if (cv === cvMap) { S.hover = q; dirty = true; }
+  });
+  const up = () => { if (!S.drag) return; S.drag = false; if (S.mode === "force") { S.settled = "?"; startRelease(); } dirty = true; };
+  cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+  cv.addEventListener("pointerleave", () => { if (cv === cvMap) { S.hover = null; dirty = true; } });
+}
+bindDrag(cvMap, ([px, py]) => [mapGeom.xinv(px), mapGeom.yinv(py)]);
+bindDrag(cvStr, ([px, py]) => [strGeom ? Math.max(VIEW.x0, Math.min(VIEW.x1, strGeom.xinv(px))) : 0, strGeom.yinv(py)]);
+for (const [cv, key] of [[cvRoute, "route"], [cvForce, "force"]]) {
+  cv.addEventListener("pointermove", (e) => { plotHover[key] = pointerTo(cv, e)[0]; dirty = true; });
+  cv.addEventListener("pointerleave", () => { plotHover[key] = null; dirty = true; });
+}
+window.addEventListener("resize", () => { mapLayer = null; dirty = true; });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { mapLayer = null; dirty = true; });
+new MutationObserver(() => { mapLayer = null; dirty = true; }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+function frame() {
+  if (needModel) {
+    needModel = false; compute();
+    if (S.resetPending) { S.resetPending = false; const s1 = stateByName("S1"); if (s1) S.A = s1.p.slice(); }
+    else afterModelChange();
+    dirty = true;
+  }
+  if (S.moving) { stepDynamics(); dirty = true; }
+  if (dirty) { dirty = false; syncInputs(); drawStructure(); drawMap(); drawRoute(); drawForce(); updateText(); }
+  requestAnimationFrame(frame);
+}
+// start at rest in S1
+compute(); { const s1 = stateByName("S1"); S.A = s1.p.slice(); } needModel = false;
+syncInputs();
+requestAnimationFrame(frame);
+window.__demo = { S, get M() { return M; }, compute, makeModel, findMinima, stringMethod, newtonSaddle, descend, damping };
+</script>
+</body>
+</html>

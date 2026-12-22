@@ -1,0 +1,337 @@
+{
+ "study": "A. Lee et al. (2016)",
+ "key": "dimpled",
+ "in_table1": true,
+ "case_folder": "dimpled_shell_lead_2026-11-27",
+ "manuscript_section": "7",
+ "start": {
+  "equations": {
+   "code": "stated",
+   "note": "The paper states its reduced shell theory (Sanders-Koiter-Budiansky energy of the loaded shell and the axisymmetric equations) and describes its finite element model. Our example did not use these equations: it reused an axisymmetric Hookean shell energy on the meridian written by another agent for the probed shell.",
+   "evidence": [
+    "evidence/PAPER.md:46 — **Reduced shell theory** (Secs. 5-6, pp. 5-8): Sanders-Koiter-Budiansky first-order shell theory with small strains",
+    "lead_content.py:21 — That model is a Hookean shell energy on the meridian, not the paper’s neo-Hookean solid finite elements or its reduced shell theory."
+   ]
+  },
+  "parameters": {
+   "code": "partly",
+   "note": "For the computed knockdown (clamped hemisphere, live pressure, Poisson ratio 0.5, Gaussian dimple, radius-to-thickness ratios 100 and 200, eight widths) every input is given. For the measured shells the dimple profiles are published at one depth only (207 µm), while the paper's computed profiles widen with depth.",
+   "evidence": [
+    "evidence/PAPER.md:166 — Geometry and load of the computations: hemisphere clamped at the equator, live pressure, ν = 0.5, the Gaussian",
+    "evidence/PAPER.md:189 — For the experiments, \"assumption: the paper's width growth with δ is left out (only the δ = 207 µm shapes are"
+   ]
+  },
+  "authors_code_or_data": {
+   "code": "none",
+   "note": "No data or code availability statement, supplement or deposited files; every compared value was read from the paper's raster figures, except one plateau level printed in its text.",
+   "evidence": [
+    "evidence/PAPER.md:156 — No data-availability or code-availability statement, no supplementary material, no deposited data or code (searched",
+    "lead_content.py:129 — The values that we compared were read from its figures, which are images, except one plateau level that its text prints."
+   ]
+  },
+  "inputs_we_chose": {
+   "code": "some",
+   "list": [
+    "dimple shapes of the measured shells at all depths: the paper's three computed profiles at a depth of 207 µm (Fig. 3b) scaled with depth, leaving out the widening with depth that the paper computes",
+    "each read profile cut at its first zero crossing and its outward tail dropped",
+    "the window of pole deflection (up to 15 shell thicknesses) within which the largest pressure maximum is taken as the buckling pressure"
+   ],
+   "evidence": [
+    "evidence/PAPER.md:189 — For the experiments, \"assumption: the paper's width growth with δ is left out (only the δ = 207 µm shapes are",
+    "evidence/PAPER.md:191 — and the outward tail (|s| ≤ 0.02) dropped, \"declared choice\" (REC L175-176).",
+    "evidence/PAPER.md:188 — The window ... for the largest maximum (\"a choice (the paper's Fig. 5b shows w/t <= 10)\", SETUP_CARD L33)."
+   ]
+  }
+ },
+ "task": {
+  "question_set_by": {
+   "code": "lead agent",
+   "question": "Reproduce the paper's knockdown of the buckling pressure against dimple depth, computed and measured, and for a few depths compute the enthalpy barrier against buckling as a function of pressure, which should vanish at the buckling pressure.",
+   "evidence": [
+    "lead_content.py:33 — To compute the knockdown and the barrier of Lee’s shells was the lead’s proposal.",
+    "lead_content.py:18 — against dimple depth, and then to compute, for a few depths, the barrier against buckling as a function of the"
+   ]
+  }
+ },
+ "agent_work": {
+  "continuation": {
+   "code": "yes",
+   "note": "Pseudo-arclength continuation of the free shell's axisymmetric equilibrium branch in configuration and pressure, through the fold and beyond (the same kind of branch the paper's shell theory traces with the pole deflection as parameter); the buckling pressure is the largest pressure on the branch.",
+   "evidence": [
+    "lead_content.py:38 — Why this route: one continuation gives every pressure, each state is an equilibrium of the unprobed shell (no constraint),",
+    "evidence/TIMELINE.md:204 — (pseudo-arclength in (q, p), the same branch Lee's ODE traces with the pole deflection as parameter) ... Why this"
+   ]
+  },
+  "saddle_search": {
+   "code": "yes",
+   "note": "The transition states were taken from the descending part of the continued branch at each pressure, with Hessian index 1 checked (28 of 28); a second route, the probe route of the reused probed-shell code, was tried as a check and ended in an error, not retried.",
+   "evidence": [
+    "lead_content.py:44 — the state before buckling has no unstable direction and the state on the descending branch has one, in the end 28 of 28,",
+    "lead_content.py:53 — A third check, of the transition states by the probe of the earlier case, stopped"
+   ]
+  },
+  "dynamics": {
+   "code": "no",
+   "note": "Static equilibria at held live pressure only (barriers as enthalpy differences); no time integration is recorded among the runs.",
+   "evidence": [
+    "lead_content.py:104 — The barriers are enthalpy differences at a held live pressure, while the experiments withdraw air at a fixed rate;"
+   ]
+  },
+  "release_check": {
+   "code": "not recorded",
+   "note": "The transition states were checked by their Hessian index (0 before buckling, 1 on the descending branch) only; no downhill release from them is recorded.",
+   "evidence": [
+    "evidence/NUMBERS.md:83 — B3 Hessian index, prebuckled / saddle | exactly 0 / 1 | 28 of 28 pressures;"
+   ]
+  },
+  "failed_attempt": {
+   "code": "yes",
+   "note": "The cross-check of the barrier by integration along the branch failed twice near the fold (a four times smaller step, then a tighter branch tolerance) and the builder stopped under the two-attempts rule; the probe-route check of the transition states ended in an error; the first knockdown sweep used the first instead of the largest pressure maximum and was stopped and rerun.",
+   "evidence": [
+    "lead_content.py:47 — Two attempts at the same obstacle failed -> per rule 8 I STOP: no third attempt and no new runs.",
+    "evidence/NUMBERS.md:88 — RuntimeError \"failed to resolve the descending zero-force equilibrium\" | not completed",
+    "lead_content.py:40 — Mistake, kind (setup: the definition of p_max): branch.knockdown returned the FIRST maximum of p."
+   ]
+  }
+ },
+ "verification": {
+  "example_review": {
+   "code": "no",
+   "note": "The records state that no independent review of the example exists: only the builder (agent O, Claude Opus 5.5) ran the computations. GPT 6.1 Sol and Gemini reviewed manuscripts v59 (23 Nov) and v62 (24 Nov) with the example's README and stored results; GPT recomputed the comparison with the measurements and the count of compared points from the stored files, and neither reran the model.",
+   "own_code": "no",
+   "evidence": [
+    "lead_content.py:103 — No independent review of the example exists: the two reviews of the manuscript checked the wording and the stored numbers,",
+    "evidence/OPEN.md:14 — GPT recomputed the experimental rms table and the number of Gaussian comparisons from the saved files",
+    "evidence/OPEN.md:17 — Neither reran the model."
+   ]
+  },
+  "rerun": {
+   "code": "yes",
+   "note": "Before the commit the lead viewed the redrawn barrier figure and reran the example's 12 tests (passed); no rerun of the runs or of compare.py is recorded.",
+   "evidence": [
+    "evidence/OPEN.md:9 — I viewed the redrawn barrier.png and re-ran the tests (12 passed)",
+    "evidence/OPEN.md:10 — No rerun of the runs or of `compare.py` is recorded."
+   ]
+  },
+  "source_check": {
+   "code": "yes",
+   "note": "Only on 27 Nov, after the manuscript had used the study: the evidence collector (Claude Opus 5.5) and the primary check read the paper in full; they checked the model inputs, the paper's definition of the buckling pressure ('the maximum pressure attained in the analysis'), the one plateau value printed in its text, and that the paper computes descending branches but no energy or barrier. The manuscript reviewers of 23 Nov did not have the paper's text; no compared curve was re-read from the figures by anyone but the builder.",
+   "evidence": [
+    "evidence/PRIMARY_CHECK_2026-11-27.md:12 — **Scene 2, definition**: OK for the FEM, \"the maximum pressure attained in the analysis\" (p. 5).",
+    "evidence/PAPER.md:125 — index, no energy and no barrier. (This settles the question left open as T5e in the v59 review response; OPEN.md.)",
+    "lead_content.py:74 — Neither reviewer could check the statement that the paper computes no barriers, since the paper's text was not"
+   ]
+  },
+  "independent_calculation": {
+   "code": "partly",
+   "note": "The builder computed the barrier a second way, by integrating along the branch: within its 1 % tolerance up to 95 % of the buckling pressure and outside nearer the fold by up to 3.4 %, cause not established. The second route for the transition states (the probe) failed, and no separate implementation by another agent exists.",
+   "evidence": [
+    "lead_content.py:45 — second way to obtain the barrier, by integrating along the branch, agreed within its tolerance of 1 % up to 95 %",
+    "lead_content.py:46 — of the buckling pressure and missed it nearer the fold, by up to 3.4 %.",
+    "evidence/OPEN.md:7 — None exists. Nobody other than agent O ran the example's model, checked its saddles by a second route, or read Lee's"
+   ]
+  },
+  "convergence_or_sensitivity": {
+   "code": "yes",
+   "note": "Mesh study with 100 to 1600 meridian segments (second order; 800 segments within about 2e-4 of the extrapolated value, chosen for all runs); the branch-integral check repeated with a four times smaller step and a tighter branch tolerance; radius-to-thickness ratio 200 against 100 for one width.",
+   "evidence": [
+    "evidence/NUMBERS.md:32 — (N = 100 ... 1600); order 1.999; Richardson 0.5339786; N = 800 −1.51e-4 | sets N |",
+    "evidence/DECISIONS.md:18 — | D11 | N = 800 (T16) | not known | mesh study N = 100-1600 | agent O | discretisation about 2e-4 relative |"
+   ]
+  },
+  "scripted_comparisons": {
+   "code": "yes",
+   "note": "compare.py writes results/comparisons.txt, giving for each line our value, the reference, the difference, the tolerance with its basis and the status, under tolerances written in the record before comparing: 121 of 121 within (92 knockdown points of Fig. 6a, 4 maxima of Fig. 5b, 8 plateau levels, 3 rms values against the measurements, 14 points on the branches past the maximum); the barrier checks beside them (branch integral outside near the fold; indices 28 of 28; near-fold exponent 4 of 4).",
+   "evidence": [
+    "examples/shell_imperfections/compare.py:1 — Comparisons with Lee et al. 2016 under the tolerances fixed in the record before any comparison",
+    "examples/shell_imperfections/results/comparisons.txt:156 — ## total: 121 of 121 comparisons within their tolerance",
+    "evidence/NUMBERS.md:61 — | Total | | 92 + 4 + 8 + 3 + 14 | \"121 of 121 comparisons within their tolerance\" | CMP L156 |"
+   ]
+  },
+  "text_reviews": {
+   "code": "P, C, S, N",
+   "note": "Reviews of the case page (P: primary check by Claude Opus 5.5; C: Gemini 4 Carbon; S: GPT 6.1 Sol; N: Gemini 4 Neon), not of the example; no GPT 6.2 Astra review of the page (usage limit)."
+  }
+ },
+ "decisions": [
+  {
+   "when": "26 Sep",
+   "decision": "A survey of shell buckling, through which the paper enters the reference list",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "20 to 21 Nov",
+   "decision": "Galleries of at least six studies for each section; the paper becomes a tile",
+   "whose_raw": "The researcher (the galleries); the gallery agent (the proposal); the lead, after Gemini’s recommendation",
+   "actors": [
+    "researcher",
+    "other",
+    "lead agent",
+    "reviewer"
+   ]
+  },
+  {
+   "when": "21 Nov 14:07",
+   "decision": "The knockdown and the barrier of these shells are to be computed",
+   "whose_raw": "The lead (proposal)",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "22 Nov 13:29",
+   "decision": "The remaining simulations are run",
+   "whose_raw": "The researcher, in a general approval",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "22 Nov 13:40",
+   "decision": "An Opus agent, six hours, written run rules, the probed shell’s model reused unchanged",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "22 Nov 13:49",
+   "decision": "The barrier along the free shell’s equilibrium branch, not by a probe",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "22 Nov 14:01",
+   "decision": "The buckling pressure is the largest maximum on the path; 800 elements",
+   "whose_raw": "The builder",
+   "actors": [
+    "builder"
+   ]
+  },
+  {
+   "when": "22 Nov 14:09",
+   "decision": "Tolerances are written before any comparison",
+   "whose_raw": "The builder, under the lead’s rule",
+   "actors": [
+    "builder",
+    "lead agent"
+   ]
+  },
+  {
+   "when": "22 Nov 14:17",
+   "decision": "Stop after two failed attempts at the cross-check",
+   "whose_raw": "The builder, under the lead’s rule",
+   "actors": [
+    "builder",
+    "lead agent"
+   ]
+  },
+  {
+   "when": "22 Nov 14:28",
+   "decision": "The stop ends the failed check only; the open items are finished",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "22 Nov 14:35",
+   "decision": "The example is committed after a check of figures and tests",
+   "whose_raw": "The lead, under the researcher’s request to commit",
+   "actors": [
+    "lead agent",
+    "researcher"
+   ]
+  },
+  {
+   "when": "23 to 24 Nov",
+   "decision": "The paragraph states 92 points, the weak mold and the failed check",
+   "whose_raw": "The lead, after findings of GPT and Gemini",
+   "actors": [
+    "lead agent",
+    "reviewer"
+   ]
+  },
+  {
+   "when": "24 Nov",
+   "decision": "A shorter version of the manuscript; the failed check restored in it",
+   "whose_raw": "The researcher (the shorter version); the lead, after a finding of GPT",
+   "actors": [
+    "researcher",
+    "lead agent",
+    "reviewer"
+   ]
+  }
+ ],
+ "consequential_interventions": [
+  {
+   "who": "builder",
+   "changed": "calculation",
+   "what": "The builder stopped its first sweep and changed the buckling pressure from the first to the largest pressure maximum on the path, following the paper's definition, before any comparison; with it the computed knockdown continues the paper's plateau.",
+   "evidence": [
+    "lead_content.py:40 — Mistake, kind (setup: the definition of p_max): branch.knockdown returned the FIRST maximum of p.",
+    "lead_content.py:41 — with the largest maximum the computed values continue the plateau of the paper's curves."
+   ]
+  },
+  {
+   "who": "lead agent",
+   "changed": "scope",
+   "what": "The lead limited the stop under the two-attempts rule to the failed cross-check, so the barriers of the two deeper dimples and the comparison of the branches past the maximum were completed, with the tolerance of the failed check unchanged.",
+   "evidence": [
+    "lead_content.py:54 — You made two attempts on it, so stopping work on B1 was right. But the stop does not need to end the other items,"
+   ]
+  },
+  {
+   "who": "reviewer",
+   "changed": "comparison",
+   "what": "The manuscript reviews by GPT 6.1 Sol and Gemini (23 Nov) found 92 compared points where 93 were stated, a range of depth overstated, measured points left out and the failed cross-check missing; the paragraph was corrected, and after the shortening of 24 Nov GPT's finding restored the failed check.",
+   "evidence": [
+    "lead_content.py:76 — I left out two caveats I knew: the 975 µm mold (noted in TEXT_CHANGES) and the B1 miss (T5, T5d).",
+    "lead_content.py:78 — an unresolved failed numerical cross-check has disappeared completely."
+   ]
+  }
+ ],
+ "outcome": {
+  "agreement_selected": {
+   "code": "yes",
+   "what": "The computed knockdown is within 2.3 % of the paper's computed curves at 92 readable points (eight widths, depths up to 2.5 thicknesses; tolerance 1.4 % plus the reading accuracy); the Fig. 5b maxima within 0.4 %; the plateau levels within 0.86 % (8 of 8); the branches past the maximum within 1.71 % (14 of 14); the rms deviation from the measurements within the paper's own at the 28 of 49 points where it could be compared (weak for the middle mold, 4 points); 121 of 121 within tolerance.",
+   "evidence": [
+    "lead_content.py:42 — The knockdown agreed. Over eight dimple widths and depths up to two and a half thicknesses, 92 readable points",
+    "lead_content.py:43 — lie within 2.3 % of the paper's computed curves, and the four maxima of the paper's Fig. 5b within 0.4 %.",
+    "evidence/NUMBERS.md:61 — | Total | | 92 + 4 + 8 + 3 + 14 | \"121 of 121 comparisons within their tolerance\" | CMP L156 |"
+   ]
+  },
+  "unresolved_difference": {
+   "code": "yes",
+   "what": "No comparison with the paper failed. Unresolved in our own work: near the fold the barrier integrated along the branch differs from the direct barrier by up to 3.4 % against a 1 % tolerance, cause not established. Reported without a verdict: our model lies -2.2 to +8.4 % from the paper's computed line for the thinnest mold, where it scales the 207 µm dimple shapes.",
+   "evidence": [
+    "lead_content.py:103 — The cross-check of the barrier by integration along the branch misses its tolerance near the fold, and the cause is not established.",
+    "evidence/NUMBERS.md:59 — Ours vs Lee's FEM line (not like for like) | none | 585 µm: −2.2 %"
+   ]
+  },
+  "added_quantity": {
+   "code": "yes",
+   "what": "The enthalpy barrier against pressure for four dimple depths of one width (on the axisymmetric branches; an upper bound over all paths), the Hessian index of the states before buckling (0) and of the transition states on the descending branch (1) at 28 of 28 pressures, and the near-fold scaling of the barrier with exponents 1.51 to 1.53 (a fold gives 1.5).",
+   "evidence": [
+    "lead_content.py:128 — We add the energy barrier for four depths on the branches of our axisymmetric model,",
+    "lead_content.py:128 — The paper computes those branches and prints no energy values; our barrier is an addition and not a correction.",
+    "evidence/NUMBERS.md:84 — | B4 near-fold exponent (three pressures nearest the fold) | 1.5 ± 0.05 | 1.5197, 1.5071, 1.5051, 1.5257 | 4 of 4 within |"
+   ]
+  },
+  "central_result_rebuilt": {
+   "code": "yes",
+   "what": "The paper's central result: the knockdown factor falls with dimple depth and reaches a plateau beyond a critical depth, its level set by one geometric parameter, with experiments, finite elements and shell theory in agreement. With a different shell model we rebuilt the computed knockdown curves for eight widths and the plateau levels, and followed the measurements about as closely as the paper's own computation at the 28 of 49 points where that comparison could be made.",
+   "evidence": [
+    "lead_content.py:126 — the paper's computed knockdown within 2.3 % at 92 points that we could read from its figure, and follows its",
+    "lead_content.py:127 — measurements about as closely as its own computation does, at the 28 of 49 points where that comparison could be",
+    "evidence/PAPER.md:28 — we find that the buckling pressure becomes independent of the amplitude of the defect beyond a critical value."
+   ]
+  }
+ },
+ "coder_notes": "Unresolved difference coded yes for the failed internal cross-check of the barrier (and the scaled-shape deviation reported without verdict); if the field is meant only for differences from the paper, no comparison with the paper failed and the code would be no; this is one of my two least sure codes. Source check coded yes only through the evidence collection and primary check of 27 Nov, after the manuscript had used the study; before that nobody but the builder read the paper against the example, so this is my other least sure code. Example review coded no, following the records; the manuscript reviews of 23 Nov read the example's README and stored results and GPT recounted stored numbers, so yes with own code no was the alternative. Independent calculation coded partly for the builder's own second method (branch integral), which agrees except near the fold. Saddle search coded yes: the transition states came from the continued branch with an index check, and a probe-route search was attempted and failed. Release check not recorded. Parameters coded partly because the profiles of the measured shells are published at one depth only; for the computed knockdown every input is given. The reused model (another agent's Hookean shell energy) is noted under equations and not counted as an input that the paper left unspecified. Decisions: I listed every actor named in the whose text; row 2 includes the gallery agent (an Opus subagent of the lead, coded other) and Gemini (reviewer); rows 8 and 9 include the lead (its rule); rows 11 to 13 include the researcher or the reviewers as named; the page's tally counts rows 8 and 9 as the builder's and rows 2 and 13 as the researcher's shared with the lead."
+}

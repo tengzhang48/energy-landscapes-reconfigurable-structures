@@ -1,0 +1,436 @@
+[
+ {
+  "method": "BITSS",
+  "params": {
+   "f": 0.05,
+   "alpha": 10.0,
+   "eb": "max"
+  },
+  "rows": [
+   {
+    "rounds": 59,
+    "inner_failures": 177,
+    "final_target": 7.176564094535658,
+    "final_distance": 11.366009283538002,
+    "E1": 0.017085568697870805,
+    "E2": 0.017085568698203192,
+    "raw_energy": 0.017069946979658468,
+    "raw_distance_to_T": 10.383009771793162,
+    "newton_steps": 11,
+    "energy": 0.017116155042724672,
+    "index": 1,
+    "y_c": -0.802436239713071,
+    "reached": "T",
+    "distance_to_reached": 1.0070147553611348e-10,
+    "seed": 0,
+    "gradient_evaluations": 98328,
+    "wall_seconds": 36.0378143787384
+   },
+   {
+    "rounds": 59,
+    "inner_failures": 177,
+    "final_target": 7.180397037990361,
+    "final_distance": 10.956339807735837,
+    "E1": 0.017126727151454843,
+    "E2": 0.01712672715578372,
+    "raw_energy": 0.017099604803809797,
+    "raw_distance_to_T": 9.980990937174305,
+    "newton_steps": 6,
+    "energy": 0.017116155042724727,
+    "index": 1,
+    "y_c": -0.8024362397320123,
+    "reached": "T",
+    "distance_to_reached": 1.5975565834278963e-10,
+    "seed": 1,
+    "gradient_evaluations": 100182,
+    "wall_seconds": 36.671881675720215
+   },
+   {
+    "rounds": 59,
+    "inner_failures": 177,
+    "final_target": 7.15849767896683,
+    "final_distance": 11.952724983517042,
+    "E1": 0.017090091125539945,
+    "E2": 0.017090091125635566,
+    "raw_energy": 0.017077266318125117,
+    "raw_distance_to_T": 10.355614694395838,
+    "newton_steps": 7,
+    "energy": 0.017116155042724585,
+    "index": 1,
+    "y_c": -0.8024362397802134,
+    "reached": "T",
+    "distance_to_reached": 8.284114168192755e-10,
+    "seed": 2,
+    "gradient_evaluations": 96644,
+    "wall_seconds": 36.11525535583496
+   }
+  ],
+  "summary": {
+   "success": "3/3",
+   "reached_otherwise": [],
+   "evaluations_median": 98328.0,
+   "evaluations_range": [
+    96644,
+    100182
+   ],
+   "wall_seconds_median": 36.11525535583496
+  },
+  "device": "cpu"
+ },
+ {
+  "method": "BITSS",
+  "params": {
+   "f": 0.05,
+   "alpha": 10.0,
+   "eb": "mean"
+  },
+  "rows": [
+   {
+    "rounds": 59,
+    "inner_failures": 177,
+    "final_target": 7.176564094535658,
+    "final_distance": 11.42380243653304,
+    "E1": 0.017108153014196416,
+    "E2": 0.017108153015723646,
+    "raw_energy": 0.01709094893640672,
+    "raw_distance_to_T": 10.240243137882489,
+    "newton_steps": 6,
+    "energy": 0.017116155042724544,
+    "index": 1,
+    "y_c": -0.8024362398586302,
+    "reached": "T",
+    "distance_to_reached": 1.8817187479583053e-09,
+    "seed": 0,
+    "gradient_evaluations": 98406,
+    "wall_seconds": 35.98948931694031
+   },
+   {
+    "rounds": 59,
+    "inner_failures": 177,
+    "final_target": 7.180397037990361,
+    "final_distance": 10.82653586481008,
+    "E1": 0.017088072987824943,
+    "E2": 0.01708807298782181,
+    "raw_energy": 0.017079465451265978,
+    "raw_distance_to_T": 9.954655447766974,
+    "newton_steps": 7,
+    "energy": 0.017116155042723125,
+    "index": 1,
+    "y_c": -0.8024362397202683,
+    "reached": "T",
+    "distance_to_reached": 2.1565552054042103e-13,
+    "seed": 1,
+    "gradient_evaluations": 100680,
+    "wall_seconds": 35.804607629776
+   }
+  ],
+  "summary": {
+   "success": "2/2",
+   "reached_otherwise": [],
+   "evaluations_median": 99543.0,
+   "evaluations_range": [
+    98406,
+    100680
+   ],
+   "wall_seconds_median": 35.897048473358154
+  },
+  "device": "cpu"
+ },
+ {
+  "method": "string + climb",
+  "params": {},
+  "rows": [
+   {
+    "string_highest": 0.02705640135199746,
+    "climb_steps": 12643,
+    "climb_converged": true,
+    "hessian_assemblies": 128,
+    "factorisations": 261,
+    "raw_energy": 0.017116105776105624,
+    "raw_distance_to_T": 0.19789940989494645,
+    "newton_steps": 2,
+    "energy": 0.017116155042725397,
+    "index": 1,
+    "y_c": -0.8024362480484682,
+    "reached": "T",
+    "distance_to_reached": 1.1477075361083631e-07,
+    "seed": 0,
+    "gradient_evaluations": 336006,
+    "wall_seconds": 131.32076144218445
+   },
+   {
+    "string_highest": 0.02741465324970563,
+    "climb_steps": 12167,
+    "climb_converged": true,
+    "hessian_assemblies": 123,
+    "factorisations": 251,
+    "raw_energy": 0.024574391748173878,
+    "raw_distance_to_T": 66.3897099286751,
+    "newton_steps": 2,
+    "energy": 0.024574412588947388,
+    "index": 1,
+    "y_c": -0.5008457106166166,
+    "reached": "saddle_1",
+    "distance_to_reached": 7.679025027419254e-09,
+    "seed": 1,
+    "gradient_evaluations": 335525,
+    "wall_seconds": 144.83666253089905
+   },
+   {
+    "string_highest": 0.027082285636174937,
+    "climb_steps": 13781,
+    "climb_converged": true,
+    "hessian_assemblies": 139,
+    "factorisations": 285,
+    "raw_energy": 0.0245743664950819,
+    "raw_distance_to_T": 66.34618474153768,
+    "newton_steps": 2,
+    "energy": 0.02457441258894789,
+    "index": 1,
+    "y_c": -0.5008457106610076,
+    "reached": "saddle_1",
+    "distance_to_reached": 9.84276876088148e-09,
+    "seed": 2,
+    "gradient_evaluations": 337155,
+    "wall_seconds": 141.5295557975769
+   }
+  ],
+  "summary": {
+   "success": "1/3",
+   "reached_otherwise": [
+    "saddle_1"
+   ],
+   "evaluations_median": 336006.0,
+   "evaluations_range": [
+    335525,
+    337155
+   ],
+   "wall_seconds_median": 141.5295557975769
+  },
+  "device": "cpu"
+ },
+ {
+  "method": "NEB, straight start",
+  "params": {},
+  "rows": [
+   {
+    "iterations": 200000,
+    "converged": false,
+    "message": "stopped at max_iter before convergence",
+    "max_force": 2.5168917838378028e-05,
+    "climb_started": -1,
+    "highest": 0.018623149802013347,
+    "raw_energy": 0.018623149802013347,
+    "raw_distance_to_T": 10.927964081258482,
+    "newton": "failed",
+    "reached": "Newton failed",
+    "detail": "damped Newton did not reach gtol = 1e-11 in 80 steps (|g|max 3.12e-05)",
+    "seed": 0,
+    "gradient_evaluations": 3000017,
+    "wall_seconds": 942.8534746170044
+   }
+  ],
+  "summary": {
+   "success": "0/1",
+   "reached_otherwise": [
+    "Newton failed"
+   ],
+   "evaluations_median": 3000017.0,
+   "evaluations_range": [
+    3000017,
+    3000017
+   ],
+   "wall_seconds_median": 942.8534746170044
+  },
+  "device": "cpu"
+ },
+ {
+  "method": "NEB, descent start (paper's pipeline)",
+  "params": {},
+  "rows": [
+   {
+    "bitss": {
+     "rounds": 59,
+     "inner_failures": 177,
+     "final_target": 7.176564094535658,
+     "final_distance": 11.366009283538002,
+     "E1": 0.017085568697870805,
+     "E2": 0.017085568698203192
+    },
+    "iterations": 200000,
+    "converged": false,
+    "message": "stopped at max_iter before convergence",
+    "max_force": 2.5390865161412494e-05,
+    "climb_started": -1,
+    "highest": 0.018406378346481945,
+    "raw_energy": 0.018406378346481945,
+    "raw_distance_to_T": 13.683175235751097,
+    "newton": "failed",
+    "reached": "Newton failed",
+    "detail": "damped Newton did not reach gtol = 1e-11 in 80 steps (|g|max 3.99e-05)",
+    "seed": 0,
+    "gradient_evaluations": 3200353,
+    "wall_seconds": 929.4898965358734
+   }
+  ],
+  "summary": {
+   "success": "0/1",
+   "reached_otherwise": [
+    "Newton failed"
+   ],
+   "evaluations_median": 3200353.0,
+   "evaluations_range": [
+    3200353,
+    3200353
+   ],
+   "wall_seconds_median": 929.4898965358734
+  },
+  "device": "cpu"
+ },
+ {
+  "method": "single-ended climb",
+  "params": {},
+  "rows": [
+   {
+    "climb_steps": 26281,
+    "climb_converged": true,
+    "message": "converged: largest gradient component below gtol",
+    "hessian_assemblies": 264,
+    "factorisations": 547,
+    "raw_energy": 0.017116155039285093,
+    "raw_distance_to_T": 0.0016584003323930987,
+    "newton_steps": 2,
+    "energy": 0.01711615504272495,
+    "index": 1,
+    "y_c": -0.8024362397203083,
+    "reached": "T",
+    "distance_to_reached": 7.270860849392569e-13,
+    "seed": 0,
+    "gradient_evaluations": 26545,
+    "wall_seconds": 9.943378448486328
+   },
+   {
+    "climb_steps": 25264,
+    "climb_converged": true,
+    "message": "converged: largest gradient component below gtol",
+    "hessian_assemblies": 254,
+    "factorisations": 522,
+    "raw_energy": 0.017116155041621565,
+    "raw_distance_to_T": 0.000978502947658225,
+    "newton_steps": 2,
+    "energy": 0.01711615504272471,
+    "index": 1,
+    "y_c": -0.8024362397202279,
+    "reached": "T",
+    "distance_to_reached": 3.6574577310537044e-13,
+    "seed": 1,
+    "gradient_evaluations": 25518,
+    "wall_seconds": 9.527803421020508
+   },
+   {
+    "climb_steps": 22833,
+    "climb_converged": true,
+    "message": "converged: largest gradient component below gtol",
+    "hessian_assemblies": 230,
+    "factorisations": 474,
+    "raw_energy": 0.01711615504213462,
+    "raw_distance_to_T": 0.00082917191176581,
+    "newton_steps": 2,
+    "energy": 0.017116155042724453,
+    "index": 1,
+    "y_c": -0.8024362397202064,
+    "reached": "T",
+    "distance_to_reached": 7.466458558222942e-13,
+    "seed": 2,
+    "gradient_evaluations": 23063,
+    "wall_seconds": 9.855597019195557
+   }
+  ],
+  "summary": {
+   "success": "3/3",
+   "reached_otherwise": [],
+   "evaluations_median": 25518.0,
+   "evaluations_range": [
+    23063,
+    26545
+   ],
+   "wall_seconds_median": 9.855597019195557
+  },
+  "device": "cpu"
+ },
+ {
+  "method": "single-ended climb",
+  "params": {
+   "start": "S2"
+  },
+  "rows": [
+   {
+    "climb_steps": 20451,
+    "climb_converged": true,
+    "message": "converged: largest gradient component below gtol",
+    "hessian_assemblies": 206,
+    "factorisations": 417,
+    "raw_energy": 0.01711615504117777,
+    "raw_distance_to_T": 0.0012150121827612856,
+    "newton_steps": 2,
+    "energy": 0.017116155042725085,
+    "index": 1,
+    "y_c": -0.802436239720207,
+    "reached": "T",
+    "distance_to_reached": 6.593781700030009e-13,
+    "seed": 0,
+    "gradient_evaluations": 20657,
+    "wall_seconds": 8.444445371627808
+   },
+   {
+    "climb_steps": 23871,
+    "climb_converged": true,
+    "message": "converged: largest gradient component below gtol",
+    "hessian_assemblies": 240,
+    "factorisations": 493,
+    "raw_energy": 0.017116155034527413,
+    "raw_distance_to_T": 0.0025186803120613188,
+    "newton_steps": 2,
+    "energy": 0.01711615504272471,
+    "index": 1,
+    "y_c": -0.8024362397202331,
+    "reached": "T",
+    "distance_to_reached": 3.745678399380963e-13,
+    "seed": 1,
+    "gradient_evaluations": 24111,
+    "wall_seconds": 8.598088026046753
+   },
+   {
+    "climb_steps": 200000,
+    "climb_converged": false,
+    "message": "stopped at max_iter before convergence",
+    "hessian_assemblies": 2001,
+    "factorisations": 4004,
+    "raw_energy": 0.014484666435863266,
+    "raw_distance_to_T": 60.524142896437624,
+    "newton_steps": 5,
+    "energy": 0.014402493332904555,
+    "index": 0,
+    "y_c": -5.028271111210246,
+    "reached": "S2",
+    "distance_to_reached": 1.6261286766472517e-12,
+    "seed": 2,
+    "gradient_evaluations": 202001,
+    "wall_seconds": 74.84661197662354
+   }
+  ],
+  "summary": {
+   "success": "2/3",
+   "reached_otherwise": [
+    "S2"
+   ],
+   "evaluations_median": 24111.0,
+   "evaluations_range": [
+    20657,
+    202001
+   ],
+   "wall_seconds_median": 8.598088026046753
+  },
+  "device": "cpu"
+ }
+]

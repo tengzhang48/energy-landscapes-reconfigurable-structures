@@ -1,0 +1,73 @@
+{
+ "structure": "cylinder",
+ "n": 32400,
+ "method": "neb",
+ "setting": "13",
+ "start": "1",
+ "cap": 2000000,
+ "probe": false,
+ "scales": {
+  "D": 33.31425274464829,
+  "F": 0.0007433417465457753,
+  "eps": 7.433417465457753e-07,
+  "lam_max": 1205.6972218382766,
+  "E_A": 11.095154223832836,
+  "E_B": 10.925638694007562,
+  "E_T": 11.11991809865291,
+  "T": "TS",
+  "G0": 40.55866701046125,
+  "E_max": 13.57154170584026
+ },
+ "device": "gpu",
+ "method_seconds": 158.1221945285797,
+ "converged": false,
+ "message": "stopped at max_iter before convergence",
+ "counts": {
+  "grad": 1999998,
+  "energy": 2,
+  "hvp": 0
+ },
+ "iterations": 181817,
+ "max_force": 0.0059688219838713585,
+ "climb_started": -1,
+ "climbing": -1,
+ "energies": [
+  11.095154223832836,
+  11.101567177044148,
+  11.123273700925006,
+  11.143843270179485,
+  11.106413864460155,
+  11.068652154538784,
+  11.040845360615894,
+  11.007220380053408,
+  10.985769874556805,
+  10.96587300993242,
+  10.953129238319761,
+  10.932040169133595,
+  10.925638694007562
+ ],
+ "judge": {
+  "raw_energy": 11.143843270179492,
+  "newton": {
+   "converged": false,
+   "gmax": NaN,
+   "steps": 30,
+   "hessians": 30,
+   "message": "Newton refinement did not reach gtol = 1e-08 in 30 steps (largest gradient component 8.62e+05)",
+   "seconds": 2.280282735824585
+  },
+  "index": null,
+  "reached": null,
+  "ends": null,
+  "success": false,
+  "raw_gmax": 0.0060750675262667315,
+  "raw_nearest": null,
+  "raw_distance": {
+   "unbuckled": 8.987918452915524,
+   "dimple": 25.509125137479042,
+   "TS": 5.836074627556879
+  }
+ },
+ "success": false,
+ "total_seconds": 162.30986213684082
+}

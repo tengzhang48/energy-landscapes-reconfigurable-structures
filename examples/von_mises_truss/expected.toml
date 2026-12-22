@@ -1,0 +1,35 @@
+# Published values this example must reproduce.
+# Tolerance: half a unit in the last digit the paper prints. Barriers are
+# differences of two printed energies, so they carry two roundings and get
+# twice that. (The paper's barrier 0.025 equals 0.173 - 0.148; the unrounded
+# difference is 0.0255.)
+
+[source]
+paper = "G. Wan, S. J. Avis, Z. Wang, X. Wang, H. Kusumaatmaja, T. Zhang, J. Mech. Phys. Solids 183, 105503 (2024)"
+doi = "10.1016/j.jmps.2023.105503"
+where = "Section 2 and Fig. 1"
+
+[expected.E_S1]
+value = 0.0
+tol = 0.0005
+meaning = "energy of the stress-free state S1"
+
+[expected.E_S2]
+value = 0.148
+tol = 0.0005
+meaning = "energy of the inverted state S2"
+
+[expected.E_T]
+value = 0.173
+tol = 0.0005
+meaning = "energy of the saddle (transition state) T"
+
+[expected.barrier_S2_to_S1]
+value = 0.025
+tol = 0.001
+meaning = "minimum energy barrier out of S2, over the saddle"
+
+[expected.straight_barrier_S2_to_S1]
+value = 0.032
+tol = 0.001
+meaning = "barrier out of S2 along the straight path from S2 to S1 (e.g. an indentation)"

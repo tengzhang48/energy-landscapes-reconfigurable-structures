@@ -1,0 +1,27 @@
+simply supported plate (nu = 0.3, w/t = 0.1), c -> 0.00406
+n =   4: c = 0.003417  (c/c_ref = 0.8417)
+n =   8: c = 0.003672  (c/c_ref = 0.9045)
+n =  16: c = 0.003840  (c/c_ref = 0.9459)
+n =  32: c = 0.003941  (c/c_ref = 0.9706)
+n =  48: c = 0.003977  (c/c_ref = 0.9796)
+n =  64: c = 0.003996  (c/c_ref = 0.9842)
+
+clamped plate (nu = 0.3, w/t = 0.1), c -> 0.00126
+n =   4: c = 0.000215  (c/c_ref = 0.1703)
+n =   8: c = 0.000694  (c/c_ref = 0.5505)
+n =  16: c = 0.000962  (c/c_ref = 0.7638)
+n =  32: c = 0.001107  (c/c_ref = 0.8784)
+n =  48: c = 0.001157  (c/c_ref = 0.9180)
+n =  64: c = 0.001182  (c/c_ref = 0.9380)
+
+nonlinearity check, n = 64
+ss: c(w/t=0.1) = 0.003996, c(w/t=0.02) = 0.004003 (difference 0.002 of c_ref)
+clamped: c(w/t=0.1) = 0.001182, c(w/t=0.02) = 0.001187 (difference 0.004 of c_ref)
+
+pressurised closed sphere, u_r/(pR^2(1-nu)/(2Et)) -> 1
+subdiv = 1, nu = 0.3: ratio = 0.937114
+subdiv = 2, nu = 0.3: ratio = 0.982459
+subdiv = 3, nu = 0.3: ratio = 0.997214
+subdiv = 1, nu = 0.45: ratio = 0.935768
+subdiv = 2, nu = 0.45: ratio = 0.981512
+subdiv = 3, nu = 0.45: ratio = 0.996957

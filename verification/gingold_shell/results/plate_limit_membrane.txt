@@ -1,0 +1,5 @@
+mesh                                 nu in  nu fitted  Y fitted/Y2D
+regular 12x12, nu=0.3                 0.30   0.300000    1.00000001
+regular 12x12, nu=0.45                0.45   0.450000    1.00000001
+delaunay n=16, nu=0.3                 0.30   0.300000    1.00000001
+delaunay n=32, nu=0.3                 0.30   0.300000    1.00000001

@@ -1,0 +1,266 @@
+LAMMPS (30 Sep 2026 - Development - 7dbed494)
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread.
+  using 1 OpenMP thread(s) per MPI task
+units lj
+dimension 3
+boundary f f f
+atom_style bpm/sphere
+special_bonds lj 0.0 1.0 1.0 coul 1.0 1.0 1.0
+newton on off
+neighbor 2.0 bin
+comm_modify mode single cutoff 5 vel yes
+read_data rod.lam
+Reading data file ...
+  orthogonal box = (-1 -1 -1) to (101 1 1)
+  1 by 1 by 1 MPI processor grid
+  reading atoms ...
+  17 atoms
+  scanning bonds ...
+  2 = max bonds/atom
+  orthogonal box = (-1 -1 -1) to (101 1 1)
+  1 by 1 by 1 MPI processor grid
+  reading bonds ...
+  16 bonds
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0        1        1       
+  special bond factors coul:  1        1        1       
+     2 = max # of 1-2 neighbors
+     2 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_data CPU = 0.002 seconds
+change_box all x final -500 500 y final -500 500 z final -500 500
+Changing box ...
+  orthogonal box = (-500 -1 -1) to (500 1 1)
+  orthogonal box = (-500 -500 -1) to (500 500 1)
+  orthogonal box = (-500 -500 -500) to (500 500 500)
+bond_style bpm/rotational smooth no break no
+bond_coeff 1 0.12566370614359174 0.0024127431579569611 0.0052359877559829881 0.0078539816339744835 1e30 1e30 1e30 1e30 0.0 0.0 0.0 0.0
+timestep 0.01
+dump 1 all custom 1 reference.dump id fx fy fz tqx tqy tqz
+dump_modify 1 sort id format float %.17g
+run 0
+
+CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE
+
+Your simulation uses code contributions which should be cited:
+
+- BPM bond style: https://doi.org/10.1039/D3SM01373A
+
+@Article{Clemmer2024,
+ author =  {Clemmer, Joel T. and Monti, Joseph M. and Lechman, Jeremy B.},
+ title =   {A soft departure from jamming: the compaction of deformable
+            granular matter under high pressures},
+ journal = {Soft Matter},
+ year =    2024,
+ volume =  20,
+ number =  8,
+ pages =   {1702--1718}
+}
+
+CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE
+
+WARNING: No fixes with time integration, atoms won't move
+For more information see https://docs.lammps.org/err0028 (src/verlet.cpp:60)
+WARNING: No pairwise cutoff or binsize set. Atom sorting therefore disabled. (src/atom.cpp:2483)
+WARNING: Communication cutoff 5 is shorter than a bond length based estimate of 11.375. This may lead to errors. (src/comm.cpp:706)
+Per MPI rank memory allocation (min/avg/max) = 7.528 | 7.528 | 7.528 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0              0              0              0              0            
+Loop time of 1.393e-06 on 1 procs for 0 steps with 17 atoms
+
+0.0% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Bond    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 1.393e-06  |            |       |100.00
+
+Nlocal:             17 ave          17 max          17 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 0
+Ave neighs/atom = 0
+Ave special neighs/atom = 1.8823529
+Neighbor list builds = 0
+Dangerous builds = 0
+undump 1
+set atom 1 x 0 y 0 z 0
+Setting atom values ...
+  1 settings made for x
+  1 settings made for y
+  1 settings made for z
+set atom 2 x 6.2474026619188079 y 0.18020559161417077 z -1.0362613532743525e-15
+Setting atom values ...
+  1 settings made for x
+  1 settings made for y
+  1 settings made for z
+set atom 3 x 12.475416266119163 y 0.70402566201626582 z -4.0152057555480887e-15
+Setting atom values ...
+  1 settings made for x
+  1 settings made for y
+  1 settings made for z
+set atom 4 x 18.668477865318724 y 1.5457820327108989 z -8.6062379227955081e-15
+Setting atom values ...
+  1 settings made for x
+  1 settings made for y
+  1 settings made for z
+set atom 5 x 24.814800431029212 y 2.6794960560092451 z -1.416567175919947e-14
+Setting atom values ...
+  1 settings made for x
+  1 settings made for y
+  1 settings made for z
+set atom 6 x 30.906048799963486 y 4.0792469840671952 z -2.0269141879807488e-14
+Setting atom values ...
+  1 settings made for x
+  1 settings made for y
+  1 settings made for z
+set atom 7 x 36.937000439928482 y 5.7194452812647247 z -2.6863781527856211e-14
+Setting atom values ...
+  1 settings made for x
+  1 settings made for y
+  1 settings made for z
+set atom 8 x 42.905203928740399 y 7.5750293081971023 z -3.3690978495978813e-14
+Setting atom values ...
+  1 settings made for x
+  1 settings made for y
+  1 settings made for z
+set atom 9 x 48.810644665114474 y 9.6215946246771331 z -3.9981065325222973e-14
+Setting atom values ...
+  1 settings made for x
+  1 settings made for y
+  1 settings made for z
+set atom 10 x 54.655424356515027 y 11.835465288322082 z -4.4897632623922472e-14
+Setting atom values ...
+  1 settings made for x
+  1 settings made for y
+  1 settings made for z
+set atom 11 x 60.443458307297405 y 14.193716169981224 z -4.8062649969886518e-14
+Setting atom values ...
+  1 settings made for x
+  1 settings made for y
+  1 settings made for z
+set atom 12 x 66.180192457762033 y 16.674154653247658 z -4.9731425950021656e-14
+Setting atom values ...
+  1 settings made for x
+  1 settings made for y
+  1 settings made for z
+set atom 13 x 71.872340467003653 y 19.255269274650505 z -5.0471406795642456e-14
+Setting atom values ...
+  1 settings made for x
+  1 settings made for y
+  1 settings made for z
+set atom 14 x 77.527639842119257 y 21.916151996206825 z -5.067186042743958e-14
+Setting atom values ...
+  1 settings made for x
+  1 settings made for y
+  1 settings made for z
+set atom 15 x 83.154625139244928 y 24.636399959932675 z -5.0160022726498308e-14
+Setting atom values ...
+  1 settings made for x
+  1 settings made for y
+  1 settings made for z
+set atom 16 x 88.762415543050736 y 27.396001811651736 z -4.8519734456363918e-14
+Setting atom values ...
+  1 settings made for x
+  1 settings made for y
+  1 settings made for z
+set atom 17 x 94.360513620268989 y 30.17521303844644 z -4.6133331829847121e-14
+Setting atom values ...
+  1 settings made for x
+  1 settings made for y
+  1 settings made for z
+set atom 2 quat 8.5440063313063493e-17 5.5255612686246395e-15 1 3.2671773733650724
+Setting atom values ...
+  1 settings made for quat
+set atom 3 quat 5.5809343626392691e-17 5.6999573186828414e-15 1 6.3109836560446304
+Setting atom values ...
+  1 settings made for quat
+set atom 4 quat 3.3740787961829515e-17 5.2339985195599518e-15 1 9.132391562034222
+Setting atom values ...
+  1 settings made for quat
+set atom 5 quat 2.3733208975751029e-17 4.6432773489311925e-15 1 11.732863565281999
+Setting atom values ...
+  1 settings made for quat
+set atom 6 quat 3.2503490383010488e-17 4.062547104757446e-15 1 14.114222598215383
+Setting atom values ...
+  1 settings made for quat
+set atom 7 quat -1.5964280481896575e-17 4.0009562298504494e-15 1 16.27853443768516
+Setting atom values ...
+  1 settings made for quat
+set atom 8 quat 2.0739434528181987e-17 3.4311391838891297e-15 1 18.228002242522454
+Setting atom values ...
+  1 settings made for quat
+set atom 9 quat 9.4052043814029384e-17 2.7387799453790811e-15 1 19.964873278881019
+Setting atom values ...
+  1 settings made for quat
+set atom 10 quat 2.4354663527789903e-16 1.7270469352908559e-15 1 21.491357428868298
+Setting atom values ...
+  1 settings made for quat
+set atom 11 quat 3.3433052191887492e-16 1.0755793550636517e-15 1 22.809556848261451
+Setting atom values ...
+  1 settings made for quat
+set atom 12 quat 4.2132073472895738e-16 5.0982116837005299e-16 1 23.92140608641871
+Setting atom values ...
+  1 settings made for quat
+set atom 13 quat 4.437030882698767e-16 2.8855799391766722e-16 1 24.82862197542859
+Setting atom values ...
+  1 settings made for quat
+set atom 14 quat 4.677118289621409e-16 9.9033447162474484e-17 1 25.53266259926356
+Setting atom values ...
+  1 settings made for quat
+set atom 15 quat 5.5768235108980907e-16 -3.4032382992755158e-16 1 26.03469469303721
+Setting atom values ...
+  1 settings made for quat
+set atom 16 quat 6.0875233166911752e-16 -5.8967645885342321e-16 1 26.335568904991984
+Setting atom values ...
+  1 settings made for quat
+set atom 17 quat 6.4349461552813812e-16 -7.4999652624260028e-16 1 26.435802461893314
+Setting atom values ...
+  1 settings made for quat
+dump 2 all custom 1 deformed.dump id fx fy fz tqx tqy tqz
+dump_modify 2 sort id format float %.17g
+run 0
+WARNING: No fixes with time integration, atoms won't move
+For more information see https://docs.lammps.org/err0028 (src/verlet.cpp:60)
+WARNING: Communication cutoff 5 is shorter than a bond length based estimate of 11.375. This may lead to errors. (src/comm.cpp:706)
+Per MPI rank memory allocation (min/avg/max) = 7.528 | 7.528 | 7.528 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0              0              4.1424238e-06  4.1424238e-06  4.9373396e-14
+Loop time of 1.303e-06 on 1 procs for 0 steps with 17 atoms
+
+0.0% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Bond    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 1.303e-06  |            |       |100.00
+
+Nlocal:             17 ave          17 max          17 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 0
+Ave neighs/atom = 0
+Ave special neighs/atom = 1.8823529
+Neighbor list builds = 0
+Dangerous builds = 0
+Total wall time: 0:00:00

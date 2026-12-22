@@ -1,0 +1,71 @@
+{
+ "mesh": {
+  "published_ribbon_nodes": 44464,
+  "example_nodes": 44464,
+  "published_ribbon_elements": 35802,
+  "example_elements": 35802,
+  "all_nodes_matched": true,
+  "max_coordinate_diff": 3.748387101154549e-06,
+  "same_elements": true
+ },
+ "magnetic_files": {
+  "flat": {
+   "example_mesh": 0.00023146659987105522,
+   "authors_coordinates": 4.405364961712621e-11,
+   "largest": 656.0002040267
+  },
+  "left": {
+   "example_mesh": 0.0030009545114353386,
+   "authors_coordinates": 6.002665031701326e-11,
+   "largest": 656.0002040267
+  },
+  "center": {
+   "example_mesh": 0.007248193184523188,
+   "authors_coordinates": 6.24140739091672e-11,
+   "largest": 656.0002040267
+  },
+  "right": {
+   "example_mesh": 0.007864750383873798,
+   "authors_coordinates": 7.810285751475021e-11,
+   "largest": 656.0002040267
+  }
+ },
+ "reduction": {
+  "1": {
+   "lattice": 3.3020560049633793e-15,
+   "wall": 5.801819651475048e-16,
+   "gravity": 3.4025176932789473e-16,
+   "magnetic_flat": 3.503930365317269e-16,
+   "magnetic_left": 5.021409632132287e-16,
+   "magnetic_center": 5.90064600888123e-16,
+   "magnetic_right": 3.4359028734706706e-16
+  },
+  "2": {
+   "lattice": 3.1693559267627184e-16,
+   "wall": 5.801819651475048e-16,
+   "gravity": 3.4025176932789473e-16,
+   "magnetic_flat": 3.367082907453389e-16,
+   "magnetic_left": 5.021409632132287e-16,
+   "magnetic_center": 4.741997820043286e-16,
+   "magnetic_right": 3.4359028734706706e-16
+  },
+  "5": {
+   "lattice": 2.2013706699755861e-16,
+   "wall": 3.867879767650032e-16,
+   "gravity": 1.7012588466394737e-16,
+   "magnetic_flat": 3.367082907453389e-16,
+   "magnetic_left": 4.162768762491957e-16,
+   "magnetic_center": 2.950323004440615e-16,
+   "magnetic_right": 6.157667233279807e-16
+  }
+ },
+ "example_energies_n27": {
+  "lattice": 25999422.72572447,
+  "wall": -35.47208633156147,
+  "gravity": 154.07108960669476,
+  "magnetic_flat": 43218.167263284995,
+  "magnetic_left": 21734.80600235487,
+  "magnetic_center": 24661.56282967043,
+  "magnetic_right": 23632.188419860344
+ }
+}

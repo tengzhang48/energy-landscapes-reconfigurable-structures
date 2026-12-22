@@ -1,0 +1,99 @@
+[original_projected_minima]
+ref = 2
+tol = 0
+basis = "count of marked minima along the displacement path"
+source = "Qing et al., Fig. 2C"
+
+[trimmed_projected_minima]
+ref = 2
+tol = 0
+basis = "count of marked minima along the indentation path, also consistent with independent stability classification"
+source = "Qing et al., Fig. 2C and Fig. S9C, AL = 45 mm"
+
+[treated_projected_minima]
+ref = 1
+tol = 0
+basis = "count of marked minima along the indentation path, also consistent with independent stability classification"
+source = "Qing et al., Fig. 2C and Fig. S9B–C, AL = 45 mm"
+
+[quadrature]
+ref = 0
+tol = 0.00001
+basis = "integration error allowance is small relative to one force raster pixel"
+source = "dense trapezoid against exact piecewise-cubic integration"
+unit = "N"
+
+[release_monotonicity]
+ref = 0
+tol = 0.000000001
+basis = "numerical error allowance for the exact non-increase in scalar gradient flow"
+source = "dW/dt = -force^2"
+unit = "N"
+
+[triangular_span]
+ref = 0
+tol = 0.000001
+basis = "second-order span quadrature at 4097 nodes"
+source = "closed-form integral of r^2 times triangular chord"
+
+[fluid_time_quad]
+ref = 0
+tol = 0.000001
+basis = "impulse quadrature change between 1601 and 12801 samples per stroke, below the raster sensitivity"
+source = "drag integration grid refinement"
+unit = "N s / Cd"
+
+[linear_reciprocal]
+ref = 0
+tol = 0.00001
+basis = "quadrature error allowance for zero by an exact total derivative"
+source = "integral of cos(theta) times angular speed on a closed path"
+
+[added_reciprocal]
+ref = 0
+tol = 0.000000001
+basis = "both endpoints of periodic momentum agree to numerical precision"
+source = "endpoint theorem for added-force term"
+
+[rod_uniform]
+relative = true
+tol = 0.000031
+basis = "known second-order difference between sin and its argument for a 0.6 rad end rotation on 32 elements"
+source = "uniform exact bend and twist energy of two equal prismatic rods"
+
+[rod_arc]
+ref = 0
+tol = 0.00002
+basis = "midpoint-rule position error allowance at 32 elements"
+source = "closed-form centerline of a circular arc"
+
+[rod_straight]
+ref = 0
+tol = 0.000000000001
+basis = "straight centerline is exact except floating-point rounding"
+source = "straight prismatic rods of unit length"
+
+[rod_kkt]
+ref = 0
+tol = 0.0000001
+basis = "constrained stationarity residual after Newton refinement"
+source = "exact discrete equilibrium with common-tip position constraint"
+
+[rod_closure]
+ref = 0
+tol = 0.0000001
+basis = "numerical allowance well below any geometric change along the path"
+source = "identical endpoint coordinates of the two rods"
+unit = "mm"
+
+[rod_reflection]
+ref = 0
+tol = 0.000000001
+basis = "numerical equality under reflection of the flat, clamped system"
+source = "model symmetry through precursor plane"
+
+[rod_downhill]
+ref = 0
+tol = 0.000000001
+basis = "accepted closure-projected descent ensures monotonically decreasing energy"
+source = "constraint-manifold gradient flow"

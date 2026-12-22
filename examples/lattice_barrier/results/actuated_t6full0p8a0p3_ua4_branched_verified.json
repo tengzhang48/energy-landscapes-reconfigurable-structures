@@ -1,0 +1,322 @@
+{
+  "commands": [
+    "examples/lattice_barrier/branch_switch.py",
+    "--ua",
+    "4",
+    "--tag",
+    "t6full0p8a0p3",
+    "--top-mode",
+    "shared",
+    "--amplitude",
+    "-0.3",
+    "--mesh",
+    "2.0",
+    "--local-size",
+    "0.8",
+    "--element",
+    "T6",
+    "--stop",
+    "6",
+    "--verify-branch"
+  ],
+  "units": "mm, N, N mm",
+  "source_report": "actuated_t6full0p8a0p3_ua4_branched_seg1.json",
+  "force_peak_refinement": {
+    "force": 0.7878816882948019,
+    "separation_control_mm": 2.06011584956096,
+    "bracket_separation_mm": [
+      2.0061438709885095,
+      2.060154579872342
+    ],
+    "derivative": null,
+    "smooth_force_derivative": false,
+    "event_type": "pitch_cusp_force_limit",
+    "evaluations": 1,
+    "method": "Ordered discrete maximum at the independently located pitch; no smooth derivative root is imposed across the two branches",
+    "pitch_eigenvalues_N_per_mm": [
+      1.6588459047398302e-10,
+      8.548647515068858e-05
+    ],
+    "pitch_parities": [
+      -1.0,
+      -1.0000000000000002
+    ],
+    "grad_max": 6.691524070956412e-11,
+    "neighbor_force_margin_N": [
+      0.017705754057002587,
+      1.2711033445134134e-05
+    ],
+    "force_secants_N_per_mm": [
+      0.3280545669311512,
+      -0.3281934224529802
+    ],
+    "per_point_index": 36,
+    "per_point_displacement_mm": 1.03005792478048
+  },
+  "zero_force_refinement": {
+    "separation_control_mm": 2.191514592126489,
+    "force_N": -9.885148255506238e-14,
+    "grad_max_N": 1.551861937565402e-12
+  },
+  "stability_events": [
+    {
+      "state": "ordinary_below_pitch",
+      "separation_control_mm": 2.0061438709885095,
+      "per_point_displacement_mm": 1.0030719354942548,
+      "force_N": 0.7701759342377993,
+      "shear_mm": -3.41689323258532e-12,
+      "energy_Nmm": 13.731144537178128,
+      "grad_max_N": 1.3185841307716828e-12,
+      "minimum_quadrature_J_or_doubled_area": 0.9339895791016319,
+      "smallest_algebraic_eigenvalues_N_per_mm": [
+        4.3589653411564647e-07,
+        9.021949521894464e-05,
+        0.0005581223218353057,
+        0.0009759406074261998
+      ],
+      "method": "eigsh(H, k=4, sigma=0.0, which='LM', tol=1e-10, ncv=40), sorted algebraically; independent near-zero spectrum",
+      "classification": "positive_definite_on_H_free",
+      "classification_tolerance_N_per_mm": 1e-09
+    },
+    {
+      "state": "ordinary_above_pitch",
+      "separation_control_mm": 2.0658682078273776,
+      "per_point_displacement_mm": 1.0329341039136888,
+      "force_N": 0.789758546069522,
+      "shear_mm": 2.2435050097741245e-11,
+      "energy_Nmm": 13.777728619214892,
+      "grad_max_N": 1.4873948427085448e-12,
+      "minimum_quadrature_J_or_doubled_area": 0.93411674249177,
+      "smallest_algebraic_eigenvalues_N_per_mm": [
+        -4.6639217578942074e-08,
+        8.498115702875521e-05,
+        0.0005499197385812291,
+        0.0009735979196284247
+      ],
+      "method": "eigsh(H, k=4, sigma=0.0, which='LM', tol=1e-10, ncv=40), sorted algebraically; independent near-zero spectrum",
+      "classification": "indefinite",
+      "classification_tolerance_N_per_mm": 1e-09
+    },
+    {
+      "state": "nearby_backward_sheared_branch",
+      "separation_control_mm": 2.1101158495609598,
+      "per_point_displacement_mm": 1.0550579247804799,
+      "force_N": 0.7286011321555336,
+      "shear_mm": 2.5447751621307693,
+      "energy_Nmm": 13.811166318306249,
+      "grad_max_N": 1.1594614157672822e-12,
+      "minimum_quadrature_J_or_doubled_area": 0.9227103730203544,
+      "smallest_algebraic_eigenvalues_N_per_mm": [
+        6.817804922555285e-07,
+        8.537254942495301e-05,
+        0.0005594149583168014,
+        0.0009514422651798283
+      ],
+      "method": "eigsh(H, k=4, sigma=0.0, which='LM', tol=1e-10, ncv=40), sorted algebraically; independent near-zero spectrum",
+      "classification": "positive_definite_on_H_free",
+      "classification_tolerance_N_per_mm": 1e-09
+    },
+    {
+      "state": "refined_force_peak",
+      "separation_control_mm": 2.06011584956096,
+      "per_point_displacement_mm": 1.03005792478048,
+      "force_N": 0.7878816882948019,
+      "shear_mm": -7.74899886227548e-09,
+      "energy_Nmm": 13.773191042345845,
+      "grad_max_N": 6.691524070956412e-11,
+      "minimum_quadrature_J_or_doubled_area": 0.9341041657097474,
+      "smallest_algebraic_eigenvalues_N_per_mm": [
+        1.6588459047398302e-10,
+        8.548647515068621e-05,
+        0.0005507123384891796,
+        0.0009738248666501415
+      ],
+      "method": "eigsh(H, k=4, sigma=0.0, which='LM', tol=1e-10, ncv=40), sorted algebraically; independent near-zero spectrum",
+      "classification": "near_singular",
+      "classification_tolerance_N_per_mm": 1e-09,
+      "event_type": "pitch_cusp_force_limit",
+      "reported_pitch_eigenvalues_N_per_mm": [
+        1.6588459047398302e-10,
+        8.548647515068858e-05
+      ],
+      "reported_pitch_parities": [
+        -1.0,
+        -1.0000000000000002
+      ]
+    },
+    {
+      "state": "zero_force_state",
+      "separation_control_mm": 2.191514592126489,
+      "per_point_displacement_mm": 1.0957572960632445,
+      "force_N": -9.885148255506238e-14,
+      "shear_mm": 8.740521918590183,
+      "energy_Nmm": 13.865376267591397,
+      "grad_max_N": 1.551861937565402e-12,
+      "minimum_quadrature_J_or_doubled_area": 0.9396282926098976,
+      "smallest_algebraic_eigenvalues_N_per_mm": [
+        2.44498024997984e-06,
+        3.2678629799074e-05,
+        0.00037092846491957855,
+        0.0008347470748526161
+      ],
+      "method": "eigsh(H, k=4, sigma=0.0, which='LM', tol=1e-10, ncv=40), sorted algebraically; independent near-zero spectrum",
+      "classification": "positive_definite_on_H_free",
+      "classification_tolerance_N_per_mm": 1e-09
+    }
+  ],
+  "interpretation": "Positive-definite H_free classes are constrained local stability checks; pitch-side results test stability exchange, while a zero-force result is not automatically a stable sheared state. A pitch-cusp force limit is an ordered discrete maximum at the near-singular branch switch, not a fitted dF/ds=0 root. Neither measures the relaxed landscape barrier.",
+  "curve": {
+    "points": 128,
+    "un_range": [
+      0.0,
+      2.202083291510882
+    ],
+    "force_range": [
+      -9.885148255506238e-14,
+      0.7878816882948019
+    ],
+    "energy_range": [
+      12.92378254904617,
+      13.869655729034882
+    ],
+    "shear_range": [
+      -7.74899886227548e-09,
+      8.740521918590183
+    ],
+    "max_grad": 6.691524070956412e-11,
+    "force_limit": {
+      "index": 36,
+      "un": 2.06011584956096,
+      "force": 0.7878816882948019,
+      "kind": "pitch_cusp_force_limit",
+      "verified_pitch_event": {
+        "force": 0.7878816882948019,
+        "separation_control_mm": 2.06011584956096,
+        "bracket_separation_mm": [
+          2.0061438709885095,
+          2.060154579872342
+        ],
+        "derivative": null,
+        "smooth_force_derivative": false,
+        "event_type": "pitch_cusp_force_limit",
+        "evaluations": 1,
+        "method": "Ordered discrete maximum at the independently located pitch; no smooth derivative root is imposed across the two branches",
+        "pitch_eigenvalues_N_per_mm": [
+          1.6588459047398302e-10,
+          8.548647515068858e-05
+        ],
+        "pitch_parities": [
+          -1.0,
+          -1.0000000000000002
+        ],
+        "grad_max": 6.691524070956412e-11,
+        "neighbor_force_margin_N": [
+          0.017705754057002587,
+          1.2711033445134134e-05
+        ],
+        "force_secants_N_per_mm": [
+          0.3280545669311512,
+          -0.3281934224529802
+        ],
+        "per_point_index": 36,
+        "per_point_displacement_mm": 1.03005792478048
+      },
+      "smooth_force_derivative": false
+    },
+    "interior_peaks": [
+      {
+        "index": 36,
+        "un": 2.06011584956096,
+        "force": 0.7878816882948019
+      }
+    ],
+    "initial_stiffness_10pct_N_per_mm": 0.4300887639542697,
+    "area_to_force_limit_Nmm": 0.8493776050492898,
+    "area_whole_stored_curve_Nmm": 0.9415648392241621,
+    "displacement_limit": {
+      "index": 106,
+      "un": 2.202083291510882,
+      "force": 0.41357078412195747
+    },
+    "area_to_displacement_limit_Nmm": 0.945834282053926,
+    "descending_zero": {
+      "index": 126,
+      "fraction": 0.9999999999867102,
+      "control": 2.191514592126467,
+      "force_before": 0.007438132089910232,
+      "force_after": -9.885148255506238e-14
+    },
+    "area_to_descending_zero_Nmm": 0.9415648392241621,
+    "ascending_zero_after_descending": null
+  },
+  "wedge_frame": {
+    "convention": {
+      "separation_control": "change of the two loading points' Y separation",
+      "paper_displacement": "half of the separation change: each wedge/frame Y displacement per the 90-degree rig",
+      "paper_force": "one bar force; equal to dE/d(separation) when the total point force is zero",
+      "pair_work": "twice the area under one-bar force versus per-point displacement"
+    },
+    "pitch": {
+      "separation_un_mm": 2.06011584956096,
+      "per_point_un_mm": 1.03005792478048,
+      "force_N": 0.7878816882948019,
+      "pair_work_to_pitch_Nmm": 0.8493776050492898,
+      "single_bar_area_to_pitch_Nmm": 0.4246888025246449
+    },
+    "curve": {
+      "points": 128,
+      "un_range": [
+        0.0,
+        1.101041645755441
+      ],
+      "force_range": [
+        -9.885148255506238e-14,
+        0.7878816882948019
+      ],
+      "energy_range": [
+        12.92378254904617,
+        13.869655729034882
+      ],
+      "shear_range": [
+        -7.74899886227548e-09,
+        8.740521918590183
+      ],
+      "max_grad": 6.691524070956412e-11,
+      "force_limit": {
+        "index": 36,
+        "un": 1.03005792478048,
+        "force": 0.7878816882948019,
+        "kind": "interior_local_maximum",
+        "parabolic_refined": {
+          "ua": 1.0233148402342864,
+          "force": 0.7900915510865758
+        }
+      },
+      "interior_peaks": [
+        {
+          "index": 36,
+          "un": 1.03005792478048,
+          "force": 0.7878816882948019
+        }
+      ],
+      "initial_stiffness_10pct_N_per_mm": 0.8601775279085394,
+      "area_to_force_limit_Nmm": 0.4246888025246449,
+      "area_whole_stored_curve_Nmm": 0.47078241961208106,
+      "displacement_limit": {
+        "index": 106,
+        "un": 1.101041645755441,
+        "force": 0.41357078412195747
+      },
+      "area_to_displacement_limit_Nmm": 0.472917141026963,
+      "descending_zero": {
+        "index": 126,
+        "fraction": 0.9999999999867102,
+        "control": 1.0957572960632336,
+        "force_before": 0.007438132089910232,
+        "force_after": -9.885148255506238e-14
+      },
+      "area_to_descending_zero_Nmm": 0.47078241961208106,
+      "ascending_zero_after_descending": null
+    }
+  }
+}

@@ -1,0 +1,37 @@
+Clamped dome verification, 2026-11-18 22:40:56 UTC
+== gradient and Hessian vs finite differences (in tests/test_axisym_shell_clamped.py)
+   rest state energy < 1e-25, gradient < 1e-12, sparse vs dense Hessian < 1e-10 relative
+== pressurised perfect dome, N = 100
+   p_bar=0.1: pole z=0.999517, membrane R(1-e)=0.999573, rel diff=5.53e-05
+   p_bar=0.3: pole z=0.998569, membrane R(1-e)=0.998718, rel diff=1.49e-04
+   p_bar=0.6: pole z=0.997190, membrane R(1-e)=0.997436, rel diff=2.47e-04
+   first axisymmetric index loss: p/p_c = 0.93916 (Eq. 1 = 1.0)
+== pressurised perfect dome, N = 200
+   p_bar=0.1: pole z=0.999518, membrane R(1-e)=0.999573, rel diff=5.50e-05
+   p_bar=0.3: pole z=0.998571, membrane R(1-e)=0.998718, rel diff=1.47e-04
+   p_bar=0.6: pole z=0.997201, membrane R(1-e)=0.997436, rel diff=2.35e-04
+   first axisymmetric index loss: p/p_c = 0.94821 (Eq. 1 = 1.0)
+== pressurised perfect dome, N = 400
+   p_bar=0.1: pole z=0.999517, membrane R(1-e)=0.999573, rel diff=5.56e-05
+   p_bar=0.3: pole z=0.998569, membrane R(1-e)=0.998718, rel diff=1.49e-04
+   p_bar=0.6: pole z=0.997200, membrane R(1-e)=0.997436, rel diff=2.37e-04
+   first axisymmetric index loss: p/p_c = 0.95088 (Eq. 1 = 1.0)
+== perfect dome probed at p = 0, N = 200
+   linear stiffness: 3.317943e-02 vs Reissner Eq. 7 3.418803e-02: ratio 0.9705
+   xi/h=1.0: F/(Eh^2)=0.02154, Pogorelov Eq. 8=0.02296, ratio=0.9383
+   xi/h=2.0: F/(Eh^2)=0.02980, Pogorelov Eq. 8=0.03247, ratio=0.9177
+   xi/h=4.0: F/(Eh^2)=0.03989, Pogorelov Eq. 8=0.04592, ratio=0.8689
+   r_z at xi/h=0.5: 0.24609 vs Eq. 9 0.25495: ratio 0.9653
+== perfect dome probed at p = 0, N = 400
+   linear stiffness: 3.338851e-02 vs Reissner Eq. 7 3.418803e-02: ratio 0.9766
+   xi/h=1.0: F/(Eh^2)=0.02162, Pogorelov Eq. 8=0.02296, ratio=0.9416
+   xi/h=2.0: F/(Eh^2)=0.02986, Pogorelov Eq. 8=0.03247, ratio=0.9196
+   xi/h=4.0: F/(Eh^2)=0.03995, Pogorelov Eq. 8=0.04592, ratio=0.8701
+   r_z at xi/h=0.5: 0.24609 vs Eq. 9 0.25495: ratio 0.9653
+== mesh convergence: imperfect shell, p_bar = 0.19 , xi/h = 2.0
+   N=50: F_bar=1.477154
+   N=100: F_bar=1.536796
+   N=200: F_bar=1.552584
+   N=400: F_bar=1.556677
+   Richardson reference (N=200/400): 1.558041; N=400 within 8.75e-04
+total 36 s

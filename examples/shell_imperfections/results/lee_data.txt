@@ -1,0 +1,29 @@
+# Lee et al. 2016, figures read from pixels by lee_read.py (calibration: axis frames and ticks;
+# check: Eq. 23 drawn in Fig. 6b; reading accuracy 0.005 in kappa for deltā < 0.5, 0.002 beyond)
+Fig. 6b Eq. 23 check (686 columns, deltā 0.15-2.98): mean -0.0003, rms 0.0023, max |dev| 0.0105
+   deltā 0.15-0.5: mean +0.0047, rms 0.0052
+   deltā 0.5-1.0: mean +0.0005, rms 0.0008
+   deltā 1.0-2.0: mean -0.0008, rms 0.0009
+   deltā 2.0-3.0: mean -0.0019, rms 0.0020
+Fig. 6a lambda = 1.5: 530 columns, deltā 0.15-2.98
+Fig. 6a lambda = 2: 547 columns, deltā 0.15-2.98
+Fig. 6a lambda = 2.5: 640 columns, deltā 0.15-2.98
+Fig. 6a lambda = 3: 636 columns, deltā 0.15-2.98
+Fig. 6a lambda = 3.5: 649 columns, deltā 0.15-2.98
+Fig. 6a lambda = 4: 651 columns, deltā 0.15-2.98
+Fig. 6a lambda = 4.5: 576 columns, deltā 0.15-2.98
+Fig. 6a lambda = 5: 583 columns, deltā 0.15-2.98
+Fig. 7a plateau levels: 1:0.4507 1.125:0.4212 1.25:0.3953 1.375:0.3734 1.5:0.3536 1.625:0.3363 1.75:0.3198 1.875:0.3047 2:0.2917 2.125:0.2802 2.25:0.2687 2.375:0.2594 2.5:0.2500 2.625:0.2406 2.75:0.2327 2.875:0.2255 3:0.2183 3.125:0.2126 3.25:0.2061 3.375:0.2004 3.5:0.1946 3.625:0.1903 3.75:0.1853 3.875:0.1809 4:0.1773 4.125:0.1737 4.25:0.1694 4.375:0.1658 4.5:0.1637 4.625:0.1601 4.75:0.1579 4.875:0.1543
+Fig. 5b deltā = 0.03: 380 columns, w̄ 0.41-5.85, maximum p̄ = 0.8951 at w̄ = 0.45
+Fig. 5b deltā = 0.1: 560 columns, w̄ 0.22-9.92, maximum p̄ = 0.7516 at w̄ = 0.56
+Fig. 5b deltā = 0.3: 721 columns, w̄ 0.11-9.92, maximum p̄ = 0.5348 at w̄ = 0.75
+Fig. 5b deltā = 1: 752 columns, w̄ 0.06-9.92, maximum p̄ = 0.2607 at w̄ = 1.26
+Fig. 4 t_mold = 585: 17 experimental points; FEM line 683 columns, deltā 0.09-2.99
+   points: (0.005,0.663) (0.128,0.573) (0.259,0.510) (0.370,0.416) (0.480,0.352) (0.544,0.331) (0.578,0.375) (0.705,0.322) (0.712,0.350) (0.867,0.303) (1.089,0.220) (1.237,0.308) (1.504,0.264) (1.686,0.250) (2.064,0.272) (2.292,0.250) (2.334,0.206)
+Fig. 4 t_mold = 975: 17 experimental points; FEM line 392 columns, deltā 0.09-2.98
+   points: (0.004,0.629) (0.004,0.693) (0.240,0.539) (0.258,0.483) (0.331,0.470) (0.467,0.521) (0.492,0.421) (0.580,0.454) (0.644,0.410) (0.702,0.389) (0.767,0.391) (0.890,0.333) (0.958,0.273) (1.452,0.267) (1.760,0.230) (2.064,0.240) (2.356,0.188)
+Fig. 4 t_mold = 1170: 19 experimental points; FEM line 354 columns, deltā 0.09-2.99
+   points: (0.007,0.738) (0.246,0.591) (0.336,0.617) (0.419,0.519) (0.488,0.478) (0.604,0.433) (0.739,0.375) (0.809,0.389) (0.891,0.380) (0.934,0.373) (1.032,0.301) (1.110,0.308) (1.179,0.366) (1.272,0.289) (1.525,0.196) (1.638,0.233) (1.918,0.182) (2.070,0.158) (2.236,0.213)
+Fig. 3b FEM profile t_mold = 585: 467 columns; zero crossing at 19.36 deg; table of 34 points; s at 2, 5, 10, 15, 20 deg: 0.920 0.671 0.279 0.070 0.000
+Fig. 3b FEM profile t_mold = 975: 557 columns; zero crossing at 25.03 deg; table of 51 points; s at 2, 5, 10, 15, 20 deg: 0.935 0.735 0.415 0.186 0.058
+Fig. 3b FEM profile t_mold = 1170: 454 columns; zero crossing at 27.47 deg; table of 51 points; s at 2, 5, 10, 15, 20 deg: 0.944 0.774 0.457 0.223 0.090

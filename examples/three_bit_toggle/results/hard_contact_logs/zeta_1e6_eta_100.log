@@ -1,0 +1,7 @@
+[PASS] C open, order A then B: final state: 010
+[PASS] C open, order B then A: final state: 110
+[FAIL] C closed, order A then B: final state: Newton refinement did not converge: |grad| = 2.09e-08
+[FAIL] C closed, order B then A: final state: Newton refinement did not converge: |grad| = 1.01e-08
+[FAIL] every push of Algorithm 1 finished: C closed AB: Newton refinement did not converge: |grad| = 2.09e-08; C closed BA: Newton refinement did not converge: |grad| = 1.01e-08
+Command exited with non-zero status 1
+WALL=11.11 s

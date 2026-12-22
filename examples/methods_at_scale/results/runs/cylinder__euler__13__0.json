@@ -1,0 +1,72 @@
+{
+ "structure": "cylinder",
+ "n": 32400,
+ "method": "euler",
+ "setting": "13",
+ "start": "0",
+ "cap": 200000,
+ "probe": false,
+ "scales": {
+  "D": 33.31425274464829,
+  "F": 0.0007433417465457753,
+  "eps": 7.433417465457753e-07,
+  "lam_max": 1205.6972218382766,
+  "E_A": 11.095154223832836,
+  "E_B": 10.925638694007562,
+  "E_T": 11.11991809865291,
+  "T": "TS",
+  "G0": 40.55866701046125,
+  "E_max": 13.57154170584026
+ },
+ "device": "gpu",
+ "method_seconds": 19.068939447402954,
+ "converged": false,
+ "message": "budget cap reached",
+ "counts": {
+  "grad": 199991,
+  "energy": 13,
+  "hvp": 0
+ },
+ "iterations": 18181,
+ "velocity": 0.05096429551272303,
+ "energies": [
+  11.095154223832811,
+  11.113554916122949,
+  11.171497212416284,
+  11.267054635172531,
+  11.351312657159236,
+  11.350594985081738,
+  11.26435801848925,
+  11.14101499996791,
+  11.044344626219923,
+  10.99985181262253,
+  10.959626502113107,
+  10.933470157427289,
+  10.925638694007564
+ ],
+ "highest": 4,
+ "judge": {
+  "raw_energy": 11.351312657159214,
+  "newton": {
+   "converged": false,
+   "gmax": NaN,
+   "steps": 30,
+   "hessians": 30,
+   "message": "Newton refinement did not reach gtol = 1e-08 in 30 steps (largest gradient component 1.18e+05)",
+   "seconds": 2.4061081409454346
+  },
+  "index": null,
+  "reached": null,
+  "ends": null,
+  "success": false,
+  "raw_gmax": 0.03139073356705266,
+  "raw_nearest": null,
+  "raw_distance": {
+   "unbuckled": 11.271383679693852,
+   "dimple": 22.342919029764573,
+   "TS": 8.094904410975012
+  }
+ },
+ "success": false,
+ "total_seconds": 23.490445852279663
+}

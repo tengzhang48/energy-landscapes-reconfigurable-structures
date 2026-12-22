@@ -1,0 +1,52 @@
+{
+ "name": "ribbon",
+ "n": 3160,
+ "points": {
+  "C": {
+   "energy": 10622043.590617662,
+   "grad_max": 5.238689482212067e-09,
+   "index": 0,
+   "lowest_eigenvalue": 0.03036153158578969,
+   "lambda_max": 2706841.640148014,
+   "lambda_max_matvecs": 191
+  },
+  "L": {
+   "energy": 10623456.825117603,
+   "grad_max": 4.878074832959101e-09,
+   "index": 0,
+   "lowest_eigenvalue": 0.58281548261363,
+   "lambda_max": 2709240.765058821,
+   "lambda_max_matvecs": 171
+  },
+  "TS": {
+   "energy": 10623594.540538708,
+   "grad_max": 4.7712092055007815e-09,
+   "index": 1,
+   "lowest_eigenvalue": -0.9976648671398447,
+   "descends_to": [
+    "C",
+    "L"
+   ],
+   "descent_end_distances": [
+    2.0566864536132048e-07,
+    3.2019894274693125e-12
+   ]
+  }
+ },
+ "gtol_newton": 1e-06,
+ "D": 416.82205537496566,
+ "G0_2norm": 996126.8643367506,
+ "G0_inf": 62808.08110417357,
+ "straight_line_max_energy": 12305832.497445866,
+ "straight_line_argmax_t": 0.5,
+ "barriers": {
+  "TS": {
+   "from_A": 1550.9499210454524,
+   "from_B": 137.71542110480368
+  }
+ },
+ "seconds_per_gradient": 0.0022627859795466064,
+ "seconds_per_batch13": 0.026646428892854603,
+ "device": "cpu",
+ "seconds_total": 43.23516225814819
+}

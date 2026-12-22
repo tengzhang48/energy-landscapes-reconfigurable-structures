@@ -1,0 +1,359 @@
+{
+ "study": "Knoche and Kierfeld (2011)",
+ "key": "capsule",
+ "in_table1": true,
+ "case_folder": "capsule_lead_2026-11-25",
+ "manuscript_section": "4",
+ "start": {
+  "equations": {
+   "code": "stated",
+   "note": "The paper computes axisymmetric shapes from one energy, the sum of a stretching and a bending term, and solves its shape equations by shooting; the builder discretized the energy, the reviewer integrated the shape equations. Classical buckling pressure and volume are its Eqs. 35 and 36.",
+   "evidence": [
+    "lead_content.py:12 — from one energy, the sum of a stretching and a bending term. The model has two numbers, Poisson's ratio, 0.5 here,",
+    "evidence/DECISIONS.md:41 — Before: the paper solves shape equations by shooting (BRIEF L58).",
+    "evidence/TIMELINE.md:96 — Belief stated in the brief: \"In this paper nothing has to be guessed for the shapes without contact, so there each"
+   ]
+  },
+  "parameters": {
+   "code": "stated",
+   "note": "Poisson's ratio 0.5 and the two reduced bending stiffnesses 0.001 and 0.01 (thickness-to-radius 0.095 and 0.3); lengths, pressures, energies and volumes in the paper's units.",
+   "evidence": [
+    "lead_content.py:32 — In this paper nothing has to be guessed for the shapes without contact, so there each difference needs its own tolerance and its own explanation.",
+    "evidence/NUMBERS.md:4 — Units: lengths R0, pressures E H0/R0, energies E H0 R0^2, volumes as V/V0. \"0.001\" and \"0.01\" are the paper's two bending"
+   ]
+  },
+  "authors_code_or_data": {
+   "code": "none",
+   "note": "The authors' code is not public, and no code or data of the authors were used. The paper's curves were read from the vector graphics of its PDF (figure readings, not authors' data).",
+   "evidence": [
+    "evidence/DECISIONS.md:45 — independent check (TASK L26-30, \"This is the strongest check available, because the authors' code is not public\"), and it",
+    "evidence/TIMELINE.md:182 — Curves (REC L164-174): `pdftocairo -svg` of pages 8, 9; reading check on branch 1 against the closed form: largest distance"
+   ]
+  },
+  "inputs_we_chose": {
+   "code": "none",
+   "list": [],
+   "evidence": [
+    "lead_content.py:32 — In this paper nothing has to be guessed for the shapes without contact, so there each difference needs its own tolerance and its own explanation.",
+    "evidence/DECISIONS.md:12 — with two numbers, so nothing has to be guessed\" (S-lead L6907)."
+   ]
+  }
+ },
+ "task": {
+  "question_set_by": {
+   "code": "shared",
+   "question": "Reproduce the capsule's axisymmetric shapes without self-contact, test with the Hessian at fixed volume the paper's identification of the shallow one-dimple shape as the transition state, and compute the barriers in both directions.",
+   "evidence": [
+    "lead_content.py:18 — We set out to reproduce the shapes without self-contact, to test that identification with the Hessian of each shape at fixed volume ...",
+    "lead_content.py:39 — the researcher chose who builds and who reviews, and he added the landscape part. The stages, the method, the checks ... were the lead’s.",
+    "lead_content.py:26 — [message of the researcher, wording not published]"
+   ]
+  }
+ },
+ "agent_work": {
+  "continuation": {
+   "code": "yes",
+   "note": "The one-dimple and two-dimple families were followed in volume from the sphere to self-contact and through the turning point; barriers at fixed pressure were followed toward the classical buckling pressure.",
+   "evidence": [
+    "lead_content.py:46 — It then followed the one-dimple and two-dimple families and read the paper's curves from the vector graphics of its PDF.",
+    "evidence/NUMBERS.md:120 — continuation | 478 \"gradient evaluations\" for all of branch 2, plus Hessians"
+   ]
+  },
+  "saddle_search": {
+   "code": "yes",
+   "note": "Hessians at fixed volume and fixed pressure for every computed shape; eigenvector following in search of a lower pass (5 of 8 runs reached the upper one-dimple state, 3 did not converge); string method with a climbing image at the critical volume.",
+   "evidence": [
+    "evidence/TIMELINE.md:177 — Result (REC L150-154): V_c (N = 200) = 0.943526; at V_c sphere (0, 0), upper branch 2 (1, 1), lower branch 2 (1, 0); barrier",
+    "evidence/TIMELINE.md:179 — Search for a lower pass (REC L155-162): eigenvector following 5/8 reach the upper branch-2 state, 3/8 do not converge;",
+    "evidence/TIMELINE.md:219 — Strings (REC L238-243): at V_c string barrier 3.415978e-4, climbing image 3.415976e-4, transition state 3.415976e-4; nearer"
+   ]
+  },
+  "dynamics": {
+   "code": "not recorded",
+   "note": "No dynamic simulation is mentioned; the work used the discretized energy, its Hessian and paths.",
+   "evidence": [
+    "lead_content.py:29 — because the Hessian, the transition states and the paths all follow from the energy."
+   ]
+  },
+  "release_check": {
+   "code": "yes",
+   "note": "At the critical volume the shallow one-dimple shape (index 1 at fixed volume) was relaxed from both sides and ended on the sphere on one side and on the deep dimple on the other.",
+   "evidence": [
+    "evidence/TIMELINE.md:178 — 3.416e-4 E H0 R0^2 both ways; relaxation from both sides ends on the sphere and on the dimple (energies equal).",
+    "lead_content.py:46 — At the critical volume it computed the Hessian of each shape and relaxed the shallow one-dimple shape from both sides,"
+   ]
+  },
+  "failed_attempt": {
+   "code": "yes",
+   "note": "Random starts with noise of RMS 1e-2 failed 6 of 6 times (kept); 3 of 8 eigenvector-following runs did not converge; Newton cycled on the discrete spherical branch at 25 and 50 segments, which the builder traced to the discretization.",
+   "evidence": [
+    "evidence/TIMELINE.md:139 — noise RMS 1e-2: 6/6 failed (kept in K/attempts/).",
+    "lead_content.py:48 — Surprise (not foreseen), at N = 25 and N = 50 Newton on the discrete spherical branch cycled near some pressures."
+   ]
+  }
+ },
+ "verification": {
+  "example_review": {
+   "code": "yes",
+   "note": "Reviewer: GPT 6.1 Sol at effort max (Codex), 16 Nov 18:25 to 19:02 UTC, on the researcher's choice in place of a second Opus agent. It read the paper and wrote its own setup before opening the builder's files, integrated the paper's shape equations by multiple shooting (sharing no code with the builder's minimization, using the builder's shapes only as starting guesses), read Figs. 5 and 11 itself, and documented seven findings, none in the physics of the model.",
+   "own_code": "yes",
+   "evidence": [
+    "lead_content.py:76 — As a second method it integrated the paper's shape equations by shooting, as the lead's task had asked.",
+    "evidence/TIMELINE.md:18 — reviewer's Codex session ... (model `gpt-6.1-sol`, effort `max`)",
+    "lead_content.py:76 — It shares no code with the builder's minimization of the energy and used the builder's shapes only as starting guesses."
+   ]
+  },
+  "rerun": {
+   "code": "yes",
+   "note": "The reviewer reran the 59 check lines (the same two failures); the lead reran the example in a private copy at handover (59 lines, 57 pass) and in fresh copies after the corrections (60 lines, 58 pass, the same two failures).",
+   "evidence": [
+    "evidence/TIMELINE.md:303 — Result: rerun of the 59 check lines, the same two failures (RLOG L6); independent mode pressures 1.007324041 (l = 5) and",
+    "evidence/TIMELINE.md:284 — Rerun in a private copy 18:25:53 to 18:29:02: 59 lines, 57 pass, the same 2 fail (PL L133-135; S-lead L7311).",
+    "evidence/TIMELINE.md:390 — Done (PL L168-173): rerun in a fresh copy 20:19:59 to 20:23:08: 60 lines, 58 pass, the same 2 fail; 11 tests pass; pictures looked"
+   ]
+  },
+  "source_check": {
+   "code": "yes",
+   "note": "The reviewer read the full paper before the builder's files and extracted the paper's Fig. 5 curve itself, finding the pressure reversal that the builder had said the figure does not show; it also re-read the Fig. 11 dots. The primary check (Claude Opus 5.5, 27 Nov) re-read the paper's transition-state statement, its pressure-control sentence, the definitions and the figures.",
+   "evidence": [
+    "evidence/TIMELINE.md:296 — Done: RLOG L3 (18:25:11) task and briefs; RLOG L4 (18:25:41) \"completed the full 2011 paper text and inspected rendered pages",
+    "evidence/TIMELINE.md:310 — Result (RV L84): centre line of the filled red outline gives p/|p_cb| = -0.204581, -0.203421, -0.206554, -0.212948 at v = 0.6,",
+    "evidence/PRIMARY_CHECK_2026-11-27.md:7 — **a. Yes to the transition state; no barrier value.** p. 7, L1055-1062:"
+   ]
+  },
+  "independent_calculation": {
+   "code": "yes",
+   "note": "The reviewer's shooting on the shape equations gave the critical volumes and the barriers at those volumes for both stiffnesses (relative differences from the builder's extrapolated values 1.6e-9 for V_c and 3.1e-7 for the barrier at stiffness 0.001), the rim radius of curvature, the continuum mode pressures and barriers at fixed pressure. Shooting did not verify the 24 curve comparisons.",
+   "evidence": [
+    "evidence/TIMELINE.md:306 — critical-volume shooting 0.9434923639 and 3.4265721e-4; 0.7896419676 and 6.7263013e-4 (RV L122-127; RLOG L13).",
+    "evidence/NUMBERS.md:65 — relative difference builder/reviewer | V_c 1.6e-9 (page: \"2e-9\"); barrier 3.1e-7 (\"3e-7\")",
+    "lead_content.py:180 — The critical volumes and the barriers at those volumes rest on two methods that share no code,"
+   ]
+  },
+  "convergence_or_sensitivity": {
+   "code": "yes",
+   "note": "Convergence from 50 to 800 segments (second order); critical volumes and barriers extrapolated from 200, 400 and 800 segments; barriers at fixed pressure on finer meshes after the review (the 200-segment values had been 3 % low at 0.9 and 20 % low at 0.99 of the classical pressure); paths with 25 and 49 images.",
+   "evidence": [
+    "evidence/TIMELINE.md:224 — Result (REC L255-267): V_c 0.9434924 (extrapolated from N = 200, 400, 800; order 2.0); barrier at V_c 3.426573e-4; 0.01: V_c",
+    "evidence/TIMELINE.md:154 — Result (REC L100-110): sphere energy error -1.46e-3 ... -5.71e-6 for N = 50 ... 800 (second order); dimple at v = 0.8",
+    "evidence/NUMBERS.md:84 — N = 200 low against the continuum: 0.4 % at 0.5, 3 % at 0.9, 20 % at 0.99 (0.001);"
+   ]
+  },
+  "scripted_comparisons": {
+   "code": "yes",
+   "note": "expected.toml gives each printed value with its tolerance, basis (rounding plus the discretization error from 200, 400 and 800 segments) and source; run.py printed 59 check lines at handover (57 pass) and 60 after the corrections (58 pass), the two failures stated. The review found that one check could not fail and that the checks did not test figures, labels, tables or statements.",
+   "evidence": [
+    "examples/spherical_capsule/expected.toml:4 — # basis: the reason for the tolerance. Printed values are known to half a unit of their last digit. For values",
+    "evidence/NUMBERS.md:28 — 60 lines, 2 failing (after corrections, `K/logs/run_final6.log`, `run_final7.log`; lead's reruns 20:23 and 20:35:44) (RESP L14-17;",
+    "lead_content.py:173 — The 57 passing check lines did not test the figures, labels, tables and statements, where six of the seven findings lay,"
+   ]
+  },
+  "text_reviews": {
+   "code": "A, C, P",
+   "note": "Library index row of the capsule page: A (GPT 6.2 Astra), C (Gemini 4 Carbon), P (check against the paper and primary records, Claude Opus 5.5). No second round (S, N) for the first six pages."
+  }
+ },
+ "decisions": [
+  {
+   "when": "16 Nov 16:05",
+   "decision": "An Opus agent builds; the lead leaves its effort at the default",
+   "whose_raw": "The researcher; the lead (effort)",
+   "actors": [
+    "researcher",
+    "lead agent"
+   ]
+  },
+  {
+   "when": "16 Nov 16:09",
+   "decision": "A landscape part is added; six questions are fixed in advance",
+   "whose_raw": "The researcher; the lead (questions)",
+   "actors": [
+    "researcher",
+    "lead agent"
+   ]
+  },
+  {
+   "when": "16 Nov 16:13",
+   "decision": "Two stages, shapes without self-contact first",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "16 Nov 16:13",
+   "decision": "Discretize the paper’s energy, not its shape equations",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "16 Nov 16:13",
+   "decision": "Known answers before any comparison; expectations written down",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "16 Nov 16:15",
+   "decision": "GPT reviews, in place of the second Opus agent the lead had planned",
+   "whose_raw": "The researcher",
+   "actors": [
+    "researcher"
+   ]
+  },
+  {
+   "when": "16 Nov 17:32",
+   "decision": "Every number comes from code output; one core per job",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "16 Nov 17:58",
+   "decision": "The five difficulties go to both agents; the barrier under pressure becomes a comparison with published work",
+   "whose_raw": "The researcher (to pass on); the lead (how)",
+   "actors": [
+    "researcher",
+    "lead agent"
+   ]
+  },
+  {
+   "when": "16 Nov 18:00",
+   "decision": "The failing critical volume stays a failure; no tolerance is widened",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "16 Nov 19:05",
+   "decision": "All seven findings stand; 13 corrections; the final report is kept as a record",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "16 Nov 19:19",
+   "decision": "The stage with self-contact is not started",
+   "whose_raw": "The lead’s reading of “ok, please continue.”",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "16 Nov 20:24",
+   "decision": "A printout known to be wrong is removed before acceptance; the hypothesis is offered as an optional test",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "16 Nov 20:41",
+   "decision": "A first case-study page is built at once by an Opus agent, from the lead’s chapter list",
+   "whose_raw": "The researcher (to build); the lead (chapters)",
+   "actors": [
+    "researcher",
+    "lead agent"
+   ]
+  },
+  {
+   "when": "16 Nov 23:17",
+   "decision": "The capsule enters the report to the co-authors",
+   "whose_raw": "The lead, reading a message of the researcher",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "18 Nov",
+   "decision": "The shell model is reused for another example, a shell probed at its pole",
+   "whose_raw": "The lead",
+   "actors": [
+    "lead agent"
+   ]
+  },
+  {
+   "when": "19 Nov",
+   "decision": "A section on that example is added to the first capsule page",
+   "whose_raw": "GPT (6.2 Astra)",
+   "actors": [
+    "lead agent"
+   ]
+  }
+ ],
+ "consequential_interventions": [
+  {
+   "who": "reviewer",
+   "changed": "interpretation",
+   "what": "The reviewer (GPT 6.1 Sol) read the paper's Fig. 5 curve and found the same pressure reversal along the deep one-dimple family as in the model, so the claim, reported to the researcher as a result beyond the paper, that the paper's figure does not show it was withdrawn.",
+   "evidence": [
+    "lead_content.py:90 — The reversal is present in the same path, with a change of 0.009527 |p_cb| between 0.48 and 0.15.",
+    "lead_content.py:91 — What was withdrawn is the claim that the paper's figure does not show the turn."
+   ]
+  },
+  {
+   "who": "reviewer",
+   "changed": "acceptance",
+   "what": "The reviewer showed that the check of the transition-state family's index tested an empty list and would also pass on the opposite result; it was replaced by a check over all 80 and 16 eligible points with a test that fails on a wrong value or an empty list.",
+   "evidence": [
+    "lead_content.py:98 — It means this particular PASS would also accept the opposite result.",
+    "lead_content.py:114 — The replaced stability check tests all 80 eligible points of the shallow one-dimple family at stiffness 0.001 and all 16 at 0.01,"
+   ]
+  },
+  {
+   "who": "lead agent",
+   "changed": "comparison",
+   "what": "After a question of the researcher about difficulties, the lead found that the barrier under pressure, planned as the open question 'with the widest interest', had been computed since 2017, and it became a comparison with Hutchinson and Thompson (2017) and Baumgarten and Kierfeld (2018, 2019) instead of a new result.",
+   "evidence": [
+    "lead_content.py:62 — [message of the researcher, wording not published]",
+    "lead_content.py:64 — The plan and the brief presented the barrier under pressure control as an open question ... without a look at the literature",
+    "evidence/DECISIONS.md:76 — builder \"the README must not present the barrier under pressure as a new result, and it may cite only what you opened and read\""
+   ]
+  }
+ ],
+ "outcome": {
+  "agreement_selected": {
+   "code": "partly",
+   "what": "All 24 comparisons with the curves of the paper's Figs. 4 to 9 pass their tolerances for figure reading (0.5 to 0.8 pt) and discretization; the classical buckling pressures and volumes, the critical volume at stiffness 0.01 (0.789642 against 0.79) and the self-contact volumes pass within the rounding of the printed values; the pressure reversal of Fig. 5 agrees (0.00969 against 0.00953 of the classical pressure). Two comparisons fail (see unresolved_difference).",
+   "evidence": [
+    "lead_content.py:185 — All 24 comparisons with the paper's curves in Figs. 4 to 9 passed their tolerances,",
+    "evidence/NUMBERS.md:14 — V_cb, 0.001, Eq. 36 with rounded p_cb | 0.914 (p. 7) | 0.91364 | — | 0.0005 | PASS",
+    "evidence/NUMBERS.md:18 — V_c, 0.01 | 0.79 (p. 8); figure marker 0.790198 | 0.789642 | 0.7896419676 | 0.005 | PASS"
+   ]
+  },
+  "unresolved_difference": {
+   "code": "yes",
+   "what": "The radius of curvature at the dimple's edge at 0.8 of the rest volume lies up to 2.74 % below the points of the paper's Fig. 11 at the smallest stiffnesses (tolerance 0.21 %; up to 0.9 % above at larger stiffnesses), confirmed by the reviewer's own extraction and solution, cause not established. The critical volume at stiffness 0.001, 0.9434924 against the printed 0.944, misses the combined tolerance of rounding and discretization by 5.5e-6 (the paper's own figure marker lies at 0.943223).",
+   "evidence": [
+    "lead_content.py:160 — the radius of curvature at the edge of the dimple lies up to 2.74 % below the points of the paper's Fig. 11",
+    "evidence/NUMBERS.md:17 — 0.944 (p. 7); figure marker 0.943223 (Fig. 4 inset) | ... -> 0.9434924 | 0.9434923639 | 0.000502 (0.0005 + 2.1e-6) | FAIL by 5.5e-6",
+    "evidence/OPEN.md:60 — **O13. The rim curvature.** The 2.74 % difference from the Fig. 11 dots is unexplained (REC L234-236; RV L196-198; RESP L262-264)."
+   ]
+  },
+  "added_quantity": {
+   "code": "yes",
+   "what": "The Hessian index of each shape at fixed volume and at fixed pressure (the shallow one-dimple shape has one unstable direction at fixed volume, supporting the paper's identification of it as the transition state within axisymmetric shapes), the barrier values in both directions (3.4266e-4 and 6.7263e-4 E H0 R0^2 at the critical volumes; 3.7 % of the sphere's energy for the thinner capsule), the barriers at fixed pressure compared with Baumgarten and Kierfeld (2019), the exponents with which they vanish (1.95 and 3.03) and the mode content behind them. The paper defines the barrier and prints no value.",
+   "evidence": [
+    "lead_content.py:185 — Our Hessians support this within axisymmetric shapes and give the values of the barrier, which the paper ... does not report.",
+    "evidence/NUMBERS.md:62 — barrier at V_c, 0.001 | 3.415976e-4 (string 3.415978e-4, climbing image 3.415976e-4) | 3.426573e-4 | 3.4265721e-4",
+    "evidence/PRIMARY_CHECK_2026-11-27.md:9 — No barrier value is printed anywhere in the paper."
+   ]
+  },
+  "central_result_rebuilt": {
+   "code": "partly",
+   "what": "The paper follows the sphere, one-dimple and two-dimple families under volume and pressure control, including shapes with self-contact, and defines the critical pressure through the contact branch. The contact-free families, critical volumes and the curves of Figs. 4 to 9 were rebuilt; the shapes with self-contact, the critical pressure that depends on them and the barrier for the return from a dimple under pressure were not computed.",
+   "evidence": [
+    "lead_content.py:15 — The paper follows three families of shapes as the volume decreases, the sphere, the shape with one dimple and",
+    "lead_content.py:159 — The shapes with self-contact, the critical pressure that depends on them, and the barrier for the return from a",
+    "evidence/PRIMARY_CHECK_2026-11-27.md:19 — Fig. 10 caption: \"The critical pressure pc is defined by the crossing of branches 1 and 2c in the G(p) diagram\"."
+   ]
+  }
+ },
+ "coder_notes": "This evidence folder has no PAPER.md; what the paper states was taken from the page, the primary check against the paper and the other evidence files. Choices between codes: (1) authors_code_or_data none: the review task records that the authors' code is not public; reading the paper's vector curves is counted as figure reading, not as use of the authors' data. (2) inputs_we_chose none, as the lead's brief and report state for the shapes without contact; the numerical evaluation of the rim curvature, which the paper does not describe, bears on a comparison, not on a model input. (3) agreement_selected partly: 57 of 59 (later 58 of 60) check lines pass and all 24 curve comparisons pass, but the critical volume at stiffness 0.001 misses its strict tolerance by 5.5e-6 and the rim curvature differs by up to 2.74 %; the manuscript calls the capsule a close agreement, and yes would follow that reading. (4) central_result_rebuilt partly because the contact shapes and the critical pressure were left out by the lead's two-stage plan and never started. (5) The reviewer's shooting used the builder's shapes only as starting guesses; its code is its own, so own_code and independent_calculation are coded yes. (6) Decision rows 'The lead’s reading of “ok, please continue.”' and 'The lead, reading a message of the researcher' are coded with the lead only, as the page's tally counts them (two readings by the lead); the 19 Nov row 'GPT (6.2 Astra)' is coded lead agent because GPT 6.2 Astra led the work on 19 November. (7) Interventions left out of the three: the lead's rule that the failing critical-volume line stays a failure ('Do not widen the tolerance', acceptance); the lead's hypothesis on the exponents, written before its test; the researcher's choice of a GPT reviewer in place of a second Opus agent, which shaped the verification but changed none of the categories listed; the reviewer's finding that two published barrier values were set beside the wrong pressures. (8) Dates were added to the 'when' fields from the page's note that times without a date are of 16 November."
+}

@@ -1,0 +1,42 @@
+{
+ "case": "flat",
+ "b": 0.01,
+ "dt": 0.002,
+ "seconds": 870.1033535003662,
+ "replicas": 4,
+ "complete": false,
+ "stages": {
+  "ramp": {
+   "end_phi": 180.0,
+   "state": "C",
+   "peak_x_mm": -0.015115528480985688,
+   "peak_height_mm": 2.376560876515206,
+   "max_kinetic": 0.1749170411942243,
+   "snaps": []
+  },
+  "hold": {
+   "end_phi": 180.0,
+   "state": "C",
+   "peak_x_mm": 0.014913480342867165,
+   "peak_height_mm": 2.3772176011448525,
+   "max_kinetic": 0.17292744954110345,
+   "snaps": []
+  },
+  "rotate1": {
+   "end_phi": 0.0,
+   "state": "C",
+   "peak_x_mm": -0.4767003902886834,
+   "peak_height_mm": 2.2476138184532344,
+   "max_kinetic": 0.19804460946322514,
+   "snaps": []
+  },
+  "pause": {
+   "end_phi": 0.0,
+   "state": "C",
+   "peak_x_mm": -0.1732702380365233,
+   "peak_height_mm": 2.242498391611271,
+   "max_kinetic": 0.2003481721294108,
+   "snaps": []
+  }
+ }
+}

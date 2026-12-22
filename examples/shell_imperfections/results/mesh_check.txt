@@ -1,0 +1,15 @@
+# p_max/p_c against N (eta = 100); Richardson from the last three N (ratio 2)
+## Fig. 5 width, beta0 = 8.83 deg, deltā = 0.3
+N=100 kappa=0.5288448 wbar_fold=0.7309 steps=69 wall=4.4s strain_fold=0.0028
+N=200 kappa=0.5326907 wbar_fold=0.7309 steps=69 wall=4.8s strain_fold=0.0028
+N=400 kappa=0.5336563 wbar_fold=0.7311 steps=73 wall=6.0s strain_fold=0.0028
+N=800 kappa=0.5338980 wbar_fold=0.7313 steps=73 wall=9.2s strain_fold=0.0028
+N=1600 kappa=0.5339584 wbar_fold=0.7314 steps=73 wall=30.1s strain_fold=0.0028
+order=1.999 richardson=0.5339786 rel_err_N100=-9.61e-03 rel_err_N200=-2.41e-03 rel_err_N400=-6.04e-04 rel_err_N800=-1.51e-04 rel_err_N1600=-3.78e-05
+## lambda = 1.5 (beta0 = 4.96 deg), deltā = 1
+N=100 kappa=0.3532722 wbar_fold=2.0942 steps=48 wall=3.9s strain_fold=0.0048
+N=200 kappa=0.3559861 wbar_fold=2.0851 steps=48 wall=4.1s strain_fold=0.0048
+N=400 kappa=0.3566679 wbar_fold=2.0830 steps=47 wall=5.2s strain_fold=0.0048
+N=800 kappa=0.3568386 wbar_fold=2.0826 steps=49 wall=8.0s strain_fold=0.0049
+N=1600 kappa=0.3568813 wbar_fold=2.0825 steps=49 wall=27.3s strain_fold=0.0049
+order=2.000 richardson=0.3568955 rel_err_N100=-1.02e-02 rel_err_N200=-2.55e-03 rel_err_N400=-6.38e-04 rel_err_N800=-1.59e-04 rel_err_N1600=-3.99e-05

@@ -1,0 +1,112 @@
+[free_derivative]
+value = 0
+tol = 2e-6
+basis = "Centered directional difference with step 1e-5"
+source = "Analytical free KKT derivative against independent finite differences"
+
+[contact_derivative]
+value = 0
+tol = 2e-5
+basis = "Centered directional difference with refined steps 1e-5, 3e-6 and 1e-6"
+source = "Analytical point-contact KKT derivative against independent finite differences"
+
+[phase_error]
+value = 0
+tol = 1e-4
+basis = "Spectral approximation error in nondimensional offset"
+source = "Complete-elliptic-integral full-period boundary"
+
+[symmetry_force]
+value = 0
+tol = 1e-7
+basis = "Reflection and equilibrium solver precision"
+source = "Parallel clamps, v/S=0, reflected probe positions"
+unit = "N"
+
+[well_energy_error]
+value = 0
+tol = 5e-4
+basis = "Energy accuracy for the finite basis"
+source = "Complete elliptic integral for a full pendulum orbit"
+unit = "mJ"
+
+[well_energy_split]
+value = 0
+tol = 1e-9
+basis = "Half-turn and arclength reversal symmetry"
+source = "Both minima at the same fixed clamps"
+unit = "mJ"
+
+[descent_energy_increase]
+value = 0
+tol = 1e-8
+basis = "Projected descent line-search precision"
+source = "Both signs of each unloaded unstable eigenmode"
+unit = "mJ"
+
+[separation_saddle_distance]
+value = 0
+tol = 1e-7
+basis = "Equilibrium solve in angle coefficient space"
+source = "Free KKT root vs contact continuation to zero reaction"
+
+[tip_gap]
+value = 0
+tol = 1e-7
+basis = "Point-contact geometry solver precision"
+source = "Verify all crossings of the pusher axis on the accessible branch"
+unit = "mm"
+
+[work_error]
+value = 0
+tol = 2e-5
+basis = "Quadrature of cubic Hermite force and stroke in pseudo-arclength"
+source = "Elastic energy increase vs integrated pusher work"
+unit = "mJ"
+
+[force_zero_at_peak]
+value = 0
+tol = 2e-6
+basis = "Equilibrium and arclength event location precision"
+source = "Lowest force-controlled projected Hessian eigenvalue at force turning point"
+
+[disp_zero_at_fold]
+value = 0
+tol = 2e-6
+basis = "Equilibrium and arclength event location precision"
+source = "Lowest displacement-controlled projected Hessian eigenvalue at stroke turning point"
+
+[force_refinement]
+value = 0
+tol = 2e-3
+basis = "Resolve peak reactions to 0.002 N when enriching the basis from 40 to 56 modes"
+source = "Independent basis refinement at v/S=0 and 0.5"
+unit = "N"
+
+[fold_refinement]
+value = 0
+tol = 0.05
+basis = "Resolve fold stroke to 0.05 mm when enriching the basis from 40 to 56 modes"
+source = "Independent basis refinement at v/S=0 and 0.5"
+unit = "mm"
+
+[fold_step_refinement]
+value = 0
+tol = 0.002
+basis = "Resolve fold stroke to 0.002 mm after halving the continuation step"
+source = "Independent arclength step refinement at v/S=0.5"
+unit = "mm"
+
+[well_stress_error]
+value = 0
+tol = 0.05
+basis = "Position integration and peak localization using 301 arclength samples"
+source = "Complete elliptic integral and pendulum first integral for well stress"
+unit = "MPa"
+
+[work_step_refinement]
+value = 0
+tol = 2e-5
+basis = "Resolve the small work difference between the fold and saddle when halving the continuation step"
+source = "Independent arclength step refinement at v/S=0.5"
+unit = "mJ"

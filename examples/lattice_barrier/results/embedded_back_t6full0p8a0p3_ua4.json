@@ -1,0 +1,76 @@
+{
+  "kind": "actuated",
+  "output": "embedded_back_t6full0p8a0p3_ua4.npz",
+  "message": "stop condition met",
+  "continuation_converged": true,
+  "points": 41,
+  "n_residual": 43,
+  "n_jacobian": 43,
+  "newton_iterations": [
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "max_grad": 1.4462528397096719e-12,
+  "energy_range": [
+    13.77322155726146,
+    13.776408644623814
+  ],
+  "reaction_range": [
+    0.783549947826158,
+    0.7878689772613567
+  ],
+  "shear_range": [
+    0.04628946630896002,
+    0.6924651488821131
+  ],
+  "seconds": 150.87044739723206,
+  "requested_stop_control": 2.06021584956096,
+  "terminal_stop_reached": true,
+  "stop_reason": "stop_control",
+  "control_stop_reached": true,
+  "force_zero_reached": false,
+  "time_limit_seconds": 450.0,
+  "time_limit_reached": false,
+  "complete": true,
+  "critical_control": 2.06011584956096,
+  "required_stop_control": 2.06021584956096,
+  "minimum_control": 2.060154579872342,
+  "control_refinement": null,
+  "recovery": {
+    "archive": "embedded_back_t6full0p8a0p3_ua4_pre_resume_checkpoint.npz",
+    "source_points": 30,
+    "new_points": 11,
+    "original_jacobian_counts_and_time": "Unavailable for the prefix interrupted by the outer deadline",
+    "commands": [
+      "examples/lattice_barrier/branch_switch.py",
+      "--ua",
+      "4",
+      "--tag",
+      "t6full0p8a0p3",
+      "--top-mode",
+      "shared",
+      "--amplitude",
+      "-0.3",
+      "--mesh",
+      "2.0",
+      "--local-size",
+      "0.8",
+      "--element",
+      "T6",
+      "--stop",
+      "6",
+      "--resume-backward",
+      "--max-seconds",
+      "450"
+    ]
+  }
+}

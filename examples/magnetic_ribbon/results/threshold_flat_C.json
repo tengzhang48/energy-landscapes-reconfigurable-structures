@@ -1,0 +1,70 @@
+{
+ "bracket": [
+  0.049375,
+  0.0521875
+ ],
+ "at_upper": {
+  "phi_exists": 348.0615863276039,
+  "phi_gone": 348.16147984170607,
+  "falls_to": "R",
+  "direction": "ccw"
+ },
+ "trials": [
+  {
+   "b": 0.01,
+   "survives": true
+  },
+  {
+   "b": 0.1,
+   "survives": false,
+   "info": {
+    "phi_exists": 242.05575864369288,
+    "phi_gone": 242.1389789691616,
+    "falls_to": "C",
+    "direction": "ccw"
+   }
+  },
+  {
+   "b": 0.055,
+   "survives": false,
+   "info": {
+    "phi_exists": 348.94645589360914,
+    "phi_gone": 349.03410155043235,
+    "falls_to": "R",
+    "direction": "ccw"
+   }
+  },
+  {
+   "b": 0.0325,
+   "survives": true,
+   "info": null
+  },
+  {
+   "b": 0.04375,
+   "survives": true,
+   "info": null
+  },
+  {
+   "b": 0.049375,
+   "survives": true,
+   "info": null
+  },
+  {
+   "b": 0.0521875,
+   "survives": false,
+   "info": {
+    "phi_exists": 348.0615863276039,
+    "phi_gone": 348.16147984170607,
+    "falls_to": "R",
+    "direction": "ccw"
+   }
+  }
+ ],
+ "pattern": "flat",
+ "state": "C",
+ "step": 10.0,
+ "fixed_angle": false,
+ "phi0": 180.0,
+ "direction": "both",
+ "seconds": 622.4078438282013
+}

@@ -1,0 +1,335 @@
+[
+ {
+  "method": "BITSS",
+  "params": {
+   "f": 0.05,
+   "alpha": 10.0,
+   "eb": "max"
+  },
+  "rows": [
+   {
+    "rounds": 59,
+    "inner_failures": 177,
+    "final_target": 16.39870049547424,
+    "final_distance": 30.269717241929325,
+    "E1": 0.08625408278491126,
+    "E2": 0.08625408278506427,
+    "raw_energy": 0.08583108846935905,
+    "raw_distance_to_T": 98.8406999002521,
+    "newton_steps": 76,
+    "energy": 0.09488997014970454,
+    "index": 1,
+    "y_c": 3.6742852265679264,
+    "reached": "T",
+    "distance_to_reached": 6.778209184370087e-12,
+    "seed": 0,
+    "gradient_evaluations": 92752,
+    "wall_seconds": 27.01115083694458
+   },
+   {
+    "rounds": 59,
+    "inner_failures": 177,
+    "final_target": 16.41556443309101,
+    "final_distance": 30.26340821518887,
+    "E1": 0.08630012834279845,
+    "E2": 0.0863001283460872,
+    "raw_energy": 0.08603472835774449,
+    "raw_distance_to_T": 98.53335211856712,
+    "newton_steps": 68,
+    "energy": 0.09488997014970393,
+    "index": 1,
+    "y_c": 3.674285226567958,
+    "reached": "T",
+    "distance_to_reached": 6.2943911565209815e-12,
+    "seed": 1,
+    "gradient_evaluations": 93508,
+    "wall_seconds": 26.36381244659424
+   },
+   {
+    "rounds": 59,
+    "inner_failures": 177,
+    "final_target": 16.420916088789703,
+    "final_distance": 33.62922231796481,
+    "E1": 0.08703053229226114,
+    "E2": 0.08703053231366621,
+    "raw_energy": 0.0866519690173488,
+    "raw_distance_to_T": 98.36994110711795,
+    "newton": "failed",
+    "reached": "Newton failed",
+    "detail": "damped Newton did not reach gtol = 1e-11 in 80 steps (|g|max 0.0059)",
+    "seed": 2,
+    "gradient_evaluations": 89734,
+    "wall_seconds": 25.200761079788208
+   }
+  ],
+  "summary": {
+   "success": "2/3",
+   "reached_otherwise": [
+    "Newton failed"
+   ],
+   "evaluations_median": 92752.0,
+   "evaluations_range": [
+    89734,
+    93508
+   ],
+   "wall_seconds_median": 26.36381244659424
+  }
+ },
+ {
+  "method": "BITSS",
+  "params": {
+   "f": 0.05,
+   "alpha": 20.0,
+   "eb": "max"
+  },
+  "rows": [
+   {
+    "rounds": 59,
+    "inner_failures": 177,
+    "final_target": 16.39870049547424,
+    "final_distance": 25.994250363275825,
+    "E1": 0.08685529002351229,
+    "E2": 0.08685529002562228,
+    "raw_energy": 0.0866712962921334,
+    "raw_distance_to_T": 93.64808996424378,
+    "newton": "failed",
+    "reached": "Newton failed",
+    "detail": "damped Newton did not reach gtol = 1e-11 in 80 steps (|g|max 0.00534)",
+    "seed": 0,
+    "gradient_evaluations": 97752,
+    "wall_seconds": 27.723984956741333
+   },
+   {
+    "rounds": 59,
+    "inner_failures": 177,
+    "final_target": 16.41556443309101,
+    "final_distance": 28.868343723951572,
+    "E1": 0.08777832461924828,
+    "E2": 0.08777832462028648,
+    "raw_energy": 0.08746417493990544,
+    "raw_distance_to_T": 90.85926690357469,
+    "newton_steps": 58,
+    "energy": 0.039657510798904706,
+    "index": 0,
+    "y_c": -13.626479031030392,
+    "reached": "S1",
+    "distance_to_reached": 4.618034094065256e-09,
+    "seed": 1,
+    "gradient_evaluations": 94742,
+    "wall_seconds": 26.714109659194946
+   },
+   {
+    "rounds": 59,
+    "inner_failures": 177,
+    "final_target": 16.420916088789703,
+    "final_distance": 28.848216946539203,
+    "E1": 0.08739346599587766,
+    "E2": 0.08739346600269811,
+    "raw_energy": 0.08720747001675916,
+    "raw_distance_to_T": 93.11804391340337,
+    "newton_steps": 69,
+    "energy": 0.0948899701497033,
+    "index": 1,
+    "y_c": 3.6742852265678208,
+    "reached": "T",
+    "distance_to_reached": 8.15566046207567e-12,
+    "seed": 2,
+    "gradient_evaluations": 94816,
+    "wall_seconds": 26.969762563705444
+   }
+  ],
+  "summary": {
+   "success": "1/3",
+   "reached_otherwise": [
+    "Newton failed",
+    "S1"
+   ],
+   "evaluations_median": 94816.0,
+   "evaluations_range": [
+    94742,
+    97752
+   ],
+   "wall_seconds_median": 26.969762563705444
+  }
+ },
+ {
+  "method": "BITSS, second order (the code's route)",
+  "params": {
+   "f": 0.05,
+   "alpha": 10.0,
+   "eb": "max",
+   "counter_per_step": false
+  },
+  "rows": [
+   {
+    "seed": 0,
+    "counter_per_step": false,
+    "E1": 0.059142749682405016,
+    "E2": 0.10152805886102031,
+    "final_distance": 254.4745591629652,
+    "final_target": 16.398700495471072,
+    "steps": 59,
+    "evaluations": 706,
+    "gradient_evaluations": 1532,
+    "energy_only_evaluations": 3256,
+    "hessian_assemblies": 250,
+    "factorisations": 125,
+    "wall_seconds": 3.1416258811950684,
+    "raw_energy": 1.5650731431882916,
+    "raw_distance_to_T": 82.26766600730029,
+    "newton_steps": 25,
+    "energy": 0.03965751079890449,
+    "index": 0,
+    "y_c": -13.62647903116329,
+    "reached": "S1",
+    "distance_to_reached": 1.901288638980005e-10
+   }
+  ],
+  "summary": {
+   "success": "0/1",
+   "reached_otherwise": [
+    "S1"
+   ],
+   "evaluations_median": 1532.0,
+   "evaluations_range": [
+    1532,
+    1532
+   ],
+   "wall_seconds_median": 3.1416258811950684
+  }
+ },
+ {
+  "method": "BITSS, second order (the code's route)",
+  "params": {
+   "f": 0.05,
+   "alpha": 20.0,
+   "eb": "max",
+   "counter_per_step": false
+  },
+  "rows": [
+   {
+    "seed": 0,
+    "counter_per_step": false,
+    "E1": 0.09478125528084744,
+    "E2": 0.09478143510627214,
+    "final_distance": 19.977001026565883,
+    "final_target": 16.398700495471072,
+    "steps": 59,
+    "evaluations": 1275,
+    "gradient_evaluations": 2670,
+    "energy_only_evaluations": 5335,
+    "hessian_assemblies": 2000,
+    "factorisations": 1000,
+    "wall_seconds": 17.810158014297485,
+    "raw_energy": 0.0949611911238842,
+    "raw_distance_to_T": 0.20349719972733066,
+    "newton_steps": 3,
+    "energy": 0.09488997014970452,
+    "index": 1,
+    "y_c": 3.6742852276394813,
+    "reached": "T",
+    "distance_to_reached": 1.5109694904646966e-08
+   }
+  ],
+  "summary": {
+   "success": "1/1",
+   "reached_otherwise": [],
+   "evaluations_median": 2670.0,
+   "evaluations_range": [
+    2670,
+    2670
+   ],
+   "wall_seconds_median": 17.810158014297485
+  }
+ },
+ {
+  "method": "BITSS, second order (the code's route)",
+  "params": {
+   "f": 0.05,
+   "alpha": 10.0,
+   "eb": "max",
+   "counter_per_step": true
+  },
+  "rows": [
+   {
+    "seed": 0,
+    "counter_per_step": true,
+    "E1": 0.04014146197960061,
+    "E2": 0.04014062723169396,
+    "final_distance": 18.177811394307067,
+    "final_target": 16.398700495471072,
+    "steps": 59,
+    "evaluations": 521,
+    "gradient_evaluations": 1162,
+    "energy_only_evaluations": 2772,
+    "hessian_assemblies": 866,
+    "factorisations": 433,
+    "wall_seconds": 7.812598705291748,
+    "raw_energy": 0.03991523985735645,
+    "raw_distance_to_T": 238.78427375286287,
+    "newton_steps": 5,
+    "energy": 0.039657510798904796,
+    "index": 0,
+    "y_c": -13.626479031163514,
+    "reached": "S1",
+    "distance_to_reached": 1.8812258943674036e-10
+   }
+  ],
+  "summary": {
+   "success": "0/1",
+   "reached_otherwise": [
+    "S1"
+   ],
+   "evaluations_median": 1162.0,
+   "evaluations_range": [
+    1162,
+    1162
+   ],
+   "wall_seconds_median": 7.812598705291748
+  }
+ },
+ {
+  "method": "BITSS, second order (the code's route)",
+  "params": {
+   "f": 0.05,
+   "alpha": 20.0,
+   "eb": "max",
+   "counter_per_step": true
+  },
+  "rows": [
+   {
+    "seed": 0,
+    "counter_per_step": true,
+    "E1": 0.09467651147153854,
+    "E2": 0.09467719982947131,
+    "final_distance": 27.998755672995312,
+    "final_target": 16.398700495471072,
+    "steps": 59,
+    "evaluations": 634,
+    "gradient_evaluations": 1388,
+    "energy_only_evaluations": 3289,
+    "hessian_assemblies": 1072,
+    "factorisations": 536,
+    "wall_seconds": 9.281346797943115,
+    "raw_energy": 0.09516491474231124,
+    "raw_distance_to_T": 0.3988567487922071,
+    "newton_steps": 4,
+    "energy": 0.09488997014970522,
+    "index": 1,
+    "y_c": 3.674285226567982,
+    "reached": "T",
+    "distance_to_reached": 5.1132370384833736e-12
+   }
+  ],
+  "summary": {
+   "success": "1/1",
+   "reached_otherwise": [],
+   "evaluations_median": 1388.0,
+   "evaluations_range": [
+    1388,
+    1388
+   ],
+   "wall_seconds_median": 9.281346797943115
+  }
+ }
+]

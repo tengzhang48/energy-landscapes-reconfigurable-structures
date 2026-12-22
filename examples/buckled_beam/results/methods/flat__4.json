@@ -1,0 +1,38 @@
+{
+ "method": "NEB, straight start",
+ "params": {},
+ "rows": [
+  {
+   "iterations": 200000,
+   "converged": false,
+   "message": "stopped at max_iter before convergence",
+   "max_force": 1.3267740819362915e-05,
+   "climb_started": -1,
+   "highest": 0.03236398650011361,
+   "raw_energy": 0.03236398650011361,
+   "raw_distance_to_T": 34.570513185546005,
+   "newton_steps": 13,
+   "energy": 0.032371108655193444,
+   "index": 3,
+   "y_c": -0.0015282433781663033,
+   "reached": "other (index 3)",
+   "distance_to_reached": 20.515719881066996,
+   "seed": 0,
+   "gradient_evaluations": 3000017,
+   "wall_seconds": 862.3731772899628
+  }
+ ],
+ "summary": {
+  "success": "0/1",
+  "reached_otherwise": [
+   "other (index 3)"
+  ],
+  "evaluations_median": 3000017.0,
+  "evaluations_range": [
+   3000017,
+   3000017
+  ],
+  "wall_seconds_median": 862.3731772899628
+ },
+ "device": "cpu"
+}

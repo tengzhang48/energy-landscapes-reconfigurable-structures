@@ -1,0 +1,12 @@
+[PASS] affine deformations (up mesh): E = W(F) L t: largest relative difference 7.5e-15 over stretch, shear and a random F
+[PASS] simple shear (up mesh): E = mu g^2/2 L t: 13.6899999999999 vs 13.69
+[PASS] rigid motion (up mesh): zero energy and zero force: E = 4.8e-15, max |grad E| = 1.1e-13
+[PASS] affine deformations (down mesh): E = W(F) L t: largest relative difference 7.5e-15 over stretch, shear and a random F
+[PASS] simple shear (down mesh): E = mu g^2/2 L t: 13.6899999999999 vs 13.69
+[PASS] rigid motion (down mesh): zero energy and zero force: E = 5.0e-15, max |grad E| = 1.6e-13
+[PASS] affine deformations (alternate mesh): E = W(F) L t: largest relative difference 7.5e-15 over stretch, shear and a random F
+[PASS] simple shear (alternate mesh): E = mu g^2/2 L t: 13.6899999999999 vs 13.69
+[PASS] rigid motion (alternate mesh): zero energy and zero force: E = 4.9e-15, max |grad E| = 1.3e-13
+[PASS] gradient matches central differences (h = 1e-5) along random directions: largest relative error 4.6e-09 over 6 configurations
+[PASS] small strain: d2W/dF2 at F = I is the linear-elastic tensor (Lame mu, lambda): largest difference 0.0e+00 MPa
+[PASS] inverted triangle: infinite energy, finite gradient: E = inf, gradient finite: True

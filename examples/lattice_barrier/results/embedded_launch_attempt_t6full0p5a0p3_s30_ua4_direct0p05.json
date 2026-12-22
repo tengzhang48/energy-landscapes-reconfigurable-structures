@@ -1,0 +1,99 @@
+{
+  "commands": [
+    "examples/lattice_barrier/branch_switch.py",
+    "--ua",
+    "4",
+    "--tag",
+    "t6full0p5a0p3_s30",
+    "--preload-tag",
+    "t6full0p5a0p3",
+    "--ordinary-path",
+    "actuated_t6full0p5a0p3_s30_ua4_full.npz",
+    "--top-mode",
+    "shared",
+    "--amplitude",
+    "-0.3",
+    "--mesh",
+    "2.0",
+    "--local-size",
+    "0.5",
+    "--element",
+    "T6",
+    "--bisections",
+    "14",
+    "--launch-offset",
+    "0.05",
+    "--launch-amplitude",
+    "0.05",
+    "--stop",
+    "6",
+    "--back-tolerance",
+    "1e-4",
+    "--resume-launch",
+    "--launch-report-tag",
+    "direct0p05"
+  ],
+  "units": "mm, N, MPa, N mm",
+  "ua_mm": 4.0,
+  "critical_source": "embedded_bifurcation_t6full0p5a0p3_s30_ua4.npz",
+  "ordinary_source": "actuated_t6full0p5a0p3_s30_ua4_full.npz",
+  "preload_source": "preloaded_t6full0p5a0p3_ua4.npz",
+  "method": "Damped Newton fixed-control launch from the saved pitch and its first reduced mode; no repeated bisections or L-BFGS relaunch",
+  "launch_amplitude_mm": 0.05,
+  "control_mm": 2.140811574950507,
+  "initial_shear_mm": -2.4588261382530156e-12,
+  "fundamental_solve": {
+    "converged": true,
+    "iterations": 2,
+    "grad_max": 1.0409381689946429e-12,
+    "history": [
+      0.000299048937480742,
+      5.441997436017587e-09,
+      1.0409381689946429e-12
+    ]
+  },
+  "accepted_branch_start": false,
+  "newton": {
+    "converged": true,
+    "iterations": 5,
+    "grad_max": 1.0105943859528566e-12,
+    "history": [
+      0.0005663775480381009,
+      0.00039968458314330185,
+      5.769235190119181e-05,
+      2.9427092545311097e-06,
+      6.138517279183344e-09,
+      1.0105943859528566e-12
+    ]
+  },
+  "branch": {
+    "un": 2.140811574950507,
+    "shear": 1.915912247720361e-12,
+    "energy": 13.528265055116373,
+    "eig0": -2.027019507098329e-07,
+    "eigenvalues": [
+      -2.027019507098329e-07,
+      3.8208411953746666e-05
+    ],
+    "parities": [
+      -0.9999999999999998,
+      -1.0
+    ],
+    "grad_max": 1.0105943859528566e-12,
+    "solve": {
+      "newton": {
+        "converged": true,
+        "iterations": 5,
+        "grad_max": 1.0105943859528566e-12,
+        "history": [
+          0.0005663775480381009,
+          0.00039968458314330185,
+          5.769235190119181e-05,
+          2.9427092545311097e-06,
+          6.138517279183344e-09,
+          1.0105943859528566e-12
+        ]
+      }
+    }
+  }
+}
